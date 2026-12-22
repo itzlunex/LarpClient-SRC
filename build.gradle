@@ -1,0 +1,104 @@
+plugins {
+    id 'java'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src2/main/java']
+        }
+        resources {
+            srcDirs = ['src2/main/resources']
+        }
+    }
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://maven.fabricmc.net/' }
+    maven { url 'https://libraries.minecraft.net/' }
+}
+
+def modrinthMeta = file("${System.getenv('APPDATA')}/ModrinthApp/meta")
+def mcJar = file('build/mc-widened.jar')
+def versionJson = new groovy.json.JsonSlurper().parse(file("${modrinthMeta}/versions/1.21.11-0.20.1/1.21.11-0.20.1.json"))
+def exactLibs = versionJson.libraries.collect { lib ->
+    if (lib.downloads?.artifact?.path) {
+        return file("${modrinthMeta}/libraries/${lib.downloads.artifact.path}")
+    }
+    def parts = lib.name.split(':')
+    def groupPath = parts[0].replace('.', '/')
+    def name = parts[1]
+    def ver = parts[2]
+    return file("${modrinthMeta}/libraries/${groupPath}/${name}/${ver}/${name}-${ver}.jar")
+}.findAll { it.exists() }
+def modrinthMods = fileTree(dir: "${System.getenv('APPDATA')}/ModrinthApp/profiles/Icelium/mods", include: '*.jar', exclude: ['LUNEX-*.jar', 'fabric-api-*.jar'])
+
+dependencies {
+    compileOnly "net.java.dev.jna:jna:5.17.0"
+    compileOnly "net.java.dev.jna:jna-platform:5.17.0"
+    compileOnly "com.mojang:authlib:7.0.61"
+    compileOnly files(mcJar)
+    compileOnly files(exactLibs)
+    compileOnly modrinthMods
+    compileOnly fileTree(dir: 'libs', include: '*.jar')
+    compileOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    compileOnly "io.github.llamalad7:mixinextras-fabric:0.5.5"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.compilerArgs += ['-proc:none', '-Xmaxerrs', '100000', '-nowarn']
+    it.options.encoding = 'UTF-8'
+    options.compilerArgs << '-XDignore.symbol.file'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(Jar).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+jar {
+    into('META-INF/jars') {
+        from fileTree('libs')
+    }
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'fabric'
+    description = 'Runs the Minecraft client with LunexSolutions'
+    dependsOn tasks.named('jar')
+    def gameDir = file("${projectDir}/run")
+    def modsDir = file("${projectDir}/run/mods")
+    doFirst {
+        gameDir.mkdirs()
+        modsDir.mkdirs()
+        copy {
+            from tasks.named('jar').get().archiveFile
+            from "${System.getenv('APPDATA')}/ModrinthApp/profiles/Icelium/mods/fabric-api-0.141.7+1.21.11.jar"
+            into modsDir
+        }
+    }
+    workingDir = gameDir
+    mainClass = 'net.fabricmc.loader.impl.launch.knot.KnotClient'
+    classpath = files(
+        file("${modrinthMeta}/versions/1.21.11-0.20.1/1.21.11-0.20.1.jar"),
+        exactLibs
+    )
+    jvmArgs "-Djava.library.path=${modrinthMeta}/natives/1.21.11-0.20.1",
+            "-DFabricMcEmu=net.minecraft.client.main.Main",
+            "-Dfabric.gameJarPath=${modrinthMeta}/versions/1.21.11-0.20.1/1.21.11-0.20.1.jar"
+    args '--version', '1.21.11', '--gameDir', gameDir.absolutePath, '--assetsDir', "${modrinthMeta}/assets", '--assetIndex', '29'
+}

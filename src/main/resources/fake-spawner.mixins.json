@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.larp.obf.q240a4660874b1b31.q10394e4a3e75be25",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.larp.obf.q240a4660874b1b31.q10394e4a3e75be25.CompatibilityMixinPlugin",
+  "client": [
+    "ClientPlayerInteractionManagerMixin",
+    "ClientWorldMixin",
+    "WorldMixin",
+    "WorldChunkMixin",
+    "ClientPlayNetworkHandlerMixin",
+    "WorldRendererMixin",
+    "ChunkRendererRegionMixin",
+    "WorldEventHandlerMixin",
+    "ItemModelManagerMixin",
+    "ItemStackMixin",
+    "HandledScreenMixin",
+    "CreativeInventoryScreenMixin",
+    "InGameHudMixin",
+    "HeldItemRendererMixin",
+    "ItemEntityRendererMixin",
+    "ItemStackEntityRenderStateMixin",
+    "MinecraftClientMixin",
+    "MouseMixin",
+    "BasePreviewRendererMixin",
+    "q72c797094c618004.q60fa02d054d41a68.LevelSliceMixin",
+    "ClientPlayNetworkHandlerOnItemPickupAnimationMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

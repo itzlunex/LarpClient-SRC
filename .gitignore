@@ -1,0 +1,46 @@
+# gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+gradle-app.setting
+
+# runtime
+run/
+*.log
+crash-reports/
+hs_err_pid*.log
+replay_pid*.log
+
+# ide — intellij
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# ide — eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# ide — vscode
+.vscode/
+
+# os
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local keys / tokens
+*.pem
+*.key
+*.keystore
+local.properties
+secrets.properties
+
+# scratch
+*.bak
+*.tmp
+*.swp
+tools/*.class
