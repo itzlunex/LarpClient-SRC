@@ -1,7 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.BooleanSetting;
 import com.larpclient.module.Category;
 import com.larpclient.module.ColorSetting;
@@ -54,7 +52,7 @@ public final class CrystalChams extends Module {
    }
 
    public boolean yAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(536) == 1706591463 ? this.isRuntimeActive() && !this.M.pAsBoolean("Vanilla") : false;
+      return this.isEnabled() && true ? this.isRuntimeActive() && !this.M.pAsBoolean("Vanilla") : false;
    }
 
    public float SAsFloat() {
@@ -70,15 +68,15 @@ public final class CrystalChams extends Module {
    }
 
    public boolean VAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(537) == 71240932 ? this.isRuntimeActive() && this.G.getValue() : false;
+      return this.isEnabled() && true ? this.isRuntimeActive() && this.G.getValue() : false;
    }
 
    public boolean JAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(538) == 423034084 ? this.R.getValue() < 100.0 : false;
+      return this.isEnabled() && true ? this.R.getValue() < 100.0 : false;
    }
 
    public boolean AAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(539) == 351760862
+      return this.isEnabled() && true
          ? this.isRuntimeActive() && (!this.h.pAsBoolean("Original") || this.JAsBoolean() || this.G.getValue())
          : false;
    }
@@ -88,22 +86,22 @@ public final class CrystalChams extends Module {
    }
 
    public int CAsInt(int arg1) {
-      double d0 = mb.RAsDouble();
+      double d0 = HighResClock.RAsDouble();
       String s = this.h.getValue();
 
       int i = switch (s) {
          case "Custom" -> this.T.getValue();
          case "Original" -> -1;
-         case "Rainbow" -> bg.sAsInt((float)((d0 * 0.12 + arg1 * 0.13) % 1.0), 0.7F, 1.0F);
-         default -> bg.xAsInt(bd.w, bd.Q, 0.5 + 0.5 * Math.sin(d0 + arg1 * 0.1));
+         case "Rainbow" -> ColorMath.sAsInt((float)((d0 * 0.12 + arg1 * 0.13) % 1.0), 0.7F, 1.0F);
+         default -> ColorMath.xAsInt(ShaderOverlayStyle.w, ShaderOverlayStyle.Q, 0.5 + 0.5 * Math.sin(d0 + arg1 * 0.1));
       };
-      return bg.XAsInt(i, this.R.getValue() / 100.0);
+      return ColorMath.XAsInt(i, this.R.getValue() / 100.0);
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(540) != 2062201306) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.XAsVoid("CrystalChams", "Native crystal appearance activated: {}", this.M.getValue());
       }
@@ -119,9 +117,9 @@ public final class CrystalChams extends Module {
    }
 
    public boolean YAsBoolean(Object arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(541) == 1848482419) {
+      if (this.isEnabled() && true) {
          CrystalChams.Type_m crystalchams$type_m = this.W;
-         return SharedRenderEffects.RAsBoolean() && this.yAsBoolean() && crystalchams$type_m != null && arg1 instanceof wj wj
+         return SharedRenderEffects.RAsBoolean() && this.yAsBoolean() && crystalchams$type_m != null && arg1 instanceof WorldLightHelper wj
             ? crystalchams$type_m.crystals.stream().anyMatch(var1x -> var1x.id == wj.lunexCrystalId())
             : false;
       } else {
@@ -130,7 +128,7 @@ public final class CrystalChams extends Module {
    }
 
    public void hAsVoid(float arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(542) == 1581466101) {
+      if (this.isEnabled() && true) {
          this.W = null;
          if (this.yAsBoolean() && this.isInGame()) {
             ArrayList arraylist = new ArrayList();
@@ -147,7 +145,7 @@ public final class CrystalChams extends Module {
                   class_243 class_243 = class_1511.method_30950(arg1);
                   class_243 class_243x = class_243.method_1031(0.0, 1.2 + d1, 0.0);
                   int i = this.h.pAsBoolean("Original")
-                     ? bg.XAsInt(-3707905, this.R.getValue() / 100.0)
+                     ? ColorMath.XAsInt(-3707905, this.R.getValue() / 100.0)
                      : this.CAsInt((int)(class_243.field_1352 * 7.0 + class_243.field_1350 * 13.0));
                   arraylist.add(
                      new CrystalChams.Type_j(
@@ -169,22 +167,22 @@ public final class CrystalChams extends Module {
    }
 
    public boolean nAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(543) == 1894027076 ? this.W != null && this.W.glow && !this.W.crystals.isEmpty() : false;
+      return this.isEnabled() && true ? this.W != null && this.W.glow && !this.W.crystals.isEmpty() : false;
    }
 
    public void TAsVoid(EffectGeometryRenderer arg1, boolean arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(544) == 721449988) {
+      if (this.isEnabled() && true) {
          CrystalChams.Type_m crystalchams$type_m = this.W;
          if (crystalchams$type_m != null && (!arg2 || crystalchams$type_m.glow)) {
             for (CrystalChams.Type_j crystalchams$type_j : crystalchams$type_m.crystals) {
                int i;
-               br br;
+               MeshTransformHelper br;
                label108: {
                   int j = crystalchams$type_j.tint;
-                  i = bg.xAsInt(j, bg.XAsInt(-1, (j >>> 24) / 255.0), 0.35);
-                  br = new br(arg1, crystalchams$type_j.center, new Quaternionf(), crystalchams$type_m.scale, arg2);
+                  i = ColorMath.xAsInt(j, ColorMath.XAsInt(-1, (j >>> 24) / 255.0), 0.35);
+                  br = new MeshTransformHelper(arg1, crystalchams$type_j.center, new Quaternionf(), crystalchams$type_m.scale, arg2);
                   if (!arg2 && crystalchams$type_j.base) {
-                     br brx = new br(arg1, crystalchams$type_j.foot, new Quaternionf(), 1.0, false);
+                     MeshTransformHelper brx = new MeshTransformHelper(arg1, crystalchams$type_j.foot, new Quaternionf(), 1.0, false);
                      brx.SAsVoid(0.0, 0.125, 0.0, 0.375, 0.125, 0.375, -14278098);
                      brx.KAsVoid(0.27, 0.012, new Quaternionf(), j);
                   }
@@ -192,20 +190,20 @@ public final class CrystalChams extends Module {
                   String arg18 = crystalchams$type_m.model;
                   int k;
                   int l;
-                  br brx;
+                  MeshTransformHelper brx;
                   switch (arg18) {
                      case "Gem":
                         br.rAsVoid(0.13, 0.24, 0.07, -crystalchams$type_j.angle * 1.7, i);
                         if (!arg2) {
-                           br.rAsVoid(0.36, 0.6, 0.22, crystalchams$type_j.angle, bg.pAsInt(j, 0.85));
+                           br.rAsVoid(0.36, 0.6, 0.22, crystalchams$type_j.angle, ColorMath.pAsInt(j, 0.85));
                         }
                         break label108;
                      case "Orb":
                         double d0 = 0.85 + 0.15 * Math.sin(crystalchams$type_j.age * 0.25);
                         br.LAsVoid(0.0, 0.0, 0.0, 0.15 * d0, 0.15 * d0, 0.15 * d0, i);
                         if (!arg2) {
-                           br.LAsVoid(0.0, 0.0, 0.0, 0.42, 0.42, 0.42, bg.pAsInt(j, 0.7));
-                           br.KAsVoid(0.48, 0.03, new Quaternionf().rotationY((float)crystalchams$type_j.angle).rotateX(0.35F), bg.xAsInt(j, -1459895, 0.4));
+                           br.LAsVoid(0.0, 0.0, 0.0, 0.42, 0.42, 0.42, ColorMath.pAsInt(j, 0.7));
+                           br.KAsVoid(0.48, 0.03, new Quaternionf().rotationY((float)crystalchams$type_j.angle).rotateX(0.35F), ColorMath.xAsInt(j, -1459895, 0.4));
                         }
                         break label108;
                      default:
@@ -213,16 +211,16 @@ public final class CrystalChams extends Module {
                         Quaternionf quaternionf = new Quaternionf().rotationY((float)crystalchams$type_j.angle).rotateAxis(1.0471976F, f, 0.0F, f);
                         Quaternionf quaternionf1 = new Quaternionf(quaternionf)
                            .mul(new Quaternionf().setAngleAxis(1.0471976F, f, 0.0F, f).rotateY((float)crystalchams$type_j.angle * 1.4F));
-                        br brxx = new br(arg1, crystalchams$type_j.center, quaternionf1, crystalchams$type_m.scale, arg2);
+                        MeshTransformHelper brxx = new MeshTransformHelper(arg1, crystalchams$type_j.center, quaternionf1, crystalchams$type_m.scale, arg2);
                         brxx.SAsVoid(0.0, 0.0, 0.0, 0.126, 0.126, 0.126, i);
                         if (arg2) {
                            break label108;
                         }
 
-                        brxx.SAsVoid(0.0, 0.0, 0.0, 0.225, 0.225, 0.225, bg.pAsInt(j, 0.55));
-                        brx = new br(arg1, crystalchams$type_j.center, quaternionf, crystalchams$type_m.scale, false);
-                        brx.SAsVoid(0.0, 0.0, 0.0, 0.3, 0.3, 0.3, bg.pAsInt(j, 0.5));
-                        k = bg.xAsInt(j, -1459895, 0.55);
+                        brxx.SAsVoid(0.0, 0.0, 0.0, 0.225, 0.225, 0.225, ColorMath.pAsInt(j, 0.55));
+                        brx = new MeshTransformHelper(arg1, crystalchams$type_j.center, quaternionf, crystalchams$type_m.scale, false);
+                        brx.SAsVoid(0.0, 0.0, 0.0, 0.3, 0.3, 0.3, ColorMath.pAsInt(j, 0.5));
+                        k = ColorMath.xAsInt(j, -1459895, 0.55);
                         l = 0;
                   }
 
@@ -248,7 +246,7 @@ public final class CrystalChams extends Module {
                         0.62 + i1 * 0.1,
                         0.008,
                         new Quaternionf().rotationY((float)(crystalchams$type_j.angle * (i1 == 0 ? 1.6 : -1.2) + i1)).rotateX(0.5F + i1 * 0.6F),
-                        bg.pAsInt(i, 0.9)
+                        ColorMath.pAsInt(i, 0.9)
                      );
                   }
                }

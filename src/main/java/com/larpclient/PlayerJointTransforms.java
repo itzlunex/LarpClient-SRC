@@ -1,6 +1,6 @@
 package com.larpclient;
 
-import com.larp.obf.q240a4660874b1b31.qd011e4617e5613bc.qf250714c26c9596d.ModelPartAccessor;
+import com.larpclient.mixin.render.ModelPartAccessor;
 import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;

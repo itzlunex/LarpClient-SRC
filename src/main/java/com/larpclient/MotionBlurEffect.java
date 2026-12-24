@@ -96,7 +96,7 @@ public final class MotionBlurEffect {
                }
             }
 
-            long k = op.RAsLong();
+            long k = RenderProfiler.RAsLong();
             String s = "resources";
 
             try {
@@ -111,7 +111,7 @@ public final class MotionBlurEffect {
 
                class_276 class_276 = class_310.method_1522();
                CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
-               float f7 = (float)Math.tan(Math.toRadians(w3.pAsFloat()) / 2.0);
+               float f7 = (float)Math.tan(Math.toRadians(RenderContext.pAsFloat()) / 2.0);
                MemoryStack memorystack = MemoryStack.stackPush();
 
                try {
@@ -250,7 +250,7 @@ public final class MotionBlurEffect {
                   runtimeexception1
                );
             } finally {
-               op.aAsVoid("MotionBlur", k);
+               RenderProfiler.aAsVoid("MotionBlur", k);
             }
          }
       } else {

@@ -35,7 +35,7 @@ public final class KorbloxLegRenderer {
             class_1043 class_1043 = new class_1043(() -> "Lunex Korblox leg", 64, 64, false);
 
             try {
-               int[] aint = ms.sAsIntArray();
+               int[] aint = MeshVertexHelper.sAsIntArray();
                class_1011 class_1011 = class_1043.method_4525();
 
                for (int j = 0; j < aint.length; j++) {
@@ -50,7 +50,7 @@ public final class KorbloxLegRenderer {
             }
 
             m = i;
-            ClientLog.GAsVoid("Korblox", "Leg ready: {} faces, generated {}x{} texture, resource generation {}", ms.ZAsMs_Type_w().faces(), 64, 64, i);
+            ClientLog.GAsVoid("Korblox", "Leg ready: {} faces, generated {}x{} texture, resource generation {}", MeshVertexHelper.ZAsMs_Type_w().faces(), 64, 64, i);
             return true;
          } catch (RuntimeException runtimeexception1) {
             P = i;
@@ -60,7 +60,7 @@ public final class KorbloxLegRenderer {
       }
    }
 
-   public static void JAsVoid(class_4587 arg0, class_11785 arg1, class_630 arg2, la arg3, int arg4, int arg5, boolean arg6) {
+   public static void JAsVoid(class_4587 arg0, class_11785 arg1, class_630 arg2, KorbloxData arg3, int arg4, int arg5, boolean arg6) {
       arg0.method_22903();
 
       try {
@@ -74,7 +74,7 @@ public final class KorbloxLegRenderer {
       }
    }
 
-   public static void xAsVoid(class_4587 arg0, class_4598 arg1, class_630 arg2, la arg3, int arg4, int arg5, boolean arg6) {
+   public static void xAsVoid(class_4587 arg0, class_4598 arg1, class_630 arg2, KorbloxData arg3, int arg4, int arg5, boolean arg6) {
       arg0.method_22903();
 
       try {
@@ -90,9 +90,9 @@ public final class KorbloxLegRenderer {
       }
    }
 
-   static void aAsVoid(class_4665 arg0, class_4588 arg1, la arg2, int arg3, int arg4, boolean arg5, boolean arg6) {
-      long i = op.RAsLong();
-      ms.Type_w ms$type_w = ms.ZAsMs_Type_w();
+   static void aAsVoid(class_4665 arg0, class_4588 arg1, KorbloxData arg2, int arg3, int arg4, boolean arg5, boolean arg6) {
+      long i = RenderProfiler.RAsLong();
+      MeshVertexHelper.Type_w ms$type_w = MeshVertexHelper.ZAsMs_Type_w();
       float[] afloat = ms$type_w.uvs();
       float[] afloat1 = ms$type_w.gradient();
       float[] afloat2 = new float[6];
@@ -102,8 +102,8 @@ public final class KorbloxLegRenderer {
       for (int j = 0; j < ms$type_w.faces(); j++) {
          for (int k = 0; k < 4; k++) {
             int l = aint[j * 4 + (arg5 ? (4 - k) % 4 : k)];
-            ms.dAsVoid(ms$type_w, l, arg2.length(), arg2.thickness(), arg5, afloat2);
-            int i1 = arg6 ? ms.xAsInt(arg2.tip(), arg2.glow(), afloat1[l]) : ms.EAsInt(arg2.hip(), arg2.tip(), afloat1[l]);
+            MeshVertexHelper.dAsVoid(ms$type_w, l, arg2.length(), arg2.thickness(), arg5, afloat2);
+            int i1 = arg6 ? MeshVertexHelper.xAsInt(arg2.tip(), arg2.glow(), afloat1[l]) : MeshVertexHelper.EAsInt(arg2.hip(), arg2.tip(), afloat1[l]);
             arg1.method_56824(arg0, afloat2[0] / 16.0F, afloat2[1] / 16.0F, afloat2[2] / 16.0F)
                .method_39415(i1)
                .method_22913(afloat[l * 2] + f, afloat[l * 2 + 1])
@@ -113,7 +113,7 @@ public final class KorbloxLegRenderer {
          }
       }
 
-      op.aAsVoid("Korblox", i);
+      RenderProfiler.aAsVoid("Korblox", i);
    }
 
    private static final class Type_c {

@@ -1,10 +1,8 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.AutoTunnel;
 import com.larpclient.ClientLog;
-import com.larpclient.r6;
+import com.larpclient.MovementInputHelper;
 import java.util.Set;
 import net.minecraft.class_10185;
 import net.minecraft.class_746;
@@ -29,11 +27,11 @@ public final class AutoSprint extends Module {
    }
 
    public static class_10185 qAsPlayerInput(class_746 arg0, class_10185 arg1) {
-      if (Y != null && Y.isEnabled() && RecoveredRuntimeOperations.m2(432) == 1185144888) {
+      if (Y != null && Y.isEnabled() && true) {
          AutoSprint autosprint = Y;
          if (autosprint != null && autosprint.isRuntimeActive() && arg0 != null) {
             try {
-               if (arg0 != getMc().field_1724 || !r6.VAsBoolean()) {
+               if (arg0 != getMc().field_1724 || !MovementInputHelper.VAsBoolean()) {
                   autosprint.s = "Movement unavailable";
                   return arg1;
                } else if (AutoTunnel.SAsVec2f() != null) {
@@ -61,8 +59,8 @@ public final class AutoSprint extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(433) != 1584591832) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.s = "Waiting for movement";
          ClientLog.XAsVoid("AutoSprint", "Enabled: holding sprint input, native sprint eligibility");
@@ -76,8 +74,8 @@ public final class AutoSprint extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.VANILLA_INPUT);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.VANILLA_INPUT);
    }
 
    @Override

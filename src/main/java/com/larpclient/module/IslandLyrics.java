@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.IslandLyricsPreview;
 import com.larpclient.LyricsController;
@@ -31,7 +29,7 @@ public final class IslandLyrics extends Module {
    }
 
    public static boolean tAsBoolean() {
-      return N != null && N.isEnabled() && RecoveredRuntimeOperations.m2(305) == 24598585 ? N != null && N.yAsBoolean() : false;
+      return N != null && N.isEnabled() && true ? N != null && N.yAsBoolean() : false;
    }
 
    @Override
@@ -41,8 +39,8 @@ public final class IslandLyrics extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(306) != 1741438880) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.eAsVoid();
          this.s = LyricsController.oAsWk(this);
@@ -66,7 +64,7 @@ public final class IslandLyrics extends Module {
    }
 
    public boolean yAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(307) == 580417797
+      return this.isEnabled() && true
          ? this.isRuntimeActive() && this.s != null && this.D.oAsBoolean(this.s.kAsWk_Type_r(), System.nanoTime())
          : false;
    }

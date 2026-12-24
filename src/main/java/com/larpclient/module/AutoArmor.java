@@ -1,6 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.RecoveredRuntimeOperations;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.class_10192;
@@ -73,9 +72,9 @@ public class AutoArmor extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(507) == 1715587477 && this.isInGame() && mc.field_1755 == null) {
-         if (RecoveredRuntimeOperations.m4(this.u, 0, 1209200748) == 0) {
-            this.u = RecoveredRuntimeOperations.m4(this.u, 1, 876617749);
+      if (true && this.isInGame() && mc.field_1755 == null) {
+         if (((this.u) <= 0 ? 1 : 0) == 0) {
+            this.u = ((this.u) - (1));
          } else {
             for (class_1304 class_1304 : new class_1304[]{class_1304.field_6169, class_1304.field_6174, class_1304.field_6172, class_1304.field_6166}) {
                int i = this.RAsInt(class_1304);

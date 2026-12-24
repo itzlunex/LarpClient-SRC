@@ -38,7 +38,7 @@ public final class MenuLogoLayout {
    }
 
    public static int mAsInt() {
-      return bd.w;
+      return ShaderOverlayStyle.w;
    }
 
    public static void aAsVoid(class_332 arg0, String arg1, int arg2, int arg3, int arg4, boolean arg5) {
@@ -46,8 +46,8 @@ public final class MenuLogoLayout {
       int j = arg3 - i;
       GuiTextureDrawing.CAsVoid(arg0, j, arg4, i, 17, zAsInt());
       yAsVoid(arg0, j, arg4, i, 17, 0);
-      GuiTextureDrawing.mAsVoid(arg0, arg5 ? arg3 - 2 : j, arg4, 2, 17, bd.w, bg.xAsInt(bd.w, -1, 0.45));
-      ww.aAsVoid(arg0, arg1, j + (arg5 ? 5 : 7), arg4 + 3, bd.w);
+      GuiTextureDrawing.mAsVoid(arg0, arg5 ? arg3 - 2 : j, arg4, 2, 17, ShaderOverlayStyle.w, ColorMath.xAsInt(ShaderOverlayStyle.w, -1, 0.45));
+      FontTextRenderer.aAsVoid(arg0, arg1, j + (arg5 ? 5 : 7), arg4 + 3, ShaderOverlayStyle.w);
    }
 
    private static List<MenuLogoLayout.Type_z> OAsList(String arg0, String arg1, String arg2, String arg3) {
@@ -120,7 +120,7 @@ public final class MenuLogoLayout {
             if (menulogolayout$type_z.kind() == MenuLogoLayout.Type_b.TIME) {
                YAsVoid(arg0, menulogolayout$type_z.label(), j1, k1, d0);
             } else {
-               ww.fAsVoid(arg0, menulogolayout$type_z.label(), j1, k1, 13.0, -1);
+               FontTextRenderer.fAsVoid(arg0, menulogolayout$type_z.label(), j1, k1, 13.0, -1);
             }
 
             j1 = l1 + menulogolayout$type_z.width() + 14;
@@ -134,20 +134,20 @@ public final class MenuLogoLayout {
 
       for (int i = 0; i < 3; i++) {
          int j = 4 + (int)Math.round(10.0 * (0.5 + 0.5 * Math.sin(arg3 * adouble[i] + adouble1[i])));
-         RoundedShapePipeline.nAsVoid(arg0, arg1 + i * 4, arg2 + 14 - j, 3.0F, j, 1.0F, bd.w);
+         RoundedShapePipeline.nAsVoid(arg0, arg1 + i * 4, arg2 + 14 - j, 3.0F, j, 1.0F, ShaderOverlayStyle.w);
       }
    }
 
    private static void YAsVoid(class_332 arg0, String arg1, int arg2, int arg3, double arg4) {
       int i = arg1.indexOf(58);
       if (i < 0) {
-         ww.fAsVoid(arg0, arg1, arg2, arg3, 13.0, -1);
+         FontTextRenderer.fAsVoid(arg0, arg1, arg2, arg3, 13.0, -1);
       } else {
          String s = arg1.substring(0, i + 1);
          double d0 = 0.55 + 0.45 * Math.cos(arg4 * 3.141592653589793 * 2.0);
-         ww.fAsVoid(arg0, arg1.substring(0, i), arg2, arg3, 13.0, -1);
-         ww.fAsVoid(arg0, ":", arg2 + ww.WAsInt(arg1.substring(0, i), 13.0), arg3, 13.0, bg.pAsInt(-1, d0));
-         ww.fAsVoid(arg0, arg1.substring(i + 1), arg2 + ww.WAsInt(s, 13.0), arg3, 13.0, -1);
+         FontTextRenderer.fAsVoid(arg0, arg1.substring(0, i), arg2, arg3, 13.0, -1);
+         FontTextRenderer.fAsVoid(arg0, ":", arg2 + FontTextRenderer.WAsInt(arg1.substring(0, i), 13.0), arg3, 13.0, ColorMath.pAsInt(-1, d0));
+         FontTextRenderer.fAsVoid(arg0, arg1.substring(i + 1), arg2 + FontTextRenderer.WAsInt(s, 13.0), arg3, 13.0, -1);
       }
    }
 
@@ -169,7 +169,7 @@ public final class MenuLogoLayout {
             if (!(d2 + d3 <= i) && !(d2 - d3 >= j)) {
                int k = (int)Math.round(d2 - d3);
                int l = Math.max(1, (int)Math.round(d3));
-               int i1 = bg.pAsInt(251658239, arg6);
+               int i1 = ColorMath.pAsInt(251658239, arg6);
                arg0.method_44379(i, arg2, j, arg2 + arg4);
 
                try {
@@ -184,25 +184,25 @@ public final class MenuLogoLayout {
    }
 
    public static int OAsInt(String arg0) {
-      return 12 + ww.WAsInt("XYZ " + arg0, 15.0);
+      return 12 + FontTextRenderer.WAsInt("XYZ " + arg0, 15.0);
    }
 
    public static void YAsVoid(class_332 arg0, int arg1, int arg2, int arg3, String arg4) {
       GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, arg3, 27.0F, 6.0F, zAsInt());
       yAsVoid(arg0, arg1, arg2, arg3, 27, 6);
-      ww.fAsVoid(arg0, "XYZ", arg1 + 6, arg2 + 6, 15.0, bd.w);
-      ww.fAsVoid(arg0, " " + arg4, arg1 + 6 + ww.WAsInt("XYZ", 15.0), arg2 + 6, 15.0, -1);
+      FontTextRenderer.fAsVoid(arg0, "XYZ", arg1 + 6, arg2 + 6, 15.0, ShaderOverlayStyle.w);
+      FontTextRenderer.fAsVoid(arg0, " " + arg4, arg1 + 6 + FontTextRenderer.WAsInt("XYZ", 15.0), arg2 + 6, 15.0, -1);
    }
 
    public static String FAsString(double arg0) {
       return String.format(Locale.ROOT, "%.2f bps", arg0);
    }
 
-   public static void zAsVoid(class_332 arg0, int arg1, int arg2, rb arg3, boolean arg4) {
+   public static void zAsVoid(class_332 arg0, int arg1, int arg2, HudClock arg3, boolean arg4) {
       HUD hud = HUD.EAsHUD();
       int i = hud == null ? zAsInt() : hud.P.getValue();
       int j = hud == null ? -1374744817 : hud.b.getValue();
-      int k = hud == null ? bd.w : hud.D.getValue();
+      int k = hud == null ? ShaderOverlayStyle.w : hud.D.getValue();
       arg0.method_44379(arg1, arg2 + 32, arg1 + 172, arg2 + 72);
       GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, 172.0F, 72.0F, 12.0F, j);
       arg0.method_44380();
@@ -211,11 +211,11 @@ public final class MenuLogoLayout {
       arg0.method_44380();
       yAsVoid(arg0, arg1, arg2, 172, 72, 12);
       RoundedShapePipeline.nAsVoid(arg0, arg1 + 2, arg2 + 32, 168.0F, 1.0F, 0.5F, 184549375);
-      ww.fAsVoid(arg0, "Speed", arg1 + 12, FontPreset.vAsDouble(arg2, 32.0, 13.0), 13.0, SAsInt(i));
-      ww.aAsVoid(arg0, "gauge", arg1 + 172 - 26, arg2 + 9, 14, bd.w);
-      ww.fAsVoid(arg0, FAsString(arg4 ? 4.3 : arg3.IAsDouble()), arg1 + 12, arg2 + 38, 12.8, SAsInt(j));
-      GuiTextureDrawing.CAsVoid(arg0, arg1 + 10, arg2 + 50, 152, 1, bg.pAsInt(k, 0.15));
-      GuiTextureDrawing.CAsVoid(arg0, arg1 + 86, arg2 + 36, 1, 28, bg.pAsInt(k, 0.15));
+      FontTextRenderer.fAsVoid(arg0, "Speed", arg1 + 12, FontPreset.vAsDouble(arg2, 32.0, 13.0), 13.0, SAsInt(i));
+      FontTextRenderer.aAsVoid(arg0, "gauge", arg1 + 172 - 26, arg2 + 9, 14, ShaderOverlayStyle.w);
+      FontTextRenderer.fAsVoid(arg0, FAsString(arg4 ? 4.3 : arg3.IAsDouble()), arg1 + 12, arg2 + 38, 12.8, SAsInt(j));
+      GuiTextureDrawing.CAsVoid(arg0, arg1 + 10, arg2 + 50, 152, 1, ColorMath.pAsInt(k, 0.15));
+      GuiTextureDrawing.CAsVoid(arg0, arg1 + 86, arg2 + 36, 1, 28, ColorMath.pAsInt(k, 0.15));
       int l = arg4 ? 40 : Math.min(40, arg3.xAsInt());
       float f = arg1 + 10;
       float f1 = yAsFloat(arg2, KAsDouble(arg3, arg4, 0, l));
@@ -229,7 +229,7 @@ public final class MenuLogoLayout {
          for (int j1 = 1; j1 <= 4; j1++) {
             double d4 = j1 / 4.0;
             float f2 = arg1 + 10 + (float)((i1 + d4) * 152.0 / (l - 1));
-            float f3 = yAsFloat(arg2, o8.SAsDouble(d0, d1, d2, d3, d4));
+            float f3 = yAsFloat(arg2, ClickGuiHelper.SAsDouble(d0, d1, d2, d3, d4));
             arg0.method_51448().pushMatrix();
             arg0.method_51448().translate(f, f1).rotate((float)Math.atan2(f3 - f1, f2 - f));
             RoundedShapePipeline.nAsVoid(arg0, 0.0F, 0.0F, (int)Math.ceil(Math.hypot(f2 - f, f3 - f1)), 1.0F, 0.5F, k);
@@ -244,7 +244,7 @@ public final class MenuLogoLayout {
       }
    }
 
-   private static double KAsDouble(rb arg0, boolean arg1, int arg2, int arg3) {
+   private static double KAsDouble(HudClock arg0, boolean arg1, int arg2, int arg3) {
       return arg1 ? (Math.sin(arg2 * 0.18) + 1.0) * 2.2 : (arg3 == 0 ? 0.0 : arg0.mAsDouble(arg0.xAsInt() - arg3 + arg2));
    }
 
@@ -266,7 +266,7 @@ public final class MenuLogoLayout {
 
    private record Type_z(String label, MenuLogoLayout.Type_b kind) {
       int width() {
-         int i = ww.WAsInt(this.label, 13.0);
+         int i = FontTextRenderer.WAsInt(this.label, 13.0);
 
          return switch (this.kind) {
             case USER -> 22 + i;

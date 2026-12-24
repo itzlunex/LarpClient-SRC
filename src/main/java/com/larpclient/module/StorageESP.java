@@ -1,15 +1,13 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.GuiTextureDrawing;
 import com.larpclient.TextDrawing;
 import com.larpclient.ThemeSettings;
-import com.larpclient.bg;
-import com.larpclient.d5;
-import com.larpclient.op;
-import com.larpclient.w3;
+import com.larpclient.ColorMath;
+import com.larpclient.ScreenProjection;
+import com.larpclient.RenderProfiler;
+import com.larpclient.RenderContext;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -146,8 +144,8 @@ public class StorageESP extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(61) != 1094568026) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.T = 0;
          this.c.clear();
@@ -262,7 +260,7 @@ public class StorageESP extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(62) == 2097205410 && this.isInGame()) {
+      if (true && this.isInGame()) {
          if (this.X != mc.field_1687) {
             this.c.clear();
             this.X = mc.field_1687;
@@ -270,13 +268,13 @@ public class StorageESP extends Module {
          }
 
          int i = this.T;
-         this.T = RecoveredRuntimeOperations.m4(this.T, 1, 798722723);
-         if (RecoveredRuntimeOperations.m4(i % 10, 0, 1418858579) != 0) {
+         this.T = ((this.T) + (1));
+         if (((i % 10) == 0 ? 1 : 0) != 0) {
             this.c.clear();
             int j = (int)Math.ceil(this.G.getValue() / 16.0) + 1;
             class_1923 class_1923 = mc.field_1724.method_31476();
 
-            for (int k = RecoveredRuntimeOperations.m4(class_1923.field_9181, j, 1874177953); k <= class_1923.field_9181 + j; k++) {
+            for (int k = ((class_1923.field_9181) - (j)); k <= class_1923.field_9181 + j; k++) {
                for (int l = class_1923.field_9180 - j; l <= class_1923.field_9180 + j; l++) {
                   class_2818 class_2818 = mc.field_1687.method_2935().method_21730(k, l);
                   if (class_2818 != null) {
@@ -292,7 +290,7 @@ public class StorageESP extends Module {
             }
 
             this.c.sort(Comparator.comparingDouble(arg0 -> mc.field_1724.method_5707(class_243.method_24953(arg0.method_11016()))));
-            if (RecoveredRuntimeOperations.m4(this.c.size(), this.V.getValue().intValue(), 892539417) == 0) {
+            if (((this.c.size()) <= (this.V.getValue().intValue()) ? 1 : 0) == 0) {
                this.c.subList(this.V.getValue().intValue(), this.c.size()).clear();
             }
          }
@@ -321,7 +319,7 @@ public class StorageESP extends Module {
    }
 
    private void OAsVoid() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(63) == 245264618 && this.isRuntimeActive() && this.isInGame() && this.X == mc.field_1687) {
+      if (this.isEnabled() && true && this.isRuntimeActive() && this.isInGame() && this.X == mc.field_1687) {
          try {
             int i = 0;
             int j = 0;
@@ -358,12 +356,12 @@ public class StorageESP extends Module {
 
    private void TAsVoid(class_332 arg1, class_9779 arg2) {
       if (this.x.getValue() && this.isRuntimeActive() && this.isInGame() && this.X == mc.field_1687 && !mc.field_1690.field_1842) {
-         long i = op.RAsLong();
+         long i = RenderProfiler.RAsLong();
 
          try {
             class_4184 class_4184 = mc.field_1773.method_19418();
             class_243 class_243 = class_4184.method_71156();
-            Matrix4f matrix4f = w3.pAsMatrix4f(new Matrix4f());
+            Matrix4f matrix4f = RenderContext.pAsMatrix4f(new Matrix4f());
             Vector3f vector3f = class_4184.method_23767().transform(new Vector3f(0.0F, 1.0F, 0.0F));
             int j = mc.method_22683().method_4486();
             int k = mc.method_22683().method_4502();
@@ -401,7 +399,7 @@ public class StorageESP extends Module {
                      class_243 class_243x = new class_243(
                         (class_238.field_1323 + class_238.field_1320) / 2.0, class_238.field_1325 + 0.25, (class_238.field_1321 + class_238.field_1324) / 2.0
                      );
-                     d5.Type_e d5$type_e = d5.vAsD5_Type_e(class_243x, class_243, matrix4f, vector3f, j, k, b0 != 0);
+                     ScreenProjection.Type_e d5$type_e = ScreenProjection.vAsD5_Type_e(class_243x, class_243, matrix4f, vector3f, j, k, b0 != 0);
                      if (d5$type_e != null) {
                         int i1 = this.wAsInt(class_2586, d0);
                         double d1 = (i1 >>> 24) / 255.0;
@@ -442,7 +440,7 @@ public class StorageESP extends Module {
          } catch (RuntimeException runtimeexception) {
             ClientLog.hAsVoid("ESP", "Storage name tags failed", runtimeexception);
          } finally {
-            op.aAsVoid("StorageESP labels", i);
+            RenderProfiler.aAsVoid("StorageESP labels", i);
          }
       }
    }
@@ -452,7 +450,7 @@ public class StorageESP extends Module {
 
       try {
          arg1.method_51448().translate(arg2.x(), arg2.y()).scale(arg3).translate(-arg2.width() / 2.0F, -16.0F);
-         GuiTextureDrawing.CAsVoid(arg1, 0, 0, arg2.width(), 16, bg.pAsInt(-435154666, arg2.alpha()));
+         GuiTextureDrawing.CAsVoid(arg1, 0, 0, arg2.width(), 16, ColorMath.pAsInt(-435154666, arg2.alpha()));
          GuiTextureDrawing.CAsVoid(arg1, 0, 0, 2, 16, arg2.color());
          int i = 7;
          if (!arg2.icon().method_7960()) {
@@ -466,9 +464,9 @@ public class StorageESP extends Module {
             i += 16;
          }
 
-         TextDrawing.oAsVoid(arg1, arg2.name(), i, 4, bg.pAsInt(-854792, arg2.alpha()), TextDrawing.Type_x.MEDIUM);
+         TextDrawing.oAsVoid(arg1, arg2.name(), i, 4, ColorMath.pAsInt(-854792, arg2.alpha()), TextDrawing.Type_x.MEDIUM);
          i += TextDrawing.qAsInt(arg2.name(), TextDrawing.Type_x.MEDIUM) + 6;
-         TextDrawing.CAsVoid(arg1, arg2.detail(), i, 4, bg.pAsInt(-6511697, arg2.alpha()));
+         TextDrawing.CAsVoid(arg1, arg2.detail(), i, 4, ColorMath.pAsInt(-6511697, arg2.alpha()));
       } finally {
          arg1.method_51448().popMatrix();
       }

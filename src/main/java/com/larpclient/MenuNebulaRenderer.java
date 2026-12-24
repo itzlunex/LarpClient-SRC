@@ -53,12 +53,12 @@ public final class MenuNebulaRenderer {
    private static long G;
    private static float i;
    private static float n;
-   private static final Map<b4, Boolean> u;
+   private static final Map<SkyPreset, Boolean> u;
    private static int P;
-   private static b4 J;
-   private static b4 z;
-   private static final w2 V;
-   private static final rp r;
+   private static SkyPreset J;
+   private static SkyPreset z;
+   private static final SmoothValue V;
+   private static final RenderPipelineHelper r;
 
    private MenuNebulaRenderer() {
    }
@@ -169,7 +169,7 @@ public final class MenuNebulaRenderer {
                         1.0F,
                         1.0F,
                         0.0F,
-                        bg.XAsInt(-1, arg3),
+                        ColorMath.XAsInt(-1, arg3),
                         null
                      )
                   );
@@ -182,7 +182,7 @@ public final class MenuNebulaRenderer {
          }
 
          if (b0 == 0) {
-            GuiTextureDrawing.mAsVoid(arg0, 0, 0, arg1, arg2, bg.XAsInt(-16116958, arg3), bg.XAsInt(-16118252, arg3));
+            GuiTextureDrawing.mAsVoid(arg0, 0, 0, arg1, arg2, ColorMath.XAsInt(-16116958, arg3), ColorMath.XAsInt(-16118252, arg3));
          }
 
          double d2 = Math.max(1, class_310.method_22683().method_4495());
@@ -192,7 +192,7 @@ public final class MenuNebulaRenderer {
             double[] adouble = S[k1];
             double d3 = (0.2 + (1.0 + Math.sin(d0 * 0.6 + adouble[3])) * 0.18) * 0.26;
             int l1 = Math.max(1, (int)Math.round(adouble[2] * 2.0 / d2));
-            GuiTextureDrawing.CAsVoid(arg0, (int)(adouble[0] * arg1), (int)(adouble[1] * arg2), l1, l1, bg.XAsInt(-4201985, d3 * arg3));
+            GuiTextureDrawing.CAsVoid(arg0, (int)(adouble[0] * arg1), (int)(adouble[1] * arg2), l1, l1, ColorMath.XAsInt(-4201985, d3 * arg3));
          }
       }
    }
@@ -205,7 +205,7 @@ public final class MenuNebulaRenderer {
       return r.mAsDouble();
    }
 
-   public static void eAsVoid(class_332 arg0, int arg1, int arg2, b4 arg3, boolean arg4, boolean arg5) {
+   public static void eAsVoid(class_332 arg0, int arg1, int arg2, SkyPreset arg3, boolean arg4, boolean arg5) {
       if (!(class_310.method_1551().field_1755 instanceof MenuAtmospherePanel)) {
          MenuLogoAssets.gAsVoid(arg0, arg1, arg2);
          if (arg4) {
@@ -242,9 +242,9 @@ public final class MenuNebulaRenderer {
       }
    }
 
-   public static void MAsVoid(class_332 arg0, b4 arg1, int arg2, int arg3, int arg4, int arg5, double arg6, boolean arg8) {
+   public static void MAsVoid(class_332 arg0, SkyPreset arg1, int arg2, int arg3, int arg4, int arg5, double arg6, boolean arg8) {
       if (arg4 > 0 && arg5 > 0 && !(arg6 <= 0.0)) {
-         if (arg1 == b4.NEBULA) {
+         if (arg1 == SkyPreset.NEBULA) {
             arg0.method_51448().pushMatrix();
 
             try {
@@ -300,7 +300,7 @@ public final class MenuNebulaRenderer {
                }
             });
             if (!flag) {
-               MAsVoid(arg0, b4.NEBULA, arg2, arg3, arg4, arg5, arg6, arg8);
+               MAsVoid(arg0, SkyPreset.NEBULA, arg2, arg3, arg4, arg5, arg6, arg8);
                return;
             } else {
                try {
@@ -320,12 +320,12 @@ public final class MenuNebulaRenderer {
                      artworkdimensions.height(),
                      1672,
                      941,
-                     bg.XAsInt(-1, arg6)
+                     ColorMath.XAsInt(-1, arg6)
                   );
                } catch (RuntimeException runtimeexception) {
                   u.put(arg1, false);
                   ClientLog.lAsVoid("Menu", "Wallpaper unavailable; using nebula fallback until reload", runtimeexception);
-                  MAsVoid(arg0, b4.NEBULA, arg2, arg3, arg4, arg5, arg6, arg8);
+                  MAsVoid(arg0, SkyPreset.NEBULA, arg2, arg3, arg4, arg5, arg6, arg8);
                }
 
                return;
@@ -359,9 +359,9 @@ public final class MenuNebulaRenderer {
          adouble[3] = random.nextDouble() * 3.141592653589793 * 2.0;
       }
 
-      u = new EnumMap<>(b4.class);
+      u = new EnumMap<>(SkyPreset.class);
       P = -1;
-      V = new w2(1.0);
-      r = new rp();
+      V = new SmoothValue(1.0);
+      r = new RenderPipelineHelper();
    }
 }

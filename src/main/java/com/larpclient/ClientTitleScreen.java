@@ -22,11 +22,11 @@ import net.minecraft.class_526;
 import net.minecraft.class_5481;
 import net.minecraft.class_8015;
 
-public final class ClientTitleScreen extends class_437 implements xs {
-   private static final nc.Type_c W = new nc.Type_c();
-   private static final w9.Type_f N = new w9.Type_f();
+public final class ClientTitleScreen extends class_437 implements ScissorRectHelper {
+   private static final NetworkHandlerHelper.Type_c W = new NetworkHandlerHelper.Type_c();
+   private static final WalkAnimationState.Type_f N = new WalkAnimationState.Type_f();
    private static final String Z = "LarpClient";
-   private final nc D = W.cAsNc();
+   private final NetworkHandlerHelper D = W.cAsNc();
    private final List<AnimatedButton> k = new ArrayList<>();
    private final List<ClientTitleScreen.Type_c> r = new ArrayList<>();
    private RootMenuLayout b;
@@ -38,7 +38,7 @@ public final class ClientTitleScreen extends class_437 implements xs {
    private UpdateLayout.Notice g;
    private boolean e;
    private boolean m;
-   private nc.Type_j G;
+   private NetworkHandlerHelper.Type_j G;
    private final AccountSkinPreview f = new AccountSkinPreview();
    private final AccountWalkOnAnimation S = new AccountWalkOnAnimation(N.GAsW9());
    private final AccountPopupController R = new AccountPopupController(this);
@@ -86,7 +86,7 @@ public final class ClientTitleScreen extends class_437 implements xs {
       this.method_37063(
          new AnimatedButton(class_2561.method_43471("menu.quit"), AnimatedButton.Type_u.QUIET, this.field_22787::method_1592, this.b.navigation(4))
       );
-      w9.Type_i w9$type_i = w9.UAsW9_Type_i(this.b);
+      WalkAnimationState.Type_i w9$type_i = WalkAnimationState.UAsW9_Type_i(this.b);
       this.X = (AnimatedButton)this.method_37063(
          new AnimatedButton(
             class_2561.method_43470("Switch Microsoft account: " + this.field_22787.method_1548().method_1676()),
@@ -100,14 +100,14 @@ public final class ClientTitleScreen extends class_437 implements xs {
          String s = TextDrawing.sAsString(this.field_22787.method_1548().method_1676(), this.X.method_25368() - 32, TextDrawing.Type_x.SEMIBOLD);
          int i = TextDrawing.qAsInt(s, TextDrawing.Type_x.SEMIBOLD);
          int j = this.X.method_46426() + (this.X.method_25368() - i - 14) / 2;
-         TextDrawing.oAsVoid(var1x, s, j, this.X.method_46427() + 4, bg.pAsInt(-1513240, this.X.eAsDouble()), TextDrawing.Type_x.SEMIBOLD);
+         TextDrawing.oAsVoid(var1x, s, j, this.X.method_46427() + 4, ColorMath.pAsInt(-1513240, this.X.eAsDouble()), TextDrawing.Type_x.SEMIBOLD);
          GuiIcons.aAsVoid(
             var1x,
             GuiIcons.PAsIdentifier(this.R.yAsBoolean() ? "chevron-up" : "chevron-down"),
             j + i + 5,
             this.X.method_46427() + 4,
             9,
-            bg.pAsInt(-5592406, this.X.eAsDouble())
+            ColorMath.pAsInt(-5592406, this.X.eAsDouble())
          );
          double d0 = this.X.HAsDouble();
          AnimatedButton.LAsVoid(
@@ -115,7 +115,7 @@ public final class ClientTitleScreen extends class_437 implements xs {
             this.X.method_46426() + this.X.method_25368() / 2.0F,
             this.X.method_46427() + 17,
             (float)(20.0 + (i + 14 - 20) * d0),
-            bg.pAsInt(bg.xAsInt(-11447983, -4342339, d0), this.X.eAsDouble())
+            ColorMath.pAsInt(ColorMath.xAsInt(-11447983, -4342339, d0), this.X.eAsDouble())
          );
       };
 
@@ -127,7 +127,7 @@ public final class ClientTitleScreen extends class_437 implements xs {
 
       this.Y = (AnimatedButton)this.method_37063(
          new AnimatedButton(
-            class_2561.method_43470("Press to enter"), AnimatedButton.Type_u.PRIMARY, this::oAsVoid, nc.FAsD8_Type_c(this.field_22789, this.field_22790)
+            class_2561.method_43470("Press to enter"), AnimatedButton.Type_u.PRIMARY, this::oAsVoid, NetworkHandlerHelper.FAsD8_Type_c(this.field_22789, this.field_22790)
          )
       );
       this.g = UpdateLayout.notice(this.field_22789, this.field_22790);
@@ -162,13 +162,13 @@ public final class ClientTitleScreen extends class_437 implements xs {
 
    public void method_25394(class_332 arg1, int arg2, int arg3, float arg4) {
       this.ZAsNc();
-      nc.Type_a nc$type_a = this.D.TAsNc_Type_a(this.b, this.VAsBoolean());
+      NetworkHandlerHelper.Type_a nc$type_a = this.D.TAsNc_Type_a(this.b, this.VAsBoolean());
       if (this.dAsN7().O && this.VAsBoolean()) {
          this.RAsVoid(arg1);
       }
 
       arg1.method_71048();
-      nc.Type_h nc$type_h = this.D.WAsNc_Type_h(this.b, this.VAsBoolean());
+      NetworkHandlerHelper.Type_h nc$type_h = this.D.WAsNc_Type_h(this.b, this.VAsBoolean());
       if (nc$type_h.alpha() > 0.0) {
          this.fAsVoid(arg1, nc$type_h);
          arg1.method_71048();
@@ -185,7 +185,7 @@ public final class ClientTitleScreen extends class_437 implements xs {
          arg1.method_51448().popMatrix();
       }
 
-      nc.Type_q arg7 = this.D.BAsNc_Type_q(this.VAsBoolean());
+      NetworkHandlerHelper.Type_q arg7 = this.D.BAsNc_Type_q(this.VAsBoolean());
       if (!this.D.wAsBoolean() && arg7.alpha() > 0.0) {
          this.DAsVoid(
             arg1,
@@ -242,24 +242,24 @@ public final class ClientTitleScreen extends class_437 implements xs {
          arg1.method_51448().translate(arg2, arg3);
          arg1.method_51448().scale(arg4, arg4);
          TextDrawing.oAsVoid(
-            arg1, "LarpClient", -TextDrawing.qAsInt("LarpClient", TextDrawing.Type_x.SEMIBOLD) / 2, 0, bg.pAsInt(-1644826, arg5), TextDrawing.Type_x.SEMIBOLD
+            arg1, "LarpClient", -TextDrawing.qAsInt("LarpClient", TextDrawing.Type_x.SEMIBOLD) / 2, 0, ColorMath.pAsInt(-1644826, arg5), TextDrawing.Type_x.SEMIBOLD
          );
       } finally {
          arg1.method_51448().popMatrix();
       }
    }
 
-   private void fAsVoid(class_332 arg1, nc.Type_h arg2) {
+   private void fAsVoid(class_332 arg1, NetworkHandlerHelper.Type_h arg2) {
       MenuLayout.Type_c menulayout$type_c = this.b.title();
       float f = this.b.brandScale();
       float f1 = (float)(menulayout$type_c.y() + (menulayout$type_c.height() - 9.0F * f) / 2.0F + arg2.lift());
-      int i = bg.pAsInt(-1644826, arg2.alpha());
+      int i = ColorMath.pAsInt(-1644826, arg2.alpha());
       if (!(arg2.clip() <= arg2.x()) && !this.r.isEmpty()) {
          for (ClientTitleScreen.Type_c clienttitlescreen$type_c : this.r) {
             double d0 = arg2.x() + clienttitlescreen$type_c.x() * f;
             double d1 = Math.max(1.0F, clienttitlescreen$type_c.width() * f);
             double d2 = Math.clamp((d0 + d1 - arg2.clip()) / d1, 0.0, 1.0);
-            int j = qg.iAsInt(bg.pAsInt(i, d2 * d2 * (3.0 - 2.0 * d2)));
+            int j = AlphaScope.iAsInt(ColorMath.pAsInt(i, d2 * d2 * (3.0 - 2.0 * d2)));
             if (j >>> 24 >= 4) {
                arg1.method_51448().pushMatrix();
 
@@ -300,7 +300,7 @@ public final class ClientTitleScreen extends class_437 implements xs {
 
    private void RAsVoid(class_332 arg1) {
       for (int i = 0; i < 12; i++) {
-         nc.Type_l nc$type_l = this.D.oAsNc_Type_l(i, this.b);
+         NetworkHandlerHelper.Type_l nc$type_l = this.D.oAsNc_Type_l(i, this.b);
          if (!(nc$type_l.alpha() <= 0.0)) {
             arg1.method_51448().pushMatrix();
 
@@ -310,7 +310,7 @@ public final class ClientTitleScreen extends class_437 implements xs {
                float f = (float)(nc$type_l.size() / 64.0);
                arg1.method_51448().scale(f, f);
                arg1.method_25293(
-                  class_10799.field_56883, MenuLogoAssets.oAsIdentifier(), -32, -32, 0.0F, 0.0F, 64, 64, 64, 64, 64, 64, bg.XAsInt(-1513240, nc$type_l.alpha())
+                  class_10799.field_56883, MenuLogoAssets.oAsIdentifier(), -32, -32, 0.0F, 0.0F, 64, 64, 64, 64, 64, 64, ColorMath.XAsInt(-1513240, nc$type_l.alpha())
                );
             } finally {
                arg1.method_51448().popMatrix();
@@ -326,7 +326,7 @@ public final class ClientTitleScreen extends class_437 implements xs {
    private void zAsVoid(class_437 arg1) {
       if (arg1 instanceof ClickGuiScreen clickguiscreen) {
          clickguiscreen.IAsVoid();
-      } else if (arg1 instanceof f f) {
+      } else if (arg1 instanceof MenuPopupHost f) {
          f.lunexOpenMenuPopup();
       } else {
          ClientLog.oAsVoid("Menu", "Popup hook unavailable for {}; opening destination directly", arg1.getClass().getSimpleName());
@@ -340,7 +340,7 @@ public final class ClientTitleScreen extends class_437 implements xs {
       return this.dAsN7().Z && this.dAsN7().L != WorldTimePreset.Type_b.STATIC && (Double)this.field_22787.field_1690.method_45581().method_41753() > 0.0;
    }
 
-   public nc ZAsNc() {
+   public NetworkHandlerHelper ZAsNc() {
       this.D.oAsVoid(var1x -> class_3675.method_15987(this.field_22787.method_22683(), var1x));
       long i = System.nanoTime();
       int j = this.field_22787.method_18506() == null && this.field_22787.method_1569() ? 1 : 0;
@@ -362,7 +362,7 @@ public final class ClientTitleScreen extends class_437 implements xs {
 
          for (int i = 0; i < this.k.size(); i++) {
             AnimatedButton animatedbutton = this.k.get(i);
-            nc.Type_q nc$type_q = this.D.mAsNc_Type_q(i);
+            NetworkHandlerHelper.Type_q nc$type_q = this.D.mAsNc_Type_q(i);
             animatedbutton.rAsVoid(nc$type_q);
             animatedbutton.field_22764 = nc$type_q.alpha() > 0.0;
             animatedbutton.field_22763 = this.D.wAsBoolean();
@@ -377,12 +377,12 @@ public final class ClientTitleScreen extends class_437 implements xs {
          }
 
          if (this.G != this.D.aAsNc_Type_j()) {
-            nc.Type_j nc$type_j = this.G;
+            NetworkHandlerHelper.Type_j nc$type_j = this.G;
             this.G = this.D.aAsNc_Type_j();
             this.method_56131();
             if (this.D.wAsBoolean()) {
                ClientLog.GAsVoid("Menu", "Launch reveal settled; native navigation active");
-            } else if (this.D.LAsBoolean() && nc$type_j == nc.Type_j.RETURN) {
+            } else if (this.D.LAsBoolean() && nc$type_j == NetworkHandlerHelper.Type_j.RETURN) {
                ClientLog.GAsVoid("Menu", "Entrance replay reached the welcome pose; waiting for entry");
             }
          }
@@ -391,9 +391,9 @@ public final class ClientTitleScreen extends class_437 implements xs {
 
    private void RAsVoid() {
       if (this.X != null) {
-         int i = this.D.wAsBoolean() && (!w9.UAsW9_Type_i(this.b).visible() || this.S.AAsDouble() == 1.0) ? 1 : 0;
+         int i = this.D.wAsBoolean() && (!WalkAnimationState.UAsW9_Type_i(this.b).visible() || this.S.AAsDouble() == 1.0) ? 1 : 0;
          this.X.field_22764 = this.X.field_22763 = i != 0;
-         this.X.rAsVoid(nc.Type_q.REST);
+         this.X.rAsVoid(NetworkHandlerHelper.Type_q.REST);
          this.X.method_25355(class_2561.method_43470("Switch Microsoft account: " + this.field_22787.method_1548().method_1676()));
       }
    }

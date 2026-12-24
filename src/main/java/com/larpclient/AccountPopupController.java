@@ -22,7 +22,7 @@ public final class AccountPopupController {
    private static final int L = 20;
    private final class_437 O;
    private final MicrosoftAccounts g = MicrosoftAccounts.INSTANCE;
-   private final w2 S = new w2(0.0);
+   private final SmoothValue S = new SmoothValue(0.0);
    private final TextInputWidget k;
    private final TextInputWidget j;
    private final TextInputWidget Z;
@@ -598,10 +598,10 @@ public final class AccountPopupController {
             String s = this.eAsString(accountpopupcontroller$type_m);
             arg1.method_71048();
             GuiDrawing.CAsVoid(
-               arg1, menulayout$type_c.x(), menulayout$type_c.y(), menulayout$type_c.width(), menulayout$type_c.height(), 5, bg.pAsInt(-99347436, d0)
+               arg1, menulayout$type_c.x(), menulayout$type_c.y(), menulayout$type_c.width(), menulayout$type_c.height(), 5, ColorMath.pAsInt(-99347436, d0)
             );
             GuiDrawing.wAsVoid(
-               arg1, menulayout$type_c.x(), menulayout$type_c.y(), menulayout$type_c.width(), menulayout$type_c.height(), 5, bg.pAsInt(-13290187, d0)
+               arg1, menulayout$type_c.x(), menulayout$type_c.y(), menulayout$type_c.width(), menulayout$type_c.height(), 5, ColorMath.pAsInt(-13290187, d0)
             );
             arg1.method_44379(
                menulayout$type_c.x(),
@@ -626,7 +626,7 @@ public final class AccountPopupController {
                            menulayout$type_c1.width(),
                            menulayout$type_c1.height(),
                            3,
-                           bg.pAsInt(-14342875, d0)
+                           ColorMath.pAsInt(-14342875, d0)
                         );
                      }
 
@@ -647,7 +647,7 @@ public final class AccountPopupController {
                         TextDrawing.LAsString(accountpopupcontroller$type_y.name(), menulayout$type_c1.width() - k1),
                         menulayout$type_c1.x() + 8,
                         menulayout$type_c1.y() + 11,
-                        bg.pAsInt(accountpopupcontroller$type_y.current() ? bd.u : bd.e, d0),
+                        ColorMath.pAsInt(accountpopupcontroller$type_y.current() ? ShaderOverlayStyle.u : ShaderOverlayStyle.e, d0),
                         accountpopupcontroller$type_y.current() ? TextDrawing.Type_x.MEDIUM : TextDrawing.Type_x.REGULAR
                      );
                      if (!s1.isEmpty() && j1 == 0) {
@@ -656,7 +656,7 @@ public final class AccountPopupController {
                            s1,
                            menulayout$type_c1.x() + menulayout$type_c1.width() - 8 - TextDrawing.nAsInt(s1),
                            menulayout$type_c1.y() + 11,
-                           bg.pAsInt("Expired".equals(s1) ? -24915 : bd.W, d0)
+                           ColorMath.pAsInt("Expired".equals(s1) ? -24915 : ShaderOverlayStyle.W, d0)
                         );
                      }
                   }
@@ -666,7 +666,7 @@ public final class AccountPopupController {
                      int k2 = Math.max(8, i2 * accountpopupcontroller$type_w.capacity() / list.size());
                      int l2 = (i2 - k2) * this.a / (list.size() - accountpopupcontroller$type_w.capacity());
                      GuiTextureDrawing.CAsVoid(
-                        arg1, menulayout$type_c.x() + menulayout$type_c.width() - 3, menulayout$type_c.y() + 6 + l2, 1, k2, bg.pAsInt(bd.e, d0)
+                        arg1, menulayout$type_c.x() + menulayout$type_c.width() - 3, menulayout$type_c.y() + 6 + l2, 1, k2, ColorMath.pAsInt(ShaderOverlayStyle.e, d0)
                      );
                   }
 
@@ -678,7 +678,7 @@ public final class AccountPopupController {
                         accountpopupcontroller$type_w.footer().y() - accountpopupcontroller$type_w.statusHeight() + 1,
                         menulayout$type_c.width() - 20,
                         2,
-                        this.pAsBoolean(accountpopupcontroller$type_m) ? -24915 : bd.W,
+                        this.pAsBoolean(accountpopupcontroller$type_m) ? -24915 : ShaderOverlayStyle.W,
                         d0
                      );
                   }
@@ -689,14 +689,14 @@ public final class AccountPopupController {
                      accountpopupcontroller$type_w.footer().y() - 3,
                      menulayout$type_c.width() - 12,
                      1,
-                     bg.pAsInt(-13619152, d0)
+                     ColorMath.pAsInt(-13619152, d0)
                   );
                } else if (!TAsBoolean(accountpopupcontroller$type_m)) {
                   if (accountpopupcontroller$type_m == AccountPopupController.Type_m.CODE) {
-                     ZAsVoid(arg1, "Microsoft sign-in", menulayout$type_c.x() + 10, menulayout$type_c.y() + 12, menulayout$type_c.width() - 20, 1, bd.u, d0);
-                     ZAsVoid(arg1, "microsoft.com/link", menulayout$type_c.x() + 10, menulayout$type_c.y() + 30, menulayout$type_c.width() - 20, 1, bd.e, d0);
+                     ZAsVoid(arg1, "Microsoft sign-in", menulayout$type_c.x() + 10, menulayout$type_c.y() + 12, menulayout$type_c.width() - 20, 1, ShaderOverlayStyle.u, d0);
+                     ZAsVoid(arg1, "microsoft.com/link", menulayout$type_c.x() + 10, menulayout$type_c.y() + 30, menulayout$type_c.width() - 20, 1, ShaderOverlayStyle.e, d0);
                      TextDrawing.uAsVoid(
-                        arg1, this.g.code(), menulayout$type_c.x() + menulayout$type_c.width() / 2, menulayout$type_c.y() + 49, bg.pAsInt(bd.u, d0)
+                        arg1, this.g.code(), menulayout$type_c.x() + menulayout$type_c.width() / 2, menulayout$type_c.y() + 49, ColorMath.pAsInt(ShaderOverlayStyle.u, d0)
                      );
                      ZAsVoid(
                         arg1,
@@ -705,12 +705,12 @@ public final class AccountPopupController {
                         menulayout$type_c.y() + 69,
                         menulayout$type_c.width() - 20,
                         2,
-                        bd.e,
+                        ShaderOverlayStyle.e,
                         d0
                      );
                   } else if (accountpopupcontroller$type_m == AccountPopupController.Type_m.RESET) {
                      ZAsVoid(
-                        arg1, "Start a new saved list?", menulayout$type_c.x() + 10, menulayout$type_c.y() + 12, menulayout$type_c.width() - 20, 1, bd.u, d0
+                        arg1, "Start a new saved list?", menulayout$type_c.x() + 10, menulayout$type_c.y() + 12, menulayout$type_c.width() - 20, 1, ShaderOverlayStyle.u, d0
                      );
                      ZAsVoid(
                         arg1,
@@ -719,7 +719,7 @@ public final class AccountPopupController {
                         menulayout$type_c.y() + 34,
                         menulayout$type_c.width() - 20,
                         3,
-                        bd.e,
+                        ShaderOverlayStyle.e,
                         d0
                      );
                   } else {
@@ -738,7 +738,7 @@ public final class AccountPopupController {
                               )
                               / 10
                         ),
-                        this.g.error() ? -24915 : bd.e,
+                        this.g.error() ? -24915 : ShaderOverlayStyle.e,
                         d0
                      );
                   }
@@ -752,7 +752,7 @@ public final class AccountPopupController {
                      menulayout$type_c.y() + 10,
                      menulayout$type_c.width() - 20,
                      1,
-                     bd.u,
+                     ShaderOverlayStyle.u,
                      d0
                   );
                   if (k != 0) {
@@ -763,7 +763,7 @@ public final class AccountPopupController {
                         menulayout$type_c.y() + 24,
                         menulayout$type_c.width() - 20,
                         2,
-                        bd.e,
+                        ShaderOverlayStyle.e,
                         d0
                      );
                   }
@@ -782,7 +782,7 @@ public final class AccountPopupController {
                         accountpopupcontroller$type_w.footer().y() - 4 - 20,
                         menulayout$type_c.width() - 20,
                         2,
-                        this.pAsBoolean(accountpopupcontroller$type_m) ? -24915 : bd.W,
+                        this.pAsBoolean(accountpopupcontroller$type_m) ? -24915 : ShaderOverlayStyle.W,
                         d0
                      );
                   }
@@ -793,7 +793,7 @@ public final class AccountPopupController {
                      accountpopupcontroller$type_w.footer().y() - 3,
                      menulayout$type_c.width() - 12,
                      1,
-                     bg.pAsInt(-13619152, d0)
+                     ColorMath.pAsInt(-13619152, d0)
                   );
                }
 
@@ -810,13 +810,13 @@ public final class AccountPopupController {
                         menulayout$type_c2.width(),
                         menulayout$type_c2.height(),
                         3,
-                        bg.pAsInt(accountpopupcontroller$type_e1.selected() ? -13882324 : -13421773, d0)
+                        ColorMath.pAsInt(accountpopupcontroller$type_e1.selected() ? -13882324 : -13421773, d0)
                      );
                   }
 
                   if (i3 != 0) {
                      GuiDrawing.wAsVoid(
-                        arg1, menulayout$type_c2.x(), menulayout$type_c2.y(), menulayout$type_c2.width(), menulayout$type_c2.height(), 3, bg.pAsInt(bd.e, d0)
+                        arg1, menulayout$type_c2.x(), menulayout$type_c2.y(), menulayout$type_c2.width(), menulayout$type_c2.height(), 3, ColorMath.pAsInt(ShaderOverlayStyle.e, d0)
                      );
                   }
 
@@ -836,10 +836,10 @@ public final class AccountPopupController {
                         accountpopupcontroller$type_e1.label(),
                         0,
                         0,
-                        bg.pAsInt(
+                        ColorMath.pAsInt(
                            accountpopupcontroller$type_e1.destructive()
                               ? -24915
-                              : (!accountpopupcontroller$type_e1.selected() && j3 == 0 && i3 == 0 ? bd.e : bd.u),
+                              : (!accountpopupcontroller$type_e1.selected() && j3 == 0 && i3 == 0 ? ShaderOverlayStyle.e : ShaderOverlayStyle.u),
                            d0
                         )
                      );
@@ -887,7 +887,7 @@ public final class AccountPopupController {
       List list = class_310.field_1772.method_1728(TextDrawing.ZAsText(arg1, TextDrawing.Type_x.REGULAR), arg4);
 
       for (int i = 0; i < Math.min(arg5, list.size()); i++) {
-         arg0.method_51430(class_310.field_1772, (class_5481)list.get(i), arg2, arg3 + i * 10, bg.pAsInt(arg6, arg7), false);
+         arg0.method_51430(class_310.field_1772, (class_5481)list.get(i), arg2, arg3 + i * 10, ColorMath.pAsInt(arg6, arg7), false);
       }
    }
 

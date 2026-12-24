@@ -135,7 +135,7 @@ public final class HudSdfAtlas {
    }
 
    public static void DAsVoid(class_332 arg0, String arg1, double arg2, double arg4, double arg6, int arg8) {
-      final int color = qg.iAsInt(arg8);
+      final int color = AlphaScope.iAsInt(arg8);
       if (color >>> 24 >= 4 && !arg1.isEmpty()) {
          HudSdfAtlas.Type_l hudsdfatlas$type_l = PAsOa_Type_l();
          if (hudsdfatlas$type_l == null) {
@@ -210,7 +210,7 @@ public final class HudSdfAtlas {
       if (hudsdfatlas$type_a == null) {
          return false;
       } else {
-         arg8 = qg.iAsInt(arg8);
+         arg8 = AlphaScope.iAsInt(arg8);
          if (arg8 >>> 24 < 4) {
             return true;
          } else {

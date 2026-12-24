@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.CosmeticSubmissionHandler;
 import com.larpclient.EffectGeometryRenderer;
@@ -10,12 +8,12 @@ import com.larpclient.LarpClient;
 import com.larpclient.ParticleEmitterEngine;
 import com.larpclient.RibbonCapacity;
 import com.larpclient.SharedRenderEffects;
-import com.larpclient.ay;
-import com.larpclient.bg;
-import com.larpclient.mb;
-import com.larpclient.op;
-import com.larpclient.qn;
-import com.larpclient.x4;
+import com.larpclient.NoiseOscillator;
+import com.larpclient.ColorMath;
+import com.larpclient.HighResClock;
+import com.larpclient.RenderProfiler;
+import com.larpclient.NameProtectHelper;
+import com.larpclient.BlendMode;
 import io.netty.channel.ChannelFutureListener;
 import java.util.ArrayDeque;
 import java.util.Locale;
@@ -74,7 +72,7 @@ import net.minecraft.class_8738;
 import net.minecraft.class_8739;
 import net.minecraft.class_9178;
 
-public final class Backtrack extends Module implements qn {
+public final class Backtrack extends Module implements NameProtectHelper {
    private static Backtrack D;
    private static final int y = 65536;
    private static final long z = System.nanoTime();
@@ -198,8 +196,8 @@ public final class Backtrack extends Module implements qn {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -216,8 +214,8 @@ public final class Backtrack extends Module implements qn {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(121) != 2092535254) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.d = this.Y.getValue();
          this.b = ThreadLocalRandom.current().nextInt(0, 101);
@@ -241,7 +239,7 @@ public final class Backtrack extends Module implements qn {
    }
 
    public static void KAsVoid(class_2596<?> arg0, class_2547 arg1) {
-      if (D != null && D.isEnabled() && RecoveredRuntimeOperations.m2(122) == 840809925) {
+      if (D != null && D.isEnabled() && true) {
          Backtrack backtrack = D;
          if (backtrack != null && backtrack.Q != 0 && arg1 instanceof class_634 class_634) {
             class_310 class_310 = getMc();
@@ -300,7 +298,7 @@ public final class Backtrack extends Module implements qn {
    }
 
    public static boolean MAsBoolean(class_2596<?> arg0, class_2547 arg1, Runnable arg2) {
-      if (D != null && D.isEnabled() && RecoveredRuntimeOperations.m2(123) == 634886049) {
+      if (D != null && D.isEnabled() && true) {
          Backtrack backtrack = D;
          class_310 class_310 = getMc();
          if (backtrack != null
@@ -328,7 +326,7 @@ public final class Backtrack extends Module implements qn {
    }
 
    public static boolean zAsBoolean(class_2535 arg0, class_2596<?> arg1, ChannelFutureListener arg2, boolean arg3) {
-      if (D != null && D.isEnabled() && RecoveredRuntimeOperations.m2(124) == 443659015) {
+      if (D != null && D.isEnabled() && true) {
          Backtrack backtrack = D;
          class_310 class_310 = getMc();
          if (backtrack != null
@@ -362,7 +360,7 @@ public final class Backtrack extends Module implements qn {
    }
 
    public static void EAsVoid(class_1297 arg0) {
-      if (D != null && D.isEnabled() && RecoveredRuntimeOperations.m2(125) == 843475671) {
+      if (D != null && D.isEnabled() && true) {
          Backtrack backtrack = D;
          if (backtrack != null && arg0 != null && backtrack.isRuntimeActive() && backtrack.isInGame()) {
             try {
@@ -388,7 +386,7 @@ public final class Backtrack extends Module implements qn {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(126) == 1850283825) {
+      if (true) {
          try {
             this.TAsVoid();
          } finally {
@@ -890,7 +888,7 @@ public final class Backtrack extends Module implements qn {
       this.W6 = new class_243((arg1.field_1323 + arg1.field_1320) / 2.0, arg1.field_1322, (arg1.field_1321 + arg1.field_1324) / 2.0);
       this.W9 = Math.max(arg1.method_17939(), arg1.method_17941()) / 2.0;
       this.W_ = arg1.method_17940();
-      this.Wv = mb.RAsDouble();
+      this.Wv = HighResClock.RAsDouble();
    }
 
    @Override
@@ -900,13 +898,13 @@ public final class Backtrack extends Module implements qn {
 
    @Override
    public void tick(class_310 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(127) != 456735517) {
+      if (this.isEnabled() && false) {
       }
    }
 
    @Override
    public boolean glowing() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(128) == 1078295152 ? this.WC && this.r : false;
+      return this.isEnabled() && true ? this.WC && this.r : false;
    }
 
    @Override
@@ -924,13 +922,13 @@ public final class Backtrack extends Module implements qn {
 
    @Override
    public void prepare(float arg1, class_12075 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(129) == 2100087082) {
+      if (this.isEnabled() && true) {
          this.WC = false;
          this.WO = null;
          this.j.rAsVoid();
          if (this.isInGame() && !this.H.pAsBoolean("None")) {
-            double d0 = mb.RAsDouble();
-            double d1 = mb.YAsDouble();
+            double d0 = HighResClock.RAsDouble();
+            double d1 = HighResClock.YAsDouble();
             this.r = this.a.getValue();
             this.m = this.WX.getValue();
             this.i = this.o.getValue();
@@ -954,7 +952,7 @@ public final class Backtrack extends Module implements qn {
                this.f = class_238.method_17940();
                this.k = this.k + ((this.R.NAsInt() + this.u.size() > 0 ? 1 : 0) - this.k) * (1.0 - Math.exp(-d1 * 10.0));
                class_243 class_243x = this.C.method_30950(arg1);
-               this.Ww = ay.RAsDouble((class_243x.method_1022(this.c) - 0.05) / 0.45);
+               this.Ww = NoiseOscillator.RAsDouble((class_243x.method_1022(this.c) - 0.05) / 0.45);
                if (this.s.getValue() && this.Ww > 0.01) {
                   class_10017 class_10017 = CosmeticSubmissionHandler.oAsEntityRenderState(this.C, arg1);
                   class_10017.field_53325 = this.c.field_1352;
@@ -980,12 +978,12 @@ public final class Backtrack extends Module implements qn {
                   for (int j = 0; j <= 24; j++) {
                      double d3 = j / 24.0;
                      double d4 = Math.pow(0.5 + 0.5 * Math.cos((d3 * 2.5 - d0 * 1.6) * 3.141592653589793 * 2.0), 6.0);
-                     double d5 = ay.RAsDouble(d3 / 0.12) * ay.RAsDouble((1.0 - d3) / 0.12);
+                     double d5 = NoiseOscillator.RAsDouble(d3 / 0.12) * NoiseOscillator.RAsDouble((1.0 - d3) / 0.12);
                      this.j
                         .bAsVoid(
                            class_243xx.method_35590(class_243xxx, d3).method_1031(0.0, Math.sin(3.141592653589793 * d3) * d2, 0.0),
                            0.03 * (1.0 + 0.7 * d4) * (0.35 + 0.65 * d5),
-                           bg.pAsInt(bg.xAsInt(this.m, this.i, d3), this.Ww * (0.3 + 0.7 * d4))
+                           ColorMath.pAsInt(ColorMath.xAsInt(this.m, this.i, d3), this.Ww * (0.3 + 0.7 * d4))
                         );
                   }
 
@@ -1002,9 +1000,9 @@ public final class Backtrack extends Module implements qn {
 
    @Override
    public void render(EffectGeometryRenderer arg1, boolean arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(130) == 1927515335 && this.WC && (!arg2 || this.r)) {
-         long i = op.RAsLong();
-         double d0 = mb.RAsDouble();
+      if (this.isEnabled() && true && this.WC && (!arg2 || this.r)) {
+         long i = RenderProfiler.RAsLong();
+         double d0 = HighResClock.RAsDouble();
          if (this.c != null) {
             double d1 = 0.65 + 0.35 * this.k;
             class_238 class_238 = new class_238(
@@ -1017,10 +1015,10 @@ public final class Backtrack extends Module implements qn {
                )
                .method_1014(0.03);
             if (this.WO != null) {
-               arg1.SAsVoid(this.WO, CosmeticSubmissionHandler.Type_n.HOLOGRAM, bg.xAsInt(this.m, this.i, 0.4), 0.55 * this.Ww * (arg2 ? 0.5 : 1.0));
+               arg1.SAsVoid(this.WO, CosmeticSubmissionHandler.Type_n.HOLOGRAM, ColorMath.xAsInt(this.m, this.i, 0.4), 0.55 * this.Ww * (arg2 ? 0.5 : 1.0));
             }
 
-            arg1.blend(x4.Type_g.ADDITIVE);
+            arg1.blend(BlendMode.Type_g.ADDITIVE);
             if (!this.H.pAsBoolean("Fill")) {
                this.yAsVoid(arg1, class_238, d0, d1);
             }
@@ -1035,19 +1033,19 @@ public final class Backtrack extends Module implements qn {
                arg1.hAsVoid(this.j, true);
             }
 
-            arg1.blend(x4.Type_g.ALPHA);
+            arg1.blend(BlendMode.Type_g.ALPHA);
             if (!arg2 && !this.H.pAsBoolean("Wireframe")) {
                this.fAsVoid(arg1, class_238, d1);
             }
          }
 
          if (this.t >= 0.0) {
-            arg1.blend(x4.Type_g.ADDITIVE);
+            arg1.blend(BlendMode.Type_g.ADDITIVE);
             this.kAsVoid(arg1, this.t);
-            arg1.blend(x4.Type_g.ALPHA);
+            arg1.blend(BlendMode.Type_g.ALPHA);
          }
 
-         op.aAsVoid("Backtrack ESP", i);
+         RenderProfiler.aAsVoid("Backtrack ESP", i);
       }
    }
 
@@ -1089,8 +1087,8 @@ public final class Backtrack extends Module implements qn {
       double d0 = Math.clamp((arg3.field_1351 - arg1.field_1322) / Math.max(1.0E-6, arg1.method_17940()), 0.0, 1.0);
       double d1 = Math.atan2(arg3.field_1350 - arg2.field_1350, arg3.field_1352 - arg2.field_1352);
       double d2 = Math.pow(0.5 + 0.5 * Math.cos(d1 * 2.0 + d0 * 4.0 - arg4 * 3.2), 10.0);
-      int i = bg.xAsInt(this.m, this.i, d0);
-      return bg.pAsInt(bg.xAsInt(i, i | 16777215, d2 * 0.6), arg6 * (0.6 + 0.4 * d2));
+      int i = ColorMath.xAsInt(this.m, this.i, d0);
+      return ColorMath.pAsInt(ColorMath.xAsInt(i, i | 16777215, d2 * 0.6), arg6 * (0.6 + 0.4 * d2));
    }
 
    private void wAsVoid(EffectGeometryRenderer arg1, class_238 arg2, double arg3, double arg5) {
@@ -1101,7 +1099,7 @@ public final class Backtrack extends Module implements qn {
       for (int i = 0; i < 3; i++) {
          double d3 = Math.clamp(d1 - Math.signum(d2) * i * 0.07, 0.0, 1.0);
          double d4 = i == 0 ? 0.85 : 0.4 / i * Math.abs(d2);
-         int j = bg.pAsInt(bg.xAsInt(this.m, this.i, d3), d4 * arg5);
+         int j = ColorMath.pAsInt(ColorMath.xAsInt(this.m, this.i, d3), d4 * arg5);
          double d5 = arg2.field_1322 + arg2.method_17940() * d3;
          double d6 = i == 0 ? 0.04 : 0.025;
          arg1.zAsVoid(arg2.field_1323, d5, arg2.field_1321, arg2.field_1320, d5, arg2.field_1321, d6, d6, j, j);
@@ -1116,22 +1114,22 @@ public final class Backtrack extends Module implements qn {
       double d0 = Math.max(arg2.method_17939(), arg2.method_17941()) * 0.75;
       double d1 = arg2.field_1322 + 0.02;
       double d2 = arg3 / 1.3 - Math.floor(arg3 / 1.3);
-      arg1.bAsVoid(class_243.field_1352, d1, class_243.field_1350, d0 * (1.0 + 0.04 * Math.sin(arg3 * 3.0)), 0.14, bg.pAsInt(this.i, 0.7 * arg5));
-      arg1.bAsVoid(class_243.field_1352, d1, class_243.field_1350, d0 * (1.0 + d2 * 1.1), 0.1, bg.pAsInt(this.m, 0.5 * arg5 * (1.0 - d2) * (1.0 - d2)));
+      arg1.bAsVoid(class_243.field_1352, d1, class_243.field_1350, d0 * (1.0 + 0.04 * Math.sin(arg3 * 3.0)), 0.14, ColorMath.pAsInt(this.i, 0.7 * arg5));
+      arg1.bAsVoid(class_243.field_1352, d1, class_243.field_1350, d0 * (1.0 + d2 * 1.1), 0.1, ColorMath.pAsInt(this.m, 0.5 * arg5 * (1.0 - d2) * (1.0 - d2)));
    }
 
    private void ZAsVoid(EffectGeometryRenderer arg1, class_238 arg2, double arg3, double arg5, boolean arg7) {
       for (int i = 0; i < 8; i++) {
          class_243 class_243 = DAsVec3d(arg2, i);
          double d0 = 0.5 + 0.5 * Math.sin(arg3 * 4.5 + i * 1.9);
-         int j = bg.xAsInt((i & 2) == 0 ? this.m : this.i, -1, 0.45);
+         int j = ColorMath.xAsInt((i & 2) == 0 ? this.m : this.i, -1, 0.45);
          arg1.cAsVoid(
             class_243.field_1352,
             class_243.field_1351,
             class_243.field_1350,
             arg7 ? 0.22 : 0.16,
             0.0,
-            bg.pAsInt(j, (arg7 ? 0.35 : 0.2) * arg5),
+            ColorMath.pAsInt(j, (arg7 ? 0.35 : 0.2) * arg5),
             ParticleEmitterEngine.Type_a.Glow,
             0.0,
             0.0,
@@ -1139,7 +1137,7 @@ public final class Backtrack extends Module implements qn {
          );
          if (!arg7) {
             arg1.BAsVoid(
-               class_243.field_1352, class_243.field_1351, class_243.field_1350, 0.05 + 0.035 * d0, arg3 * 0.8 + i, bg.pAsInt(j, arg5 * (0.55 + 0.45 * d0))
+               class_243.field_1352, class_243.field_1351, class_243.field_1350, 0.05 + 0.035 * d0, arg3 * 0.8 + i, ColorMath.pAsInt(j, arg5 * (0.55 + 0.45 * d0))
             );
          }
       }
@@ -1147,8 +1145,8 @@ public final class Backtrack extends Module implements qn {
 
    private void fAsVoid(EffectGeometryRenderer arg1, class_238 arg2, double arg3) {
       double d0 = this.H.pAsBoolean("Fill") ? 1.8 : 1.0;
-      int i = bg.pAsInt(this.m, 0.16 * d0 * arg3);
-      int j = bg.pAsInt(this.i, 0.035 * d0 * arg3);
+      int i = ColorMath.pAsInt(this.m, 0.16 * d0 * arg3);
+      int j = ColorMath.pAsInt(this.i, 0.035 * d0 * arg3);
       double[][] adouble = new double[][]{
          {arg2.field_1323, arg2.field_1321, arg2.field_1320, arg2.field_1321},
          {arg2.field_1320, arg2.field_1321, arg2.field_1320, arg2.field_1324},
@@ -1175,8 +1173,8 @@ public final class Backtrack extends Module implements qn {
       class_243 class_243 = this.W6;
       double d2 = this.W9 * 1.5 * (1.0 + d0 * 2.2);
       double d3 = class_243.field_1351 + 0.03;
-      arg1.bAsVoid(class_243.field_1352, d3, class_243.field_1350, d2, 0.05 + 0.22 * (1.0 - arg2), bg.pAsInt(this.m, 0.9 * d1));
-      arg1.bAsVoid(class_243.field_1352, d3, class_243.field_1350, d2 * 0.7, 0.12, bg.pAsInt(this.i, 0.6 * d1));
+      arg1.bAsVoid(class_243.field_1352, d3, class_243.field_1350, d2, 0.05 + 0.22 * (1.0 - arg2), ColorMath.pAsInt(this.m, 0.9 * d1));
+      arg1.bAsVoid(class_243.field_1352, d3, class_243.field_1350, d2 * 0.7, 0.12, ColorMath.pAsInt(this.i, 0.6 * d1));
       class_238 class_238 = new class_238(
             class_243.field_1352 - this.W9,
             class_243.field_1351,
@@ -1186,7 +1184,7 @@ public final class Backtrack extends Module implements qn {
             class_243.field_1350 + this.W9
          )
          .method_1014(0.35 * d0);
-      int i = bg.pAsInt(bg.xAsInt(this.m, this.i, 0.5), d1 * d1);
+      int i = ColorMath.pAsInt(ColorMath.xAsInt(this.m, this.i, 0.5), d1 * d1);
 
       for (int[] aint : G) {
          class_243 class_243x = DAsVec3d(class_238, aint[0]);
@@ -1205,7 +1203,7 @@ public final class Backtrack extends Module implements qn {
          );
       }
 
-      int j = bg.pAsInt(bg.xAsInt(this.i, -1, 0.5), d1);
+      int j = ColorMath.pAsInt(ColorMath.xAsInt(this.i, -1, 0.5), d1);
 
       for (int k = 0; k < 12; k++) {
          double d5 = k * 3.141592653589793 / 6.0 + arg2;

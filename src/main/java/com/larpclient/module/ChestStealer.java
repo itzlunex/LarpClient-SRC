@@ -1,6 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import java.util.BitSet;
 import net.minecraft.class_1707;
@@ -79,15 +78,15 @@ public class ChestStealer extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(438) == 720955839) {
+      if (true) {
          if (!(this.isInGame() && mc.field_1724.field_7512 instanceof class_1707 class_1707)) {
             this.LAsVoid();
-         } else if (RecoveredRuntimeOperations.m4(AutoSell.vAsBoolean(class_1707), 0, 282876975) == 0) {
+         } else if (((AutoSell.vAsBoolean(class_1707)) ? 0 : 1) == 0) {
             this.LAsVoid();
          } else {
             this.BAsVoid(class_1707);
-            if (RecoveredRuntimeOperations.m4(this.x, 0, 1574472075) == 0) {
-               this.x = RecoveredRuntimeOperations.m4(this.x, 1, 1193557000);
+            if (((this.x) <= 0 ? 1 : 0) == 0) {
+               this.x = ((this.x) - (1));
             } else if (mc.field_1761 != null) {
                int j = class_1707.method_17388() * 9;
                byte b0 = 0;
@@ -109,7 +108,7 @@ public class ChestStealer extends Module {
                if (b0 == 0) {
                   mc.field_1724.method_7346();
                   this.LAsVoid();
-               } else if (RecoveredRuntimeOperations.m4(this.N, 0, 1706712485) == 0) {
+               } else if (((this.N) ? 1 : 0) == 0) {
                   this.N = true;
                   ClientLog.XAsVoid("ChestStealer", "Waiting for inventory capacity or container update");
                }

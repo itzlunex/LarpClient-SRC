@@ -1,7 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.BooleanSetting;
 import com.larpclient.module.NumberSetting;
 import net.minecraft.class_1268;
@@ -18,7 +16,7 @@ import net.minecraft.class_638;
 import net.minecraft.class_746;
 import net.minecraft.class_239.class_240;
 
-public final class AirPlace extends nd {
+public final class AirPlace extends WorldModule {
    private final BooleanSetting n = this.QAsBooleanSetting("Legit", "Repeat normal crosshair placement at normal use speed", false);
    private final NumberSetting l = this.HAsNumberSetting("Range", "Distance along your view to search for a supported position", 4.5, 1.0, 6.0, 0.5);
    private final NumberSetting N = this.HAsNumberSetting("Delay", "Ticks between placement attempts", 4.0, 0.0, 20.0, 1.0);
@@ -30,11 +28,11 @@ public final class AirPlace extends nd {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(513) == 1475127972) {
-         if (RecoveredRuntimeOperations.m4(this.fAsBoolean(), 0, 2075747954) != 0 || !mc.field_1690.field_1904.method_1434()) {
+      if (true) {
+         if (!this.fAsBoolean() || !mc.field_1690.field_1904.method_1434()) {
             BlockPlacementController.WAsVoid(this);
-         } else if (RecoveredRuntimeOperations.m4(mc.field_1724.field_6012, this.C, 1750497202) == 0
-            && RecoveredRuntimeOperations.m4(mc.field_1724.method_6047().method_7909() instanceof class_1747, 0, 1539709) != 0) {
+         } else if (((mc.field_1724.field_6012) < (this.C) ? 1 : 0) == 0
+            && ((mc.field_1724.method_6047().method_7909() instanceof class_1747) ? 1 : 0) != 0) {
             if (this.n.getValue()) {
                if (mc.field_1765 instanceof class_3965 class_3965 && class_3965.method_17783() == class_240.field_1332) {
                   class_2338 class_2338 = class_3965.method_17777().method_10093(class_3965.method_17780());
@@ -56,7 +54,7 @@ public final class AirPlace extends nd {
                class_2338 class_2338 = null;
                if (mc.field_1765 instanceof class_3965 class_3965 && class_3965.method_17783() == class_240.field_1332) {
                   class_2338 class_2338x = class_3965.method_17777().method_10093(class_3965.method_17780());
-                  if (RecoveredRuntimeOperations.m4(BlockPlacementController.jAsBoolean(class_2338x), 0, 411904008) == 0) {
+                  if (((BlockPlacementController.jAsBoolean(class_2338x)) ? 0 : 1) == 0) {
                      class_2338 = class_2338x;
                   }
                }
@@ -88,7 +86,7 @@ public final class AirPlace extends nd {
                   class_638 class_638 = mc.field_1687;
                   class_746 class_746 = mc.field_1724;
                   int i = mc.field_1724.field_6012;
-                  b_.UAsVoid(
+                  BlockPlaceQueue.UAsVoid(
                      this,
                      () -> {
                         class_3965 class_3965x = this.gAsBlockHitResult(targetPos);
@@ -168,8 +166,8 @@ public final class AirPlace extends nd {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(514) != 682905802) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          super.onEnable();
          this.C = 0;

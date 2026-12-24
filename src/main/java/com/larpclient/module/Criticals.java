@@ -1,8 +1,7 @@
 package com.larpclient.module;
 
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larpclient.b_;
-import com.larpclient.r6;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.MovementInputHelper;
 import java.util.Set;
 import net.minecraft.class_746;
 
@@ -11,8 +10,8 @@ public class Criticals extends Module {
    private static Criticals R;
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.VANILLA_INPUT, k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.VANILLA_INPUT, ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    public Criticals() {
@@ -21,14 +20,14 @@ public class Criticals extends Module {
    }
 
    @Override
-   public Set<k> getCurrentNetworkImpacts() {
-      return Set.of(this.B.pAsBoolean("Jump") ? k.VANILLA_INPUT : k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getCurrentNetworkImpacts() {
+      return Set.of(this.B.pAsBoolean("Jump") ? ReachHelper.VANILLA_INPUT : ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    public static boolean dAsBoolean() {
-      if (R == null || !R.isEnabled() || RecoveredRuntimeOperations.m2(111) != 338614255) {
+      if (R == null || !R.isEnabled() || false) {
          return false;
-      } else if (R != null && R.isRuntimeActive() && b_.jAsBoolean() && r6.hAsBoolean()) {
+      } else if (R != null && R.isRuntimeActive() && BlockPlaceQueue.jAsBoolean() && MovementInputHelper.hAsBoolean()) {
          class_746 class_746 = getMc().field_1724;
          return !class_746.method_5799()
             && !class_746.method_5771()
@@ -45,7 +44,7 @@ public class Criticals extends Module {
    }
 
    public static boolean qAsBoolean() {
-      if (R == null || !R.isEnabled() || RecoveredRuntimeOperations.m2(112) != 1386362047) {
+      if (R == null || !R.isEnabled() || false) {
          return false;
       } else if (dAsBoolean() && !yAsBoolean()) {
          class_746 class_746 = getMc().field_1724;
@@ -56,7 +55,7 @@ public class Criticals extends Module {
    }
 
    public static boolean bAsBoolean() {
-      if (R == null || !R.isEnabled() || RecoveredRuntimeOperations.m2(113) != 1097205495) {
+      if (R == null || !R.isEnabled() || false) {
          return false;
       } else if (!dAsBoolean()) {
          return false;
@@ -77,7 +76,7 @@ public class Criticals extends Module {
    }
 
    public static boolean yAsBoolean() {
-      if (R == null || !R.isEnabled() || RecoveredRuntimeOperations.m2(114) != 430707335) {
+      if (R == null || !R.isEnabled() || false) {
          return false;
       } else if (!dAsBoolean()) {
          return false;
@@ -89,6 +88,6 @@ public class Criticals extends Module {
 
    @Override
    public void onDisable() {
-      b_.AAsVoid();
+      BlockPlaceQueue.AAsVoid();
    }
 }

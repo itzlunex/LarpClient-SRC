@@ -1,17 +1,15 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BloomQuality;
 import com.larpclient.ClientLog;
 import com.larpclient.EffectGeometryRenderer;
 import com.larpclient.SharedRenderEffects;
-import com.larpclient.bd;
-import com.larpclient.dz;
-import com.larpclient.mb;
-import com.larpclient.op;
-import com.larpclient.rh;
-import com.larpclient.xz;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.RayTraceHelper;
+import com.larpclient.HighResClock;
+import com.larpclient.RenderProfiler;
+import com.larpclient.HitEffectHelper;
+import com.larpclient.ZOrderHelper;
 import java.util.List;
 import java.util.Locale;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
@@ -43,12 +41,12 @@ public final class BlockOverlay extends Module {
    private final BooleanSetting q = this.addSetting(new BooleanSetting("Fill", "Subtle tint over the selected shape", true));
    private final NumberSetting H = this.addSetting(vAsNumberSetting("Fill Opacity", "Keep the block texture visible", 0.15, 0.01, 0.3, 0.01));
    private final NumberSetting A = this.addSetting(vAsNumberSetting("Glow", "Soft edge halo and shared quality-controlled bloom", 1.5, 0.0, 1.5, 0.05));
-   private final xz u = new xz();
+   private final ZOrderHelper u = new ZOrderHelper();
    private Object E;
    private Object g;
    private class_243 d;
    private class_265 V;
-   private dz D;
+   private RayTraceHelper D;
    private class_2338 K;
    private int v = -1;
    private boolean y;
@@ -95,8 +93,8 @@ public final class BlockOverlay extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(349) != 1337270666) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.pAsVoid();
          ClientLog.GAsVoid("BlockOverlay", "Selection overlay enabled; cached native shapes, interruptible {} ms transition, shared glow", this.b.getValue());
@@ -119,7 +117,7 @@ public final class BlockOverlay extends Module {
    }
 
    public void EAsVoid(WorldExtractionContext arg1, class_239 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(350) == 404510236) {
+      if (this.isEnabled() && true) {
          class_11658 class_11658 = arg1.worldState();
          /* setData disabled */
          if (!this.isRuntimeActive()) {
@@ -160,14 +158,14 @@ public final class BlockOverlay extends Module {
                         }
                      }
 
-                     xz.Type_n xz$type_n = this.u.wAsXz_Type_n(class_238, mb.RAsDouble(), this.b.getValue() / 1000.0);
+                     ZOrderHelper.Type_n xz$type_n = this.u.wAsXz_Type_n(class_238, HighResClock.RAsDouble(), this.b.getValue() / 1000.0);
                      BlockOverlay.Type_d blockoverlay$type_d = this.D != null && xz$type_n.bounds() != null
                         ? new BlockOverlay.Type_d(
                            this.K,
                            this.D,
                            xz$type_n.bounds().method_1014(0.002),
                            xz$type_n.alpha(),
-                           this.O.pAsBoolean("Theme") ? bd.w : this.w.getValue(),
+                           this.O.pAsBoolean("Theme") ? ShaderOverlayStyle.w : this.w.getValue(),
                            this.M.getValue(),
                            this.f.getValue(),
                            this.q.getValue() ? this.H.getValue() : 0.0,
@@ -188,9 +186,9 @@ public final class BlockOverlay extends Module {
       }
    }
 
-   private dz SAsDz(class_265 arg1) {
+   private RayTraceHelper SAsDz(class_265 arg1) {
       if (arg1 != this.V) {
-         this.D = dz.build(arg1);
+         this.D = RayTraceHelper.build(arg1);
          this.V = arg1;
       }
 
@@ -202,7 +200,7 @@ public final class BlockOverlay extends Module {
    }
 
    public boolean BAsBoolean(class_2338 arg1, class_11658 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(351) == 1500967405) {
+      if (this.isEnabled() && true) {
          BlockOverlay.Type_d blockoverlay$type_d = VAsBlockOverlay_Type_d(arg2);
          return this.isRuntimeActive()
             && !this.y
@@ -215,7 +213,7 @@ public final class BlockOverlay extends Module {
    }
 
    public boolean QAsBoolean(class_11658 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(352) == 1779055486) {
+      if (this.isEnabled() && true) {
          BlockOverlay.Type_d blockoverlay$type_d = VAsBlockOverlay_Type_d(arg1);
          return this.isRuntimeActive() && blockoverlay$type_d != null && blockoverlay$type_d.alpha > 0.001 && blockoverlay$type_d.glow > 0.0;
       } else {
@@ -224,11 +222,11 @@ public final class BlockOverlay extends Module {
    }
 
    public void zAsVoid(EffectGeometryRenderer arg1, boolean arg2, class_11658 arg3) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(353) == 515795725) {
+      if (this.isEnabled() && true) {
          BlockOverlay.Type_d blockoverlay$type_d = VAsBlockOverlay_Type_d(arg3);
          if (this.isRuntimeActive() && blockoverlay$type_d != null && !(blockoverlay$type_d.alpha < 0.001) && (!arg2 || !(blockoverlay$type_d.glow <= 0.0))) {
-            long i = op.RAsLong();
-            rh.lAsVoid(
+            long i = RenderProfiler.RAsLong();
+            HitEffectHelper.lAsVoid(
                arg1,
                arg2,
                blockoverlay$type_d.geometry,
@@ -240,13 +238,13 @@ public final class BlockOverlay extends Module {
                blockoverlay$type_d.fillOpacity,
                blockoverlay$type_d.glow
             );
-            op.aAsVoid(arg2 ? "BlockOverlay glow" : "BlockOverlay base", i);
+            RenderProfiler.aAsVoid(arg2 ? "BlockOverlay glow" : "BlockOverlay base", i);
          }
       }
    }
 
    private record Type_d(
-      class_2338 selected, dz geometry, class_238 bounds, double alpha, int color, double opacity, double width, double fillOpacity, double glow
+      class_2338 selected, RayTraceHelper geometry, class_238 bounds, double alpha, int color, double opacity, double width, double fillOpacity, double glow
    ) {
    }
 }

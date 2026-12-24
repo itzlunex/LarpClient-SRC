@@ -24,14 +24,14 @@ public final class ThemePreviewWidget extends GuiWidget {
          int i1 = k != 0 ? -131587 : -15724526;
          int j1 = k != 0 ? -1776409 : -14408664;
          GuiDrawing.CAsVoid(arg1, l, this.x, i, 36, 6, i1);
-         GuiDrawing.wAsVoid(arg1, l, this.x, i, 36, 6, bd.A);
+         GuiDrawing.wAsVoid(arg1, l, this.x, i, 36, 6, ShaderOverlayStyle.A);
          GuiDrawing.CAsVoid(arg1, l + 5, this.x + 4, 8, 28, 2, k != 0 ? -723723 : -15132387);
 
          for (int k1 = 0; k1 < 3; k1++) {
             GuiDrawing.CAsVoid(arg1, l + 16, this.x + 7 + k1 * 7, Math.max(1, i - 22), 4, 2, j1);
          }
 
-         TextDrawing.NAsVoid(arg1, k != 0 ? "Light" : "Dark", l + 4, this.x + 40, k == (this.L.getAsBoolean() ? 1 : 0) ? bd.u : bd.e, TextDrawing.Type_s.HELP);
+         TextDrawing.NAsVoid(arg1, k != 0 ? "Light" : "Dark", l + 4, this.x + 40, k == (this.L.getAsBoolean() ? 1 : 0) ? ShaderOverlayStyle.u : ShaderOverlayStyle.e, TextDrawing.Type_s.HELP);
       }
 
       if (this.y && this.Q) {

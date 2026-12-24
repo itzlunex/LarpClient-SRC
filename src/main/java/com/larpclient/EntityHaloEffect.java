@@ -78,20 +78,20 @@ public final class EntityHaloEffect {
                   selfvisuals.k.getValue() ? BloomFramebuffers.Type_b.MASK_AND_BLUR : BloomFramebuffers.Type_b.MASK
                );
                if (i != 0) {
-                  long j = op.RAsLong();
+                  long j = RenderProfiler.RAsLong();
                   WAsVoid();
                   CosmeticSubmissionHandler.AAsVoid(arg1, arg0, J, CosmeticSubmissionHandler.Type_n.MASK, -1, 1.0, true);
                   J.CAsVoid();
                   fAsVoid(gputextureview, gputextureview1);
-                  op.aAsVoid("SelfVisuals outline mask", j);
-                  j = op.RAsLong();
+                  RenderProfiler.aAsVoid("SelfVisuals outline mask", j);
+                  j = RenderProfiler.RAsLong();
                   pAsVoid(
                      selfvisuals.o.getValue(),
                      selfvisuals.b.getValue().floatValue(),
                      selfvisuals.C.getValue().floatValue(),
                      selfvisuals.k.getValue() ? 0.2F : 0.0F
                   );
-                  op.aAsVoid("SelfVisuals outline composite", j);
+                  RenderProfiler.aAsVoid("SelfVisuals outline composite", j);
                }
             } catch (RuntimeException runtimeexception) {
                z = true;

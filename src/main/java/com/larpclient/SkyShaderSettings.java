@@ -35,7 +35,7 @@ public final class SkyShaderSettings {
    }
 
    public static int GAsInt(Module arg0, String arg1) {
-      if (arg0 instanceof nk) {
+      if (arg0 instanceof WorldRenderHelper) {
          return Math.min(IAsInt("Sky Shader", arg1), Math.min(IAsInt("CustomSky", arg1), IAsInt("Sky", arg1)));
       } else {
          int i = Math.min(IAsInt(arg0.getDisplayName(), arg1), IAsInt(arg0.getName(), arg1));

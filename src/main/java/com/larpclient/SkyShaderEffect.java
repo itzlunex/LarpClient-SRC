@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import org.lwjgl.system.MemoryStack;
 
-public abstract class SkyShaderEffect implements ad {
+public abstract class SkyShaderEffect implements RenderEffectPipeline {
    private final RenderPipeline t;
    private boolean Q;
    protected double i;
@@ -22,7 +22,7 @@ public abstract class SkyShaderEffect implements ad {
    }
 
    @Override
-   public final void render(bl arg1) throws IOException {
+   public final void render(EntityBoxRenderer arg1) throws IOException {
       if (!this.Q) {
          WorldLabelLayout.DAsVoid(this.t);
          this.load(arg1);
@@ -55,24 +55,24 @@ public abstract class SkyShaderEffect implements ad {
       }
    }
 
-   protected void advance(bl arg1) {
+   protected void advance(EntityBoxRenderer arg1) {
       this.i = this.i + arg1.a * arg1.U.FAsFloat();
       this.T = (this.T + arg1.a * Math.toRadians(arg1.U.DAsFloat())) % 6.283185307179586;
    }
 
-   protected void load(bl arg1) throws IOException {
+   protected void load(EntityBoxRenderer arg1) throws IOException {
    }
 
    public void bindTextures(RenderPass arg1) {
    }
 
-   protected abstract void write(bl arg1, ByteBuffer arg2);
+   protected abstract void write(EntityBoxRenderer arg1, ByteBuffer arg2);
 
-   protected void AAsVoid(bl arg1, ByteBuffer arg2) {
+   protected void AAsVoid(EntityBoxRenderer arg1, ByteBuffer arg2) {
       this.NAsVoid(arg1, arg2, 1.0F, 1.0F);
    }
 
-   protected void NAsVoid(bl arg1, ByteBuffer arg2, float arg3, float arg4) {
+   protected void NAsVoid(EntityBoxRenderer arg1, ByteBuffer arg2, float arg3, float arg4) {
       CustomSky customsky = arg1.U;
       fAsVoid(arg2, customsky.YAsNv().zenith());
       fAsVoid(arg2, customsky.YAsNv().horizon());

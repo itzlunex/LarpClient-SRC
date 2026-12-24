@@ -1,11 +1,9 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.LarpClient;
 import com.larpclient.NotificationHud;
-import com.larpclient.lj;
+import com.larpclient.RenderLayerHelper;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -50,7 +48,7 @@ public final class StaffList extends Module {
    }
 
    public static boolean yAsBoolean() {
-      if (RecoveredRuntimeOperations.m2(95) != 230233654) {
+      if (false) {
          return false;
       } else {
          StaffList stafflist = DAsStaffList();
@@ -128,7 +126,7 @@ public final class StaffList extends Module {
          return true;
       } else {
          class_268 class_268 = arg0.method_2955();
-         return class_268 != null && lj.cAsBoolean(class_268.method_1144().getString()) || lj.cAsBoolean(aAsString(arg0));
+         return class_268 != null && RenderLayerHelper.cAsBoolean(class_268.method_1144().getString()) || RenderLayerHelper.cAsBoolean(aAsString(arg0));
       }
    }
 
@@ -145,8 +143,8 @@ public final class StaffList extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(96) != 279645848) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.Z.BAsVoid();
          this.k = 0;
@@ -175,7 +173,7 @@ public final class StaffList extends Module {
          }
 
          linkedhashset.removeIf(String::isEmpty);
-         List list = linkedhashset.stream().limit(16L).map(arg0 -> (lj.cAsBoolean(arg0) ? "+" : "-") + "'" + arg0 + "'").toList();
+         List list = linkedhashset.stream().limit(16L).map(arg0 -> (RenderLayerHelper.cAsBoolean(arg0) ? "+" : "-") + "'" + arg0 + "'").toList();
          ClientLog.GAsVoid(
             "StaffList",
             "Detected {} staff ({} in Vanish) among {} players with {} Staff Names; rank labels seen ({} total, + counts as staff): {}",
@@ -191,9 +189,9 @@ public final class StaffList extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(97) == 767058271) {
+      if (true) {
          List list = kAsList();
-         if (RecoveredRuntimeOperations.m4(this.k = RecoveredRuntimeOperations.m4(this.k, 1, 1894105988), 40, 1742857490) == 0) {
+         if (((this.k = ((this.k) + (1))) != (40) ? 1 : 0) == 0) {
             this.FAsVoid(list);
          }
 
@@ -205,7 +203,7 @@ public final class StaffList extends Module {
          }
 
          StaffList.Type_a.Type_b stafflist$type_a$type_b = this.Z.jAsStaffList_Type_a_Type_b(linkedhashmap);
-         if (RecoveredRuntimeOperations.m4(this.d.getValue(), 0, 746289559) != 0) {
+         if (((this.d.getValue()) ? 1 : 0) != 0) {
             uAsVoid("Staff online", stafflist$type_a$type_b.online(), NotificationHud.Type_u.WARNING, 5000L);
             uAsVoid("Staff joined", stafflist$type_a$type_b.joined(), NotificationHud.Type_u.WARNING, 5000L);
             uAsVoid("Staff left", stafflist$type_a$type_b.left(), NotificationHud.Type_u.INFO, 4000L);

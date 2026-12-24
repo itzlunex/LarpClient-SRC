@@ -1,10 +1,10 @@
 package com.larpclient.module;
 
 import com.larpclient.ClientLog;
-import com.larpclient.b_;
-import com.larpclient.db;
-import com.larpclient.pg;
-import com.larpclient.pk;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.InventorySlotHelper;
+import com.larpclient.GuiClipHelper;
+import com.larpclient.PacketQueueHelper;
 import net.minecraft.class_1268;
 import net.minecraft.class_1294;
 import net.minecraft.class_1309;
@@ -18,7 +18,7 @@ import net.minecraft.class_746;
 
 public final class AttackController {
    private final Module W;
-   private final pg i;
+   private final GuiClipHelper i;
    private int H;
    private boolean x;
    private long Z;
@@ -29,7 +29,7 @@ public final class AttackController {
 
    public AttackController(Module arg1) {
       this.W = arg1;
-      this.i = new pg(arg1);
+      this.i = new GuiClipHelper(arg1);
    }
 
    public void wAsVoid(class_310 arg1) {
@@ -71,14 +71,14 @@ public final class AttackController {
       class_1309 class_1309 = arg2.target();
       if (arg1 != null && class_1309 != null && class_1309.method_5805()) {
          this.dAsVoid(arg1, arg2.crit(), arg2.sprint());
-         if (arg2.pauseWhileEating() && y.WAsBoolean()) {
+         if (arg2.pauseWhileEating() && CombatRaycast.WAsBoolean()) {
             this.VAsVoid(arg1);
             return false;
          } else {
             class_238 class_238 = arg2.box() != null
                ? arg2.box().method_1014(class_1309.method_5871())
                : class_1309.method_5829().method_1014(class_1309.method_5871());
-            if (y.sAsDouble(arg1, class_238) > arg2.range()) {
+            if (CombatRaycast.sAsDouble(arg1, class_238) > arg2.range()) {
                this.VAsVoid(arg1);
                return false;
             } else {
@@ -93,7 +93,7 @@ public final class AttackController {
 
                if (this.PAsBoolean(arg1, arg2.legacy(), arg2.tpsSync(), arg2.randomize(), arg2.blatant()) && arg2.entityHit()) {
                   int j = arg2.ignoreWalls() && !arg2.raycastWalls() ? 1 : 0;
-                  if (!y.BAsBoolean(arg1, class_238, arg2.yaw(), arg2.pitch(), arg2.range(), j != 0)) {
+                  if (!CombatRaycast.BAsBoolean(arg1, class_238, arg2.yaw(), arg2.pitch(), arg2.range(), j != 0)) {
                      if (!flag && !this.KAsBoolean(arg1)) {
                         this.VAsVoid(arg1);
                      }
@@ -108,7 +108,7 @@ public final class AttackController {
                      }
 
                      return false;
-                  } else if (!db.mAsBoolean(arg1.method_5624())) {
+                  } else if (!InventorySlotHelper.mAsBoolean(arg1.method_5624())) {
                      if (!this.x) {
                         ClientLog.XAsVoid("Aura", "Attack deferred: waiting for vanilla sprint report; localSprint=" + arg1.method_5624());
                      }
@@ -117,7 +117,7 @@ public final class AttackController {
                      return false;
                   } else {
                      this.x = false;
-                     boolean flag1 = b_.WAsBoolean(this.W, class_1309, () -> {
+                     boolean flag1 = BlockPlaceQueue.WAsBoolean(this.W, class_1309, () -> {
                         if (arg2.beforeAttack() != null) {
                            arg2.beforeAttack().run();
                         }
@@ -154,10 +154,10 @@ public final class AttackController {
 
    private void CAsVoid(class_746 arg1, class_1309 arg2, boolean arg3) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
-      if (arg3 && !this.i.FAsBoolean() && arg2 instanceof class_1657 class_1657 && pk.PAsBoolean(class_1657, arg1) && !pk.NAsBoolean(class_1657)) {
-         int i = pk.JAsInt(arg1);
+      if (arg3 && !this.i.FAsBoolean() && arg2 instanceof class_1657 class_1657 && PacketQueueHelper.PAsBoolean(class_1657, arg1) && !PacketQueueHelper.NAsBoolean(class_1657)) {
+         int i = PacketQueueHelper.JAsInt(arg1);
          if (i >= 0 && this.i.uAsBoolean(arg1, i)) {
-            pk.wAsVoid(class_1657);
+            PacketQueueHelper.wAsVoid(class_1657);
             ClientLog.XAsVoid("Aura", "Shield Breaker: hit " + class_1657.method_5628() + " with hotbar slot " + (i + 1));
          }
       }
@@ -181,8 +181,8 @@ public final class AttackController {
       } else if (arg2) {
          return System.nanoTime() >= this.Z;
       } else {
-         boolean flag = y.lAsBoolean();
-         int i = !y.iAsBoolean(arg1) && (!flag || arg1.method_24828()) ? 0 : 1;
+         boolean flag = CombatRaycast.lAsBoolean();
+         int i = !CombatRaycast.iAsBoolean(arg1) && (!flag || arg1.method_24828()) ? 0 : 1;
          float f = !arg5 && i == 0 ? yAsFloat(arg3, arg4, arg5) : 0.9F;
          if (arg1.method_7261(0.5F) < f) {
             this.l = 0L;
@@ -243,7 +243,7 @@ public final class AttackController {
    }
 
    private static float AAsFloat() {
-      return class_3532.method_15363(20.0F / q.aAsFloat(), 1.0F, 3.0F);
+      return class_3532.method_15363(20.0F / CombatSwingHelper.aAsFloat(), 1.0F, 3.0F);
    }
 
    private static float yAsFloat(boolean arg0, boolean arg1, boolean arg2) {
@@ -272,8 +272,8 @@ public final class AttackController {
    }
 
    private static boolean SAsBoolean(class_746 arg0, AttackController.Type_s arg1) {
-      if (!arg0.method_6047().method_31574(class_1802.field_49814) && arg1 != AttackController.Type_s.NONE && y.vAsBoolean(arg0)) {
-         boolean flag = y.iAsBoolean(arg0);
+      if (!arg0.method_6047().method_31574(class_1802.field_49814) && arg1 != AttackController.Type_s.NONE && CombatRaycast.vAsBoolean(arg0)) {
+         boolean flag = CombatRaycast.iAsBoolean(arg0);
          if (arg1 == AttackController.Type_s.ALWAYS) {
             return flag;
          } else if (flag) {
@@ -307,7 +307,7 @@ public final class AttackController {
    }
 
    private static int HAsInt(class_746 arg0) {
-      if (y.iAsBoolean(arg0)) {
+      if (CombatRaycast.iAsBoolean(arg0)) {
          return 0;
       } else {
          double d0 = arg0.method_18798().field_1351;

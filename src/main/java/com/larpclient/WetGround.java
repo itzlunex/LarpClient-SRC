@@ -1,7 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.BooleanSetting;
 import com.larpclient.module.Category;
 import com.larpclient.module.ModeSetting;
@@ -41,8 +39,8 @@ public final class WetGround extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(535) != 2405278) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          WetReflectionEffect.gAsVoid();
       }

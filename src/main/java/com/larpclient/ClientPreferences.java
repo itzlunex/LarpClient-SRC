@@ -14,7 +14,7 @@ import java.util.Map.Entry;
 import java.util.stream.Stream;
 
 public final class ClientPreferences {
-   public b4 Jf = b4.NEBULA;
+   public SkyPreset Jf = SkyPreset.NEBULA;
    public boolean Z = true;
    public boolean S = true;
    public String J = "";
@@ -116,8 +116,8 @@ public final class ClientPreferences {
       "favorites"
    };
 
-   public bd.Type_p pAsBd_Type_p() {
-      return new bd.Type_p(this.r, this.T, this.d, this.R, this.X, this.B, this.z, this.I);
+   public ShaderOverlayStyle.Type_p pAsBd_Type_p() {
+      return new ShaderOverlayStyle.Type_p(this.r, this.T, this.d, this.R, this.X, this.B, this.z, this.I);
    }
 
    public boolean VAsBoolean(String arg1) {
@@ -366,7 +366,7 @@ public final class ClientPreferences {
 
       try {
          String s3 = ProfileCodec.MAsString(arg0, "clickGuiAnimation", 16);
-         if (xb.L.contains(s3)) {
+         if (BoxOutlineHelper.L.contains(s3)) {
             clientpreferences.A = s3;
          }
       } catch (RuntimeException runtimeexception29) {
@@ -503,7 +503,7 @@ public final class ClientPreferences {
       }
 
       try {
-         clientpreferences.Jf = b4.AAsB4(ProfileCodec.MAsString(arg0, "background", 32));
+         clientpreferences.Jf = SkyPreset.AAsB4(ProfileCodec.MAsString(arg0, "background", 32));
       } catch (RuntimeException runtimeexception12) {
       }
 

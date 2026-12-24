@@ -1,16 +1,14 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BlockPlacementController;
 import com.larpclient.ClientLog;
 import com.larpclient.PlacementPreview;
-import com.larpclient.b_;
-import com.larpclient.dq;
-import com.larpclient.ds;
-import com.larpclient.m1;
-import com.larpclient.p5;
-import com.larpclient.r6;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.AimAngleHelper;
+import com.larpclient.ScaffoldGridHelper;
+import com.larpclient.EntityVelocityHelper;
+import com.larpclient.FreecamCamera;
+import com.larpclient.MovementInputHelper;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
@@ -54,7 +52,7 @@ public final class Scaffold extends Module implements BlockPlacementController.T
    private final BooleanSetting L = this.addSetting(new BooleanSetting("Pause Using Item", "Pause while eating or using an item", true));
    private final BooleanSetting Q = this.addSetting(new BooleanSetting("Pause Mining", "Pause while the attack key is held", true));
    private final PlacementPreview G = new PlacementPreview(this, arg1 -> this.addSetting(arg1));
-   private final m1 U = new m1();
+   private final EntityVelocityHelper U = new EntityVelocityHelper();
    private Object J;
    private Object M;
    private class_2338 o;
@@ -73,7 +71,7 @@ public final class Scaffold extends Module implements BlockPlacementController.T
       this.C.onChanged(arg1 -> {
          this.TAsVoid();
          if (this.isInGame()) {
-            this.X = ds.vAsInt(mc.field_1724.method_23318());
+            this.X = ScaffoldGridHelper.vAsInt(mc.field_1724.method_23318());
          }
       });
       this.k.onChanged(arg1 -> this.TAsVoid());
@@ -90,8 +88,8 @@ public final class Scaffold extends Module implements BlockPlacementController.T
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -114,15 +112,15 @@ public final class Scaffold extends Module implements BlockPlacementController.T
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(488) != 585621942) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          getMc();
          this.TAsVoid();
          this.d = 0;
          this.J = mc.field_1687;
          this.M = mc.field_1724;
-         this.X = ds.vAsInt(mc.field_1724.method_23318());
+         this.X = ScaffoldGridHelper.vAsInt(mc.field_1724.method_23318());
          this.E = "Ready";
          this.r = "";
          this.u = 0L;
@@ -152,7 +150,7 @@ public final class Scaffold extends Module implements BlockPlacementController.T
       this.U.aAsVoid();
       this.G.rAsVoid();
       BlockPlacementController.WAsVoid(this);
-      p5.GAsVoid(p5.Type_u.SCAFFOLD);
+      FreecamCamera.GAsVoid(FreecamCamera.Type_u.SCAFFOLD);
    }
 
    private boolean pAsBoolean() {
@@ -185,9 +183,9 @@ public final class Scaffold extends Module implements BlockPlacementController.T
    }
 
    private boolean EAsBoolean() {
-      if (!this.pAsBoolean() || !b_.jAsBoolean() || b_.MAsBoolean()) {
+      if (!this.pAsBoolean() || !BlockPlaceQueue.jAsBoolean() || BlockPlaceQueue.MAsBoolean()) {
          return false;
-      } else if (!p5.fAsBoolean(p5.Type_u.SCAFFOLD)) {
+      } else if (!FreecamCamera.fAsBoolean(FreecamCamera.Type_u.SCAFFOLD)) {
          return false;
       } else {
          Fly fly = Fly.bAsFly();
@@ -201,23 +199,23 @@ public final class Scaffold extends Module implements BlockPlacementController.T
    }
 
    public boolean bAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(489) == 1262844411
+      return this.isEnabled() && true
          ? this.pAsBoolean() && (this.o != null || this.R && mc.field_1724.field_6012 - this.P >= 0 && mc.field_1724.field_6012 - this.P <= 3)
          : false;
    }
 
    @Override
    public void aimPlacement(float arg1, float arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(490) == 1752942167 && this.EAsBoolean() && b_.nAsBoolean(this)) {
+      if (this.isEnabled() && true && this.EAsBoolean() && BlockPlaceQueue.nAsBoolean(this)) {
          float[] afloat = this.k.pAsBoolean("Smooth")
             ? this.U.DAsFloatArray(mc.field_1724.field_6012, mc.field_1724.method_36454(), mc.field_1724.method_36455(), arg1, arg2, this.T.getValue())
             : new float[]{arg1, arg2};
-         dq.RAsVoid(this, dq.Type_s.PLACEMENT, afloat[0], afloat[1], 1.0);
-         if (!dq.CAsBoolean(dq.Type_s.PLACEMENT)) {
+         AimAngleHelper.RAsVoid(this, AimAngleHelper.Type_s.PLACEMENT, afloat[0], afloat[1], 1.0);
+         if (!AimAngleHelper.CAsBoolean(AimAngleHelper.Type_s.PLACEMENT)) {
             this.R = false;
-            p5.GAsVoid(p5.Type_u.SCAFFOLD);
+            FreecamCamera.GAsVoid(FreecamCamera.Type_u.SCAFFOLD);
          } else {
-            p5.jAsVoid(p5.Type_u.SCAFFOLD);
+            FreecamCamera.jAsVoid(FreecamCamera.Type_u.SCAFFOLD);
             this.R = true;
             this.P = mc.field_1724.field_6012;
          }
@@ -225,9 +223,9 @@ public final class Scaffold extends Module implements BlockPlacementController.T
    }
 
    public float UAsFloat(float arg1) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(491) != 371608510) {
+      if (!this.isEnabled() || false) {
          return arg1;
-      } else if (this.isRuntimeActive() && p5.NAsP5_Type_u() == p5.Type_u.SCAFFOLD) {
+      } else if (this.isRuntimeActive() && FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.SCAFFOLD) {
          mc.field_1724.method_5847(mc.field_1724.method_36454());
          return mc.field_1724.method_36454();
       } else {
@@ -236,7 +234,7 @@ public final class Scaffold extends Module implements BlockPlacementController.T
    }
 
    public static boolean yAsBoolean(class_1657 arg0) {
-      if (f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(492) == 1774519906) {
+      if (f != null && f.isEnabled() && true) {
          Scaffold scaffold = f;
          return scaffold != null
             && arg0 == getMc().field_1724
@@ -299,13 +297,13 @@ public final class Scaffold extends Module implements BlockPlacementController.T
    }
 
    private List<class_2338> qAsList() {
-      class_243 class_243 = r6.JAsVec3d().method_1021(this.A.getValue());
+      class_243 class_243 = MovementInputHelper.JAsVec3d().method_1021(this.A.getValue());
       class_243 class_243x = mc.field_1724.method_18798().method_18805(1.0, 0.0, 1.0);
-      return ds.oAsList(
+      return ScaffoldGridHelper.oAsList(
          mc.field_1724.method_73189(),
          mc.field_1724.method_5829(),
          class_243.method_1019(class_243x),
-         this.C.getValue() ? this.X : ds.vAsInt(mc.field_1724.method_23318())
+         this.C.getValue() ? this.X : ScaffoldGridHelper.vAsInt(mc.field_1724.method_23318())
       );
    }
 
@@ -321,23 +319,23 @@ public final class Scaffold extends Module implements BlockPlacementController.T
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(493) == 297517146) {
+      if (true) {
          BlockPlacementController.WAsVoid(this);
          this.o = null;
-         if (RecoveredRuntimeOperations.m4(this.EAsBoolean(), 0, 357568917) == 0) {
+         if (((this.EAsBoolean()) ? 1 : 0) == 0) {
             this.TAsVoid();
             this.cAsVoid("Paused: screen, movement, item use or another camera owns control");
          } else {
-            if (RecoveredRuntimeOperations.m4(this.bAsBoolean(), 0, 693177153) == 0) {
-               p5.GAsVoid(p5.Type_u.SCAFFOLD);
+            if (((this.bAsBoolean()) ? 1 : 0) == 0) {
+               FreecamCamera.GAsVoid(FreecamCamera.Type_u.SCAFFOLD);
             }
 
-            if (RecoveredRuntimeOperations.m4(mc.field_1724.field_6012, this.d, 1530297760) == 0) {
+            if (((mc.field_1724.field_6012) >= (this.d) ? 1 : 0) == 0) {
                this.G.mAsVoid(null);
                this.E = "Placement delay";
             } else {
                List list = this.AAsList();
-               if (RecoveredRuntimeOperations.m4(list.isEmpty(), 0, 1574668388) == 0) {
+               if (((list.isEmpty()) ? 0 : 1) == 0) {
                   this.TAsVoid();
                   this.cAsVoid("No suitable blocks in held hands or hotbar");
                } else {

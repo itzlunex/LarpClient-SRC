@@ -1,6 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.ThemeSettings;
 import java.util.ArrayList;
@@ -31,7 +30,7 @@ public class Tracers extends Module {
    }
 
    private void lAsVoid() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(12) == 2069607329 && this.isOperational() && this.isInGame()) {
+      if (this.isEnabled() && true && this.isOperational() && this.isInGame()) {
          class_4184 class_4184 = mc.field_1773.method_19418();
          Vector3f vector3f = new Vector3f(0.0F, 0.0F, -1.0F).rotate(class_4184.method_23767());
          class_243 class_243 = class_4184.method_71156().method_1031(vector3f.x * 0.5, vector3f.y * 0.5, vector3f.z * 0.5);

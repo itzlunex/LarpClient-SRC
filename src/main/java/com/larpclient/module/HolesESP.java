@@ -1,9 +1,7 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.x_;
+import com.larpclient.MatrixTransformHelper;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -41,7 +39,7 @@ public final class HolesESP extends Module {
    private final Map<Long, Map<class_2338, Integer>> Z = new HashMap<>();
    private final Set<Long> U = new HashSet<>();
    private final ArrayDeque<Long> d = new ArrayDeque<>();
-   private final Map<Long, x_.Type_m> z = new HashMap<>();
+   private final Map<Long, MatrixTransformHelper.Type_m> z = new HashMap<>();
    private final Set<Long> K = new HashSet<>();
    private Map<class_2338, Integer> X;
    private List<HolesESP.Type_t> s = List.of();
@@ -95,14 +93,14 @@ public final class HolesESP extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.RENDER_ONLY);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.RENDER_ONLY);
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(214) != 1009561116) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.FAsVoid();
          this.l = getMc().field_1687;
@@ -174,7 +172,7 @@ public final class HolesESP extends Module {
    }
 
    public static void NAsVoid(class_638 arg0, class_2338 arg1) {
-      if (u != null && u.isEnabled() && RecoveredRuntimeOperations.m2(215) == 1778832760) {
+      if (u != null && u.isEnabled() && true) {
          HolesESP holesesp = u;
          if (holesesp != null && holesesp.isRuntimeActive() && holesesp.l == arg0 && getMc().method_18854()) {
             if (holesesp.K.size() < 4096) {
@@ -188,21 +186,21 @@ public final class HolesESP extends Module {
       }
    }
 
-   private x_.Type_m QAsX__Type_m(class_2338 arg1) {
+   private MatrixTransformHelper.Type_m QAsX__Type_m(class_2338 arg1) {
       if (this.l.method_31606(arg1)) {
-         return x_.Type_m.UNKNOWN;
+         return MatrixTransformHelper.Type_m.UNKNOWN;
       } else {
-         x_.Type_m x_$type_m = this.z.get(arg1.method_10063());
+         MatrixTransformHelper.Type_m x_$type_m = this.z.get(arg1.method_10063());
          if (x_$type_m != null) {
             return x_$type_m;
          } else {
             class_2818 class_2818 = this.l.method_2935().method_21730(arg1.method_10263() >> 4, arg1.method_10260() >> 4);
             if (class_2818 == null) {
-               return x_.Type_m.UNKNOWN;
+               return MatrixTransformHelper.Type_m.UNKNOWN;
             } else {
                this.t++;
                class_265 class_265 = class_2818.method_8320(arg1).method_26220(this.l, arg1);
-               x_.Type_m x_$type_mx = class_265.equals(class_259.method_1077()) ? x_.Type_m.FULL : x_.Type_m.OPEN;
+               MatrixTransformHelper.Type_m x_$type_mx = class_265.equals(class_259.method_1077()) ? MatrixTransformHelper.Type_m.FULL : MatrixTransformHelper.Type_m.OPEN;
                this.z.put(arg1.method_10063(), x_$type_mx);
                return x_$type_mx;
             }
@@ -212,19 +210,19 @@ public final class HolesESP extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(216) == 1336078394 && this.isInGame()) {
+      if (true && this.isInGame()) {
          if (this.l != mc.field_1687) {
             this.FAsVoid();
             this.l = mc.field_1687;
          }
 
          int i = this.e;
-         this.e = RecoveredRuntimeOperations.m4(this.e, 1, 1879816443);
-         if (RecoveredRuntimeOperations.m4(i % 20, 0, 1964309814) == 0) {
+         this.e = ((this.e) + (1));
+         if (((i % 20) != 0 ? 1 : 0) == 0) {
             this.aAsVoid();
          }
 
-         if (RecoveredRuntimeOperations.m4(this.K.isEmpty(), 0, 838719986) == 0) {
+         if (((this.K.isEmpty()) ? 1 : 0) == 0) {
             for (long j : this.K) {
                this.gAsVoid(new class_1923(j));
             }
@@ -274,7 +272,7 @@ public final class HolesESP extends Module {
                   this.M++;
                   int i1 = i2 / l1;
                   class_2338 class_2338 = new class_2338(this.D.method_12004().method_8326() + i1 / 16, k, this.D.method_12004().method_8328() + i1 % 16);
-                  int j1 = x_.LAsInt(class_2338, this.l.method_31600(), this::QAsX__Type_m);
+                  int j1 = MatrixTransformHelper.LAsInt(class_2338, this.l.method_31600(), this::QAsX__Type_m);
                   if (j1 >= 0) {
                      if (this.X.size() < 8192 && this.L + this.X.size() < 65536) {
                         this.X.put(class_2338, j1);
@@ -288,7 +286,7 @@ public final class HolesESP extends Module {
          }
 
          this.z.clear();
-         if (b0 != 0 || RecoveredRuntimeOperations.m4(this.e % 20, 0, 720844007) == 0) {
+         if (b0 != 0 || ((this.e % 20) != 0 ? 1 : 0) == 0) {
             this.GAsVoid();
          }
       }
@@ -360,7 +358,7 @@ public final class HolesESP extends Module {
    }
 
    private void NAsVoid() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(217) == 1458841313 && this.isRuntimeActive() && this.isInGame() && this.l == mc.field_1687) {
+      if (this.isEnabled() && true && this.isRuntimeActive() && this.isInGame() && this.l == mc.field_1687) {
          int i = Math.clamp((long)this.W.getValue().intValue(), 0, 255);
          if (i != 0) {
             class_1923 class_1923 = mc.field_1724.method_31476();
@@ -370,7 +368,7 @@ public final class HolesESP extends Module {
                if (Math.abs((long)(holesesp$type_t.pos().method_10263() >> 4) - class_1923.field_9181) <= j
                   && Math.abs((long)(holesesp$type_t.pos().method_10260() >> 4) - class_1923.field_9180) <= j) {
                   int k = holesesp$type_t.kind() == 0 ? this.G.getValue() : this.R.getValue();
-                  class_12180.method_75541(x_.BAsBox(holesesp$type_t.pos(), holesesp$type_t.kind()), class_12179.method_75539(i << 24 | k & 16777215))
+                  class_12180.method_75541(MatrixTransformHelper.BAsBox(holesesp$type_t.pos(), holesesp$type_t.kind()), class_12179.method_75539(i << 24 | k & 16777215))
                      .method_75533();
                }
             }

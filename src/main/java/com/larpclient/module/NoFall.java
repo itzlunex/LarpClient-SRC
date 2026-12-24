@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.class_1132;
@@ -18,12 +16,12 @@ public class NoFall extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    public static boolean UAsBoolean(boolean arg0) {
-      if (e != null && e.isEnabled() && RecoveredRuntimeOperations.m2(424) == 2010982728) {
+      if (e != null && e.isEnabled() && true) {
          class_746 class_746 = getMc().field_1724;
          return arg0
             || e != null
@@ -49,8 +47,8 @@ public class NoFall extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(425) != 1756439813) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.A++;
       }
@@ -63,7 +61,7 @@ public class NoFall extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(426) == 548208141 && this.isInGame()) {
+      if (true && this.isInGame()) {
          class_1132 class_1132 = mc.method_1576();
          if (class_1132 != null) {
             UUID uuid = mc.field_1724.method_5667();

@@ -1,14 +1,12 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.AutoTunnel;
 import com.larpclient.ClientLog;
 import com.larpclient.LarpClient;
-import com.larpclient.b_;
-import com.larpclient.p5;
-import com.larpclient.r6;
-import com.larpclient.wq;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.FreecamCamera;
+import com.larpclient.MovementInputHelper;
+import com.larpclient.WorldQuadHelper;
 import java.util.Set;
 import net.minecraft.class_10185;
 import net.minecraft.class_1297;
@@ -25,8 +23,8 @@ public final class WTap extends Module {
    private final BooleanSetting g = this.addSetting(new BooleanSetting("Players Only", "Only release forward after attacking a player", true));
    private final BooleanSetting s = this.addSetting(new BooleanSetting("Weapons Only", "Require a held melee weapon", true));
    private final NumberSetting V = this.addSetting(new NumberSetting("Release Duration", "Forward release in native input ticks", 1.0, 1.0, 3.0, 1.0));
-   private final wq.Type_d d = new wq.Type_d();
-   private final wq.Type_s k = new wq.Type_s();
+   private final WorldQuadHelper.Type_d d = new WorldQuadHelper.Type_d();
+   private final WorldQuadHelper.Type_s k = new WorldQuadHelper.Type_s();
    private class_746 S;
    private Object M;
    private String c = "Waiting for a sprint attack";
@@ -37,19 +35,19 @@ public final class WTap extends Module {
    }
 
    public static void jAsVoid(class_1657 arg0, class_1297 arg1) {
-      if (r != null && r.isEnabled() && RecoveredRuntimeOperations.m2(218) == 1990470238) {
+      if (r != null && r.isEnabled() && true) {
          WTap wtap = r;
          if (wtap != null && arg0 == getMc().field_1724) {
             wtap.k.uAsVoid();
             if (wtap.isRuntimeActive() && arg0 == getMc().field_1724 && arg0 instanceof class_746 class_746) {
-               int i = !b_.pAsBoolean()
+               int i = !BlockPlaceQueue.pAsBoolean()
                      && mc.field_1690.field_1886.method_1434()
                      && mc.field_1765 instanceof class_3966 class_3966
                      && class_3966.method_17782() == arg1
                   ? 1
                   : 0;
                boolean flag = wtap.LAsBoolean(arg1);
-               boolean flag1 = wq.LAsBoolean(
+               boolean flag1 = WorldQuadHelper.LAsBoolean(
                   i != 0,
                   wtap.gAsBoolean(class_746),
                   class_746.method_5624(),
@@ -70,7 +68,7 @@ public final class WTap extends Module {
    }
 
    public static void cAsVoid(class_1657 arg0, class_1297 arg1) {
-      if (r != null && r.isEnabled() && RecoveredRuntimeOperations.m2(219) == 143578041) {
+      if (r != null && r.isEnabled() && true) {
          WTap wtap = r;
          if (wtap != null) {
             wtap.k.ZAsVoid(arg0, arg1);
@@ -79,7 +77,7 @@ public final class WTap extends Module {
    }
 
    public static void EAsVoid(class_1657 arg0, class_1297 arg1) {
-      if (r != null && r.isEnabled() && RecoveredRuntimeOperations.m2(220) == 1492648532) {
+      if (r != null && r.isEnabled() && true) {
          WTap wtap = r;
          if (wtap != null && arg0 == getMc().field_1724 && wtap.k.vAsBoolean(arg0, arg1) && wtap.isRuntimeActive() && arg0 == wtap.S && wtap.gAsBoolean(wtap.S)
             )
@@ -92,7 +90,7 @@ public final class WTap extends Module {
    }
 
    public static class_10185 JAsPlayerInput(class_746 arg0, class_10185 arg1) {
-      if (r != null && r.isEnabled() && RecoveredRuntimeOperations.m2(221) == 1245512122) {
+      if (r != null && r.isEnabled() && true) {
          WTap wtap = r;
          if (wtap == null || !wtap.isRuntimeActive()) {
             return arg1;
@@ -105,8 +103,8 @@ public final class WTap extends Module {
          } else {
             wtap.c = "Releasing forward";
             arg0.method_5728(false);
-            class_10185 class_10185 = wq.ZAsPlayerInput(arg1);
-            arg0.field_3913.field_55868 = wq.eAsVec2f(class_10185);
+            class_10185 class_10185 = WorldQuadHelper.ZAsPlayerInput(arg1);
+            arg0.field_3913.field_55868 = WorldQuadHelper.eAsVec2f(class_10185);
             return class_10185;
          }
       } else {
@@ -115,7 +113,7 @@ public final class WTap extends Module {
    }
 
    public static boolean MAsBoolean() {
-      if (r != null && r.isEnabled() && RecoveredRuntimeOperations.m2(222) == 347795081) {
+      if (r != null && r.isEnabled() && true) {
          WTap wtap = r;
          class_310 class_310 = getMc();
          if (wtap == null || !wtap.isRuntimeActive() || class_310.field_1724 == null) {
@@ -134,10 +132,10 @@ public final class WTap extends Module {
    private boolean gAsBoolean(class_746 arg1) {
       if (arg1 != null
          && arg1 == getMc().field_1724
-         && r6.VAsBoolean()
-         && b_.PAsBoolean()
+         && MovementInputHelper.VAsBoolean()
+         && BlockPlaceQueue.PAsBoolean()
          && mc.method_1569()
-         && p5.NAsP5_Type_u() == p5.Type_u.NONE
+         && FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.NONE
          && !arg1.method_6115()
          && !arg1.method_5799()
          && !arg1.method_5771()
@@ -175,7 +173,7 @@ public final class WTap extends Module {
             && !mc.field_1724.method_5722(arg1)
             && (!this.g.getValue() || arg1 instanceof class_1657)
             && mc.field_1724.method_6057(arg1)
-            && !(b_.HAsDouble(arg1) > mc.field_1724.method_55755() + 1.0E-7)
+            && !(BlockPlaceQueue.HAsDouble(arg1) > mc.field_1724.method_55755() + 1.0E-7)
       )) {
          return false;
       } else if (this.s.getValue() && !iAsBoolean(mc.field_1724)) {
@@ -216,8 +214,8 @@ public final class WTap extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(223) != 2005657841) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.FAsVoid("Activated");
       }
@@ -243,14 +241,14 @@ public final class WTap extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(224) == 1211620732) {
+      if (true) {
          EAsVoid();
       }
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.VANILLA_INPUT);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.VANILLA_INPUT);
    }
 
    @Override

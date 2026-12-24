@@ -158,7 +158,7 @@ public final class ProfileManager {
             this.x.a = bloomquality$type_w;
             return false;
          } else {
-            x9.K = arg1;
+            ScreenInputHelper.K = arg1;
             return true;
          }
       }
@@ -451,7 +451,7 @@ public final class ProfileManager {
       }
 
       SoftParticlePipeline.S = this.x.O;
-      x9.K = this.x.a;
+      ScreenInputHelper.K = this.x.a;
       this.IAsVoid(xAsList());
    }
 

@@ -1,16 +1,14 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.LyricsController;
 import com.larpclient.WorldTextRenderer;
-import com.larpclient.bd;
-import com.larpclient.bg;
-import com.larpclient.lq;
-import com.larpclient.nb;
-import com.larpclient.rv;
-import com.larpclient.w3;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.ColorMath;
+import com.larpclient.ShaderUniformHelper;
+import com.larpclient.EntityPoseHelper;
+import com.larpclient.RenderVertexHelper;
+import com.larpclient.RenderContext;
 import java.util.List;
 import net.minecraft.class_12075;
 import net.minecraft.class_243;
@@ -30,8 +28,8 @@ public final class WorldLyrics extends Module {
    private final BooleanSetting z = this.addSetting(new BooleanSetting("Gradient", "Flow the lyric tint into the client accent color", true));
    private final BooleanSetting R = this.addSetting(new BooleanSetting("Glow", "Soft text bloom", true));
    private final BooleanSetting d = this.addSetting(new BooleanSetting("Through Walls", "Keep lyrics visible behind blocks and entities", true));
-   private final nb w = new nb();
-   private final rv f = new rv();
+   private final EntityPoseHelper w = new EntityPoseHelper();
+   private final RenderVertexHelper f = new RenderVertexHelper();
    private final Quaterniond m = new Quaterniond();
    private LyricsController r;
    private WorldTextRenderer o;
@@ -68,8 +66,8 @@ public final class WorldLyrics extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(103) != 1948535230) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.wAsVoid();
          this.r = LyricsController.oAsWk(this);
@@ -114,7 +112,7 @@ public final class WorldLyrics extends Module {
    }
 
    public void gAsVoid(class_12075 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(104) == 335654942) {
+      if (this.isEnabled() && true) {
          this.I = this.Z = false;
          class_310 class_310 = getMc();
          if (this.isRuntimeActive() && this.isInGame() && this.getPlayer().method_5805()) {
@@ -158,21 +156,21 @@ public final class WorldLyrics extends Module {
             }
 
             double d1 = this.W.pAsBoolean("Floating") ? 1.5 : (this.W.pAsBoolean("Dreamy") ? 2.2 : 0.65);
-            List<rv.Type_x> list = this.f
+            List<RenderVertexHelper.Type_x> list = this.f
                .KAsList(
                   arg1.field_63078.field_1352,
                   arg1.field_63078.field_1351,
                   arg1.field_63078.field_1350,
                   this.m.set(arg1.field_63081),
-                  1.0F / w3.CAsMatrix4fc().m00(),
-                  1.0F / w3.CAsMatrix4fc().m11(),
+                  1.0F / RenderContext.CAsMatrix4fc().m00(),
+                  1.0F / RenderContext.CAsMatrix4fc().m11(),
                   this.M.getValue(),
                   d1,
                   d0,
                   this.o::mAsInt
                );
             int j = this.P.pAsBoolean("Pop") ? 1 : (this.P.pAsBoolean("Wave") ? 2 : 0);
-            int k = this.z.getValue() ? bd.w | 0xFF000000 : 0;
+            int k = this.z.getValue() ? ShaderOverlayStyle.w | 0xFF000000 : 0;
             List list1 = list.stream()
                .map(
                   var3x -> new WorldTextRenderer.Type_d(
@@ -181,7 +179,7 @@ public final class WorldLyrics extends Module {
                      var3x.y(),
                      var3x.z(),
                      var3x.scale(),
-                     bg.pAsInt(this.e.getValue(), j == 0 ? var3x.opacity() : 1.0),
+                     ColorMath.pAsInt(this.e.getValue(), j == 0 ? var3x.opacity() : 1.0),
                      (float)var3x.qx(),
                      (float)var3x.qy(),
                      (float)var3x.qz(),
@@ -201,19 +199,19 @@ public final class WorldLyrics extends Module {
    private double gAsDouble(class_12075 arg1) {
       Vector3d vector3d = new Vector3d(0.0, 0.0, -1.0).rotate(this.m.set(arg1.field_63081)).normalize();
       class_243 class_243 = arg1.field_63078.method_1031(vector3d.x * 7.99, vector3d.y * 7.99, vector3d.z * 7.99);
-      lq.Type_l lq$type_l = lq.AAsLq_Type_l(getMc().field_1687, arg1.field_63078, class_243);
+      ShaderUniformHelper.Type_l lq$type_l = ShaderUniformHelper.AAsLq_Type_l(getMc().field_1687, arg1.field_63078, class_243);
       return lq$type_l == null ? 8.0 : Math.max(0.6, arg1.field_63078.method_1022(lq$type_l.point()) - 0.35);
    }
 
    public boolean jAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(105) == 416643776
+      return this.isEnabled() && true
          ? this.isRuntimeActive() && this.Z && this.o != null && this.o.TAsBoolean()
          : false;
    }
 
    public void pAsVoid(class_4587 arg1, class_12075 arg2, boolean arg3) {
       if (this.isEnabled()
-         && RecoveredRuntimeOperations.m2(106) == 1749706243
+         && true
          && this.isRuntimeActive()
          && this.I
          && this.o != null

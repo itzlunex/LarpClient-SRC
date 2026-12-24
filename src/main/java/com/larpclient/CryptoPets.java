@@ -1,7 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.BooleanSetting;
 import com.larpclient.module.Category;
 import com.larpclient.module.Module;
@@ -76,8 +74,8 @@ public final class CryptoPets extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(552) != 791227603) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.sAsVoid();
          ClientLog.XAsVoid("Pets", "Crypto Pets activated: {} coins", this.D.getValue().intValue());
@@ -99,7 +97,7 @@ public final class CryptoPets extends Module {
       this.r = this.A = false;
       Arrays.fill(this.l, 0.0);
       Arrays.fill(this.J, 0.0);
-      this.w = mb.RAsDouble();
+      this.w = HighResClock.RAsDouble();
       this.h.setSeed(1129470288L);
    }
 
@@ -114,7 +112,7 @@ public final class CryptoPets extends Module {
    }
 
    public void WAsVoid(float arg1, class_12075 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(553) == 1240362532) {
+      if (this.isEnabled() && true) {
          this.m = null;
          if (this.isRuntimeActive() && this.isInGame()) {
             class_310 class_310 = getMc();
@@ -124,8 +122,8 @@ public final class CryptoPets extends Module {
                this.B = class_310.field_1724;
             }
 
-            double d0 = Math.clamp(mb.RAsDouble() - this.w, 0.0, 0.1);
-            this.w = mb.RAsDouble();
+            double d0 = Math.clamp(HighResClock.RAsDouble() - this.w, 0.0, 0.1);
+            this.w = HighResClock.RAsDouble();
             this.n += d0;
             List list = this.zAsList();
             int i = list.isEmpty() ? 0 : this.D.getValue().intValue();
@@ -217,13 +215,13 @@ public final class CryptoPets extends Module {
    }
 
    public boolean tAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(554) == 1684319491
+      return this.isEnabled() && true
          ? this.m != null && this.m.glowStrength > 0.0 && !this.m.coins.isEmpty()
          : false;
    }
 
    public void rAsVoid(EffectGeometryRenderer arg1, boolean arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(555) == 295418970) {
+      if (this.isEnabled() && true) {
          CryptoPets.Type_f cryptopets$type_f = this.m;
          if (cryptopets$type_f != null && (!arg2 || !(cryptopets$type_f.glowStrength <= 0.0))) {
             for (CryptoPets.Type_e cryptopets$type_e : cryptopets$type_f.coins) {
@@ -233,7 +231,7 @@ public final class CryptoPets extends Module {
                         cryptopets$type_e.shadow,
                         0.18 * cryptopets$type_e.scale,
                         0.16 * cryptopets$type_e.scale,
-                        bg.XAsInt(-16777216, cryptopets$type_e.shadowAlpha)
+                        ColorMath.XAsInt(-16777216, cryptopets$type_e.shadowAlpha)
                      );
                   }
 
@@ -249,7 +247,7 @@ public final class CryptoPets extends Module {
                   cryptopets$type_b.point.field_1350,
                   0.035 * this.b.getValue() * d0 * cryptopets$type_b.scale,
                   cryptopets$type_f.time,
-                  bg.XAsInt(cryptopets$type_b.color, d0 * d0 * cryptopets$type_f.glowStrength)
+                  ColorMath.XAsInt(cryptopets$type_b.color, d0 * d0 * cryptopets$type_f.glowStrength)
                );
             }
          }

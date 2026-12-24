@@ -1,6 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.CustomSky;
 import com.larpclient.module.Halloween;
 import java.io.IOException;
@@ -16,9 +15,9 @@ public final class SkyEffectManager implements AutoCloseable {
    private static final Set<String> Q = new HashSet<>();
    private static int T = -1;
    private static boolean I;
-   private final bl F = new bl();
-   private final Map<String, ad> b = new HashMap<>();
-   private ad k;
+   private final EntityBoxRenderer F = new EntityBoxRenderer();
+   private final Map<String, RenderEffectPipeline> b = new HashMap<>();
+   private RenderEffectPipeline k;
    private String G;
    private int M = -1;
    private double t = 0.0 / 0.0;
@@ -68,12 +67,12 @@ public final class SkyEffectManager implements AutoCloseable {
    }
 
    public boolean QAsBoolean(class_276 arg1) {
-      if (RecoveredRuntimeOperations.m2(574) != 896851554) {
+      if (false) {
          return false;
       } else {
          this.d = false;
          if (Halloween.OAsBoolean() && gAsBoolean("Harvest Moon")) {
-            long i = op.RAsLong();
+            long i = RenderProfiler.RAsLong();
 
             boolean flag;
             try {
@@ -88,11 +87,11 @@ public final class SkyEffectManager implements AutoCloseable {
 
                   this.G = "Harvest Moon";
                   this.t = 0.0 / 0.0;
-                  this.k = this.b.computeIfAbsent(this.G, arg0 -> new dy());
+                  this.k = this.b.computeIfAbsent(this.G, arg0 -> new BlockSupportHelper());
                   ClientLog.GAsVoid("Halloween", "Harvest Moon owns the sky; existing selections retained");
                }
 
-               double d0 = mb.RAsDouble();
+               double d0 = HighResClock.RAsDouble();
                this.F.a = Double.isNaN(this.t) ? 0.0 : Math.clamp(d0 - this.t, 0.0, 0.1);
                this.t = d0;
                this.F.L = arg1;
@@ -107,7 +106,7 @@ public final class SkyEffectManager implements AutoCloseable {
                flag = false;
             } finally {
                this.F.L = null;
-               op.aAsVoid("Harvest Moon CPU", i);
+               RenderProfiler.aAsVoid("Harvest Moon CPU", i);
             }
 
             return flag;
@@ -118,12 +117,12 @@ public final class SkyEffectManager implements AutoCloseable {
    }
 
    public boolean SAsBoolean(class_276 arg1, CustomSky arg2) {
-      if (RecoveredRuntimeOperations.m2(575) != 1255208858) {
+      if (false) {
          return false;
       } else if (!gAsBoolean(arg2.ZAsString())) {
          return false;
       } else {
-         long i = op.RAsLong();
+         long i = RenderProfiler.RAsLong();
 
          boolean flag;
          try {
@@ -139,16 +138,16 @@ public final class SkyEffectManager implements AutoCloseable {
                this.t = 0.0 / 0.0;
                this.G = arg2.ZAsString();
                this.k = this.b.computeIfAbsent(this.G, arg0 -> {
-                  return (ad)(switch (arg0) {
-                     case "Ocean" -> new dw();
-                     case "Israel Flag" -> new dm();
+                  return (RenderEffectPipeline)(switch (arg0) {
+                     case "Ocean" -> new EntityTargetHelper();
+                     case "Israel Flag" -> new TextureUploadHelper();
                      default -> new NebulaSkyRenderer();
                   });
                });
                ClientLog.GAsVoid("Sky", "Sky mode switched: {}; resource generation={}", this.G, this.M);
             }
 
-            double d0 = mb.RAsDouble();
+            double d0 = HighResClock.RAsDouble();
             this.F.a = Double.isNaN(this.t) ? 0.0 : Math.clamp(d0 - this.t, 0.0, 0.1);
             this.t = d0;
             this.F.L = arg1;
@@ -164,7 +163,7 @@ public final class SkyEffectManager implements AutoCloseable {
          } finally {
             this.F.L = null;
             this.F.U = null;
-            op.aAsVoid("Sky", i);
+            RenderProfiler.aAsVoid("Sky", i);
          }
 
          return flag;
@@ -172,7 +171,7 @@ public final class SkyEffectManager implements AutoCloseable {
    }
 
    private void GAsVoid() {
-      for (ad ad : this.b.values()) {
+      for (RenderEffectPipeline ad : this.b.values()) {
          ad.reload();
       }
 
@@ -185,7 +184,7 @@ public final class SkyEffectManager implements AutoCloseable {
    public void close() {
       this.d = false;
 
-      for (ad ad : this.b.values()) {
+      for (RenderEffectPipeline ad : this.b.values()) {
          ad.close();
       }
 

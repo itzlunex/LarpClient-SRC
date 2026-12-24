@@ -1,11 +1,9 @@
 package com.larpclient.module;
 
 import com.google.gson.JsonObject;
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.ab;
-import com.larpclient.l8;
+import com.larpclient.AuctionPriceParser;
+import com.larpclient.AccountCacheHelper;
 import java.math.BigDecimal;
 import java.util.List;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
@@ -29,7 +27,7 @@ import net.minecraft.class_9025;
 public final class FakePay extends Module {
    private static volatile FakePay j;
    private volatile boolean g;
-   private final ab c = new ab();
+   private final AuctionPriceParser c = new AuctionPriceParser();
    private Object z;
    private boolean L;
    private boolean A;
@@ -71,7 +69,7 @@ public final class FakePay extends Module {
    }
 
    private boolean PAsBoolean(String arg1) {
-      return com.larpclient.g.ZAsBoolean(this.g, arg1, this::mAsVoid, FakePay::VAsVoid);
+      return com.larpclient.GuiLayoutHelper.ZAsBoolean(this.g, arg1, this::mAsVoid, FakePay::VAsVoid);
    }
 
    @Override
@@ -92,7 +90,7 @@ public final class FakePay extends Module {
       ClientLog.lAsVoid("FakePay", "Local simulation failed; payment remains blocked", arg0);
    }
 
-   private void mAsVoid(com.larpclient.g.Type_t arg1) {
+   private void mAsVoid(com.larpclient.GuiLayoutHelper.Type_t arg1) {
       class_310 class_310 = getMc();
       if (class_310 != null && class_310.field_1687 != null && class_310.field_1724 != null) {
          if (!arg1.valid()) {
@@ -106,7 +104,7 @@ public final class FakePay extends Module {
             if (this.J.getValue() && this.o.getValue()) {
                this.jAsVoid(class_310.field_1687);
                if (!this.c.MAsBoolean(arg1.amount())) {
-                  class_2561 class_2561 = this.CAsText("Not enough fake money. Balance: $ " + com.larpclient.g.gAsString(this.c.gAsBigDecimal()));
+                  class_2561 class_2561 = this.CAsText("Not enough fake money. Balance: $ " + com.larpclient.GuiLayoutHelper.gAsString(this.c.gAsBigDecimal()));
                   if (class_2561 != null) {
                      class_310.method_44714().method_44736(class_2561, false);
                   }
@@ -133,14 +131,14 @@ public final class FakePay extends Module {
       }
    }
 
-   public static class_2561 JAsText(com.larpclient.g.Type_t arg0) {
+   public static class_2561 JAsText(com.larpclient.GuiLayoutHelper.Type_t arg0) {
       if (!arg0.valid()) {
          throw new IllegalArgumentException("Invalid simulated payment");
       } else {
          return class_2561.method_43470("You paid " + arg0.player() + " ")
             .method_27694(var0x -> var0x.method_36139(16777215))
             .method_10852(class_2561.method_43470("$").method_27694(var0x -> var0x.method_36139(64512)))
-            .method_10852(class_2561.method_43470(" " + com.larpclient.g.gAsString(arg0.amount())).method_27694(var0x -> var0x.method_36139(16777215)));
+            .method_10852(class_2561.method_43470(" " + com.larpclient.GuiLayoutHelper.gAsString(arg0.amount())).method_27694(var0x -> var0x.method_36139(16777215)));
       }
    }
 
@@ -173,7 +171,7 @@ public final class FakePay extends Module {
    }
 
    private BigDecimal tAsBigDecimal() {
-      return BigDecimal.valueOf(this.R.getValue()).scaleByPowerOfTen(9).add(BigDecimal.valueOf(this.w.getValue())).min(ab.j);
+      return BigDecimal.valueOf(this.R.getValue()).scaleByPowerOfTen(9).add(BigDecimal.valueOf(this.w.getValue())).min(AuctionPriceParser.j);
    }
 
    public String TAsString() {
@@ -188,7 +186,7 @@ public final class FakePay extends Module {
 
    public String qAsString(String arg1) {
       try {
-         BigDecimal bigdecimal = ab.jAsBigDecimal(arg1);
+         BigDecimal bigdecimal = AuctionPriceParser.jAsBigDecimal(arg1);
          BigDecimal bigdecimal1 = BigDecimal.valueOf(1000000000L);
          this.w.setClampedValue(bigdecimal.remainder(bigdecimal1).doubleValue());
          this.R.setClampedValue(bigdecimal.divideToIntegralValue(bigdecimal1).doubleValue());
@@ -204,7 +202,7 @@ public final class FakePay extends Module {
          this.jAsVoid(class_310.field_1687);
       }
 
-      return "Balance: $ " + com.larpclient.g.gAsString(this.z == null ? this.tAsBigDecimal() : this.c.gAsBigDecimal());
+      return "Balance: $ " + com.larpclient.GuiLayoutHelper.gAsString(this.z == null ? this.tAsBigDecimal() : this.c.gAsBigDecimal());
    }
 
    public class_2561 CAsText(String arg1) {
@@ -212,18 +210,18 @@ public final class FakePay extends Module {
    }
 
    public static class_5250 NAsMutableText(class_5250 arg0, class_2561 arg1) {
-      return j != null && j.isEnabled() && RecoveredRuntimeOperations.m2(452) == 156406471 ? VAsMutableText(arg0, arg1, "", "") : arg0;
+      return j != null && j.isEnabled() && true ? VAsMutableText(arg0, arg1, "", "") : arg0;
    }
 
    public static class_5250 VAsMutableText(class_5250 arg0, class_2561 arg1, String arg2, String arg3) {
-      if (j != null && j.isEnabled() && RecoveredRuntimeOperations.m2(453) == 2083052442) {
+      if (j != null && j.isEnabled() && true) {
          FakePay fakepay = j;
          class_310 class_310 = getMc();
          if (fakepay != null && fakepay.g && fakepay.J.getValue() && class_310 != null && class_310.field_1687 != null) {
             fakepay.jAsVoid(class_310.field_1687);
             class_5250 class_5250 = arg1 == null
-               ? ab.vAsMutableText(arg0, fakepay.c.gAsBigDecimal(), arg2, arg3)
-               : (ab.sAsBoolean(arg1, arg2, arg3) ? ab.KAsMutableText(arg0, fakepay.c.gAsBigDecimal()) : arg0);
+               ? AuctionPriceParser.vAsMutableText(arg0, fakepay.c.gAsBigDecimal(), arg2, arg3)
+               : (AuctionPriceParser.sAsBoolean(arg1, arg2, arg3) ? AuctionPriceParser.KAsMutableText(arg0, fakepay.c.gAsBigDecimal()) : arg0);
             if (class_5250 != arg0 && !fakepay.L) {
                fakepay.L = true;
                ClientLog.GAsVoid("FakePay", "Money sidebar row matched; local display override active");
@@ -239,12 +237,12 @@ public final class FakePay extends Module {
    }
 
    public static class_2561 wAsText(class_2561 arg0) {
-      if (j != null && j.isEnabled() && RecoveredRuntimeOperations.m2(454) == 1069701700) {
+      if (j != null && j.isEnabled() && true) {
          FakePay fakepay = j;
          class_310 class_310 = getMc();
          if (arg0 != null && fakepay != null && fakepay.g && fakepay.J.getValue() && class_310 != null && class_310.field_1687 != null) {
             fakepay.jAsVoid(class_310.field_1687);
-            class_2561 class_2561 = ab.QAsText(arg0, fakepay.c.gAsBigDecimal());
+            class_2561 class_2561 = AuctionPriceParser.QAsText(arg0, fakepay.c.gAsBigDecimal());
             if (class_2561 != arg0 && !fakepay.A) {
                fakepay.A = true;
                ClientLog.GAsVoid("FakePay", "Tab footer money matched; shared local balance override active");
@@ -260,12 +258,12 @@ public final class FakePay extends Module {
    }
 
    public static class_2561 hAsText(class_2561 arg0, boolean arg1) {
-      if (j != null && j.isEnabled() && RecoveredRuntimeOperations.m2(455) == 493602341) {
+      if (j != null && j.isEnabled() && true) {
          FakePay fakepay = j;
          class_310 class_310 = getMc();
          if (arg0 != null && fakepay != null && fakepay.g && fakepay.J.getValue() && class_310 != null && class_310.field_1687 != null) {
             fakepay.jAsVoid(class_310.field_1687);
-            class_2561 class_2561 = ab.JAsText(arg0, fakepay.c.gAsBigDecimal());
+            class_2561 class_2561 = AuctionPriceParser.JAsText(arg0, fakepay.c.gAsBigDecimal());
             if (class_2561 != arg0 && (arg1 ? !fakepay.t : !fakepay.U)) {
                if (arg1) {
                   fakepay.t = true;
@@ -336,8 +334,8 @@ public final class FakePay extends Module {
    public static boolean tAsBoolean(class_2596<?> arg0) {
       FakePay fakepay = j;
       if (fakepay != null && fakepay.g) {
-         String s = l8.iAsString(arg0);
-         return s == null ? false : com.larpclient.g.ZAsBoolean(true, s, var1xx -> {
+         String s = AccountCacheHelper.iAsString(arg0);
+         return s == null ? false : com.larpclient.GuiLayoutHelper.ZAsBoolean(true, s, var1xx -> {
             class_310 class_310 = getMc();
             if (class_310 != null) {
                class_638 class_638 = class_310.field_1687;
@@ -361,8 +359,8 @@ public final class FakePay extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(456) != 795578727) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.DAsVoid();
          ClientLog.GAsVoid("FakePay", "Local /pay simulation active; valid and invalid payment attempts are blocked");

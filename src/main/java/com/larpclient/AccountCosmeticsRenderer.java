@@ -33,7 +33,7 @@ public final class AccountCosmeticsRenderer {
    static final float H = 0.15F;
    static final float v = 1.4F;
    static final float W = 0.15F;
-   private final ro.Type_j r = new ro.Type_j();
+   private final RotationTrackHelper.Type_j r = new RotationTrackHelper.Type_j();
    private DragonWingRenderer.Type_q J;
    private String I = "";
    private static int c = -1;
@@ -54,7 +54,7 @@ public final class AccountCosmeticsRenderer {
       return headlesskorblox != null && headlesskorblox.AAsBoolean();
    }
 
-   static la pAsLa() {
+   static KorbloxData pAsLa() {
       HeadlessKorblox headlesskorblox = HeadlessKorblox.lAsHeadlessKorblox();
       return headlesskorblox == null ? null : headlesskorblox.uAsLa();
    }
@@ -78,7 +78,7 @@ public final class AccountCosmeticsRenderer {
    }
 
    static class_8685 DAsSkinTextures(UUID arg0, class_8685 arg1) {
-      class_8685 class_8685 = ml.HAsSkinTextures(arg0, arg1);
+      class_8685 class_8685 = NameTagCache.HAsSkinTextures(arg0, arg1);
       SkinChanger skinchanger = SkinChanger.pAsSkinChanger();
       if (skinchanger != null) {
          class_8685 = skinchanger.zAsSkinTextures(class_8685);
@@ -88,7 +88,7 @@ public final class AccountCosmeticsRenderer {
       return capes == null ? class_8685 : capes.VAsSkinTextures(class_8685);
    }
 
-   static void DAsVoid(class_10055 arg0, w9.Type_w arg1) {
+   static void DAsVoid(class_10055 arg0, WalkAnimationState.Type_w arg1) {
       float f = arg1.walkSpeed() / 4.0F;
       arg0.field_53537 = Math.clamp(f * 300.0F, 0.0F, 150.0F);
       arg0.field_53538 = 0.0F;
@@ -101,12 +101,12 @@ public final class AccountCosmeticsRenderer {
       return arg0.comp_1627() != null && class_310.method_1551().field_1690.method_32594(class_1664.field_7559) ? arg0.comp_1627().comp_3627() : null;
    }
 
-   AccountCosmeticsRenderer.Type_b OAsB1_Type_b(class_2960 arg1, ChinaHat.Type_a arg2, Wings.Type_n arg3, w9.Type_w arg4, class_9950 arg5) {
+   AccountCosmeticsRenderer.Type_b OAsB1_Type_b(class_2960 arg1, ChinaHat.Type_a arg2, Wings.Type_n arg3, WalkAnimationState.Type_w arg4, class_9950 arg5) {
       return this.OAsB1_Type_b(arg1, arg2, arg3, false, null, arg4, arg5);
    }
 
    AccountCosmeticsRenderer.Type_b OAsB1_Type_b(
-      class_2960 arg1, ChinaHat.Type_a arg2, Wings.Type_n arg3, boolean arg4, la arg5, w9.Type_w arg6, class_9950 arg7
+      class_2960 arg1, ChinaHat.Type_a arg2, Wings.Type_n arg3, boolean arg4, KorbloxData arg5, WalkAnimationState.Type_w arg6, class_9950 arg7
    ) {
       if (arg7 == null) {
          arg1 = null;
@@ -169,7 +169,7 @@ public final class AccountCosmeticsRenderer {
                   arg3.method_22993();
                }
 
-               la la = accountcosmeticsrenderer$type_b.korblox();
+               KorbloxData la = accountcosmeticsrenderer$type_b.korblox();
                if (la != null) {
                   if (la.right()) {
                      KorbloxLegRenderer.xAsVoid(arg2, arg3, cosmeticplayermodel.tAsModelPart(), la, 15728880, class_4608.field_21444, false);
@@ -223,7 +223,7 @@ public final class AccountCosmeticsRenderer {
          class_4587 class_4587 = new class_4587();
          class_4587.method_23760().method_23761().set(arg2);
          arg1.XAsModelPart().method_22703(class_4587);
-         arg0.blend(x4.Type_g.ALPHA);
+         arg0.blend(BlendMode.Type_g.ALPHA);
          HornsMeshRenderer.Type_s hornsmeshrenderer$type_s = chinahat$type_a.horns() != null ? HornsMeshRenderer.RAsM5_Type_s() : null;
          if (hornsmeshrenderer$type_s != null) {
             float f = (float)chinahat$type_a.radius();
@@ -265,7 +265,7 @@ public final class AccountCosmeticsRenderer {
                }
             }
          } else if (chinahat$type_a.kippah()) {
-            xh.YAsVoid(
+            HatMeshHelper.YAsVoid(
                arg0,
                class_4587.method_23760().method_23761(),
                chinahat$type_a.radius(),
@@ -276,7 +276,7 @@ public final class AccountCosmeticsRenderer {
                chinahat$type_a.outline()
             );
          } else {
-            mo.JAsVoid(
+            ChinaHatRingRenderer.JAsVoid(
                arg0,
                class_4587.method_23760().method_23761(),
                chinahat$type_a.radius(),
@@ -300,21 +300,21 @@ public final class AccountCosmeticsRenderer {
       class_4587 class_4587 = new class_4587();
       class_4587.method_23760().method_23761().set(arg2);
       arg1.vAsModelPart().method_22703(class_4587);
-      ro.Type_h ro$type_h = ro.rAsRo_Type_h(0.0F, 0.0F, 0.0F, 0.0F);
-      ro.Type_v ro$type_v = ro.vAsRo_Type_v(arg3.age(), arg3.walking(), 0.0F, 0.0F);
-      ro.Type_r[] aro$type_r = new ro.Type_r[2];
+      RotationTrackHelper.Type_h ro$type_h = RotationTrackHelper.rAsRo_Type_h(0.0F, 0.0F, 0.0F, 0.0F);
+      RotationTrackHelper.Type_v ro$type_v = RotationTrackHelper.vAsRo_Type_v(arg3.age(), arg3.walking(), 0.0F, 0.0F);
+      RotationTrackHelper.Type_r[] aro$type_r = new RotationTrackHelper.Type_r[2];
       int i = -1;
 
       for (int j = 0; i <= 1; j++) {
          Matrix4f matrix4f = new Matrix4f(class_4587.method_23760().method_23761())
-            .mul(ro.RAsMatrix4f(ro$type_h, arg3.age(), arg3.walking(), arg4.size(), i, false));
-         aro$type_r[j] = ro.gAsRo_Type_r(class_243.field_1353, matrix4f, i, ro$type_v, arg3.primary(), arg3.secondary(), arg4.size());
+            .mul(RotationTrackHelper.RAsMatrix4f(ro$type_h, arg3.age(), arg3.walking(), arg4.size(), i, false));
+         aro$type_r[j] = RotationTrackHelper.gAsRo_Type_r(class_243.field_1353, matrix4f, i, ro$type_v, arg3.primary(), arg3.secondary(), arg4.size());
          i += 2;
       }
 
-      for (ro.Type_x ro$type_x : ro.Type_x.values()) {
-         for (ro.Type_r ro$type_r : aro$type_r) {
-            ro.vAsVoid(arg0, ro$type_r, ro$type_x);
+      for (RotationTrackHelper.Type_x ro$type_x : RotationTrackHelper.Type_x.values()) {
+         for (RotationTrackHelper.Type_r ro$type_r : aro$type_r) {
+            RotationTrackHelper.vAsVoid(arg0, ro$type_r, ro$type_x);
          }
       }
    }
@@ -331,17 +331,17 @@ public final class AccountCosmeticsRenderer {
       float age,
       float walking,
       boolean headless,
-      la korblox
+      KorbloxData korblox
    ) {
    }
 
-   static final class Type_d implements o_ {
+   static final class Type_d implements GeometryBatchWriter {
       private final List<AccountCosmeticsRenderer.Type_d.Type_x> E = new ArrayList<>();
       private final List<AccountCosmeticsRenderer.Type_d.Type_z> k = new ArrayList<>();
       private AccountCosmeticsRenderer.Type_d.Type_f K;
       private final Vector3f z = new Vector3f();
-      private x4.Type_g a = x4.Type_g.ALPHA;
-      private x4.Type_g s;
+      private BlendMode.Type_g a = BlendMode.Type_g.ALPHA;
+      private BlendMode.Type_g s;
       private boolean L;
       private boolean b;
       private float[] l = new float[768];
@@ -349,7 +349,7 @@ public final class AccountCosmeticsRenderer {
       private int c;
 
       @Override
-      public void blend(x4.Type_g arg1) {
+      public void blend(BlendMode.Type_g arg1) {
          this.a = arg1;
       }
 
@@ -527,7 +527,7 @@ public final class AccountCosmeticsRenderer {
       private record Type_f(Matrix4f head, double scale, ChinaHat.Type_y look, ChinaHatFireRenderer fire) {
       }
 
-      private record Type_x(x4.Type_g blend, boolean solid, float[] points, int[] colors) {
+      private record Type_x(BlendMode.Type_g blend, boolean solid, float[] points, int[] colors) {
       }
 
       private record Type_z(int coin, Matrix4f transform) {

@@ -1,12 +1,10 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larp.obf.q240a4660874b1b31.HandledScreenHooksAccessor;
+import com.larpclient.mixin.HandledScreenHooksAccessor;
 import com.larpclient.ClientLog;
-import com.larpclient.p5;
-import com.larpclient.w2;
-import com.larpclient.xt;
+import com.larpclient.FreecamCamera;
+import com.larpclient.SmoothValue;
+import com.larpclient.TextureBindHelper;
 import java.util.Locale;
 import net.minecraft.class_10042;
 import net.minecraft.class_1297;
@@ -60,7 +58,7 @@ public final class Module3DUI extends Module {
    private final NumberSetting r = this.addSetting(
       new NumberSetting("Player Turn", "Degrees your player turns from its own facing; 180 faces the camera", 180.0, -180.0, 180.0, 5.0)
    );
-   private final w2 R = new w2(0.0);
+   private final SmoothValue R = new SmoothValue(0.0);
    private class_5498 I;
    private boolean C;
    private static final double x = 3.5;
@@ -84,12 +82,12 @@ public final class Module3DUI extends Module {
          && class_746.method_5805()
          && !class_746.method_6113()
          && !class_746.method_7325()
-         && !p5.oAsBoolean()
+         && !FreecamCamera.oAsBoolean()
          && !Freelook.HAsBoolean();
    }
 
    public boolean rAsBoolean(class_437 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(89) == 1945039955) {
+      if (this.isEnabled() && true) {
          return arg1 instanceof class_465 && this.KAsBoolean()
             ? this.o.pAsBoolean("All Containers") || arg1 instanceof class_490 || arg1 instanceof class_481
             : false;
@@ -100,7 +98,7 @@ public final class Module3DUI extends Module {
 
    private double qAsDouble() {
       boolean flag = this.rAsBoolean(getMc().field_1755);
-      double d0 = this.R.YAsDouble(flag ? 1.0 : 0.0, this.D.getValue().intValue(), w2.Type_e.CUBIC_OUT);
+      double d0 = this.R.YAsDouble(flag ? 1.0 : 0.0, this.D.getValue().intValue(), SmoothValue.Type_e.CUBIC_OUT);
       return Math.clamp(d0, 0.0, 1.0);
    }
 
@@ -151,7 +149,7 @@ public final class Module3DUI extends Module {
    }
 
    public Module3DUI.Type_u GAsModule3DUI_Type_u(class_243 arg1, float arg2, float arg3, class_1297 arg4, float arg5, float arg6) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(90) != 2130767350) {
+      if (!this.isEnabled() || false) {
          return null;
       } else if (this.I != null && arg4 != null) {
          double d0 = this.qAsDouble();
@@ -214,7 +212,7 @@ public final class Module3DUI extends Module {
    }
 
    public static void nAsVoid(class_1297 arg0, class_10042 arg1, float arg2) {
-      if (l != null && l.isEnabled() && RecoveredRuntimeOperations.m2(91) == 737885556) {
+      if (l != null && l.isEnabled() && true) {
          Module3DUI module3dui = l;
          Module3DUI.Type_t module3dui$type_t = module3dui == null ? null : module3dui.nAsModule3DUI_Type_t(arg0, arg2);
          if (module3dui$type_t != null) {
@@ -233,7 +231,7 @@ public final class Module3DUI extends Module {
    }
 
    public static float PAsFloat(class_1297 arg0, float arg1, float arg2) {
-      if (l != null && l.isEnabled() && RecoveredRuntimeOperations.m2(92) == 1145880294) {
+      if (l != null && l.isEnabled() && true) {
          Module3DUI module3dui = l;
          Module3DUI.Type_t module3dui$type_t = module3dui == null ? null : module3dui.nAsModule3DUI_Type_t(arg0, arg2);
          return module3dui$type_t == null ? arg1 : arg1 + class_3532.method_15393(module3dui$type_t.yaw() - arg1) * module3dui$type_t.weight();
@@ -242,20 +240,20 @@ public final class Module3DUI extends Module {
       }
    }
 
-   public static xt.Type_n jAsXt_Type_n(class_437 arg0) {
+   public static TextureBindHelper.Type_n jAsXt_Type_n(class_437 arg0) {
       Module3DUI module3dui = l;
-      xt.Type_n xt$type_n = module3dui == null ? null : module3dui.OAsXt_Type_n(arg0);
-      xt.LAsVoid(arg0, xt$type_n);
+      TextureBindHelper.Type_n xt$type_n = module3dui == null ? null : module3dui.OAsXt_Type_n(arg0);
+      TextureBindHelper.LAsVoid(arg0, xt$type_n);
       return xt$type_n;
    }
 
-   private xt.Type_n OAsXt_Type_n(class_437 arg1) {
+   private TextureBindHelper.Type_n OAsXt_Type_n(class_437 arg1) {
       if (this.I != null && this.rAsBoolean(arg1)) {
          double d0 = this.qAsDouble();
          if (d0 <= 0.001) {
             return null;
          } else {
-            double[] adouble = xt.vAsDoubleArray2(arg1);
+            double[] adouble = TextureBindHelper.vAsDoubleArray2(arg1);
             if (adouble == null) {
                HandledScreenHooksAccessor handledscreenhooksaccessor = (HandledScreenHooksAccessor)arg1;
                adouble = new double[]{
@@ -275,7 +273,7 @@ public final class Module3DUI extends Module {
             int i = this.s.pAsBoolean("Right") ? 1 : -1;
             double d6 = -i * Math.toRadians(this.M.getValue());
             double d7 = 3.5 * Math.max(1.0, (d2 - d16) / 2.0);
-            double[] adouble1 = xt.Type_n.ofAsXt_Type_n(d4, d5, 0.0, 0.0, 1.0, d6, d7).bounds(d16, d1, d2, d3);
+            double[] adouble1 = TextureBindHelper.Type_n.ofAsXt_Type_n(d4, d5, 0.0, 0.0, 1.0, d6, d7).bounds(d16, d1, d2, d3);
             double d8 = 8.0;
             double d9 = arg1.field_22789;
             double d10 = arg1.field_22790;
@@ -296,7 +294,7 @@ public final class Module3DUI extends Module {
                   Math.round(d2),
                   Math.round(d1),
                   Math.round(d3),
-                  xt.vAsDoubleArray2(arg1) != null,
+                  TextureBindHelper.vAsDoubleArray2(arg1) != null,
                   String.format(Locale.ROOT, "%.2f", d11),
                   Math.round(d13),
                   Math.round(d14),
@@ -308,7 +306,7 @@ public final class Module3DUI extends Module {
             }
 
             double d15 = class_3532.method_16436(d0, 1.0, d11);
-            return xt.Type_n.ofAsXt_Type_n(d4, d5, class_3532.method_16436(d0, d4, d13), class_3532.method_16436(d0, d5, d14), d15, d6 * d0, d7 * d15);
+            return TextureBindHelper.Type_n.ofAsXt_Type_n(d4, d5, class_3532.method_16436(d0, d4, d13), class_3532.method_16436(d0, d5, d14), d15, d6 * d0, d7 * d15);
          }
       } else {
          return null;
@@ -330,7 +328,7 @@ public final class Module3DUI extends Module {
    }
 
    public static boolean WAsBoolean() {
-      if (l != null && l.isEnabled() && RecoveredRuntimeOperations.m2(93) == 1500918128) {
+      if (l != null && l.isEnabled() && true) {
          Module3DUI module3dui = l;
          return module3dui != null && !module3dui.p.getValue() && module3dui.I != null && module3dui.rAsBoolean(getMc().field_1755);
       } else {
@@ -340,8 +338,8 @@ public final class Module3DUI extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(94) != 1169716305) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.XAsVoid(
             "Camera",
@@ -358,7 +356,7 @@ public final class Module3DUI extends Module {
    public void onDisable() {
       this.VAsVoid("module inactive");
       this.R.aAsVoid(0.0);
-      xt.LAsVoid(null, null);
+      TextureBindHelper.LAsVoid(null, null);
    }
 
    private record Type_t(float yaw, float pitch, float weight) {

@@ -11,32 +11,32 @@ import net.minecraft.class_8685;
 import net.minecraft.class_9950;
 
 public final class AccountWalkOnAnimation {
-   private final w9 f;
+   private final WalkAnimationState f;
    private final AccountCosmeticsRenderer r = new AccountCosmeticsRenderer();
    private CosmeticPlayerModel d;
    private CosmeticPlayerModel q;
    private class_9950 C;
    private int w = -1;
    private int K = -1;
-   private w9.Type_c s;
+   private WalkAnimationState.Type_c s;
    private double D;
 
-   public AccountWalkOnAnimation(w9 arg1) {
+   public AccountWalkOnAnimation(WalkAnimationState arg1) {
       this.f = arg1;
    }
 
-   public void lAsVoid(class_332 arg1, RootMenuLayout arg2, nc arg3, AccountSkinPreview arg4, int arg5, int arg6, boolean arg7, boolean arg8) {
+   public void lAsVoid(class_332 arg1, RootMenuLayout arg2, NetworkHandlerHelper arg3, AccountSkinPreview arg4, int arg5, int arg6, boolean arg7, boolean arg8) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       ChinaHat.Type_a chinahat$type_a = AccountCosmeticsRenderer.AAsChinaHat_Type_a();
       Wings.Type_n wings$type_n = AccountCosmeticsRenderer.oAsWings_Type_n();
-      w9.Type_i w9$type_i = w9.WAsW9_Type_i(arg2, AccountCosmeticsRenderer.jAsDouble(chinahat$type_a, wings$type_n));
+      WalkAnimationState.Type_i w9$type_i = WalkAnimationState.WAsW9_Type_i(arg2, AccountCosmeticsRenderer.jAsDouble(chinahat$type_a, wings$type_n));
       int i = w9$type_i.visible() && class_310.method_18506() == null && class_310.method_1569() ? 1 : 0;
-      w9.Type_m w9$type_m = this.f.pAsW9_Type_m(System.nanoTime(), i != 0, arg7, arg8, arg3.wAsBoolean(), w9$type_i, arg2.width(), arg5, arg6);
+      WalkAnimationState.Type_m w9$type_m = this.f.pAsW9_Type_m(System.nanoTime(), i != 0, arg7, arg8, arg3.wAsBoolean(), w9$type_i, arg2.width(), arg5, arg6);
       this.D = w9$type_m.nameOpacity();
       if (w9$type_m.stage() != this.s) {
-         if (w9$type_m.stage() == w9.Type_c.WALKING && this.s == w9.Type_c.HIDDEN) {
+         if (w9$type_m.stage() == WalkAnimationState.Type_c.WALKING && this.s == WalkAnimationState.Type_c.HIDDEN) {
             ClientLog.GAsVoid("Menu", "Account walk-on started after menu reveal; native left-facing stride");
-         } else if (w9$type_m.stage() == w9.Type_c.IDLE && this.s == w9.Type_c.TURNING) {
+         } else if (w9$type_m.stage() == WalkAnimationState.Type_c.IDLE && this.s == WalkAnimationState.Type_c.TURNING) {
             ClientLog.GAsVoid("Menu", "Account walk-on settled; native idle and pointer tracking active");
          }
 
@@ -44,7 +44,7 @@ public final class AccountWalkOnAnimation {
          ClientLog.XAsVoid("Menu", "Account preview: {}; vanilla gait, visible-time walk-on and pointer turn", this.s);
       }
 
-      if (w9$type_i.visible() && w9$type_m.stage() != w9.Type_c.HIDDEN) {
+      if (w9$type_i.visible() && w9$type_m.stage() != WalkAnimationState.Type_c.HIDDEN) {
          MenuLayout.Type_c menulayout$type_c = w9$type_i.model();
          int j = Math.round(w9$type_i.centerX() + (float)w9$type_m.xOffset());
          int k = Math.max(w9$type_i.renderWidth(), (int)Math.ceil(2.0 * AccountCosmeticsRenderer.DAsDouble(chinahat$type_a, wings$type_n) * w9$type_i.scale()));
@@ -59,7 +59,7 @@ public final class AccountWalkOnAnimation {
                class_8685 class_8685 = AccountCosmeticsRenderer.DAsSkinTextures(class_310.method_53462().id(), arg4.FAsSkinTextures());
                CosmeticPlayerModel cosmeticplayermodel = class_8685.comp_1629() == class_7920.field_41122 ? this.q : this.d;
                cosmeticplayermodel.jAsVoid(w9$type_m.pose());
-               la la = AccountCosmeticsRenderer.pAsLa();
+               KorbloxData la = AccountCosmeticsRenderer.pAsLa();
                if (la != null && !KorbloxLegRenderer.DAsBoolean()) {
                   la = null;
                }
@@ -135,7 +135,7 @@ public final class AccountWalkOnAnimation {
          arg0.method_51448().scale(1.0F, 0.13F);
 
          for (int i = 8; i >= 1; i--) {
-            GuiTextureDrawing.RAsVoid(arg0, 0, 0, Math.max(1, Math.round(arg3 * i / 8.0F)), bg.pAsInt(110663832, arg4));
+            GuiTextureDrawing.RAsVoid(arg0, 0, 0, Math.max(1, Math.round(arg3 * i / 8.0F)), ColorMath.pAsInt(110663832, arg4));
          }
       } finally {
          arg0.method_51448().popMatrix();

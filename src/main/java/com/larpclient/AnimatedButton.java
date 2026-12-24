@@ -8,8 +8,8 @@ import net.minecraft.class_4185;
 
 public final class AnimatedButton extends class_4185 {
    private final AnimatedButton.Type_u f;
-   private final w2 Z = new w2(0.0);
-   private nc.Type_q q = nc.Type_q.REST;
+   private final SmoothValue Z = new SmoothValue(0.0);
+   private NetworkHandlerHelper.Type_q q = NetworkHandlerHelper.Type_q.REST;
    private double r;
    public Consumer<class_332> C;
 
@@ -25,11 +25,11 @@ public final class AnimatedButton extends class_4185 {
          case QUIET -> -6513508;
          case SESSION -> -3618616;
       };
-      return bg.xAsInt(i, -657931, arg1);
+      return ColorMath.xAsInt(i, -657931, arg1);
    }
 
    public static int lAsInt(double arg0, boolean arg2) {
-      return arg2 ? -657931 : bg.XAsInt(-3092272, arg0 * 0.65);
+      return arg2 ? -657931 : ColorMath.XAsInt(-3092272, arg0 * 0.65);
    }
 
    public static void LAsVoid(class_332 arg0, float arg1, int arg2, float arg3, int arg4) {
@@ -46,7 +46,7 @@ public final class AnimatedButton extends class_4185 {
       }
    }
 
-   public void rAsVoid(nc.Type_q arg1) {
+   public void rAsVoid(NetworkHandlerHelper.Type_q arg1) {
       this.q = arg1;
    }
 
@@ -97,9 +97,9 @@ public final class AnimatedButton extends class_4185 {
          String s = TextDrawing.sAsString(this.method_25369().getString(), l - 40, TextDrawing.Type_x.MEDIUM);
          int j1 = TextDrawing.qAsInt(s, TextDrawing.Type_x.MEDIUM);
          int k1 = k + (i1 - 9) / 2;
-         TextDrawing.oAsVoid(arg1, s, j + (l - j1) / 2, k1, bg.pAsInt(zAsInt(this.f, d1), this.q.alpha()), TextDrawing.Type_x.MEDIUM);
+         TextDrawing.oAsVoid(arg1, s, j + (l - j1) / 2, k1, ColorMath.pAsInt(zAsInt(this.f, d1), this.q.alpha()), TextDrawing.Type_x.MEDIUM);
          if (d1 > 0.0) {
-            LAsVoid(arg1, j + l / 2.0F, Math.min(k1 + 13, k + i1 - 1), (float)(j1 * d1), bg.pAsInt(lAsInt(d1, i != 0), this.q.alpha()));
+            LAsVoid(arg1, j + l / 2.0F, Math.min(k1 + 13, k + i1 - 1), (float)(j1 * d1), ColorMath.pAsInt(lAsInt(d1, i != 0), this.q.alpha()));
          }
       }
    }

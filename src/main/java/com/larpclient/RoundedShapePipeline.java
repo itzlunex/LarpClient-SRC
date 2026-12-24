@@ -173,7 +173,7 @@ public final class RoundedShapePipeline {
             if (!g) {
                GuiDrawing.KAsVoid(arg0, Math.round(arg1), Math.round(arg2), Math.round(arg3), Math.round(arg4), Math.max(1, Math.round(f)), arg6);
             } else {
-               int i = qg.iAsInt(arg6);
+               int i = AlphaScope.iAsInt(arg6);
                if (i >>> 24 != 0) {
                   arg0.field_59826
                      .method_70919(
@@ -204,11 +204,11 @@ public final class RoundedShapePipeline {
                A = true;
                if (!g) {
                   GuiDrawing.KAsVoid(
-                     arg0, Math.round(arg1), Math.round(arg2), Math.round(arg3), Math.round(arg4), Math.max(1, Math.round(f)), bg.xAsInt(arg6, arg7, 0.5)
+                     arg0, Math.round(arg1), Math.round(arg2), Math.round(arg3), Math.round(arg4), Math.max(1, Math.round(f)), ColorMath.xAsInt(arg6, arg7, 0.5)
                   );
                } else {
-                  arg6 = qg.iAsInt(arg6);
-                  arg7 = qg.iAsInt(arg7);
+                  arg6 = AlphaScope.iAsInt(arg6);
+                  arg7 = AlphaScope.iAsInt(arg7);
                   if (arg6 >>> 24 != 0 || arg7 >>> 24 != 0) {
                      arg0.field_59826
                         .method_70919(
@@ -241,8 +241,8 @@ public final class RoundedShapePipeline {
          if (!g) {
             GuiDrawing.WAsVoid(arg0, Math.round(arg1), Math.round(arg2), Math.round(arg3), Math.round(arg4), Math.max(1, Math.round(f)), arg6);
          } else {
-            arg6 = qg.iAsInt(arg6);
-            arg7 = qg.iAsInt(arg7);
+            arg6 = AlphaScope.iAsInt(arg6);
+            arg7 = AlphaScope.iAsInt(arg7);
             if (arg6 >>> 24 != 0 || arg7 >>> 24 != 0) {
                arg0.field_59826
                   .method_70919(
@@ -260,7 +260,7 @@ public final class RoundedShapePipeline {
          if (!g) {
             GuiDrawing.WAsVoid(arg0, Math.round(arg1), Math.round(arg2), Math.round(arg3), Math.round(arg4), Math.max(1, Math.round(f)), arg6);
          } else {
-            arg6 = qg.iAsInt(arg6);
+            arg6 = AlphaScope.iAsInt(arg6);
             if (arg6 >>> 24 != 0) {
                arg0.field_59826
                   .method_70919(
@@ -289,8 +289,8 @@ public final class RoundedShapePipeline {
          float f = Math.clamp(arg5, 0.5F, Math.max(0.5F, Math.min(arg3, arg4) * 0.5F));
          A = true;
          if (g) {
-            arg7 = qg.iAsInt(arg7);
-            arg8 = qg.iAsInt(arg8);
+            arg7 = AlphaScope.iAsInt(arg7);
+            arg8 = AlphaScope.iAsInt(arg8);
             if (arg7 >>> 24 != 0 || arg8 >>> 24 != 0) {
                float f1 = arg6 + 1.0F;
                arg0.field_59826
@@ -322,7 +322,7 @@ public final class RoundedShapePipeline {
          A = true;
          S = true;
          if (p) {
-            arg9 = qg.iAsInt(arg9);
+            arg9 = AlphaScope.iAsInt(arg9);
             if (arg9 >>> 24 != 0) {
                float f1 = Math.max(0.0F, arg6) + 1.0F;
                arg0.field_59826
@@ -355,7 +355,7 @@ public final class RoundedShapePipeline {
          A = true;
          G = true;
          if (C) {
-            arg9 = qg.iAsInt(arg9);
+            arg9 = AlphaScope.iAsInt(arg9);
             if (arg9 >>> 24 != 0) {
                arg0.field_59826
                   .method_70919(

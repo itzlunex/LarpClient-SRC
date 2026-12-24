@@ -183,7 +183,7 @@ public final class SnowOptions {
             arg1.NAsVoid(class_1921, this.b[i], this.c[i], this.a[i], this.K[i], this.P[i], this.o[i]);
          }
 
-         op.FAsVoid("Snow flakes", this.C);
+         RenderProfiler.FAsVoid("Snow flakes", this.C);
       }
    }
 

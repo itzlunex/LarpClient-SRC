@@ -34,7 +34,7 @@ public record AppearanceCodec(String skin, String cape, boolean slim, boolean hi
             } else if (arg0.has("hideCape") && !arg0.getAsJsonPrimitive("hideCape").isBoolean()) {
                throw new IllegalArgumentException("Invalid cape mode");
             } else {
-               JsonObject jsonobject = i.SAsJsonObject(arg0.getAsJsonObject("cosmetics"));
+               JsonObject jsonobject = RenderPipelineCache.SAsJsonObject(arg0.getAsJsonObject("cosmetics"));
                if (jsonobject.toString().length() > 4096) {
                   throw new IllegalArgumentException("Cosmetics too large");
                } else {

@@ -13,11 +13,11 @@ public final class WatchInspectAnimation {
       this.B = 0.0 / 0.0;
    }
 
-   public WatchInspectAnimation.Type_g sAsQt_Type_g(bj.Type_i arg1, double arg2) {
+   public WatchInspectAnimation.Type_g sAsQt_Type_g(GuiScrollHelper.Type_i arg1, double arg2) {
       if (arg1.J == 2) {
          this.B = 0.0 / 0.0;
          this.p = arg1.L;
-         this.Y = m_.eAsFloat(this.p);
+         this.Y = AuctionFilterHelper.eAsFloat(this.p);
          return new WatchInspectAnimation.Type_g(this.p, this.Y);
       } else {
          if (arg1.q && this.Y > 0.0F) {

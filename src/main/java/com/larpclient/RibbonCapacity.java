@@ -125,9 +125,9 @@ public final class RibbonCapacity {
                      break;
                   }
 
-                  double d2 = ay.RAsDouble(d1 / d3);
+                  double d2 = NoiseOscillator.RAsDouble(d1 / d3);
                   this.D[j] = this.D[j] * d2;
-                  this.O[j] = bg.pAsInt(this.O[j], d2);
+                  this.O[j] = ColorMath.pAsInt(this.O[j], d2);
                }
             }
          }

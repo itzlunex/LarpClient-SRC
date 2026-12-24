@@ -39,7 +39,7 @@ public final class CashFanRenderer {
    }
 
    public static boolean WAsBoolean(class_591 arg0, class_10055 arg1, class_4587 arg2, class_11659 arg3, int arg4) {
-      o6 o6 = (o6)arg1;
+      EmoteRenderAccess o6 = (EmoteRenderAccess)arg1;
       float f = o6.lunex$emoteWeight();
       if (!(f <= 0.0F) && "cash_fans".equals(o6.lunex$emoteProp())) {
          PlayerModel playermodel = PlayerModel.hAsPlayerModel();
@@ -60,7 +60,7 @@ public final class CashFanRenderer {
                double d4 = dAsDouble(afloat[i + 8], 0.0);
 
                for (class_1306 class_1306 : class_1306.values()) {
-                  float[] afloat1 = pf.mAsFloatArray(class_1306 == class_1306.field_6183, d1, d2, d3, d4, d0, o6.lunex$emoteCycle());
+                  float[] afloat1 = PostEffectHelper.mAsFloatArray(class_1306 == class_1306.field_6183, d1, d2, d3, d4, d0, o6.lunex$emoteCycle());
                   arg2.method_22903();
 
                   try {
@@ -71,7 +71,7 @@ public final class CashFanRenderer {
                   }
                }
 
-               op.YAsVoid("Cash fan bills", 14L);
+               RenderProfiler.YAsVoid("Cash fan bills", 14L);
                return true;
             }
          }

@@ -74,7 +74,7 @@ public final class JumpRingRenderer {
       return E[arg0][i];
    }
 
-   public static boolean QAsBoolean(ImmediateMaterialState arg0, bk.Type_c arg1) {
+   public static boolean QAsBoolean(ImmediateMaterialState arg0, VertexBufferHelper.Type_c arg1) {
       if (!arg0.pipeline().getShaderDefines().comp_3104().contains("CLARITY_JUMP")) {
          return false;
       } else {

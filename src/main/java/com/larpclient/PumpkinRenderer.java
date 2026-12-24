@@ -99,11 +99,11 @@ public final class PumpkinRenderer {
 
          for (int j = 0; j < aint.length; j++) {
             int k = j * 5;
-            int l = bg.XAsInt(arg4 ? -9416661 : aint[j], arg2.pumpkin().alpha());
+            int l = ColorMath.XAsInt(arg4 ? -9416661 : aint[j], arg2.pumpkin().alpha());
             class_4588.method_22918(matrix4f, afloat[k], afloat[k + 1], afloat[k + 2]).method_22913(afloat[k + 3], afloat[k + 4]).method_39415(l);
          }
 
-         op.FAsVoid(arg4 ? "Halloween pumpkin emission triangles" : "Halloween pumpkin triangles", pumpkinmeshreader$type_l.triangles());
+         RenderProfiler.FAsVoid(arg4 ? "Halloween pumpkin emission triangles" : "Halloween pumpkin triangles", pumpkinmeshreader$type_l.triangles());
       }
    }
 

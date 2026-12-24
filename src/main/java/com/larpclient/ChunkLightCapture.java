@@ -14,7 +14,7 @@ import net.minecraft.class_638;
 import net.minecraft.class_6606;
 
 public final class ChunkLightCapture {
-   private static final s q = new s();
+   private static final GuiDrawHelper q = new GuiDrawHelper();
    private static class_638 B;
    private static boolean l;
 
@@ -34,7 +34,7 @@ public final class ChunkLightCapture {
       }
    }
 
-   public static s HAsS(class_638 arg0) {
+   public static GuiDrawHelper HAsS(class_638 arg0) {
       if (arg0 != B) {
          q.YAsVoid();
          B = arg0;
@@ -48,7 +48,7 @@ public final class ChunkLightCapture {
       if (arg0 != null && class_310.field_1687 == arg0 && class_310.field_1724 != null && class_310.method_18854()) {
          try {
             class_1923 class_1923 = class_310.field_1724.method_31476();
-            s s = HAsS(arg0);
+            GuiDrawHelper s = HAsS(arg0);
             s.UAsVoid(
                var2x -> {
                   class_1923 class_1923x = new class_1923(var2x);

@@ -16,11 +16,11 @@ public final class HudEditorController {
    private final Runnable p;
    private HudRenderer.Type_m s;
    private HudRenderer.Type_m w;
-   private d7.Type_z D;
-   private d7.Type_q O;
+   private HudBounds.Type_z D;
+   private HudBounds.Type_q O;
    private GuiWorkspace.Type_g m;
    private GuiWorkspace.Type_z e;
-   private d7.Type_p V;
+   private HudBounds.Type_p V;
    private int y = -1;
    private int v = -1;
    private long R = GuiWorkspace.m;
@@ -31,7 +31,7 @@ public final class HudEditorController {
    private String W = "";
    private boolean u;
    private final HudWidgetSettings X = new HudWidgetSettings(() -> this.c = true, this::DAsVoid);
-   private final d_ b = new d_();
+   private final HudDragHelper b = new HudDragHelper();
    private double Z;
    private double d;
    private boolean P;
@@ -115,7 +115,7 @@ public final class HudEditorController {
                      .stream()
                      .filter(var1x -> !this.B.test(var1x))
                      .anyMatch(
-                        var7x -> HudRenderer.qAsOptional(list, var7x).map(var6xx -> d7.XAsD7_Type_p(var6xx, arg5, arg6).contains(arg1, arg3, 0)).orElse(false)
+                        var7x -> HudRenderer.qAsOptional(list, var7x).map(var6xx -> HudBounds.XAsD7_Type_p(var6xx, arg5, arg6).contains(arg1, arg3, 0)).orElse(false)
                      );
          }
       } else {
@@ -161,13 +161,13 @@ public final class HudEditorController {
             return false;
          } else {
             List<HudRenderer.Type_p> list = arg8.stream().filter(var1x -> this.r || !var1x.element().EAsBoolean()).toList();
-            Optional<d7.Type_p> optional = HudRenderer.qAsOptional(list, this.s);
+            Optional<HudBounds.Type_p> optional = HudRenderer.qAsOptional(list, this.s);
             HudRenderer.Type_m hudrenderer$type_m = this.u && arg5 == 0
                ? HudRenderer.S
                   .stream()
                   .filter(var1x -> !this.B.test(var1x))
                   .filter(
-                     var7xx -> HudRenderer.qAsOptional(list, var7xx).map(var6xxx -> d7.XAsD7_Type_p(var6xxx, arg6, arg7).contains(arg1, arg3, 0)).orElse(false)
+                     var7xx -> HudRenderer.qAsOptional(list, var7xx).map(var6xxx -> HudBounds.XAsD7_Type_p(var6xxx, arg6, arg7).contains(arg1, arg3, 0)).orElse(false)
                   )
                   .reduce((arg0, var1x) -> var1x)
                   .orElse(null)
@@ -181,17 +181,17 @@ public final class HudEditorController {
                && this.s != null
                && !this.B.test(this.s)
                && optional.isPresent()
-               && d7.XAsD7_Type_p(optional.get(), arg6, arg7).contains(arg1, arg3, 0)) {
+               && HudBounds.XAsD7_Type_p(optional.get(), arg6, arg7).contains(arg1, arg3, 0)) {
                this.NAsVoid(this.s);
                this.F = this.s.PAsInt(arg6);
                this.S = this.s.ZAsInt(arg7);
-               d7.Type_p d7$type_p = optional.get();
-               this.O = new d7.Type_q(d7$type_p, arg1, arg3, this.s.vAsDouble());
+               HudBounds.Type_p d7$type_p = optional.get();
+               this.O = new HudBounds.Type_q(d7$type_p, arg1, arg3, this.s.vAsDouble());
                this.L = (d7$type_p.x() - this.s.PAsInt(arg6)) / this.s.vAsDouble();
                this.z = (d7$type_p.y() - this.s.ZAsInt(arg7)) / this.s.vAsDouble();
                return true;
             } else {
-               HudRenderer.Type_p hudrenderer$type_p = d7.lAsObject(list, arg0 -> true, HudRenderer.Type_p::bounds, arg1, arg3);
+               HudRenderer.Type_p hudrenderer$type_p = HudBounds.lAsObject(list, arg0 -> true, HudRenderer.Type_p::bounds, arg1, arg3);
                if (hudrenderer$type_p == null) {
                   this.s = null;
                   if (this.u && arg5 == 1) {
@@ -210,7 +210,7 @@ public final class HudEditorController {
                      }
 
                      int i = this.W.isEmpty() ? 60 : 80;
-                     this.V = new d7.Type_p(d7.LAsInt((int)arg1, 142, arg6), d7.LAsInt((int)arg3, i, arg7), Math.min(142, arg6), Math.min(i, arg7));
+                     this.V = new HudBounds.Type_p(HudBounds.LAsInt((int)arg1, 142, arg6), HudBounds.LAsInt((int)arg3, i, arg7), Math.min(142, arg6), Math.min(i, arg7));
                   } else {
                      if (this.B.test(this.s)) {
                         return true;
@@ -219,7 +219,7 @@ public final class HudEditorController {
                      this.NAsVoid(this.s);
                      this.F = this.s.PAsInt(arg6);
                      this.S = this.s.ZAsInt(arg7);
-                     this.D = new d7.Type_z(arg1 - this.s.PAsInt(arg6), arg3 - this.s.ZAsInt(arg7));
+                     this.D = new HudBounds.Type_z(arg1 - this.s.PAsInt(arg6), arg3 - this.s.ZAsInt(arg7));
                      this.b.oAsVoid(this.s.PAsInt(arg6), this.s.ZAsInt(arg7));
                      this.Z = arg1;
                      this.d = arg3;
@@ -250,7 +250,7 @@ public final class HudEditorController {
          return true;
       } else if (this.eAsBoolean() && arg5 == 0) {
          if (this.O != null) {
-            this.w.iAsVoid(this.u ? d_.YAsDouble(this.O, arg1, arg3) : this.O.scale(arg1, arg3));
+            this.w.iAsVoid(this.u ? HudDragHelper.YAsDouble(this.O, arg1, arg3) : this.O.scale(arg1, arg3));
             this.w
                .SAsVoid(
                   (int)Math.round(this.O.bounds().x() - this.L * this.w.vAsDouble()),
@@ -266,7 +266,7 @@ public final class HudEditorController {
                return true;
             }
 
-            d7.Type_d d7$type_d = this.D
+            HudBounds.Type_d d7$type_d = this.D
                .move(arg1, arg3, this.w.hAsD7_Type_p(arg6, arg7), arg6, arg7, GuiWorkspace.c.snapping(), GuiWorkspace.c.grid(), arg8, this.y, this.v);
             int i = d7$type_d.x();
             int j = d7$type_d.y();
@@ -388,9 +388,9 @@ public final class HudEditorController {
    public void mAsVoid(class_332 arg1, int arg2, int arg3, int arg4, int arg5, boolean arg6) {
       if (this.u && this.w != null && this.D != null) {
          long i = System.nanoTime();
-         d7.Type_d d7$type_d = this.D
+         HudBounds.Type_d d7$type_d = this.D
             .move(this.Z, this.d, this.w.hAsD7_Type_p(arg4, arg5), arg4, arg5, GuiWorkspace.c.snapping(), GuiWorkspace.c.grid(), this.P, this.y, this.v);
-         d7.Type_d d7$type_dx = this.b.LAsD7_Type_d(d7$type_d.x(), d7$type_d.y(), class_310.method_1551().method_74187(), (i - this.q) / 1.0E9);
+         HudBounds.Type_d d7$type_dx = this.b.LAsD7_Type_d(d7$type_d.x(), d7$type_d.y(), class_310.method_1551().method_74187(), (i - this.q) / 1.0E9);
          this.q = i;
          this.w.SAsVoid(d7$type_dx.x(), d7$type_dx.y(), arg4, arg5);
          this.y = d7$type_d.guideX();
@@ -398,23 +398,23 @@ public final class HudEditorController {
       }
 
       List<HudRenderer.Type_p> list = HudRenderer.pAsList();
-      Optional<d7.Type_p> optional = HudRenderer.qAsOptional(list, this.s);
+      Optional<HudBounds.Type_p> optional = HudRenderer.qAsOptional(list, this.s);
       if (this.s != null && optional.isEmpty() && !this.eAsBoolean()) {
          this.s = null;
          this.V = null;
       }
 
-      HudRenderer.Type_p hudrenderer$type_p = arg6 ? null : d7.lAsObject(list, arg0 -> true, HudRenderer.Type_p::bounds, arg2, arg3);
+      HudRenderer.Type_p hudrenderer$type_p = arg6 ? null : HudBounds.lAsObject(list, arg0 -> true, HudRenderer.Type_p::bounds, arg2, arg3);
       if (hudrenderer$type_p != null && hudrenderer$type_p.element() != this.s) {
          gAsVoid(arg1, hudrenderer$type_p.bounds(), 1620481696);
       }
 
       if (optional.isPresent()) {
-         d7.Type_p d7$type_p = optional.get();
-         gAsVoid(arg1, d7$type_p, bg.XAsInt(bd.w, 0.8));
+         HudBounds.Type_p d7$type_p = optional.get();
+         gAsVoid(arg1, d7$type_p, ColorMath.XAsInt(ShaderOverlayStyle.w, 0.8));
          if (!this.B.test(this.s)) {
-            d7.Type_p d7$type_px = d7.XAsD7_Type_p(d7$type_p, arg4, arg5);
-            GuiTextureDrawing.AAsVoid(arg1, d7$type_px.x(), d7$type_px.y(), d7$type_px.width(), d7$type_px.height(), 2.0F, bd.w);
+            HudBounds.Type_p d7$type_px = HudBounds.XAsD7_Type_p(d7$type_p, arg4, arg5);
+            GuiTextureDrawing.AAsVoid(arg1, d7$type_px.x(), d7$type_px.y(), d7$type_px.width(), d7$type_px.height(), 2.0F, ShaderOverlayStyle.w);
          }
       }
 
@@ -428,19 +428,19 @@ public final class HudEditorController {
                GuiTextureDrawing.CAsVoid(arg1, 0, k, arg4, 1, k % 200 == 0 ? 721420287 : 385875967);
             }
 
-            Optional<d7.Type_p> optional1 = HudRenderer.qAsOptional(list, this.w);
+            Optional<HudBounds.Type_p> optional1 = HudRenderer.qAsOptional(list, this.w);
             if (optional1.isPresent()) {
-               GuiTextureDrawing.CAsVoid(arg1, optional1.get().x() + optional1.get().width() / 2, 0, 1, arg5, bg.XAsInt(bd.w, 0.6));
-               GuiTextureDrawing.CAsVoid(arg1, 0, optional1.get().y() + optional1.get().height() / 2, arg4, 1, bg.XAsInt(bd.w, 0.6));
+               GuiTextureDrawing.CAsVoid(arg1, optional1.get().x() + optional1.get().width() / 2, 0, 1, arg5, ColorMath.XAsInt(ShaderOverlayStyle.w, 0.6));
+               GuiTextureDrawing.CAsVoid(arg1, 0, optional1.get().y() + optional1.get().height() / 2, arg4, 1, ColorMath.XAsInt(ShaderOverlayStyle.w, 0.6));
             }
          }
 
          if (this.y >= 0) {
-            GuiTextureDrawing.CAsVoid(arg1, Math.min(arg4 - 1, this.y), 0, 1, arg5, bg.XAsInt(bd.w, 0.3));
+            GuiTextureDrawing.CAsVoid(arg1, Math.min(arg4 - 1, this.y), 0, 1, arg5, ColorMath.XAsInt(ShaderOverlayStyle.w, 0.3));
          }
 
          if (this.v >= 0) {
-            GuiTextureDrawing.CAsVoid(arg1, 0, Math.min(arg5 - 1, this.v), arg4, 1, bg.XAsInt(bd.w, 0.3));
+            GuiTextureDrawing.CAsVoid(arg1, 0, Math.min(arg5 - 1, this.v), arg4, 1, ColorMath.XAsInt(ShaderOverlayStyle.w, 0.3));
          }
       }
 
@@ -450,7 +450,7 @@ public final class HudEditorController {
                HudRenderer.qAsOptional(list, hudrenderer$type_m)
                   .ifPresent(
                      var5xx -> {
-                        d7.Type_p d7$type_px = d7.XAsD7_Type_p(var5xx, arg4, arg5);
+                        HudBounds.Type_p d7$type_px = HudBounds.XAsD7_Type_p(var5xx, arg4, arg5);
                         GuiTextureDrawing.AAsVoid(
                            arg1,
                            d7$type_px.x(),
@@ -458,7 +458,7 @@ public final class HudEditorController {
                            d7$type_px.width(),
                            d7$type_px.height(),
                            2.0F,
-                           bg.XAsInt(bd.w, d7$type_px.contains(arg2, arg3, 0) ? 0.6 : 0.35)
+                           ColorMath.XAsInt(ShaderOverlayStyle.w, d7$type_px.contains(arg2, arg3, 0) ? 0.6 : 0.35)
                         );
                         GuiTextureDrawing.CAsVoid(arg1, d7$type_px.x() + 2, d7$type_px.y() + d7$type_px.height() - 2, d7$type_px.width() - 4, 1, -1073741825);
                         GuiTextureDrawing.CAsVoid(arg1, d7$type_px.x() + d7$type_px.width() - 2, d7$type_px.y() + 2, 1, d7$type_px.height() - 4, -1073741825);
@@ -480,14 +480,14 @@ public final class HudEditorController {
             }
 
             GuiIcons.aAsVoid(
-               arg1, GuiIcons.PAsIdentifier(new String[]{"eye", "settings", "rotate-ccw", "badge-check"}[l]), this.V.x() + 7, this.V.y() + l * 20 + 4, 12, bd.w
+               arg1, GuiIcons.PAsIdentifier(new String[]{"eye", "settings", "rotate-ccw", "badge-check"}[l]), this.V.x() + 7, this.V.y() + l * 20 + 4, 12, ShaderOverlayStyle.w
             );
-            ww.fAsVoid(arg1, astring[l], this.V.x() + 25, this.V.y() + l * 20 + 6, 11.0, -1);
+            FontTextRenderer.fAsVoid(arg1, astring[l], this.V.x() + 25, this.V.y() + l * 20 + 6, 11.0, -1);
          }
       }
    }
 
-   private static void gAsVoid(class_332 arg0, d7.Type_p arg1, int arg2) {
+   private static void gAsVoid(class_332 arg0, HudBounds.Type_p arg1, int arg2) {
       GuiTextureDrawing.pAsVoid(arg0, arg1.x() - 1, arg1.y() - 1, arg1.width() + 2, arg1.height() + 2, arg2);
    }
 }

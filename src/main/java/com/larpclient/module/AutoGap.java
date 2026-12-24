@@ -1,8 +1,7 @@
 package com.larpclient.module;
 
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larpclient.d4;
-import com.larpclient.o9;
+import com.larpclient.GuiAnimationCurve;
+import com.larpclient.ModuleListHelper;
 import net.minecraft.class_1792;
 import net.minecraft.class_1799;
 import net.minecraft.class_1802;
@@ -18,17 +17,17 @@ public class AutoGap extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(462) == 1662919492) {
+      if (true) {
          double d0;
          if (this.isInGame()
-            && RecoveredRuntimeOperations.m4((d0 = mc.field_1724.method_6032() - this.k.getValue()) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 1336475929) != 0) {
-            int i = RecoveredRuntimeOperations.m4(this.d.getValue(), 0, 836039892) == 0 ? this.tAsInt(class_1802.field_8367) : -1;
-            if (RecoveredRuntimeOperations.m4(i, -1, 420021592) == 0 && RecoveredRuntimeOperations.m4(this.H.getValue(), 0, 1472394816) == 0) {
+            && (((d0 = mc.field_1724.method_6032() - this.k.getValue()) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) <= 0 ? 1 : 0) != 0) {
+            int i = ((this.d.getValue()) ? 0 : 1) == 0 ? this.tAsInt(class_1802.field_8367) : -1;
+            if (((i) != (-1) ? 1 : 0) == 0 && ((this.H.getValue()) ? 0 : 1) == 0) {
                i = this.tAsInt(class_1802.field_8463);
             }
 
-            o9.cAsVoid(
-               d4.Type_q.GOLDEN_APPLE,
+            ModuleListHelper.cAsVoid(
+               GuiAnimationCurve.Type_q.GOLDEN_APPLE,
                i,
                var1x -> this.H.getValue() && var1x.method_31574(class_1802.field_8463) || this.d.getValue() && var1x.method_31574(class_1802.field_8367)
             );
@@ -40,7 +39,7 @@ public class AutoGap extends Module {
 
    @Override
    public void onDisable() {
-      o9.cAsVoid(d4.Type_q.GOLDEN_APPLE);
+      ModuleListHelper.cAsVoid(GuiAnimationCurve.Type_q.GOLDEN_APPLE);
    }
 
    private int tAsInt(class_1792 arg1) {

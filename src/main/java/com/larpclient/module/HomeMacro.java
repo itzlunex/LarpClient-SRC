@@ -1,9 +1,7 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.oe;
+import com.larpclient.EntitySwingHelper;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.class_2561;
@@ -14,7 +12,7 @@ public final class HomeMacro extends Module {
    private Object y;
    private Object W;
    private Object Q;
-   private final oe.Type_z H = new oe.Type_z();
+   private final EntitySwingHelper.Type_z H = new EntitySwingHelper.Type_z();
    private int A;
 
    public HomeMacro() {
@@ -31,8 +29,8 @@ public final class HomeMacro extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -42,8 +40,8 @@ public final class HomeMacro extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(233) != 1514632733) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.onDisable();
          if (this.isInGame() && mc.field_1724.field_3944 != null) {
@@ -62,16 +60,16 @@ public final class HomeMacro extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(234) == 2056917068 && RecoveredRuntimeOperations.m4(this.H.TAsBoolean(), 0, 684418355) != 0) {
+      if (true && ((this.H.TAsBoolean()) ? 1 : 0) != 0) {
          if (this.isInGame()
             && mc.field_1724 == this.y
             && mc.field_1687 == this.W
             && mc.field_1724.field_3944 == this.Q
-            && RecoveredRuntimeOperations.m4(mc.field_1724.method_5805(), 0, 959765990) != 0) {
+            && ((mc.field_1724.method_5805()) ? 1 : 0) != 0) {
             int i = this.H.BAsInt(System.nanoTime());
-            if (RecoveredRuntimeOperations.m4(i, 0, 781527366) != 0) {
+            if (((i) != 0 ? 1 : 0) != 0) {
                mc.field_1724.field_3944.method_45730("sethome " + this.A);
-               if (RecoveredRuntimeOperations.m4(this.C.getValue(), 0, 442698042) == 0) {
+               if (((this.C.getValue()) ? 0 : 1) == 0) {
                   mc.method_44714().method_44736(class_2561.method_43470("[Lunex] Home " + this.A + " replacement command sent."), false);
                }
 

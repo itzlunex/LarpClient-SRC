@@ -1,0 +1,37 @@
+package com.larpclient.mixin;
+
+import com.larpclient.FreecamCamera;
+import com.larpclient.module.CustomCrosshair;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import net.minecraft.class_329;
+import net.minecraft.class_332;
+import net.minecraft.class_9779;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin({class_329.class})
+public class InGameHudMixin {
+   @ModifyExpressionValue(
+      method = {"method_1736(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/class_5498;method_31034()Z"
+      )}
+   )
+   private boolean J(boolean arg1) {
+      return FreecamCamera.oAsBoolean() || arg1;
+   }
+
+   @Inject(
+      method = {"method_1736(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"},
+      at = {@At("HEAD")},
+      cancellable = true
+   )
+   private void Z(class_332 arg1, class_9779 arg2, CallbackInfo arg3) {
+      if (CustomCrosshair.qAsBoolean()) {
+         arg3.cancel();
+      }
+   }
+}

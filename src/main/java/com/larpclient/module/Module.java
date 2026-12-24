@@ -1,8 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larp.obf.RuntimeAdmission;
 import com.larpclient.AuthorizationState;
 import com.larpclient.ClientLog;
 import com.larpclient.KeybindNames;
@@ -66,7 +63,7 @@ public abstract class Module {
          int i = flag && this.isInGame() ? 1 : 0;
          int j = i != 0 && (getMc().field_1724.method_5805() || this.canActivateWhileDead()) ? 1 : 0;
          int k = (this.enabled ? 1 : 0) | (this.pendingEnable ? 2 : 0) | (flag ? 4 : 0) | (i != 0 ? 8 : 0) | (j != 0 ? 16 : 0);
-         if (RuntimeAdmission.m4(k)) {
+         if (((k) == 31)) {
             this.invokeActivation();
          }
       }
@@ -77,7 +74,7 @@ public abstract class Module {
 
       try {
          this.onEnable();
-      } catch (AuthorizationChangedException authorizationchangedexception) {
+      } catch (IllegalStateException authorizationchangedexception) {
          this.pendingEnable = true;
          ClientLog.XAsVoid("Auth", "Deferred {} activation until authorization renews", this.name);
       } catch (RuntimeException runtimeexception1) {
@@ -284,22 +281,22 @@ public abstract class Module {
    }
 
    public boolean isRuntimeActive() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(11) == 978411216 ? this.isOperational() && !this.pendingEnable : false;
+      return this.isEnabled() && true ? this.isOperational() && !this.pendingEnable : false;
    }
 
    public boolean isOperational() {
-      return this.enabled && AuthorizationState.ZAsBoolean() && RuntimeAdmission.m1();
+      return this.enabled && AuthorizationState.ZAsBoolean() && true;
    }
 
    public String getStatus() {
       return "";
    }
 
-   public Set<k> getCurrentNetworkImpacts() {
+   public Set<ReachHelper> getCurrentNetworkImpacts() {
       return this.getNetworkImpacts();
    }
 
-   public Set<k> getNetworkImpacts() {
+   public Set<ReachHelper> getNetworkImpacts() {
       return Set.of();
    }
 

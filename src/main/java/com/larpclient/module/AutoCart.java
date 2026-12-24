@@ -1,17 +1,15 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BlockPlacementController;
 import com.larpclient.ClientLog;
 import com.larpclient.LarpClient;
 import com.larpclient.PlacementPreview;
-import com.larpclient.b_;
-import com.larpclient.db;
-import com.larpclient.dq;
-import com.larpclient.nf;
-import com.larpclient.p5;
-import com.larpclient.wu;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.InventorySlotHelper;
+import com.larpclient.AimAngleHelper;
+import com.larpclient.FogRenderHelper;
+import com.larpclient.FreecamCamera;
+import com.larpclient.WorldUvHelper;
 import it.unimi.dsi.fastutil.objects.Object2IntMap.Entry;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -136,8 +134,8 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.VANILLA_INPUT, com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.VANILLA_INPUT, com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -146,7 +144,7 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    }
 
    public static void KAsVoid(class_243 arg0, float arg1) {
-      if (M != null && M.isEnabled() && RecoveredRuntimeOperations.m2(133) == 287228823) {
+      if (M != null && M.isEnabled() && true) {
          AutoCart autocart = M;
          if (autocart != null && autocart.N == AutoCart.Type_l.CONFIRM && autocart.W != null && arg0.method_1025(autocart.W) < 1.0) {
             autocart.w = arg1;
@@ -156,7 +154,7 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(134) == 2006262952) {
+      if (true) {
          this.C.mAsVoid(null);
          if (!this.isInGame()) {
             this.LAsVoid("Waiting for a world");
@@ -169,18 +167,18 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
 
             long i = mc.field_1687.method_75260();
             if (this.N != AutoCart.Type_l.CONFIRM || !this.wAsBoolean(i)) {
-               if (RecoveredRuntimeOperations.m4(b_.jAsBoolean(), 0, 289554940) == 0 && mc.method_1569() && p5.NAsP5_Type_u() == p5.Type_u.NONE) {
+               if (((BlockPlaceQueue.jAsBoolean()) ? 0 : 1) == 0 && mc.method_1569() && FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.NONE) {
                   int j = this.TAsInt();
                   if (j < 0) {
                      this.EAsVoid("Draw a Flame bow to arm");
                   } else {
                      class_1792 class_1792 = bAsItem();
-                     if (class_1792 == null || RecoveredRuntimeOperations.m4(BlockPlacementController.qAsInt(class_1802.field_8069, true), -1, 440709193) == 0) {
+                     if (class_1792 == null || ((BlockPlacementController.qAsInt(class_1802.field_8069, true)) != (-1) ? 1 : 0) == 0) {
                         this.EAsVoid("Rails and TNT carts must be in your hotbar or hands");
                      } else if (Aura.WAsBoolean()) {
                         this.EAsVoid("Paused while Kill Aura lowers your shield");
                      } else {
-                        double[] adouble = wu.tAsDoubleArray2(wu.BAsDouble(Math.max(j, this.r.getValue().intValue())));
+                        double[] adouble = WorldUvHelper.tAsDoubleArray2(WorldUvHelper.BAsDouble(Math.max(j, this.r.getValue().intValue())));
                         this.U = this.gAsBoolean() ? this.WAsAutoCart_Type_t(class_1792, adouble) : this.KAsAutoCart_Type_t(class_1792, adouble);
                         if (this.U == null) {
                            this.N = AutoCart.Type_l.IDLE;
@@ -189,21 +187,21 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
                         } else {
                            this.N = AutoCart.Type_l.AIM;
                            this.C.mAsVoid(this.U.rail());
-                           if (RecoveredRuntimeOperations.m4(this.gAsBoolean(), 0, 442021258) == 0 && b_.nAsBoolean(this)) {
-                              float[] afloat = dq.QAsFloatArray(mc.field_1724.method_33571(), this.U.aim());
-                              float[] afloat1 = com.larpclient.t.JAsFloatArray(
+                           if (((this.gAsBoolean()) ? 0 : 1) == 0 && BlockPlaceQueue.nAsBoolean(this)) {
+                              float[] afloat = AimAngleHelper.QAsFloatArray(mc.field_1724.method_33571(), this.U.aim());
+                              float[] afloat1 = com.larpclient.TimerUtil.JAsFloatArray(
                                  mc.field_1724.method_36454(), mc.field_1724.method_36455(), afloat[0], afloat[1], this.u.getValue()
                               );
-                              dq.RAsVoid(this, dq.Type_s.AUTOCART, afloat1[0], afloat1[1], 1.0);
+                              AimAngleHelper.RAsVoid(this, AimAngleHelper.Type_s.AUTOCART, afloat1[0], afloat1[1], 1.0);
                            }
 
                            double d0;
-                           if (RecoveredRuntimeOperations.m4((d0 = j - this.r.getValue()) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 1246287489) == 0) {
+                           if ((((d0 = j - this.r.getValue()) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) >= 0 ? 1 : 0) == 0) {
                               this.P = String.format(Locale.ROOT, "Drawing %d/%d; expected %.1f HP", j, this.r.getValue().intValue(), this.U.damage());
                            } else {
                               this.P = String.format(Locale.ROOT, "Armed; expected %.1f HP, worst self %.1f HP", this.U.damage(), this.U.self());
                               AutoCart.Type_t autocart$type_t = this.U;
-                              b_.UAsVoid(this, this::gAsVoid, () -> this.U == autocart$type_t && this.N == AutoCart.Type_l.AIM && this.ZAsBoolean());
+                              BlockPlaceQueue.UAsVoid(this, this::gAsVoid, () -> this.U == autocart$type_t && this.N == AutoCart.Type_l.AIM && this.ZAsBoolean());
                            }
                         }
                      }
@@ -299,15 +297,15 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    }
 
    private AutoCart.Type_t NAsAutoCart_Type_t(AutoCart.Type_k arg1, class_243 arg2, double[] arg3, List<class_1309> arg4, boolean arg5) {
-      double d0 = nf.TAsFloat(mc.field_1724, arg1.center(), arg3[2]);
-      if (this.y.getValue() && !nf.uAsBoolean(d0, this.c.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067())) {
+      double d0 = FogRenderHelper.TAsFloat(mc.field_1724, arg1.center(), arg3[2]);
+      if (this.y.getValue() && !FogRenderHelper.uAsBoolean(d0, this.c.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067())) {
          return this.VAsObject(String.format(Locale.ROOT, "Worst-case self damage %.1f HP is over the limit", d0));
       } else {
          class_1309 class_1309 = null;
          double d1 = 0.0;
 
          for (class_1309 class_1309x : arg4) {
-            double d2 = wu.jAsDouble(nf.wAsFloatArray(class_1309x, arg1.center(), arg3));
+            double d2 = WorldUvHelper.jAsDouble(FogRenderHelper.wAsFloatArray(class_1309x, arg1.center(), arg3));
             if (d2 > d1) {
                d1 = d2;
                class_1309 = class_1309x;
@@ -383,7 +381,7 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
                   arraylist.add(class_1297.method_5829());
                }
 
-               if (!wu.IAsBoolean(class_243xxx, class_243xxxx, class_238, arraylist)) {
+               if (!WorldUvHelper.IAsBoolean(class_243xxx, class_243xxxx, class_238, arraylist)) {
                   return this.VAsObject("The arrow would hit something before the cart");
                } else {
                   return !this.PAsBoolean(class_243xxx) && !this.PAsBoolean(class_243xx)
@@ -411,13 +409,13 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
          class_1792 class_1792 = bAsItem();
          if (class_1792 != null && BlockPlacementController.qAsInt(class_1802.field_8069, true) != -1) {
             class_243 class_243 = mc.field_1724.method_5720();
-            class_243 class_243x = db.JAsVec3d(class_243);
+            class_243 class_243x = InventorySlotHelper.JAsVec3d(class_243);
             AutoCart.Type_k autocart$type_k = this.mAsAutoCart_Type_k(class_243, class_243x, this.U.rail(), class_1792);
             if (autocart$type_k == null) {
                this.tAsVoid(class_243x.method_1026(class_243) < Math.cos(Math.toRadians(0.5)) ? "Waiting for the aim to reach the server" : this.S);
                return false;
             } else {
-               double[] adouble = wu.tAsDoubleArray2(wu.BAsDouble(i));
+               double[] adouble = WorldUvHelper.tAsDoubleArray2(WorldUvHelper.BAsDouble(i));
                AutoCart.Type_t autocart$type_t = this.NAsAutoCart_Type_t(
                   autocart$type_k, this.U.aim(), adouble, this.U.target() == null ? List.of() : List.of(this.U.target()), this.gAsBoolean()
                );
@@ -646,15 +644,15 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    }
 
    private void LAsVoid(String arg1) {
-      b_.KAsVoid(this);
+      BlockPlaceQueue.KAsVoid(this);
       this.C.rAsVoid();
       this.wAsVoid(arg1);
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(135) != 1094864466) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.G = this.T = null;
          this.H = -9223372036854775808L;

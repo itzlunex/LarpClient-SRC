@@ -160,7 +160,7 @@ public final class HornsMeshRenderer {
    }
 
    public static int lAsInt(int arg0) {
-      return bg.xAsInt(arg0, -1, 0.45);
+      return ColorMath.xAsInt(arg0, -1, 0.45);
    }
 
    public static int ZAsInt(int arg0, int arg1, int arg2, int arg3) {
@@ -301,7 +301,7 @@ public final class HornsMeshRenderer {
             .method_39415(arg2.colors[i]);
       }
 
-      op.FAsVoid("China Hat horns triangles", arg2.triangles());
+      RenderProfiler.FAsVoid("China Hat horns triangles", arg2.triangles());
    }
 
    public static void vAsVoid(class_4588 arg0, Matrix4f arg1, HornsMeshRenderer.Type_s arg2, double arg3) {

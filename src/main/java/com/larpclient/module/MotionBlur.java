@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.MotionBlurEffect;
 
@@ -27,8 +25,8 @@ public final class MotionBlur extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(380) != 1737686004) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.GAsVoid("MotionBlur", "Enabled; mode={}; strength={}; quality={}", this.n.getValue(), this.h.getValue(), this.G.getValue());
       }

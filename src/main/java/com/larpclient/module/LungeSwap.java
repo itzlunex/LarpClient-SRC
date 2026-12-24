@@ -1,16 +1,14 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larp.obf.q240a4660874b1b31.LivingEntityAccessor;
+import com.larpclient.mixin.LivingEntityAccessor;
 import com.larpclient.ClientLog;
 import com.larpclient.KeybindNames;
 import com.larpclient.LarpClient;
 import com.larpclient.LungeController;
 import com.larpclient.ServerBrandMatcher;
-import com.larpclient.b_;
-import com.larpclient.pg;
-import com.larpclient.pk;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.GuiClipHelper;
+import com.larpclient.PacketQueueHelper;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Locale;
@@ -159,7 +157,7 @@ public final class LungeSwap extends Module {
    }
 
    public static void SAsVoid(int arg0) {
-      if (Z != null && Z.isEnabled() && RecoveredRuntimeOperations.m2(177) == 763879774) {
+      if (Z != null && Z.isEnabled() && true) {
          LungeSwap lungeswap = Z;
          if (lungeswap != null && lungeswap.isRuntimeActive() && KeybindNames.hAsBoolean(arg0) && arg0 == lungeswap.P.getValue()) {
             lungeswap.V = true;
@@ -168,7 +166,7 @@ public final class LungeSwap extends Module {
    }
 
    public boolean yAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(178) == 632259486
+      return this.isEnabled() && true
          ? this.isRuntimeActive() && this.x != LungeSwap.Type_f.IDLE && this.z != null && this.z == getMc().field_1724
          : false;
    }
@@ -179,8 +177,8 @@ public final class LungeSwap extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.VANILLA_INPUT, com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.VANILLA_INPUT, com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -194,8 +192,8 @@ public final class LungeSwap extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(179) != 949631717) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.vAsVoid();
          this.z = mc.field_1724;
@@ -229,15 +227,15 @@ public final class LungeSwap extends Module {
          && mc.field_1724.method_5805()
          && !mc.field_1724.method_7325()
          && mc.field_1755 == null
-         && pk.eAsBoolean(mc);
+         && PacketQueueHelper.eAsBoolean(mc);
    }
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(180) == 732115905) {
+      if (true) {
          boolean flag = this.V;
          this.V = false;
-         if (RecoveredRuntimeOperations.m4(--this.N, 0, 283166080) == 0) {
+         if (((--this.N) > 0 ? 1 : 0) == 0) {
             this.N = 20;
             this.iAsVoid();
          }
@@ -249,7 +247,7 @@ public final class LungeSwap extends Module {
             this.o = 0;
          }
 
-         if (RecoveredRuntimeOperations.m4(this.o, 0, 1943126286) == 0) {
+         if (((this.o) <= 0 ? 1 : 0) == 0) {
             this.nAsVoid();
          }
 
@@ -269,12 +267,12 @@ public final class LungeSwap extends Module {
                this.wAsVoid();
             } else {
                long j;
-               if (this.x == LungeSwap.Type_f.SWAPPED && RecoveredRuntimeOperations.m4((j = i - this.T - 0L) == 0L ? 0 : (j < 0L ? -1 : 1), 0, 1950309526) == 0
+               if (this.x == LungeSwap.Type_f.SWAPPED && (((j = i - this.T - 0L) == 0L ? 0 : (j < 0L ? -1 : 1)) < 0 ? 1 : 0) == 0
                   )
                 {
                   this.NAsVoid();
                   this.i = "Ready";
-               } else if (this.x == LungeSwap.Type_f.IDLE && RecoveredRuntimeOperations.m4(KeybindNames.hAsBoolean(this.P.getValue()), 0, 1099023034) == 0) {
+               } else if (this.x == LungeSwap.Type_f.IDLE && ((KeybindNames.hAsBoolean(this.P.getValue())) ? 1 : 0) == 0) {
                   this.i = "Set an Activation Key";
                }
             }
@@ -507,7 +505,7 @@ public final class LungeSwap extends Module {
                }
             } else {
                this.i = "Lunging";
-               b_.UAsVoid(this, this::EAsVoid, () -> this.mAsString() == null && this.x == LungeSwap.Type_f.WAITING);
+               BlockPlaceQueue.UAsVoid(this, this::EAsVoid, () -> this.mAsString() == null && this.x == LungeSwap.Type_f.WAITING);
             }
          }
       }
@@ -516,11 +514,11 @@ public final class LungeSwap extends Module {
    private String mAsString() {
       if (!this.isRuntimeActive() || !this.HAsBoolean()) {
          return "the game";
-      } else if (!pg.yAsBoolean(this)) {
+      } else if (!GuiClipHelper.yAsBoolean(this)) {
          return "the hotbar";
-      } else if (!pk.hAsBoolean(mc, mc.field_1724)) {
+      } else if (!PacketQueueHelper.hAsBoolean(mc, mc.field_1724)) {
          return "free hands";
-      } else if (this.BAsBoolean() && pk.kAsInt(mc) > 0) {
+      } else if (this.BAsBoolean() && PacketQueueHelper.kAsInt(mc) > 0) {
          return "the miss delay";
       } else if (this.PAsString() != null) {
          return "the Lunge conditions";
@@ -588,12 +586,12 @@ public final class LungeSwap extends Module {
                this.i = "Waiting for " + s;
                if (++this.j > 10) {
                   ClientLog.GAsVoid("LungeSwap", "Charged jab lapsed, held by {}", s);
-                  b_.KAsVoid(this);
+                  BlockPlaceQueue.KAsVoid(this);
                   this.NAsVoid();
                   this.i = "Lunge blocked by " + s;
                }
             } else {
-               b_.UAsVoid(this, () -> {
+               BlockPlaceQueue.UAsVoid(this, () -> {
                   if (this.x == LungeSwap.Type_f.CHARGING && this.mAsString() == null) {
                      this.vAsVoid(true);
                   }
@@ -602,7 +600,7 @@ public final class LungeSwap extends Module {
          }
       } else {
          ClientLog.GAsVoid("LungeSwap", "Charge interrupted after {} ticks: slot {} selected", this.S, class_746.method_31548().method_67532() + 1);
-         b_.KAsVoid(this);
+         BlockPlaceQueue.KAsVoid(this);
          this.vAsVoid();
          this.i = "Swap interrupted";
       }
@@ -659,7 +657,7 @@ public final class LungeSwap extends Module {
    }
 
    private void uAsVoid(boolean arg1) {
-      b_.KAsVoid(this);
+      BlockPlaceQueue.KAsVoid(this);
       if (this.x != LungeSwap.Type_f.IDLE) {
          ClientLog.GAsVoid("LungeSwap", "Cancelled at {}; restore={}, status {}", this.x, arg1, this.i);
       }

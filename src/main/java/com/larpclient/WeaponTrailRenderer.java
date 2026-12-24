@@ -33,20 +33,20 @@ import net.minecraft.class_4587.class_4665;
 import org.joml.Vector3fc;
 
 public final class WeaponTrailRenderer {
-   private static final lb[] R = new lb[]{new lb(), new lb()};
-   private static final ac[] y = new ac[]{new ac(), new ac()};
-   private static final LinkedHashMap<class_777, e.Type_c> x = new LinkedHashMap<>();
-   private static final IdentityHashMap<float[], e.Type_c> X = new IdentityHashMap<>();
+   private static final CosmeticMeshHelper[] R = new CosmeticMeshHelper[]{new CosmeticMeshHelper(), new CosmeticMeshHelper()};
+   private static final MixinReflectionBridge[] y = new MixinReflectionBridge[]{new MixinReflectionBridge(), new MixinReflectionBridge()};
+   private static final LinkedHashMap<class_777, ChatOverlayHelper.Type_c> x = new LinkedHashMap<>();
+   private static final IdentityHashMap<float[], ChatOverlayHelper.Type_c> X = new IdentityHashMap<>();
    private static int F = -1;
    private static boolean d;
    private static boolean s;
 
    public static void LAsVoid() {
-      for (lb lb : R) {
+      for (CosmeticMeshHelper lb : R) {
          lb.XAsVoid();
       }
 
-      for (ac ac : y) {
+      for (MixinReflectionBridge ac : y) {
          ac.FAsVoid();
       }
 
@@ -67,7 +67,7 @@ public final class WeaponTrailRenderer {
    }
 
    public static void PAsVoid(double arg0, double arg2) {
-      for (lb lb : R) {
+      for (CosmeticMeshHelper lb : R) {
          lb.HAsVoid(arg0, arg2);
       }
    }
@@ -87,9 +87,9 @@ public final class WeaponTrailRenderer {
       }
    }
 
-   public static dc.Type_c VAsDc_Type_c() {
+   public static NetworkPacketHelper.Type_c VAsDc_Type_c() {
       CinematicQuality cinematicquality = Halloween.HAsHalloween().fAsM7();
-      return new dc.Type_c(
+      return new NetworkPacketHelper.Type_c(
          "Astral",
          0.22,
          0.44,
@@ -152,9 +152,9 @@ public final class WeaponTrailRenderer {
    public static void lAsVoid(class_1268 arg0, class_1799 arg1, float[] arg2, int arg3, class_4587 arg4, float arg5, boolean arg6, class_11659 arg7) {
       if (lAsBoolean(arg1) && !d) {
          try {
-            e.Type_c e$type_c = X.get(arg2);
+            ChatOverlayHelper.Type_c e$type_c = X.get(arg2);
             if (e$type_c == null) {
-               e$type_c = e.dAsE_Type_c(arg2);
+               e$type_c = ChatOverlayHelper.dAsE_Type_c(arg2);
                if (e$type_c == null) {
                   return;
                }
@@ -173,10 +173,10 @@ public final class WeaponTrailRenderer {
       }
    }
 
-   private static void HAsVoid(class_1268 arg0, class_1799 arg1, e.Type_c arg2, e.Type_c arg3, float arg4, boolean arg5, class_11659 arg6) {
+   private static void HAsVoid(class_1268 arg0, class_1799 arg1, ChatOverlayHelper.Type_c arg2, ChatOverlayHelper.Type_c arg3, float arg4, boolean arg5, class_11659 arg6) {
       AstralWeaponTrails astralweapontrails = AstralWeaponTrails.JAsAstralWeaponTrails();
       if (lAsBoolean(arg1) && !d) {
-         long i = op.RAsLong();
+         long i = RenderProfiler.RAsLong();
 
          try {
             if (F != BloomQuality.J) {
@@ -185,24 +185,24 @@ public final class WeaponTrailRenderer {
             }
 
             int j = arg0 == class_1268.field_5808 ? 0 : 1;
-            lb lb = R[j];
-            dc.Type_c dc$type_c = Halloween.bAsBoolean() ? VAsDc_Type_c() : astralweapontrails.vAsDc_Type_c();
-            op.FAsVoid("Weapon trail blade captures", 1L);
-            op.FAsVoid("Weapon trail active captures", arg5 && arg4 > 0.0F ? 1L : 0L);
-            op.YAsVoid(j == 0 ? "Weapon trail main swing (milli)" : "Weapon trail offhand swing (milli)", Math.round(arg4 * 1000.0F));
+            CosmeticMeshHelper lb = R[j];
+            NetworkPacketHelper.Type_c dc$type_c = Halloween.bAsBoolean() ? VAsDc_Type_c() : astralweapontrails.vAsDc_Type_c();
+            RenderProfiler.FAsVoid("Weapon trail blade captures", 1L);
+            RenderProfiler.FAsVoid("Weapon trail active captures", arg5 && arg4 > 0.0F ? 1L : 0L);
+            RenderProfiler.YAsVoid(j == 0 ? "Weapon trail main swing (milli)" : "Weapon trail offhand swing (milli)", Math.round(arg4 * 1000.0F));
             lb.MAsBoolean(
                y[j].ZAsObject(arg1, arg2),
                arg3.root(),
                arg3.tip(),
-               mb.RAsDouble(),
+               HighResClock.RAsDouble(),
                arg4,
                arg5,
                dc$type_c.duration(),
-               Halloween.bAsBoolean() ? x9.jAsInt(48) : astralweapontrails.lAsInt()
+               Halloween.bAsBoolean() ? ScreenInputHelper.jAsInt(48) : astralweapontrails.lAsInt()
             );
-            dc.Type_g dc$type_g = dc.iAsDc_Type_g(lb.eAsList(), mb.RAsDouble(), dc$type_c);
-            op.YAsVoid("Weapon trail history", lAsInt());
-            op.FAsVoid("Weapon trail vertices", dc$type_g.vertices());
+            NetworkPacketHelper.Type_g dc$type_g = NetworkPacketHelper.iAsDc_Type_g(lb.eAsList(), HighResClock.RAsDouble(), dc$type_c);
+            RenderProfiler.YAsVoid("Weapon trail history", lAsInt());
+            RenderProfiler.FAsVoid("Weapon trail vertices", dc$type_g.vertices());
             if (dc$type_g.vertices() == 0) {
                return;
             }
@@ -220,12 +220,12 @@ public final class WeaponTrailRenderer {
          } catch (RuntimeException runtimeexception) {
             SAsVoid(runtimeexception);
          } finally {
-            op.aAsVoid("Weapon trails", i);
+            RenderProfiler.aAsVoid("Weapon trails", i);
          }
       }
    }
 
-   private static void gAsVoid(class_11659 arg0, dc.Type_l arg1, boolean arg2) {
+   private static void gAsVoid(class_11659 arg0, NetworkPacketHelper.Type_l arg1, boolean arg2) {
       arg0.method_73529(arg2 ? 3 : 2).method_73483(new class_4587(), WeaponTrailRenderer.Type_x.oAsRenderLayer(arg2), (var1xx, var2x) -> {
          try {
             for (int i = 0; i < arg1.DAsInt(); i++) {
@@ -238,7 +238,7 @@ public final class WeaponTrailRenderer {
    }
 
    private static void SAsVoid(RuntimeException arg0) {
-      for (lb lb : R) {
+      for (CosmeticMeshHelper lb : R) {
          lb.XAsVoid();
       }
 
@@ -253,13 +253,13 @@ public final class WeaponTrailRenderer {
    }
 
    private static final class Type_r {
-      e.Type_c Z;
-      e.Type_c E;
+      ChatOverlayHelper.Type_c Z;
+      ChatOverlayHelper.Type_c E;
 
       void EAsVoid(class_4587 arg1, List<class_777> arg2) {
          if (!arg2.isEmpty()) {
             class_777 class_777 = arg2.getFirst();
-            e.Type_c e$type_c = WeaponTrailRenderer.x.get(class_777);
+            ChatOverlayHelper.Type_c e$type_c = WeaponTrailRenderer.x.get(class_777);
             if (e$type_c == null) {
                ArrayList arraylist = new ArrayList(Math.min(4096, arg2.size() * 4));
 
@@ -281,7 +281,7 @@ public final class WeaponTrailRenderer {
                   }
                }
 
-               e$type_c = e.LAsE_Type_c(arraylist);
+               e$type_c = ChatOverlayHelper.LAsE_Type_c(arraylist);
                if (e$type_c == null) {
                   return;
                }
@@ -293,7 +293,7 @@ public final class WeaponTrailRenderer {
                WeaponTrailRenderer.x.put(class_777, e$type_c);
             }
 
-            e.Type_c e$type_cx = e$type_c.transform(arg1.method_23760().method_23761(), 1);
+            ChatOverlayHelper.Type_c e$type_cx = e$type_c.transform(arg1.method_23760().method_23761(), 1);
             if (this.Z == null || e$type_cx.length() > this.Z.length()) {
                this.Z = e$type_cx;
                this.E = e$type_c;

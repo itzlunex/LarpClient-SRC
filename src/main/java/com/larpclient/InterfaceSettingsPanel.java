@@ -22,7 +22,7 @@ final class InterfaceSettingsPanel extends SettingsPanel {
    private boolean y;
    private boolean p;
    private final List<InterfaceSettingsPanel.Type_x> A = new ArrayList<>();
-   private final w2 f = new w2(0.0);
+   private final SmoothValue f = new SmoothValue(0.0);
    private HudRenderer.Type_m U;
    private final Map<ActionButton, HudRenderer.Type_m> G = new LinkedHashMap<>();
    private NumberSetting o;
@@ -140,7 +140,7 @@ final class InterfaceSettingsPanel extends SettingsPanel {
    }
 
    private void GAsVoid(String arg1, String arg2, GuiWidget... arg3) {
-      q5 q5 = new q5(arg1, arg2);
+      QuaternionHelper q5 = new QuaternionHelper(arg1, arg2);
       this.AAsVoid(q5);
 
       for (GuiWidget guiwidget : arg3) {
@@ -157,23 +157,23 @@ final class InterfaceSettingsPanel extends SettingsPanel {
          "Choose the main GUI theme.",
          new ThemePreviewWidget(() -> clientpreferences.M, var2x -> this.KAsVoid(() -> clientpreferences.M = var2x))
       );
-      ColorSetting colorsetting = new ColorSetting("Primary", "Primary theme color", bd.w);
-      colorsetting.onChanged(arg0 -> bd.w = arg0);
-      ColorSetting colorsetting1 = new ColorSetting("Secondary", "Secondary theme color", bd.Q);
-      colorsetting1.onChanged(arg0 -> bd.Q = arg0);
+      ColorSetting colorsetting = new ColorSetting("Primary", "Primary theme color", ShaderOverlayStyle.w);
+      colorsetting.onChanged(arg0 -> ShaderOverlayStyle.w = arg0);
+      ColorSetting colorsetting1 = new ColorSetting("Secondary", "Secondary theme color", ShaderOverlayStyle.Q);
+      colorsetting1.onChanged(arg0 -> ShaderOverlayStyle.Q = arg0);
       ActionButton actionbutton = new ActionButton("Reset palette", () -> {
-         bd.w = -1381654;
-         bd.Q = -6250336;
+         ShaderOverlayStyle.w = -1381654;
+         ShaderOverlayStyle.Q = -6250336;
          this.build();
       });
       actionbutton.u = true;
       BooleanSetting booleansetting = new BooleanSetting("Animation gradient", "Animate the GUI accent between primary and secondary", clientpreferences.b);
       booleansetting.onChanged(var2x -> this.KAsVoid(() -> clientpreferences.b = var2x));
-      this.GAsVoid("Accent color", "Accent colors of the GUI.", new qj(var1x -> {
-         bd.w = var1x;
+      this.GAsVoid("Accent color", "Accent colors of the GUI.", new JumpEffectHelper(var1x -> {
+         ShaderOverlayStyle.w = var1x;
          colorsetting.setValue(var1x);
       }), new SettingWidget(colorsetting), new SettingWidget(colorsetting1), new SettingWidget(booleansetting), actionbutton);
-      ModeSetting modesetting = new ModeSetting("Open", "How the GUI appears", clientpreferences.A, xb.L.toArray(String[]::new));
+      ModeSetting modesetting = new ModeSetting("Open", "How the GUI appears", clientpreferences.A, BoxOutlineHelper.L.toArray(String[]::new));
       modesetting.onChanged(var2x -> this.KAsVoid(() -> clientpreferences.A = var2x));
       ModeSetting modesetting1 = new ModeSetting(
          "Close",
@@ -217,7 +217,7 @@ final class InterfaceSettingsPanel extends SettingsPanel {
          new SettingWidget(modesetting2),
          new SettingWidget(numbersetting2),
          new SettingWidget(numbersetting3),
-         new q_(modesetting3)
+         new RenderQuadHelper(modesetting3)
       );
       ModeSetting modesetting4 = new ModeSetting(
          "Cards", "Module cards: Filled, an Outline only, or Flat without a contour", clientpreferences.r, ClientPreferences.K.toArray(String[]::new)
@@ -573,6 +573,6 @@ final class InterfaceSettingsPanel extends SettingsPanel {
       }
    }
 
-   private record Type_x(q5 panel, List<GuiWidget> controls) {
+   private record Type_x(QuaternionHelper panel, List<GuiWidget> controls) {
    }
 }

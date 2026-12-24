@@ -1,13 +1,11 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.AuctionItemSelectionPanel;
 import com.larpclient.AuctionSaleConfirmation;
 import com.larpclient.ClientLog;
 import com.larpclient.LarpClient;
 import com.larpclient.SelectionSettings;
-import com.larpclient.oe;
+import com.larpclient.EntitySwingHelper;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -61,7 +59,7 @@ public final class AutoSell extends Module {
    private final TextSetting P = this.oAsE("Selection Error", "");
    private final List<TextSetting> l = new ArrayList<>();
    private final List<TextSetting> p = new ArrayList<>();
-   private final oe h = new oe();
+   private final EntitySwingHelper h = new EntitySwingHelper();
    private Object w;
    private Object z;
    private Object n;
@@ -236,8 +234,8 @@ public final class AutoSell extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -267,8 +265,8 @@ public final class AutoSell extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(237) != 912608122) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.BAsVoid();
          if (this.isInGame() && mc.field_1724.field_3944 != null) {
@@ -316,7 +314,7 @@ public final class AutoSell extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(238) == 1801208000 && this.isInGame() && mc.field_1724.field_3944 != null) {
+      if (true && this.isInGame() && mc.field_1724.field_3944 != null) {
          if (mc.field_1724 != this.w || mc.field_1687 != this.z || mc.field_1724.field_3944 != this.n) {
             this.BAsVoid();
             this.onEnable();
@@ -352,7 +350,7 @@ public final class AutoSell extends Module {
                            this.F = -1;
                            this.kAsVoid("Server closed the menu after confirmation. Checking remaining eligible items.");
                            ClientLog.XAsVoid("AutoSell", "Native close settled after confirmation; sale revenue/outcome not measured");
-                           this.OAsVoid(oe.Type_r.IDLE, this.XAsInt());
+                           this.OAsVoid(EntitySwingHelper.Type_r.IDLE, this.XAsInt());
                         } else {
                            this.RAsVoid("Sell menu closed with returned or changed inventory. Review the result before restarting.");
                         }
@@ -367,7 +365,7 @@ public final class AutoSell extends Module {
                } else if (!mc.field_1724.field_7512.method_34255().method_7960()) {
                   if (this.O != null || this.B) {
                      this.h.mAsVoid();
-                     if (RecoveredRuntimeOperations.m4(this.h.eAsInt(), 100, 558990258) == 0) {
+                     if (((this.h.eAsInt()) < (100) ? 1 : 0) == 0) {
                         this.RAsVoid("Cursor did not clear after the server response; no further click was sent.");
                      }
                   } else if (this.U != null || this.d) {
@@ -384,16 +382,16 @@ public final class AutoSell extends Module {
                               this.d = false;
                               this.u = 0;
                               if (this.YAsBoolean(class_1707)) {
-                                 this.OAsVoid(oe.Type_r.FILLING_ITEMS, 1);
+                                 this.OAsVoid(EntitySwingHelper.Type_r.FILLING_ITEMS, 1);
                               }
                            } else if (this.h.wAsBoolean()) {
                               this.d = false;
-                              if (RecoveredRuntimeOperations.m4(++this.u, 3, 613769479) == 0) {
+                              if (((++this.u) < (3) ? 1 : 0) == 0) {
                                  this.RAsVoid("Sell menu did not open after three requests.");
                                  return;
                               }
 
-                              this.OAsVoid(oe.Type_r.IDLE, this.BAsInt(3));
+                              this.OAsVoid(EntitySwingHelper.Type_r.IDLE, this.BAsInt(3));
                            }
                            break;
                         case FILLING_ITEMS:
@@ -401,7 +399,7 @@ public final class AutoSell extends Module {
                            break;
                         case POST_FILL_WAIT:
                            if (this.h.YAsBoolean()) {
-                              this.OAsVoid(oe.Type_r.CLICK_SELL, 0);
+                              this.OAsVoid(EntitySwingHelper.Type_r.CLICK_SELL, 0);
                            }
                            break;
                         case CLICK_SELL:
@@ -420,16 +418,16 @@ public final class AutoSell extends Module {
                               }
 
                               this.B = false;
-                              this.X = RecoveredRuntimeOperations.m4(this.X, 1, 1883812340);
+                              this.X = ((this.X) + (1));
                               this.o = Map.of();
                               this.kAsVoid("Server cleared the selected sell items.");
                               if (this.UAsBoolean()) {
-                                 this.OAsVoid(oe.Type_r.FILLING_ITEMS, this.BAsInt(1));
+                                 this.OAsVoid(EntitySwingHelper.Type_r.FILLING_ITEMS, this.BAsInt(1));
                               } else {
                                  this.nAsVoid();
-                                 this.OAsVoid(oe.Type_r.IDLE, this.XAsInt());
+                                 this.OAsVoid(EntitySwingHelper.Type_r.IDLE, this.XAsInt());
                               }
-                           } else if (RecoveredRuntimeOperations.m4(this.h.eAsInt(), 100, 861331787) == 0) {
+                           } else if (((this.h.eAsInt()) < (100) ? 1 : 0) == 0) {
                               this.RAsVoid("Sale was rejected, returned items, or did not finish. No duplicate confirmation was sent.");
                            }
                            break;
@@ -437,12 +435,12 @@ public final class AutoSell extends Module {
                            if (this.h.YAsBoolean() && !selectionsettings$type_r.needsSelection()) {
                               if (class_1707 != null && this.UAsBoolean()) {
                                  if (this.YAsBoolean(class_1707)) {
-                                    this.OAsVoid(oe.Type_r.FILLING_ITEMS, 1);
+                                    this.OAsVoid(EntitySwingHelper.Type_r.FILLING_ITEMS, 1);
                                  }
                               } else if (class_1707 == null && this.UAsBoolean()) {
-                                 this.OAsVoid(oe.Type_r.SEND_COMMAND, 0);
+                                 this.OAsVoid(EntitySwingHelper.Type_r.SEND_COMMAND, 0);
                               } else {
-                                 this.OAsVoid(oe.Type_r.IDLE, this.XAsInt());
+                                 this.OAsVoid(EntitySwingHelper.Type_r.IDLE, this.XAsInt());
                               }
                               break;
                            }
@@ -450,7 +448,7 @@ public final class AutoSell extends Module {
                            return;
                         case SEND_COMMAND:
                            if (!this.UAsBoolean()) {
-                              this.OAsVoid(oe.Type_r.IDLE, this.XAsInt());
+                              this.OAsVoid(EntitySwingHelper.Type_r.IDLE, this.XAsInt());
                               return;
                            }
 
@@ -458,13 +456,13 @@ public final class AutoSell extends Module {
                               this.d = true;
                               mc.field_1724.field_3944.method_45730("sell");
                               this.kAsVoid("Sent /sell command.");
-                              this.OAsVoid(oe.Type_r.WAIT_MENU_OPEN, this.BAsInt(this.S.getValue().intValue()));
+                              this.OAsVoid(EntitySwingHelper.Type_r.WAIT_MENU_OPEN, this.BAsInt(this.S.getValue().intValue()));
                               break;
                            }
 
                            return;
                         default:
-                           this.OAsVoid(oe.Type_r.IDLE, this.XAsInt());
+                           this.OAsVoid(EntitySwingHelper.Type_r.IDLE, this.XAsInt());
                      }
                   }
                }
@@ -525,7 +523,7 @@ public final class AutoSell extends Module {
                   return;
                }
 
-               this.OAsVoid(oe.Type_r.FILLING_ITEMS, this.BAsInt(1));
+               this.OAsVoid(EntitySwingHelper.Type_r.FILLING_ITEMS, this.BAsInt(1));
             } else if (this.h.eAsInt() >= 100) {
                this.RAsVoid("Item transfer was rejected, the menu is full, or the server did not respond. No repeat click was sent.");
             }
@@ -546,7 +544,7 @@ public final class AutoSell extends Module {
                         arg1.method_37421(), QAsMp_Type_e(this.r), this.r.method_7947(), this.rAsMap(arg1), this.PAsMap()
                      );
                      mc.field_1761.method_2906(arg1.field_7763, k, 0, class_1713.field_7794, mc.field_1724);
-                     this.OAsVoid(oe.Type_r.FILLING_ITEMS, 1);
+                     this.OAsVoid(EntitySwingHelper.Type_r.FILLING_ITEMS, 1);
                      return;
                   }
 
@@ -556,9 +554,9 @@ public final class AutoSell extends Module {
 
             if (this.o.isEmpty()) {
                this.nAsVoid();
-               this.OAsVoid(oe.Type_r.IDLE, this.XAsInt());
+               this.OAsVoid(EntitySwingHelper.Type_r.IDLE, this.XAsInt());
             } else {
-               this.OAsVoid(oe.Type_r.POST_FILL_WAIT, this.BAsInt(1));
+               this.OAsVoid(EntitySwingHelper.Type_r.POST_FILL_WAIT, this.BAsInt(1));
             }
          }
       }
@@ -620,7 +618,7 @@ public final class AutoSell extends Module {
          mc.field_1761.method_2906(arg1.field_7763, this.F, 0, class_1713.field_7790, mc.field_1724);
          this.Z++;
          this.kAsVoid("Sent one confirmation for the selected items.");
-         this.OAsVoid(oe.Type_r.POST_SELL_WAIT, this.BAsInt(1));
+         this.OAsVoid(EntitySwingHelper.Type_r.POST_SELL_WAIT, this.BAsInt(1));
       }
    }
 
@@ -707,13 +705,13 @@ public final class AutoSell extends Module {
       return mc.field_1755 instanceof class_476 class_476
             && mc.field_1724.field_7512 instanceof class_1707 class_1707
             && class_476.method_17577() == class_1707
-            && oe.dAsBoolean(class_476.method_25440().getString(), this.W.getValue())
+            && EntitySwingHelper.dAsBoolean(class_476.method_25440().getString(), this.W.getValue())
          ? class_1707
          : null;
    }
 
    public static boolean vAsBoolean(class_1707 arg0) {
-      return k != null && k.isEnabled() && RecoveredRuntimeOperations.m2(239) == 2037548211
+      return k != null && k.isEnabled() && true
          ? k != null && k.isRuntimeActive() && k.isInGame() && k.JAsGenericContainerScreenHandler() == arg0
          : false;
    }
@@ -726,16 +724,16 @@ public final class AutoSell extends Module {
       }
    }
 
-   private void OAsVoid(oe.Type_r arg1, int arg2) {
+   private void OAsVoid(EntitySwingHelper.Type_r arg1, int arg2) {
       this.h.QAsVoid(arg1, arg2);
    }
 
    private int BAsInt(int arg1) {
-      return oe.SAsInt(arg1, this.G.getValue(), ThreadLocalRandom.current());
+      return EntitySwingHelper.SAsInt(arg1, this.G.getValue(), ThreadLocalRandom.current());
    }
 
    private int XAsInt() {
-      return oe.lAsInt(this.V.getValue().intValue(), this.x.getValue().intValue(), this.G.getValue(), ThreadLocalRandom.current());
+      return EntitySwingHelper.lAsInt(this.V.getValue().intValue(), this.x.getValue().intValue(), this.G.getValue(), ThreadLocalRandom.current());
    }
 
    private void nAsVoid() {

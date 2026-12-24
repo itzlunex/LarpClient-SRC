@@ -1,6 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.RecoveredRuntimeOperations;
 
 public final class StretchedRes extends Module {
    private static StretchedRes d;
@@ -14,7 +13,7 @@ public final class StretchedRes extends Module {
    }
 
    public static float hAsFloat() {
-      if (d != null && d.isEnabled() && RecoveredRuntimeOperations.m2(16) == 259123834) {
+      if (d != null && d.isEnabled() && true) {
          return d != null && d.isOperational() ? d.q.getValue().floatValue() : 1.0F;
       } else {
          return 1.0F;

@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import net.minecraft.class_310;
 
@@ -16,13 +14,13 @@ public final class NoBlockRotation extends Module {
    }
 
    public static boolean EAsBoolean() {
-      return f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(320) == 178458259 ? M : false;
+      return f != null && f.isEnabled() && true ? M : false;
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(321) != 343449446) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          M = true;
          this.lAsVoid();

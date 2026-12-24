@@ -13,10 +13,10 @@ public final class BodyTrailEngine {
    private final Map<Integer, BodyTrailEngine.Type_l> Z = new LinkedHashMap<>();
    private long S;
    private boolean J;
-   private x4.Type_g s = x4.Type_g.ADDITIVE;
+   private BlendMode.Type_g s = BlendMode.Type_g.ADDITIVE;
    public BodyTrailEngine.Type_i l = BodyTrailEngine.Type_i.AURA;
    public RibbonTrailEngine.Type_b R = RibbonTrailEngine.Type_b.TAPER_TAIL;
-   public ay.Type_r b = ay.Type_r.LINEAR;
+   public NoiseOscillator.Type_r b = NoiseOscillator.Type_r.LINEAR;
    public double U = 1.2;
    public double x = 0.12;
    public boolean v = true;
@@ -25,8 +25,8 @@ public final class BodyTrailEngine {
    public int c;
 
    public BodyTrailEngine() {
-      this.w = bd.w;
-      this.c = bd.Q;
+      this.w = ShaderOverlayStyle.w;
+      this.c = ShaderOverlayStyle.Q;
       ClientLog.GAsVoid("Trails", "Body trail engine initialized: {} sources, {} points per source", 16, 128);
    }
 
@@ -113,8 +113,8 @@ public final class BodyTrailEngine {
 
    public void ZAsVoid(class_243 arg1, float arg2) {
       this.J = false;
-      this.s = this.l == BodyTrailEngine.Type_i.SILK ? x4.Type_g.ALPHA : x4.Type_g.ADDITIVE;
-      double d0 = mb.RAsDouble();
+      this.s = this.l == BodyTrailEngine.Type_i.SILK ? BlendMode.Type_g.ALPHA : BlendMode.Type_g.ADDITIVE;
+      double d0 = HighResClock.RAsDouble();
 
       for (BodyTrailEngine.Type_l bodytrailengine$type_l : this.Z.values()) {
          bodytrailengine$type_l.W = false;
@@ -158,7 +158,7 @@ public final class BodyTrailEngine {
 
    public void EAsVoid(EffectGeometryRenderer arg1, boolean arg2) {
       if (!arg2 || this.v) {
-         long i = op.RAsLong();
+         long i = RenderProfiler.RAsLong();
          arg1.blend(this.s);
 
          for (BodyTrailEngine.Type_l bodytrailengine$type_l : this.Z.values()) {
@@ -175,7 +175,7 @@ public final class BodyTrailEngine {
             }
          }
 
-         arg1.blend(x4.Type_g.ADDITIVE);
+         arg1.blend(BlendMode.Type_g.ADDITIVE);
 
          for (BodyTrailEngine.Type_l bodytrailengine$type_l1 : this.Z.values()) {
             if (bodytrailengine$type_l1.W) {
@@ -189,7 +189,7 @@ public final class BodyTrailEngine {
                      class_243.field_1350,
                      d0,
                      0.0,
-                     bg.pAsInt(k, 0.32),
+                     ColorMath.pAsInt(k, 0.32),
                      ParticleEmitterEngine.Type_a.Glow,
                      0.0,
                      0.0,
@@ -201,7 +201,7 @@ public final class BodyTrailEngine {
                      class_243.field_1350,
                      d0 * 0.32,
                      0.0,
-                     bg.xAsInt(k, k & 0xFF000000 | 16777215, 0.7),
+                     ColorMath.xAsInt(k, k & 0xFF000000 | 16777215, 0.7),
                      ParticleEmitterEngine.Type_a.Glow,
                      0.0,
                      0.0,
@@ -211,8 +211,8 @@ public final class BodyTrailEngine {
             }
          }
 
-         arg1.blend(x4.Type_g.ALPHA);
-         op.aAsVoid("Body Trails", i);
+         arg1.blend(BlendMode.Type_g.ALPHA);
+         RenderProfiler.aAsVoid("Body Trails", i);
       }
    }
 
@@ -306,7 +306,7 @@ public final class BodyTrailEngine {
             double d3 = 1.0 - d0;
             double d4 = d1 * adouble[i] + Math.sin(d2 * 2.4 + i * 2.1 - arg3 * 1.6) * 0.09 * d1 * d3;
             double d5 = Math.cos(d2 * 1.8 + i * 1.7 - arg3 * 1.2) * 0.16 * d3;
-            int k = bg.xAsInt(this.aAsInt(d0), bg.xAsInt(this.w, this.c, 0.5), i * 0.18);
+            int k = ColorMath.xAsInt(this.aAsInt(d0), ColorMath.xAsInt(this.w, this.c, 0.5), i * 0.18);
             this.kAsVoid(ribboncapacity$type_v, arg1, j, d4, d5, this.x * 1.15 * this.SAsDouble(d0), k, 0.9 * this.b.fAsDouble(1.0 - d0), arg2);
          }
       }
@@ -362,7 +362,7 @@ public final class BodyTrailEngine {
                d6 * 0.55 + Math.cos(d9) * 0.22 * d6 * d8,
                Math.sin(d9) * 0.3 * d8,
                this.x * 0.4 * this.SAsDouble(d5),
-               bg.xAsInt(this.aAsInt(d5), this.c, 0.3),
+               ColorMath.xAsInt(this.aAsInt(d5), this.c, 0.3),
                0.8 * this.b.fAsDouble(1.0 - d5),
                arg2
             );
@@ -420,7 +420,7 @@ public final class BodyTrailEngine {
             double d5 = d3 * 2.4 + l * 3.141592653589793 - arg3 * 2.4;
             double d6 = 0.46 * d2 * d4;
             double d7 = Math.max(arg1.l[j] * 0.8, 0.45) * d4;
-            int k = l == 0 ? this.aAsInt(d1) : bg.xAsInt(this.w, this.c, d1);
+            int k = l == 0 ? this.aAsInt(d1) : ColorMath.xAsInt(this.w, this.c, d1);
             this.kAsVoid(
                ribboncapacity$type_v1,
                arg1,
@@ -486,7 +486,7 @@ public final class BodyTrailEngine {
       class_243 class_243xx = new class_243(
          class_243x.field_1352 + class_243.field_1352 * arg6, class_243x.field_1351 + arg4, class_243x.field_1350 + class_243.field_1350 * arg6
       );
-      arg1.bAsVoid(class_243xx, Math.max(0.0, arg8), bg.pAsInt(arg10, Math.clamp(arg11, 0.0, 1.0) * sAsDouble(class_243xx, arg13)));
+      arg1.bAsVoid(class_243xx, Math.max(0.0, arg8), ColorMath.pAsInt(arg10, Math.clamp(arg11, 0.0, 1.0) * sAsDouble(class_243xx, arg13)));
    }
 
    private void rAsVoid(BodyTrailEngine.Type_l arg1, class_243 arg2, int arg3, double arg4, class_243 arg6) {
@@ -494,17 +494,17 @@ public final class BodyTrailEngine {
       if (!(d0 <= 0.0) && arg1.G < arg1.I.length) {
          int i = arg1.G++;
          arg1.I[i] = arg2;
-         arg1.V[i] = bg.pAsInt(arg3, d0);
+         arg1.V[i] = ColorMath.pAsInt(arg3, d0);
          arg1.m[i] = arg4;
       }
    }
 
    static double sAsDouble(class_243 arg0, class_243 arg1) {
-      return ay.RAsDouble((arg0.method_1022(arg1) - 0.6) / 1.4);
+      return NoiseOscillator.RAsDouble((arg0.method_1022(arg1) - 0.6) / 1.4);
    }
 
    private int aAsInt(double arg1) {
-      return bg.xAsInt(this.c, this.w, arg1);
+      return ColorMath.xAsInt(this.c, this.w, arg1);
    }
 
    private double SAsDouble(double arg1) {

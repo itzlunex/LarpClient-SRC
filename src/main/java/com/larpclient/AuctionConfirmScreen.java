@@ -136,7 +136,7 @@ public final class AuctionConfirmScreen extends class_476 {
 
                   FakeSpawnerController.ZAsMa().oAsVoid(this.L, this.w.a, this.h);
                   FakeSpawnerController.ZAsMa().oAsVoid(this.L, this.w.o, this.a);
-                  o.qAsVoid(this.X);
+                  GuiTooltipHelper.qAsVoid(this.X);
                   this.T = true;
                }
 

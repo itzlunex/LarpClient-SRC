@@ -53,13 +53,13 @@ public final class BladeGeometry {
             if (knifetype.XAsBoolean()) {
                return GAsBoolean(arg0, arg1, class_1306, j, arg2, arg3, arg4, arg5, arg6, arg7, arg8, swordmodels, knifemesh);
             } else {
-               bj bj = swordmodels.WAsBj(arg1);
+               GuiScrollHelper bj = swordmodels.WAsBj(arg1);
                if (arg0.method_6115() || !class_310.method_1569()) {
                   bj.sAsVoid();
                }
 
-               double d0 = mb.dAsDouble() + Math.clamp(arg5, 0.0F, 1.0F) * 0.05;
-               bj.Type_i bj$type_i = bj.CAsBj_Type_i(arg2, knifetype, d0, arg3, swordmodels.e.getValue());
+               double d0 = HighResClock.dAsDouble() + Math.clamp(arg5, 0.0F, 1.0F) * 0.05;
+               GuiScrollHelper.Type_i bj$type_i = bj.CAsBj_Type_i(arg2, knifetype, d0, arg3, swordmodels.e.getValue());
                Matrix4f[] amatrix4f = swordmodels.NAsR8(arg1).yAsMatrix4fArray(knifemesh, knifetype, bj$type_i, j, swordmodels.f.getValue().floatValue(), d0);
                Vector3f vector3f = new Vector3f(
                   j * swordmodels.H.getValue().floatValue(), swordmodels.F.getValue().floatValue() + bj$type_i.v, swordmodels.C.getValue().floatValue()
@@ -92,7 +92,7 @@ public final class BladeGeometry {
 
                      try {
                         arg6.method_34425(amatrix4f[k + 2]);
-                        li.dAsVoid(arg1, j < 0, arg6, knifemesh$type_m.vertices(), j);
+                        ViewModelCameraData.dAsVoid(arg1, j < 0, arg6, knifemesh$type_m.vertices(), j);
                         if (knifemesh$type_m.name().equals("blade")) {
                            WeaponTrailRenderer.lAsVoid(arg1, arg2, knifemesh$type_m.vertices(), j, arg6, arg3, bj$type_i.J == 3, arg7);
                         }
@@ -166,20 +166,20 @@ public final class BladeGeometry {
          boolean flag;
          try {
             KnifeType knifetype = arg11.fAsBc();
-            wa wa = knifetype == KnifeType.LEDGER ? m_.lAsWa(arg3, arg5, arg6, arg11.f.getValue().floatValue()) : m_.BAsWa(arg3, arg5, arg6);
+            CapeWaveSample wa = knifetype == KnifeType.LEDGER ? AuctionFilterHelper.lAsWa(arg3, arg5, arg6, arg11.f.getValue().floatValue()) : AuctionFilterHelper.BAsWa(arg3, arg5, arg6);
             Vector3f vector3f = new Vector3f(arg3 * arg11.H.getValue().floatValue(), arg11.F.getValue().floatValue(), arg11.C.getValue().floatValue());
             nAsVoid(arg8, arg1, arg3, wa.weapon().getTranslation(new Vector3f()).add(vector3f));
             arg8.method_46416(vector3f.x, vector3f.y, vector3f.z);
             if (knifetype == KnifeType.WATCH) {
-               bj bj = arg11.WAsBj(arg1);
+               GuiScrollHelper bj = arg11.WAsBj(arg1);
                if (!class_310.method_1551().method_1569()) {
                   bj.sAsVoid();
                }
 
-               double d0 = mb.dAsDouble() + Math.clamp(arg7, 0.0F, 1.0F) * 0.05;
+               double d0 = HighResClock.dAsDouble() + Math.clamp(arg7, 0.0F, 1.0F) * 0.05;
                WatchInspectAnimation.Type_g watchinspectanimation$type_g = arg11.NAsQt(arg1)
                   .sAsQt_Type_g(bj.CAsBj_Type_i(arg4, knifetype, d0, arg5, false), d0);
-               wa = m_.YAsWa(wa, arg3, watchinspectanimation$type_g.phase(), watchinspectanimation$type_g.weight());
+               wa = AuctionFilterHelper.YAsWa(wa, arg3, watchinspectanimation$type_g.phase(), watchinspectanimation$type_g.weight());
             }
 
             if (!arg0.method_5767()) {
@@ -201,11 +201,11 @@ public final class BladeGeometry {
 
                try {
                   if (knifemesh$type_m.name().equals("case")) {
-                     m_.jAsVoid(arg8, arg11.f.getValue().floatValue());
+                     AuctionFilterHelper.jAsVoid(arg8, arg11.f.getValue().floatValue());
                   }
 
                   int i = knifetype != KnifeType.LEDGER && !knifemesh$type_m.name().equals("case") ? arg3 : 1;
-                  li.dAsVoid(arg1, arg3 < 0, arg8, knifemesh$type_m.vertices(), i);
+                  ViewModelCameraData.dAsVoid(arg1, arg3 < 0, arg8, knifemesh$type_m.vertices(), i);
                   arg9.method_73483(
                      arg8,
                      class_12249.method_75982(KnifeAssets.nAsIdentifier(knifetype)),
@@ -247,7 +247,7 @@ public final class BladeGeometry {
 
       try {
          int i = arg0.method_52814().comp_1629() == class_7920.field_41122 ? 1 : 0;
-         bu.JAsVoid(arg5, arg4, arg3, i != 0);
+         GuiBlurHelper.JAsVoid(arg5, arg4, arg3, i != 0);
          class_2960 class_2960 = arg0.method_52814().comp_1626().comp_3627();
          if (arg2 == class_1306.field_6183) {
             class_1007.method_4220(arg5, arg6, arg7, class_2960, arg0.method_74091(class_1664.field_7570));
@@ -256,7 +256,7 @@ public final class BladeGeometry {
          }
 
          class_591 class_591 = (class_591)class_1007.method_4038();
-         li.WAsVoid(arg1, arg3 < 0, arg5, arg2 == class_1306.field_6183 ? class_591.field_3401 : class_591.field_27433);
+         ViewModelCameraData.WAsVoid(arg1, arg3 < 0, arg5, arg2 == class_1306.field_6183 ? class_591.field_3401 : class_591.field_27433);
          FlameParticles.PAsVoid(arg2, arg5, arg6, true);
       } finally {
          arg5.method_22909();

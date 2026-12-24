@@ -35,7 +35,7 @@ public final class HudEditorScreen extends GuiPanel {
    private final List<HudEditorScreen.Type_o> C = new ArrayList<>();
    private final List<GuiWidget> y = new ArrayList<>();
    private final Set<GuiWidget> a = Collections.newSetFromMap(new IdentityHashMap<>());
-   private final w2 K = new w2(1.0);
+   private final SmoothValue K = new SmoothValue(1.0);
    private final Map<Setting<?>, Object> l = new IdentityHashMap<>();
    private TextInputWidget z;
    private HudEditorScreen.Type_o o;
@@ -331,7 +331,7 @@ public final class HudEditorScreen extends GuiPanel {
       this.sAsVoid();
       this.O.eAsVoid(arg1);
       this.UAsVoid(arg1);
-      d7.Type_p d7$type_p = HudRenderer.qAsOptional(HudRenderer.NAsList(), arg1).orElse(arg1.mAsD7_Type_p(this.field_22789, this.field_22790));
+      HudBounds.Type_p d7$type_p = HudRenderer.qAsOptional(HudRenderer.NAsList(), arg1).orElse(arg1.mAsD7_Type_p(this.field_22789, this.field_22790));
       this.M = d7$type_p.x() + d7$type_p.width() + 14;
       this.I = d7$type_p.y();
       if (this.M + 260 > this.field_22789 - 12) {
@@ -404,8 +404,8 @@ public final class HudEditorScreen extends GuiPanel {
          lAsVoid(this.F, this.s.retry());
       }
 
-      d7.Type_p d7$type_p = this.s.panel();
-      d7.Type_p d7$type_px = this.s.body();
+      HudBounds.Type_p d7$type_p = this.s.panel();
+      HudBounds.Type_p d7$type_px = this.s.body();
 
       for (HudEditorScreen.Type_o hudeditorscreen$type_o1 : this.C) {
          hudeditorscreen$type_o1.Y = d7$type_p != null;
@@ -457,7 +457,7 @@ public final class HudEditorScreen extends GuiPanel {
       }
    }
 
-   private static void lAsVoid(GuiWidget arg0, d7.Type_p arg1) {
+   private static void lAsVoid(GuiWidget arg0, HudBounds.Type_p arg1) {
       arg0.bounds(arg1.x(), arg1.y(), arg1.width());
       arg0.F = arg1.height();
    }
@@ -465,14 +465,14 @@ public final class HudEditorScreen extends GuiPanel {
    @Override
    protected boolean accepts(GuiWidget arg1, double arg2, double arg4) {
       return this.y.contains(arg1)
-         ? arg1.contains(arg2, arg4) && this.s.controlContains(new d7.Type_p(arg1.k, arg1.x, arg1.V, arg1.F), arg2, arg4)
+         ? arg1.contains(arg2, arg4) && this.s.controlContains(new HudBounds.Type_p(arg1.k, arg1.x, arg1.V, arg1.F), arg2, arg4)
          : arg1.contains(arg2, arg4);
    }
 
    @Override
    protected void focusChanged(GuiWidget arg1) {
       if (this.y.contains(arg1) && this.s.body() != null) {
-         d7.Type_p d7$type_p = this.s.body();
+         HudBounds.Type_p d7$type_p = this.s.body();
          if (arg1.x < d7$type_p.y()) {
             this.c = this.c - (d7$type_p.y() - arg1.x);
          }
@@ -648,7 +648,7 @@ public final class HudEditorScreen extends GuiPanel {
                }
 
                if (this.s.canvasContains(arg1.comp_4798(), arg1.comp_4799())) {
-                  HudRenderer.Type_p hudrenderer$type_p = d7.lAsObject(
+                  HudRenderer.Type_p hudrenderer$type_p = HudBounds.lAsObject(
                      HudRenderer.NAsList(), arg0 -> true, HudRenderer.Type_p::bounds, arg1.comp_4798(), arg1.comp_4799()
                   );
                   if (arg1.method_74245() == 1) {
@@ -927,7 +927,7 @@ public final class HudEditorScreen extends GuiPanel {
          this.uAsVoid();
          ClientPreferences clientpreferences = this.NAsBo().yAsN7();
 
-         try (bd.Type_e bd$type_e = bd.jAsBd_Type_e(clientpreferences.M, clientpreferences.G, clientpreferences.b, clientpreferences.pAsBd_Type_p())) {
+         try (ShaderOverlayStyle.Type_e bd$type_e = ShaderOverlayStyle.jAsBd_Type_e(clientpreferences.M, clientpreferences.G, clientpreferences.b, clientpreferences.pAsBd_Type_p())) {
             arg1.method_71048();
             if (this.s.dock() != null) {
                dAsVoid(arg1, this.s.dock());
@@ -948,10 +948,10 @@ public final class HudEditorScreen extends GuiPanel {
                   int l = Math.min(this.field_22789 - 24, j + k + 28);
                   int i1 = (this.field_22789 - l) / 2;
                   int j1 = this.s.dock().y() - 28;
-                  GuiDrawing.CAsVoid(arg1, i1, j1, l, 21, 8, bd.MAsInt());
-                  TextDrawing.NAsVoid(arg1, s, i1 + 9, j1 + 6, bd.u, TextDrawing.Type_s.MODULE);
+                  GuiDrawing.CAsVoid(arg1, i1, j1, l, 21, 8, ShaderOverlayStyle.MAsInt());
+                  TextDrawing.NAsVoid(arg1, s, i1 + 9, j1 + 6, ShaderOverlayStyle.u, TextDrawing.Type_s.MODULE);
                   if (j + k + 28 <= l) {
-                     TextDrawing.NAsVoid(arg1, s1, i1 + j + 19, j1 + 7, bd.e, TextDrawing.Type_s.HELP);
+                     TextDrawing.NAsVoid(arg1, s1, i1 + j + 19, j1 + 7, ShaderOverlayStyle.e, TextDrawing.Type_s.HELP);
                   }
                }
             }
@@ -975,31 +975,31 @@ public final class HudEditorScreen extends GuiPanel {
       }
    }
 
-   private static void dAsVoid(class_332 arg0, d7.Type_p arg1) {
+   private static void dAsVoid(class_332 arg0, HudBounds.Type_p arg1) {
       GuiDrawing.uAsVoid(arg0, arg1.x(), arg1.y(), arg1.width(), arg1.height(), 10);
-      GuiDrawing.OAsVoid(arg0, arg1.x(), arg1.y(), arg1.width(), arg1.height(), 10, bd.MAsInt(), 0.75);
+      GuiDrawing.OAsVoid(arg0, arg1.x(), arg1.y(), arg1.width(), arg1.height(), 10, ShaderOverlayStyle.MAsInt(), 0.75);
    }
 
    private void hAsVoid(class_332 arg1, int arg2, int arg3) {
-      d7.Type_p d7$type_p = this.s.panel();
-      d7.Type_p d7$type_px = this.s.body();
+      HudBounds.Type_p d7$type_p = this.s.panel();
+      HudBounds.Type_p d7$type_px = this.s.body();
       if (d7$type_p != null) {
          if (!this.q) {
             this.K.aAsVoid(1.0);
          }
 
-         try (qg qg = com.larpclient.qg.nAsQg(this.K.yAsDouble())) {
+         try (AlphaScope qg = com.larpclient.AlphaScope.nAsQg(this.K.yAsDouble())) {
             dAsVoid(arg1, d7$type_p);
             String s = this.N == WorkspaceSaveStatus.Type_d.WIDGETS
                ? "Widgets"
                : (this.N == WorkspaceSaveStatus.Type_d.OPTIONS ? "Editor options" : HudRenderer.XAsString(this.O.aAsLp_Type_m().a));
             if (this.N == WorkspaceSaveStatus.Type_d.STYLE || this.N == WorkspaceSaveStatus.Type_d.POSITION) {
-               GuiIcons.aAsVoid(arg1, GuiIcons.PAsIdentifier(GuiIcons.XAsString(this.O.aAsLp_Type_m().a)), d7$type_p.x() + 13, d7$type_p.y() + 15, 13, bd.e);
+               GuiIcons.aAsVoid(arg1, GuiIcons.PAsIdentifier(GuiIcons.XAsString(this.O.aAsLp_Type_m().a)), d7$type_p.x() + 13, d7$type_p.y() + 15, 13, ShaderOverlayStyle.e);
             }
 
             int i = d7$type_p.x() + (this.N != WorkspaceSaveStatus.Type_d.STYLE && this.N != WorkspaceSaveStatus.Type_d.POSITION ? 14 : 34);
             TextDrawing.NAsVoid(
-               arg1, TextDrawing.HAsString(s, d7$type_p.x() + d7$type_p.width() - i - 42), i, d7$type_p.y() + 16, bd.u, TextDrawing.Type_s.MODULE
+               arg1, TextDrawing.HAsString(s, d7$type_p.x() + d7$type_p.width() - i - 42), i, d7$type_p.y() + 16, ShaderOverlayStyle.u, TextDrawing.Type_s.MODULE
             );
 
             for (HudEditorScreen.Type_o hudeditorscreen$type_o : this.C) {
@@ -1020,7 +1020,7 @@ public final class HudEditorScreen extends GuiPanel {
                }
 
                if (this.N == WorkspaceSaveStatus.Type_d.WIDGETS && this.y.stream().noneMatch(this::rAsBoolean)) {
-                  TextDrawing.NAsVoid(arg1, "No matching widgets", d7$type_px.x() + 6, d7$type_px.y() + 10, bd.e, TextDrawing.Type_s.BODY);
+                  TextDrawing.NAsVoid(arg1, "No matching widgets", d7$type_px.x() + 6, d7$type_px.y() + 10, ShaderOverlayStyle.e, TextDrawing.Type_s.BODY);
                }
             } finally {
                arg1.method_44380();
@@ -1034,7 +1034,7 @@ public final class HudEditorScreen extends GuiPanel {
    private void XAsVoid(class_332 arg1, int arg2, int arg3) {
       List<HudRenderer.Type_p> list = HudRenderer.NAsList();
       HudRenderer.Type_p hudrenderer$type_p = this.s.canvasContains(arg2, arg3)
-         ? d7.lAsObject(list, arg0 -> true, HudRenderer.Type_p::bounds, arg2, arg3)
+         ? HudBounds.lAsObject(list, arg0 -> true, HudRenderer.Type_p::bounds, arg2, arg3)
          : null;
       if (hudrenderer$type_p != null && hudrenderer$type_p.element() != this.O.aAsLp_Type_m()) {
          hAsVoid(arg1, hudrenderer$type_p.bounds(), -2137614688);
@@ -1042,17 +1042,17 @@ public final class HudEditorScreen extends GuiPanel {
 
       HudRenderer.Type_m hudrenderer$type_m = this.O.aAsLp_Type_m();
       HudRenderer.qAsOptional(list, hudrenderer$type_m).ifPresent(var3x -> {
-         hAsVoid(arg1, var3x, bg.XAsInt(bd.w, 0.85));
+         hAsVoid(arg1, var3x, ColorMath.XAsInt(ShaderOverlayStyle.w, 0.85));
          if (!this.yAsBoolean(hudrenderer$type_m)) {
-            d7.Type_p d7$type_p = d7.XAsD7_Type_p(var3x, this.field_22789, this.field_22790);
+            HudBounds.Type_p d7$type_p = HudBounds.XAsD7_Type_p(var3x, this.field_22789, this.field_22790);
             GuiDrawing.CAsVoid(arg1, d7$type_p.x() - 1, d7$type_p.y() - 1, d7$type_p.width() + 2, d7$type_p.height() + 2, 3, -1072096999);
-            GuiDrawing.CAsVoid(arg1, d7$type_p.x() + 1, d7$type_p.y() + 1, d7$type_p.width() - 2, d7$type_p.height() - 2, 2, bd.w);
+            GuiDrawing.CAsVoid(arg1, d7$type_p.x() + 1, d7$type_p.y() + 1, d7$type_p.width() - 2, d7$type_p.height() - 2, 2, ShaderOverlayStyle.w);
          }
 
          if (this.O.gAsOz().eAsBoolean()) {
             String s = hudrenderer$type_m.PAsInt(this.field_22789) + ", " + hudrenderer$type_m.ZAsInt(this.field_22790);
             int k = TextDrawing.jAsInt(s, TextDrawing.Type_s.HELP) + 12;
-            int l = d7.LAsInt(var3x.x(), k, this.field_22789);
+            int l = HudBounds.LAsInt(var3x.x(), k, this.field_22789);
             int i1 = Math.max(2, var3x.y() - 20);
             GuiDrawing.CAsVoid(arg1, l, i1, k, 16, 5, -552003303);
             TextDrawing.NAsVoid(arg1, s, l + 6, i1 + 4, -1381654, TextDrawing.Type_s.HELP);
@@ -1062,16 +1062,16 @@ public final class HudEditorScreen extends GuiPanel {
          int i = this.O.gAsOz().JAsInt();
          int j = this.O.gAsOz().fAsInt();
          if (i >= 0) {
-            GuiTextureDrawing.CAsVoid(arg1, Math.min(this.field_22789 - 1, i), 0, 1, this.field_22790, bg.XAsInt(bd.w, 0.45));
+            GuiTextureDrawing.CAsVoid(arg1, Math.min(this.field_22789 - 1, i), 0, 1, this.field_22790, ColorMath.XAsInt(ShaderOverlayStyle.w, 0.45));
          }
 
          if (j >= 0) {
-            GuiTextureDrawing.CAsVoid(arg1, 0, Math.min(this.field_22790 - 1, j), this.field_22789, 1, bg.XAsInt(bd.w, 0.45));
+            GuiTextureDrawing.CAsVoid(arg1, 0, Math.min(this.field_22790 - 1, j), this.field_22789, 1, ColorMath.XAsInt(ShaderOverlayStyle.w, 0.45));
          }
       }
    }
 
-   private static void hAsVoid(class_332 arg0, d7.Type_p arg1, int arg2) {
+   private static void hAsVoid(class_332 arg0, HudBounds.Type_p arg1, int arg2) {
       GuiTextureDrawing.pAsVoid(arg0, arg1.x() - 1, arg1.y() - 1, arg1.width() + 2, arg1.height() + 2, arg2);
    }
 
@@ -1080,7 +1080,7 @@ public final class HudEditorScreen extends GuiPanel {
       final String L;
       final Runnable r;
       final BooleanSupplier l;
-      final w2 J = new w2(0.0);
+      final SmoothValue J = new SmoothValue(0.0);
       boolean f;
       boolean P;
       boolean X;
@@ -1102,9 +1102,9 @@ public final class HudEditorScreen extends GuiPanel {
             }
 
             double d0 = this.J.bAsDouble(i != 0 ? 1.0 : 0.0, 160);
-            int j = this.X ? bd.m : (this.B ? bd.u : bd.W);
+            int j = this.X ? ShaderOverlayStyle.m : (this.B ? ShaderOverlayStyle.u : ShaderOverlayStyle.W);
             if (this.X || flag || d0 > 0.001) {
-               GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, 7, this.X ? bg.xAsInt(bd.u, bd.e, d0 * 0.12) : bg.xAsInt(bd.m, bd.y, flag ? 1.0 : d0));
+               GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, 7, this.X ? ColorMath.xAsInt(ShaderOverlayStyle.u, ShaderOverlayStyle.e, d0 * 0.12) : ColorMath.xAsInt(ShaderOverlayStyle.m, ShaderOverlayStyle.y, flag ? 1.0 : d0));
             }
 
             byte b0 = 13;
@@ -1145,10 +1145,10 @@ public final class HudEditorScreen extends GuiPanel {
       void TAsVoid(class_332 arg1) {
          if (this.f) {
             int i = TextDrawing.jAsInt(this.R, TextDrawing.Type_s.HELP) + 16;
-            int j = d7.LAsInt(this.k + (this.V - i) / 2, i, HudEditorScreen.this.field_22789);
+            int j = HudBounds.LAsInt(this.k + (this.V - i) / 2, i, HudEditorScreen.this.field_22789);
             int k = Math.max(0, this.x - 27);
-            GuiDrawing.CAsVoid(arg1, j, k, i, 20, 6, bd.V);
-            TextDrawing.NAsVoid(arg1, this.R, j + 8, k + 6, bd.u, TextDrawing.Type_s.HELP);
+            GuiDrawing.CAsVoid(arg1, j, k, i, 20, 6, ShaderOverlayStyle.V);
+            TextDrawing.NAsVoid(arg1, this.R, j + 8, k + 6, ShaderOverlayStyle.u, TextDrawing.Type_s.HELP);
          }
       }
 
@@ -1177,8 +1177,8 @@ public final class HudEditorScreen extends GuiPanel {
 
    private final class Type_p extends GuiWidget {
       final HudRenderer.Type_m T;
-      private final w2 f = new w2(0.0);
-      private final w2 E = new w2(0.0);
+      private final SmoothValue f = new SmoothValue(0.0);
+      private final SmoothValue E = new SmoothValue(0.0);
 
       Type_p(HudRenderer.Type_m arg2) {
          this.T = arg2;
@@ -1197,15 +1197,15 @@ public final class HudEditorScreen extends GuiPanel {
 
          double d0 = this.f.bAsDouble(!this.contains(arg2, arg3) && !this.y ? 0.0 : 1.0, 160);
          if (i != 0 || d0 > 0.001) {
-            GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, 7, bg.xAsInt(bd.m, bd.y, i != 0 ? 0.8 : d0 * 0.65));
+            GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, 7, ColorMath.xAsInt(ShaderOverlayStyle.m, ShaderOverlayStyle.y, i != 0 ? 0.8 : d0 * 0.65));
          }
 
-         GuiDrawing.CAsVoid(arg1, this.k + 4, this.x + 6, 24, 24, 6, bd._Z);
-         GuiIcons.aAsVoid(arg1, GuiIcons.PAsIdentifier(GuiIcons.XAsString(this.T.a)), this.k + 10, this.x + 12, 12, flag ? bd.u : bd.e);
+         GuiDrawing.CAsVoid(arg1, this.k + 4, this.x + 6, 24, 24, 6, ShaderOverlayStyle._Z);
+         GuiIcons.aAsVoid(arg1, GuiIcons.PAsIdentifier(GuiIcons.XAsString(this.T.a)), this.k + 10, this.x + 12, 12, flag ? ShaderOverlayStyle.u : ShaderOverlayStyle.e);
          TextDrawing.NAsVoid(
-            arg1, TextDrawing.HAsString(HudRenderer.XAsString(this.T.a), this.V - 74), this.k + 36, this.x + 7, bd.u, TextDrawing.Type_s.MODULE
+            arg1, TextDrawing.HAsString(HudRenderer.XAsString(this.T.a), this.V - 74), this.k + 36, this.x + 7, ShaderOverlayStyle.u, TextDrawing.Type_s.MODULE
          );
-         TextDrawing.NAsVoid(arg1, flag ? "Visible" : "Hidden", this.k + 36, this.x + 21, bd.e, TextDrawing.Type_s.HELP);
+         TextDrawing.NAsVoid(arg1, flag ? "Visible" : "Hidden", this.k + 36, this.x + 21, ShaderOverlayStyle.e, TextDrawing.Type_s.HELP);
          GuiDrawing.uAsVoid(arg1, this.k + this.V - 30, this.x + 12, this.E.bAsDouble(flag ? 1.0 : 0.0, 180));
          if (this.y && this.Q) {
             GuiDrawing.dAsVoid(arg1, this.k, this.x, this.V, this.F, 7);

@@ -82,7 +82,7 @@ public final class KeystrokesHud {
 
       int j = uAsInt(arg1);
       int k = QAsInt(arg1);
-      GuiTextureDrawing.AAsVoid(arg0, arg2, arg3, j, k, 8.0F, bg.XAsInt(-16119284, arg1.A.getValue() / 255.0));
+      GuiTextureDrawing.AAsVoid(arg0, arg2, arg3, j, k, 8.0F, ColorMath.XAsInt(-16119284, arg1.A.getValue() / 255.0));
       MenuLogoLayout.yAsVoid(arg0, arg2, arg3, j, k, 8);
       class_315 class_315 = class_310.field_1690;
       boolean flag = arg1.E.getValue();
@@ -108,7 +108,7 @@ public final class KeystrokesHud {
          float f = oAsFloat("Space", PAsBoolean(class_315.field_1903, arg4), d0);
          kAsVoid(arg0, l, i1, b1, 13, f);
          int k1 = Math.round(b1 * 0.3F);
-         GuiTextureDrawing.AAsVoid(arg0, l + (b1 - k1) / 2, i1 + 6 - 1, k1, 2.0F, 1.0F, bg.xAsInt(-7697772, -1, f));
+         GuiTextureDrawing.AAsVoid(arg0, l + (b1 - k1) / 2, i1 + 6 - 1, k1, 2.0F, 1.0F, ColorMath.xAsInt(-7697772, -1, f));
       }
    }
 
@@ -123,24 +123,24 @@ public final class KeystrokesHud {
    }
 
    private static void kAsVoid(class_332 arg0, int arg1, int arg2, int arg3, int arg4, float arg5) {
-      GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, arg3, arg4, 4.0F, bg.XAsInt(-1, 0.055 * (1.0F - arg5)));
+      GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, arg3, arg4, 4.0F, ColorMath.XAsInt(-1, 0.055 * (1.0F - arg5)));
       if (!(arg5 <= 0.01F)) {
-         RoundedShapePipeline.CAsVoid(arg0, arg1, arg2, arg3, arg4, 4.0F, 6.0F * arg5, bg.pAsInt(bd.w, 0.45 * arg5), bg.pAsInt(bd.w, 0.45 * arg5));
-         GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, arg3, arg4, 4.0F, bg.pAsInt(bd.w, 0.9 * arg5));
+         RoundedShapePipeline.CAsVoid(arg0, arg1, arg2, arg3, arg4, 4.0F, 6.0F * arg5, ColorMath.pAsInt(ShaderOverlayStyle.w, 0.45 * arg5), ColorMath.pAsInt(ShaderOverlayStyle.w, 0.45 * arg5));
+         GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, arg3, arg4, 4.0F, ColorMath.pAsInt(ShaderOverlayStyle.w, 0.9 * arg5));
       }
    }
 
    private static void rAsVoid(class_332 arg0, String arg1, String arg2, boolean arg3, int arg4, int arg5, int arg6, int arg7, double arg8) {
       float f = oAsFloat(arg1, arg3, arg8);
       kAsVoid(arg0, arg4, arg5, arg6, arg7, f);
-      int i = bg.xAsInt(bd.e, -1, f);
+      int i = ColorMath.xAsInt(ShaderOverlayStyle.e, -1, f);
       double d0 = arg4 + arg6 / 2.0;
       if (arg2 == null) {
-         ww.fAsVoid(arg0, arg1, d0 - ww.WAsInt(arg1, 10.0) / 2.0, arg5 + (arg7 - 10) / 2.0, 10.0, i);
+         FontTextRenderer.fAsVoid(arg0, arg1, d0 - FontTextRenderer.WAsInt(arg1, 10.0) / 2.0, arg5 + (arg7 - 10) / 2.0, 10.0, i);
       } else {
          double d1 = arg5 + (arg7 - 10 - 7) / 2.0;
-         ww.fAsVoid(arg0, arg1, d0 - ww.WAsInt(arg1, 10.0) / 2.0, d1, 10.0, i);
-         ww.fAsVoid(arg0, arg2, d0 - ww.WAsInt(arg2, 7.0) / 2.0, d1 + 10.0, 7.0, bg.xAsInt(-7697772, -1, f));
+         FontTextRenderer.fAsVoid(arg0, arg1, d0 - FontTextRenderer.WAsInt(arg1, 10.0) / 2.0, d1, 10.0, i);
+         FontTextRenderer.fAsVoid(arg0, arg2, d0 - FontTextRenderer.WAsInt(arg2, 7.0) / 2.0, d1 + 10.0, 7.0, ColorMath.xAsInt(-7697772, -1, f));
       }
    }
 

@@ -185,7 +185,7 @@ public final class ColoredGeometryPipeline {
             float f2 = coloredgeometrypipeline$type_i.width * afloat[0];
             float f3 = Math.max(1.0F, coloredgeometrypipeline$type_i.height * afloat[1]);
             RoundedShapePipeline.nAsVoid(
-               arg1, f - f2 / 2.0F, f1 - f3 / 2.0F, f2, f3, Math.min(coloredgeometrypipeline$type_i.radius, Math.min(f2, f3) / 2.0F), bg.XAsInt(-1, d1)
+               arg1, f - f2 / 2.0F, f1 - f3 / 2.0F, f2, f3, Math.min(coloredgeometrypipeline$type_i.radius, Math.min(f2, f3) / 2.0F), ColorMath.XAsInt(-1, d1)
             );
          }
       }
@@ -193,8 +193,8 @@ public final class ColoredGeometryPipeline {
 
    private static float[] fAsFloatArray(double arg0) {
       double d0 = Math.min(1.0, arg0 / 0.55);
-      float f = (float)(1.0 - w2.Type_e.CUBIC_IN.zAsDouble(d0) * 0.99);
-      float f1 = arg0 < 0.55 ? 1.0F : (float)Math.max(0.003, 1.0 - w2.Type_e.CUBIC_IN.zAsDouble((arg0 - 0.55) / 0.45));
+      float f = (float)(1.0 - SmoothValue.Type_e.CUBIC_IN.zAsDouble(d0) * 0.99);
+      float f1 = arg0 < 0.55 ? 1.0F : (float)Math.max(0.003, 1.0 - SmoothValue.Type_e.CUBIC_IN.zAsDouble((arg0 - 0.55) / 0.45));
       return new float[]{f1, f};
    }
 
@@ -353,7 +353,7 @@ public final class ColoredGeometryPipeline {
          String arg33 = arg1.h;
          switch (arg33) {
             case "Shatter":
-               float f6 = (float)(w2.Type_e.CUBIC_OUT.zAsDouble(d0) * (0.35 + 0.45 * this.speed) * f5 * 0.9);
+               float f6 = (float)(SmoothValue.Type_e.CUBIC_OUT.zAsDouble(d0) * (0.35 + 0.45 * this.speed) * f5 * 0.9);
                f16 = this.dirX * f6;
                f2 = this.dirY * f6 + (float)(d0 * d0 * coloredgeometrypipeline$type_i.height * 0.9);
                f3 = (float)(this.spin * 2.4 * d0);
@@ -368,12 +368,12 @@ public final class ColoredGeometryPipeline {
                d1 = 1.0 - ColoredGeometryPipeline.nAsDouble(0.6, 1.0, d0);
                break;
             case "Slice":
-               f16 = (float)(this.dirX * w2.Type_e.CUBIC_IN.zAsDouble(d0) * coloredgeometrypipeline$type_i.width * 0.75);
+               f16 = (float)(this.dirX * SmoothValue.Type_e.CUBIC_IN.zAsDouble(d0) * coloredgeometrypipeline$type_i.width * 0.75);
                f2 = (float)(this.dirY * 4.0F * d0);
                d1 = 1.0 - ColoredGeometryPipeline.nAsDouble(0.35, 1.0, d0);
                break;
             case "Implode":
-               double d3 = w2.Type_e.CUBIC_IN.zAsDouble(d0);
+               double d3 = SmoothValue.Type_e.CUBIC_IN.zAsDouble(d0);
                float f8 = coloredgeometrypipeline$type_i.x + coloredgeometrypipeline$type_i.width / 2.0F;
                float f9 = coloredgeometrypipeline$type_i.y + coloredgeometrypipeline$type_i.height / 2.0F;
                double d4 = d3 * 1.6;

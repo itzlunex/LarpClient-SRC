@@ -83,12 +83,12 @@ public final class ThemeSettings {
       int i = switch (s) {
          case "Category" -> arg1;
          case "Custom" -> this.w.getValue();
-         case "Distance" -> bd.NAsInt(Math.clamp(arg2 / arg4, 0.0, 1.0));
-         case "Health" -> bg.xAsInt(-1017711, -7347266, arg6);
-         case "Rainbow" -> bg.sAsInt((float)(System.currentTimeMillis() % 6000L) / 6000.0F + arg8 * 0.037F, 0.45F, 1.0F);
-         default -> bd.NAsInt(0.25);
+         case "Distance" -> ShaderOverlayStyle.NAsInt(Math.clamp(arg2 / arg4, 0.0, 1.0));
+         case "Health" -> ColorMath.xAsInt(-1017711, -7347266, arg6);
+         case "Rainbow" -> ColorMath.sAsInt((float)(System.currentTimeMillis() % 6000L) / 6000.0F + arg8 * 0.037F, 0.45F, 1.0F);
+         default -> ShaderOverlayStyle.NAsInt(0.25);
       };
-      return bg.pAsInt(i, RAsDouble(arg2, arg4));
+      return ColorMath.pAsInt(i, RAsDouble(arg2, arg4));
    }
 
    public static double RAsDouble(double arg0, double arg2) {
@@ -143,7 +143,7 @@ public final class ThemeSettings {
                }
             }
          } else {
-            int l = arg2.equals("Filled") ? bg.pAsInt(arg3, this.R.getValue()) : 0;
+            int l = arg2.equals("Filled") ? ColorMath.pAsInt(arg3, this.R.getValue()) : 0;
             this.ZAsVoid(class_12180.method_75541(arg1, class_12179.method_75537(arg3, this.iAsFloat(), l)));
          }
       }
@@ -153,11 +153,11 @@ public final class ThemeSettings {
       class_243 class_243 = new class_243(arg1.field_1323 - 0.08, arg1.field_1322, arg1.field_1321);
       this.ZAsVoid(
          class_12180.method_75546(
-            class_243, class_243.method_1031(0.0, arg1.method_17940(), 0.0), bg.pAsInt(bd.A, (arg4 >>> 24) / 255.0), this.iAsFloat() + 1.0F
+            class_243, class_243.method_1031(0.0, arg1.method_17940(), 0.0), ColorMath.pAsInt(ShaderOverlayStyle.A, (arg4 >>> 24) / 255.0), this.iAsFloat() + 1.0F
          )
       );
-      int i = bg.xAsInt(-1017711, -7347266, arg2);
-      this.IAsVoid(class_243, class_243.method_1031(0.0, arg1.method_17940() * Math.clamp(arg2, 0.0, 1.0), 0.0), bg.XAsInt(i, (arg4 >>> 24) / 255.0));
+      int i = ColorMath.xAsInt(-1017711, -7347266, arg2);
+      this.IAsVoid(class_243, class_243.method_1031(0.0, arg1.method_17940() * Math.clamp(arg2, 0.0, 1.0), 0.0), ColorMath.XAsInt(i, (arg4 >>> 24) / 255.0));
    }
 
    public void NAsVoid(class_243 arg1, String arg2, int arg3) {

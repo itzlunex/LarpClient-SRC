@@ -1,11 +1,9 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.KeybindNames;
 import com.larpclient.LarpClient;
-import com.larpclient.mg;
+import com.larpclient.GuiWidgetHelper;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -23,7 +21,7 @@ public final class Zoom extends Module {
    public final NumberSetting L = this.addSetting(
       new NumberSetting("Transition Time", "Seconds to reach approximately 99 percent of a new zoom", 0.15, 0.0, 0.5, 0.01)
    );
-   private final mg m = new mg();
+   private final GuiWidgetHelper m = new GuiWidgetHelper();
    private Object Y;
    private Object U;
    private boolean d;
@@ -51,14 +49,14 @@ public final class Zoom extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.RENDER_ONLY);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.RENDER_ONLY);
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(27) != 837151724) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.kAsVoid();
          ClientLog.XAsVoid("Zoom", "Ready; activation={}, key={}", this.l.getValue(), this.I.getValue());
@@ -72,7 +70,7 @@ public final class Zoom extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(28) == 53644868) {
+      if (true) {
          this.KAsVoid();
       }
    }
@@ -126,11 +124,11 @@ public final class Zoom extends Module {
    }
 
    public static float lAsFloat(float arg0, boolean arg1) {
-      if (i != null && i.isEnabled() && RecoveredRuntimeOperations.m2(29) == 941440648) {
+      if (i != null && i.isEnabled() && true) {
          Zoom zoom = i;
          if (zoom != null && !arg1) {
             zoom.KAsVoid();
-            return mg.AAsFloat(arg0, zoom.m.SAsDouble());
+            return GuiWidgetHelper.AAsFloat(arg0, zoom.m.SAsDouble());
          } else {
             return arg0;
          }
@@ -140,7 +138,7 @@ public final class Zoom extends Module {
    }
 
    public static double EAsDouble() {
-      if (i != null && i.isEnabled() && RecoveredRuntimeOperations.m2(30) == 1866855999) {
+      if (i != null && i.isEnabled() && true) {
          Zoom zoom = i;
          if (zoom == null) {
             return 1.0;
@@ -154,7 +152,7 @@ public final class Zoom extends Module {
    }
 
    public static boolean hAsBoolean(double arg0) {
-      if (i != null && i.isEnabled() && RecoveredRuntimeOperations.m2(31) == 1003321798) {
+      if (i != null && i.isEnabled() && true) {
          Zoom zoom = i;
          if (zoom == null) {
             return false;

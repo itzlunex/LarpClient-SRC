@@ -118,7 +118,7 @@ public final class CrosshairPreview {
                arg3.height(),
                arg3.width(),
                arg3.height(),
-               qg.iAsInt(arg5 | 16777215)
+               AlphaScope.iAsInt(arg5 | 16777215)
             );
          } finally {
             arg0.method_51448().popMatrix();
@@ -134,10 +134,10 @@ public final class CrosshairPreview {
 
    private static void TAsVoid(class_332 arg0, class_2960 arg1, CrosshairPreview.Type_y arg2, int arg3, boolean arg4) {
       if (arg4) {
-         arg0.method_25293(class_10799.field_56883, arg1, 0, 0, 0.0F, arg2.n, arg2.Z, arg2.n, arg2.Z, arg2.n, arg2.Z, arg2.n * 2, qg.iAsInt(arg3 & 0xFF000000));
+         arg0.method_25293(class_10799.field_56883, arg1, 0, 0, 0.0F, arg2.n, arg2.Z, arg2.n, arg2.Z, arg2.n, arg2.Z, arg2.n * 2, AlphaScope.iAsInt(arg3 & 0xFF000000));
       }
 
-      arg0.method_25293(class_10799.field_56883, arg1, 0, 0, 0.0F, 0.0F, arg2.Z, arg2.n, arg2.Z, arg2.n, arg2.Z, arg2.n * 2, qg.iAsInt(arg3));
+      arg0.method_25293(class_10799.field_56883, arg1, 0, 0, 0.0F, 0.0F, arg2.Z, arg2.n, arg2.Z, arg2.n, arg2.Z, arg2.n * 2, AlphaScope.iAsInt(arg3));
    }
 
    private static final class Type_y extends class_10537 {

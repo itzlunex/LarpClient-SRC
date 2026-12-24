@@ -99,7 +99,7 @@ public final class FlameParticles {
                   .rotate(new Quaternionf(class_4184.method_23767()).conjugate());
                FlameParticles.Type_z flameparticles$type_z = flamehands.nAsLh_Type_z();
                flameparticles$type_k.SAsVoid(
-                  mb.RAsDouble(), class_4184.method_19330(), class_4184.method_19329(), vector3f.x, vector3f.y, vector3f.z, arg3, flameparticles$type_z
+                  HighResClock.RAsDouble(), class_4184.method_19330(), class_4184.method_19329(), vector3f.x, vector3f.y, vector3f.z, arg3, flameparticles$type_z
                );
                double[] adouble = flameparticles$type_k.RAsDoubleArray2(arg1.method_23760().method_23761(), flameparticles$type_z);
                if (adouble.length == 0) {
@@ -110,7 +110,7 @@ public final class FlameParticles {
                   .method_73483(
                      new class_4587(), FlameParticles.Type_t.qAsRenderLayer(flamehands.t.pAsBoolean("Glow")), (var1x, var2x) -> nAsVoid(adouble, var1x, var2x)
                   );
-               op.YAsVoid("Flame hand particles", adouble.length / 6);
+               RenderProfiler.YAsVoid("Flame hand particles", adouble.length / 6);
             } catch (RuntimeException runtimeexception) {
                for (FlameParticles.Type_k flameparticles$type_k1 : t) {
                   flameparticles$type_k1.QAsVoid();

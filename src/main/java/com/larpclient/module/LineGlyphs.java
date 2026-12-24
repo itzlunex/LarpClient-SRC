@@ -1,13 +1,11 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.EffectDrawBuffers;
 import com.larpclient.GlyphAtlas;
-import com.larpclient.bd;
-import com.larpclient.bg;
-import com.larpclient.mb;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.ColorMath;
+import com.larpclient.HighResClock;
 import java.util.ArrayList;
 import java.util.Random;
 import net.minecraft.class_12075;
@@ -42,8 +40,8 @@ public final class LineGlyphs extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(354) != 1105153648) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.LAsVoid();
          ClientLog.GAsVoid("LineGlyphs", "Enabled; bounded world-fixed glyphs, count={}", this.h.getValue());
@@ -57,21 +55,21 @@ public final class LineGlyphs extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(355) == 1925411311) {
+      if (true) {
          if (this.isRuntimeActive() && this.isInGame()) {
             class_243 class_243 = this.getPlayer().method_73189();
             double d0;
             if (this.c != getMc().field_1687
                || this.G != this.getPlayer()
                || this.I != null
-                  && RecoveredRuntimeOperations.m4((d0 = class_243.method_1025(this.I) - 256.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 464627024) == 0) {
+                  && (((d0 = class_243.method_1025(this.I) - 256.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) <= 0 ? 1 : 0) == 0) {
                this.LAsVoid();
             }
 
             this.c = getMc().field_1687;
             this.G = this.getPlayer();
             this.I = class_243;
-            double d1 = mb.dAsDouble();
+            double d1 = HighResClock.dAsDouble();
             this.x.removeIf(var2xx -> var2xx.TAsBoolean(d1));
             int i = this.h.getValue().intValue();
 
@@ -101,7 +99,7 @@ public final class LineGlyphs extends Module {
    }
 
    public boolean xAsBoolean(double arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(356) == 2046198617) {
+      if (this.isEnabled() && true) {
          if (this.isRuntimeActive() && this.isInGame() && this.c == getMc().field_1687) {
             int i = 0;
 
@@ -133,12 +131,12 @@ public final class LineGlyphs extends Module {
       return arg2 == arg1.L.size() - 1
          ? arg1.L
             .get(arg2 - 1)
-            .method_35590(class_243, Math.clamp(1.0 - (arg1.Y - mb.LAsFloat() * (this.m.getValue() ? 1 : 2)) / Math.max(1.0, (double)arg1.b), 0.0, 1.0))
+            .method_35590(class_243, Math.clamp(1.0 - (arg1.Y - HighResClock.LAsFloat() * (this.m.getValue() ? 1 : 2)) / Math.max(1.0, (double)arg1.b), 0.0, 1.0))
          : class_243;
    }
 
    public void CAsVoid(class_4587 arg1, EffectDrawBuffers arg2, class_12075 arg3, double arg4, boolean arg6) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(357) == 2107427451 && this.isRuntimeActive() && this.c == getMc().field_1687) {
+      if (this.isEnabled() && true && this.isRuntimeActive() && this.c == getMc().field_1687) {
          GlyphAtlas glyphatlas = new GlyphAtlas(arg1, arg2, arg3);
          int i = 0;
 
@@ -152,12 +150,12 @@ public final class LineGlyphs extends Module {
                int k = this.vAsInt(i + j * 180, arg4, d0 * (0.25 + (j - 1.0) / lineglyphs$type_x.L.size() / 1.75));
                int l = this.vAsInt(i + (j + 1) * 180, arg4, d0 * (0.25 + (double)j / lineglyphs$type_x.L.size() / 1.75));
                if (!arg6) {
-                  glyphatlas.aAsVoid(class_243, class_243x, d1 * 3.0, bg.pAsInt(k, 0.35), bg.pAsInt(l, 0.35));
+                  glyphatlas.aAsVoid(class_243, class_243x, d1 * 3.0, ColorMath.pAsInt(k, 0.35), ColorMath.pAsInt(l, 0.35));
                }
 
                glyphatlas.aAsVoid(class_243, class_243x, d1, k, l);
-               int i1 = bg.xAsInt(k, k & 0xFF000000 | 16777215, 0.28);
-               int j1 = bg.xAsInt(l, l & 0xFF000000 | 16777215, j == lineglyphs$type_x.L.size() - 1 ? 0.6 : 0.35);
+               int i1 = ColorMath.xAsInt(k, k & 0xFF000000 | 16777215, 0.28);
+               int j1 = ColorMath.xAsInt(l, l & 0xFF000000 | 16777215, j == lineglyphs$type_x.L.size() - 1 ? 0.6 : 0.35);
                glyphatlas.aAsVoid(class_243, class_243x, d1 * 0.42, i1, j1);
             }
 
@@ -168,9 +166,9 @@ public final class LineGlyphs extends Module {
 
    private int vAsInt(int arg1, double arg2, double arg4) {
       int i = this.d.pAsBoolean("Rainbow")
-         ? bg.sAsInt((float)((arg2 * 0.1 + arg1 / 360.0) % 1.0), 1.0F, 1.0F)
-         : (this.d.pAsBoolean("Single") ? bd.w : bg.xAsInt(bd.w, bd.Q, 0.5 + 0.5 * Math.sin(arg2 * 2.0 + arg1 * 0.02)));
-      return bg.XAsInt(i, arg4);
+         ? ColorMath.sAsInt((float)((arg2 * 0.1 + arg1 / 360.0) % 1.0), 1.0F, 1.0F)
+         : (this.d.pAsBoolean("Single") ? ShaderOverlayStyle.w : ColorMath.xAsInt(ShaderOverlayStyle.w, ShaderOverlayStyle.Q, 0.5 + 0.5 * Math.sin(arg2 * 2.0 + arg1 * 0.02)));
+      return ColorMath.XAsInt(i, arg4);
    }
 
    private static final class Type_x {

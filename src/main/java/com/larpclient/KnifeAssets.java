@@ -132,8 +132,8 @@ public final class KnifeAssets {
                "{}: {} vertices, native palm fit Y={} Z={}, cached bevel shading",
                ((KnifeType)entry.getKey()).X,
                j,
-               bu.mAsFloat((KnifeType)entry.getKey()),
-               bu.SAsFloat((KnifeType)entry.getKey())
+               GuiBlurHelper.mAsFloat((KnifeType)entry.getKey()),
+               GuiBlurHelper.SAsFloat((KnifeType)entry.getKey())
             );
          }
       }

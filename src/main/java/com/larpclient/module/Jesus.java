@@ -1,9 +1,7 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.r6;
+import com.larpclient.MovementInputHelper;
 import java.util.Set;
 import net.minecraft.class_1941;
 import net.minecraft.class_2338;
@@ -28,14 +26,14 @@ public final class Jesus extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(508) != 13734256) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.b = -9223372036854775808L;
          this.G = false;
@@ -62,7 +60,7 @@ public final class Jesus extends Module {
    }
 
    private boolean CAsBoolean() {
-      if (this.isInGame() && r6.VAsBoolean()) {
+      if (this.isInGame() && MovementInputHelper.VAsBoolean()) {
          class_746 class_746 = mc.field_1724;
          if (!class_746.method_7325()
             && !class_746.method_5765()

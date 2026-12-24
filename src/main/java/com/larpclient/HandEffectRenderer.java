@@ -218,7 +218,7 @@ public final class HandEffectRenderer {
             .putFloat(I.field_1481)
             .putFloat((arg2.oAsBoolean() ? arg2.k : arg2.a).getValue().floatValue())
             .putFloat(arg2.K.getValue().floatValue());
-         bytebuffer.putFloat(arg2.E.getValue().floatValue()).putFloat(arg2.R.getValue().floatValue()).putFloat(arg3).putFloat((float)mb.RAsDouble());
+         bytebuffer.putFloat(arg2.E.getValue().floatValue()).putFloat(arg2.R.getValue().floatValue()).putFloat(arg3).putFloat((float)HighResClock.RAsDouble());
          bytebuffer.putFloat(E.z).putFloat(E.h).putFloat(arg2.U.getValue() ? 1.0F : 0.0F).putFloat(0.0F);
          int i = arg2.LAsInt();
          bytebuffer.putFloat((i >> 16 & 0xFF) / 255.0F).putFloat((i >> 8 & 0xFF) / 255.0F).putFloat((i & 0xFF) / 255.0F).putFloat((i >>> 24) / 255.0F);

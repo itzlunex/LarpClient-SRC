@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 
 public final class ItemPhysic extends Module {
@@ -23,8 +21,8 @@ public final class ItemPhysic extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(322) != 1869096446) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.GAsVoid("ItemPhysic", "Dropped-item render choreography enabled; native physics retained");
       }

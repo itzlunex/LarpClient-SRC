@@ -1,8 +1,7 @@
 package com.larpclient.module;
 
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larpclient.b_;
-import com.larpclient.rf;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.RenderFrameHelper;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.class_1132;
@@ -23,13 +22,13 @@ public class Reach extends Module {
       new BooleanSetting("OnlySword", "Only while holding a supported weapon (includes axes, trident and mace)", false)
    );
    private static Reach i;
-   private final rf k = new rf();
-   private final rf t = new rf();
+   private final RenderFrameHelper k = new RenderFrameHelper();
+   private final RenderFrameHelper t = new RenderFrameHelper();
    private Reach.Type_u R;
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    public Reach() {
@@ -79,17 +78,17 @@ public class Reach extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(248) == 46917571) {
-         if (RecoveredRuntimeOperations.m4(this.rAsBoolean(), 0, 88870042) == 0) {
+      if (true) {
+         if (((this.rAsBoolean()) ? 1 : 0) == 0) {
             this.onDisable();
          } else {
             double d0 = this.O.getValue();
-            if (RecoveredRuntimeOperations.m4(this.E.pAsBoolean("Dynamic"), 0, 814145769) == 0) {
+            if (((this.E.pAsBoolean("Dynamic")) ? 0 : 1) == 0) {
                double d1 = d0;
 
                for (class_1297 class_1297 : mc.field_1687.method_18112()) {
                   if (class_1297 != mc.field_1724 && class_1297.method_5805() && class_1297.method_5863()) {
-                     d1 = Math.min(d1, b_.HAsDouble(class_1297) + 0.5);
+                     d1 = Math.min(d1, BlockPlaceQueue.HAsDouble(class_1297) + 0.5);
                   }
                }
 
@@ -163,13 +162,13 @@ public class Reach extends Module {
    }
 
    public boolean NAsBoolean(class_1297 arg1) {
-      return b_.nAsBoolean(arg1, this.bAsDouble());
+      return BlockPlaceQueue.nAsBoolean(arg1, this.bAsDouble());
    }
 
    private static final class Type_u {
       final MinecraftServer K;
-      final rf Y = new rf();
-      final rf l = new rf();
+      final RenderFrameHelper Y = new RenderFrameHelper();
+      final RenderFrameHelper l = new RenderFrameHelper();
       volatile boolean z = true;
 
       Type_u(MinecraftServer arg1) {

@@ -88,7 +88,7 @@ public final class SahurPetRenderer {
    public static void AAsVoid(EffectGeometryRenderer arg0, class_243 arg1, Quaternionfc arg2, float arg3) {
       if (SAsBoolean()) {
          arg0.oAsVoid(K, arg1, arg2, arg3, g.vertices(), g.colors());
-         op.FAsVoid("Sahur triangles", g.triangles());
+         RenderProfiler.FAsVoid("Sahur triangles", g.triangles());
       }
    }
 
@@ -96,7 +96,7 @@ public final class SahurPetRenderer {
       if (SAsBoolean()) {
          Matrix4f matrix4f = new Matrix4f(arg0.method_23760().method_23761()).mul(arg2);
          EffectGeometryRenderer.GAsVoid(arg1, K, matrix4f, g.vertices(), g.colors());
-         op.FAsVoid("Sahur triangles", g.triangles());
+         RenderProfiler.FAsVoid("Sahur triangles", g.triangles());
       }
    }
 
@@ -104,7 +104,7 @@ public final class SahurPetRenderer {
       if (SAsBoolean()) {
          Matrix4f matrix4f = new Matrix4f(arg0.method_23760().method_23761()).mul(arg2);
          EffectGeometryRenderer.GAsVoid(arg1, K, matrix4f, arg3, arg4);
-         op.FAsVoid("Sahur triangles", arg4.length / 3);
+         RenderProfiler.FAsVoid("Sahur triangles", arg4.length / 3);
       }
    }
 
@@ -115,10 +115,10 @@ public final class SahurPetRenderer {
 
          for (int i = 0; i < arg4.length; i++) {
             int j = i * 5;
-            class_4588.method_22918(matrix4f, arg3[j], arg3[j + 1], arg3[j + 2]).method_22913(arg3[j + 3], arg3[j + 4]).method_39415(bg.pAsInt(arg4[i], arg5));
+            class_4588.method_22918(matrix4f, arg3[j], arg3[j + 1], arg3[j + 2]).method_22913(arg3[j + 3], arg3[j + 4]).method_39415(ColorMath.pAsInt(arg4[i], arg5));
          }
 
-         op.FAsVoid("Sahur triangles", arg4.length / 3);
+         RenderProfiler.FAsVoid("Sahur triangles", arg4.length / 3);
       }
    }
 

@@ -1,8 +1,6 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larp.obf.q240a4660874b1b31.ClientPlayerInteractionManagerAccessor;
+import com.larpclient.mixin.ClientPlayerInteractionManagerAccessor;
 import com.larpclient.ClientLog;
 import java.util.Set;
 import net.minecraft.class_636;
@@ -13,8 +11,8 @@ public final class NoBreakDelay extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -24,8 +22,8 @@ public final class NoBreakDelay extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(450) != 824827339) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.XAsVoid("NoBreakDelay", "Enabled; the native post-break delay is cleared each tick");
       }
@@ -33,11 +31,11 @@ public final class NoBreakDelay extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(451) == 1546304147) {
+      if (true) {
          class_636 class_636 = mc.field_1761;
-         if (RecoveredRuntimeOperations.m4(class_636 instanceof ClientPlayerInteractionManagerAccessor, 0, 125517180) == 0) {
+         if (((class_636 instanceof ClientPlayerInteractionManagerAccessor) ? 0 : 1) == 0) {
             ClientPlayerInteractionManagerAccessor clientplayerinteractionmanageraccessor = (ClientPlayerInteractionManagerAccessor)class_636;
-            if (RecoveredRuntimeOperations.m4(clientplayerinteractionmanageraccessor.lunexDestroyDelay(), 0, 1668000637) == 0) {
+            if (((clientplayerinteractionmanageraccessor.lunexDestroyDelay()) <= 0 ? 1 : 0) == 0) {
                clientplayerinteractionmanageraccessor.lunexDestroyDelay(0);
             }
          }

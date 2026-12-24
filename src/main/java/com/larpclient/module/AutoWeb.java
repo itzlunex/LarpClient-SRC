@@ -1,11 +1,9 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BlockPlacementController;
 import com.larpclient.PlacementPreview;
-import com.larpclient.dq;
-import com.larpclient.p5;
+import com.larpclient.AimAngleHelper;
+import com.larpclient.FreecamCamera;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -42,8 +40,8 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(243) != 371885761) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          super.onEnable();
          this.F.SAsVoid();
@@ -73,13 +71,13 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
 
    @Override
    protected void aim(float arg1, float arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(244) == 1582767407 && p5.fAsBoolean(p5.Type_u.AUTOWEB)) {
+      if (this.isEnabled() && true && FreecamCamera.fAsBoolean(FreecamCamera.Type_u.AUTOWEB)) {
          super.aim(arg1, arg2);
-         if (dq.CAsBoolean(dq.Type_s.PLACEMENT)) {
+         if (AimAngleHelper.CAsBoolean(AimAngleHelper.Type_s.PLACEMENT)) {
             this.s = mc.field_1724;
             this.z = mc.field_1687;
             this.a = mc.field_1724.field_6012;
-            p5.jAsVoid(p5.Type_u.AUTOWEB);
+            FreecamCamera.jAsVoid(FreecamCamera.Type_u.AUTOWEB);
          } else {
             this.fAsVoid();
          }
@@ -88,11 +86,11 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
 
    private void fAsVoid() {
       this.s = this.z = null;
-      p5.GAsVoid(p5.Type_u.AUTOWEB);
+      FreecamCamera.GAsVoid(FreecamCamera.Type_u.AUTOWEB);
    }
 
    public boolean kAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(245) == 1811205527
+      return this.isEnabled() && true
          ? this.isRuntimeActive()
             && this.Z.pAsBoolean("Visible")
             && mc.field_1724 != null
@@ -106,9 +104,9 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
    }
 
    public float zAsFloat(float arg1) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(246) != 2076826430) {
+      if (!this.isEnabled() || false) {
          return arg1;
-      } else if (this.isRuntimeActive() && p5.NAsP5_Type_u() == p5.Type_u.AUTOWEB && dq.CAsBoolean(dq.Type_s.PLACEMENT)) {
+      } else if (this.isRuntimeActive() && FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.AUTOWEB && AimAngleHelper.CAsBoolean(AimAngleHelper.Type_s.PLACEMENT)) {
          mc.field_1724.method_5847(mc.field_1724.method_36454());
          return mc.field_1724.method_36454();
       } else {
@@ -139,7 +137,7 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(247) == 758141707) {
+      if (true) {
          this.F.mAsVoid(null);
          BlockPlacementController.WAsVoid(this);
          boolean flag = this.rAsBoolean();
@@ -149,7 +147,7 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
                this.KAsVoid("Waiting for a target");
             } else {
                class_243 class_243 = AutoTrap.cAsVec3d(
-                  class_1657, this.b.getValue() && RecoveredRuntimeOperations.m4(this.HAsBoolean(class_1657), 0, 1582450879) == 0 ? this.D.getValue() : 0.0
+                  class_1657, this.b.getValue() && ((this.HAsBoolean(class_1657)) ? 1 : 0) == 0 ? this.D.getValue() : 0.0
                );
                List list = AutoTrap.rAsList(class_1657, class_243);
                AutoTrap autotrap = AutoTrap.oAsAutoTrap();
@@ -167,7 +165,7 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
                   }
                }
 
-               class_1792 class_1792 = RecoveredRuntimeOperations.m4(this.g.getValue(), 0, 395014721) == 0 ? this.FAsItem() : null;
+               class_1792 class_1792 = ((this.g.getValue()) ? 0 : 1) == 0 ? this.FAsItem() : null;
                LinkedHashSet linkedhashset1 = new LinkedHashSet();
                LinkedHashSet linkedhashset2 = new LinkedHashSet();
 
@@ -197,7 +195,7 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
                   }
                }
 
-               if (RecoveredRuntimeOperations.m4(BlockPlacementController.qAsInt(class_1802.field_8786, this.J.getValue()), -1, 446939309) == 0) {
+               if (((BlockPlacementController.qAsInt(class_1802.field_8786, this.J.getValue())) == (-1) ? 1 : 0) == 0) {
                   for (Object _o : linkedhashset1) {
                      class_2338 class_2338x = (class_2338)_o;
                      if (flag ? this.LAsBoolean(class_2338x, class_1802.field_8786, class_1657) : this.PAsBoolean(class_2338x, class_1802.field_8786)) {
@@ -226,7 +224,7 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
                }
 
                this.KAsVoid(
-                  RecoveredRuntimeOperations.m4(BlockPlacementController.qAsInt(class_1802.field_8786, this.J.getValue()), -1, 486832066) == 0
+                  ((BlockPlacementController.qAsInt(class_1802.field_8786, this.J.getValue())) != (-1) ? 1 : 0) == 0
                      ? "Cobwebs missing from hotbar"
                      : "No reachable empty web position: " + BlockPlacementController.XAsString(this)
                );

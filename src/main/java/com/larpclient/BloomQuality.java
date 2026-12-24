@@ -191,7 +191,7 @@ public final class BloomQuality {
 
          renderpass.bindTexture("Source", arg1.method_71639(), RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR));
          renderpass.draw(0, 3);
-         op.FAsVoid("Post fullscreen draws", 1L);
+         RenderProfiler.FAsVoid("Post fullscreen draws", 1L);
       } catch (Throwable throwable3) {
          if (renderpass != null) {
             try {
@@ -252,7 +252,7 @@ public final class BloomQuality {
 
    public static void QAsVoid() {
       if (!N && U != BloomQuality.Type_w.Off && L.u != null) {
-         long i = op.RAsLong();
+         long i = RenderProfiler.RAsLong();
 
          try {
             dAsVoid(L.u, L, U, X);
@@ -272,7 +272,7 @@ public final class BloomQuality {
          } catch (RuntimeException runtimeexception) {
             IAsVoid("Bloom", runtimeexception);
          } finally {
-            op.aAsVoid("Bloom", i);
+            RenderProfiler.aAsVoid("Bloom", i);
          }
       }
    }
@@ -283,7 +283,7 @@ public final class BloomQuality {
       } else if (M == s) {
          return true;
       } else {
-         long i = op.RAsLong();
+         long i = RenderProfiler.RAsLong();
 
          boolean flag;
          try {
@@ -297,7 +297,7 @@ public final class BloomQuality {
             IAsVoid("Blur", runtimeexception);
             flag = false;
          } finally {
-            op.aAsVoid("Blur", i);
+            RenderProfiler.aAsVoid("Blur", i);
          }
 
          return flag;
@@ -335,7 +335,7 @@ public final class BloomQuality {
                   Math.max(0, Math.min(arg3 * i, class_276.field_1481 - arg1 * i))
                );
                renderpass.draw(0, 3);
-               op.FAsVoid("Post fullscreen draws", 1L);
+               RenderProfiler.FAsVoid("Post fullscreen draws", 1L);
             } catch (Throwable throwable1) {
                if (renderpass != null) {
                   try {
@@ -371,7 +371,7 @@ public final class BloomQuality {
       WorldColorPostEffect.YAsVoid();
       MotionBlurEffect.QAsVoid();
       EntityHaloEffect.aAsVoid();
-      b8.lAsVoid();
+      HandChamsHelper.lAsVoid();
       Chams chams = Chams.mAsChams();
       if (chams != null) {
          chams.jAsVoid();

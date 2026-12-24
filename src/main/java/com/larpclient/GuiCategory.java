@@ -5,7 +5,7 @@ import com.larpclient.module.FakeSpawner;
 import com.larpclient.module.Module;
 import com.larpclient.module.Performance;
 import com.larpclient.module.StorageESP;
-import com.larpclient.module.sf;
+import com.larpclient.module.ScaffoldHelper;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
@@ -99,7 +99,7 @@ public enum GuiCategory {
          return VISUALS;
       } else if (S.contains(arg0.getName())) {
          return COSMETICS;
-      } else if (V.contains(arg0.getName()) || arg0 instanceof sf || arg0 instanceof StorageESP) {
+      } else if (V.contains(arg0.getName()) || arg0 instanceof ScaffoldHelper || arg0 instanceof StorageESP) {
          return BASE_FINDING;
       } else if (!(arg0 instanceof FakeSpawner) && !(arg0 instanceof FakePay)) {
          return switch (arg0.getCategory()) {
@@ -122,7 +122,7 @@ public enum GuiCategory {
    }
 
    public List<Module> nAsList(List<Module> arg1, String arg2, ClientPreferences arg3) {
-      return nk.sAsList(arg1, arg3)
+      return WorldRenderHelper.sAsList(arg1, arg3)
          .stream()
          .filter(var3xx -> this.GAsBoolean(var3xx, arg2, arg3))
          .sorted(

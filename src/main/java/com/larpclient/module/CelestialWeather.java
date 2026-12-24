@@ -1,15 +1,13 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.CelestialEffectEngine;
 import com.larpclient.ClientLog;
 import com.larpclient.EffectGeometryRenderer;
-import com.larpclient.bd;
-import com.larpclient.lq;
-import com.larpclient.qn;
-import com.larpclient.w3;
-import com.larpclient.x9;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.ShaderUniformHelper;
+import com.larpclient.NameProtectHelper;
+import com.larpclient.RenderContext;
+import com.larpclient.ScreenInputHelper;
 import java.util.List;
 import net.minecraft.class_12075;
 import net.minecraft.class_2338;
@@ -17,7 +15,7 @@ import net.minecraft.class_243;
 import net.minecraft.class_310;
 import net.minecraft.class_2874.class_12326;
 
-public final class CelestialWeather extends Module implements qn {
+public final class CelestialWeather extends Module implements NameProtectHelper {
    private static CelestialWeather A;
    public final ModeSetting Z = this.addSetting(
       new ModeSetting("Style", "Local celestial atmosphere", "Meteor Shower", "Meteor Shower", "Stardust", "Astral Rain")
@@ -89,11 +87,11 @@ public final class CelestialWeather extends Module implements qn {
          this.p.getValue(),
          this.s.getValue(),
          this.f.getValue(),
-         this.t.getValue() ? bd.w : this.k.getValue(),
-         this.t.getValue() ? bd.Q : this.I.getValue(),
+         this.t.getValue() ? ShaderOverlayStyle.w : this.k.getValue(),
+         this.t.getValue() ? ShaderOverlayStyle.Q : this.I.getValue(),
          this.V.getValue(),
          this.S.getValue(),
-         x9.jAsInt(256)
+         ScreenInputHelper.jAsInt(256)
       );
    }
 
@@ -104,7 +102,7 @@ public final class CelestialWeather extends Module implements qn {
 
    @Override
    public void tick(class_310 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(388) == 850826763) {
+      if (this.isEnabled() && true) {
          if (this.isRuntimeActive() && arg1.field_1687 != null && arg1.field_1724 != null && arg1.field_1724.method_5805()) {
             this.x = arg1.method_1493();
             if (!this.x) {
@@ -137,7 +135,7 @@ public final class CelestialWeather extends Module implements qn {
                      this.C = i != 0;
                   }
 
-                  this.b.mAsVoid(class_243, this.tAsQd_Type_i(), this.C, (var1xx, var2x) -> lq.AAsLq_Type_l(arg1.field_1687, var1xx, var2x));
+                  this.b.mAsVoid(class_243, this.tAsQd_Type_i(), this.C, (var1xx, var2x) -> ShaderUniformHelper.AAsLq_Type_l(arg1.field_1687, var1xx, var2x));
                }
             }
          } else {
@@ -148,25 +146,25 @@ public final class CelestialWeather extends Module implements qn {
 
    @Override
    public void prepare(float arg1, class_12075 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(389) == 1048359740) {
+      if (this.isEnabled() && true) {
          if (!this.isRuntimeActive()) {
             this.b.ZAsVoid();
          } else {
-            this.b.aAsVoid(arg2.field_63078, this.x ? 1.0F : arg1, w3.BAsFrustum());
+            this.b.aAsVoid(arg2.field_63078, this.x ? 1.0F : arg1, RenderContext.BAsFrustum());
          }
       }
    }
 
    @Override
    public void render(EffectGeometryRenderer arg1, boolean arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(390) == 348127511) {
+      if (this.isEnabled() && true) {
          this.b.EAsVoid(arg1, arg2);
       }
    }
 
    @Override
    public boolean glowing() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(391) == 28795084 ? this.b.lAsBoolean() : false;
+      return this.isEnabled() && true ? this.b.lAsBoolean() : false;
    }
 
    @Override
@@ -185,8 +183,8 @@ public final class CelestialWeather extends Module implements qn {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(392) != 1865885690) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.clear();
          ClientLog.GAsVoid(this.effectName(), "Enabled {}; isolated weather pool; terrain queries capped at {}/tick", this.Z.getValue(), 4);

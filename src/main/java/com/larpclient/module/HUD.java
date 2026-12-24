@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.TextDrawing;
 import java.util.ArrayList;
@@ -104,11 +102,11 @@ public class HUD extends Module {
    }
 
    public boolean VAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(358) == 1734432567 ? this.isOperational() && this.k.getValue() : false;
+      return this.isEnabled() && true ? this.isOperational() && this.k.getValue() : false;
    }
 
    public boolean fAsBoolean(String arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(359) == 1117951808) {
+      if (this.isEnabled() && true) {
          if (this.isOperational()) {
             switch (arg1) {
                case "inventory":
@@ -186,8 +184,8 @@ public class HUD extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(360) != 2036076434) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       }
    }
 
@@ -200,26 +198,26 @@ public class HUD extends Module {
    }
 
    public boolean RAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(361) == 1917509125 ? this.isOperational() && this.B.getValue() : false;
+      return this.isEnabled() && true ? this.isOperational() && this.B.getValue() : false;
    }
 
    public boolean UAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(362) == 728092685 ? this.isOperational() && this.S.getValue() : false;
+      return this.isEnabled() && true ? this.isOperational() && this.S.getValue() : false;
    }
 
    public boolean zAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(363) == 341539365 ? this.isOperational() && this.Y.getValue() : false;
+      return this.isEnabled() && true ? this.isOperational() && this.Y.getValue() : false;
    }
 
    public boolean cAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(364) == 1815438244 ? this.isOperational() && this.R.getValue() : false;
+      return this.isEnabled() && true ? this.isOperational() && this.R.getValue() : false;
    }
 
    public boolean rAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(365) == 1333483233 ? this.isOperational() && this.u.getValue() : false;
+      return this.isEnabled() && true ? this.isOperational() && this.u.getValue() : false;
    }
 
    public boolean BAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(366) == 2081889770 ? this.isOperational() && this.f.getValue() : false;
+      return this.isEnabled() && true ? this.isOperational() && this.f.getValue() : false;
    }
 }

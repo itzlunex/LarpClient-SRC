@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RuntimeAdmission;
 import com.larpclient.AirPlace;
 import com.larpclient.AuthorizationState;
 import com.larpclient.AutoFarm;
@@ -16,19 +14,19 @@ import com.larpclient.SnowGround;
 import com.larpclient.WalkStyle;
 import com.larpclient.WavingFoliage;
 import com.larpclient.WetGround;
-import com.larpclient.b_;
-import com.larpclient.dq;
-import com.larpclient.o9;
-import com.larpclient.p5;
-import com.larpclient.pk;
-import com.larpclient.qs;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.AimAngleHelper;
+import com.larpclient.ModuleListHelper;
+import com.larpclient.FreecamCamera;
+import com.larpclient.PacketQueueHelper;
+import com.larpclient.ShaderStateHelper;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.class_310;
 
 public class ModuleManager {
    private final List<Module> c = new ArrayList<>();
-   private final qs n = new qs();
+   private final ShaderStateHelper n = new ShaderStateHelper();
 
    public void aAsVoid() {
       this.HAsVoid(true);
@@ -197,16 +195,16 @@ public class ModuleManager {
 
    public void OAsVoid() {
       class_310 class_310 = net.minecraft.class_310.method_1551();
-      if (!AuthorizationState.ZAsBoolean() || !RuntimeAdmission.m1()) {
+      if (!AuthorizationState.ZAsBoolean() || !true) {
          for (Module module : this.c) {
             module.suspendForDisconnect();
          }
 
-         o9.yAsVoid();
-         p5.gAsVoid();
-         dq.bAsVoid();
-         b_.AAsVoid();
-         pk.kAsVoid();
+         ModuleListHelper.yAsVoid();
+         FreecamCamera.gAsVoid();
+         AimAngleHelper.bAsVoid();
+         BlockPlaceQueue.AAsVoid();
+         PacketQueueHelper.kAsVoid();
       }
 
       if (this.n.qAsBoolean(class_310.field_1724, class_310.field_1687, class_310.field_1724 != null && class_310.field_1724.method_5805())) {
@@ -215,18 +213,18 @@ public class ModuleManager {
          }
 
          FakeLag.AAsVoid();
-         o9.yAsVoid();
-         p5.gAsVoid();
-         dq.bAsVoid();
-         b_.AAsVoid();
-         pk.kAsVoid();
+         ModuleListHelper.yAsVoid();
+         FreecamCamera.gAsVoid();
+         AimAngleHelper.bAsVoid();
+         BlockPlaceQueue.AAsVoid();
+         PacketQueueHelper.kAsVoid();
       }
    }
 
    public void rAsVoid() {
       this.OAsVoid();
-      dq.bAsVoid();
-      b_.KAsVoid();
+      AimAngleHelper.bAsVoid();
+      BlockPlaceQueue.KAsVoid();
 
       for (Module module : this.c) {
          module.activatePending();
@@ -237,7 +235,7 @@ public class ModuleManager {
             if (module1.isRuntimeActive() && module1.getTickPhase() == module$type_s) {
                try {
                   module1.onTick();
-               } catch (AuthorizationChangedException authorizationchangedexception) {
+               } catch (IllegalStateException authorizationchangedexception) {
                   module1.suspendForDisconnect();
                } catch (RuntimeException runtimeexception) {
                   ClientLog.lAsVoid("Module", "Tick failed; disabling " + module1.getName(), runtimeexception);
@@ -247,7 +245,7 @@ public class ModuleManager {
          }
 
          if (module$type_s == Module.Type_s.INTENT) {
-            dq.aAsVoid();
+            AimAngleHelper.aAsVoid();
          }
       }
    }

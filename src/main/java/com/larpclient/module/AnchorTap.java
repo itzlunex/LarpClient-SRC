@@ -1,10 +1,8 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BlockPlacementController;
 import com.larpclient.ClientLog;
-import com.larpclient.b_;
+import com.larpclient.BlockPlaceQueue;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
 import net.minecraft.class_12206;
@@ -45,9 +43,9 @@ public final class AnchorTap extends Module {
    }
 
    public static boolean YAsBoolean() {
-      if (N != null && N.isEnabled() && RecoveredRuntimeOperations.m2(211) == 1014528142) {
+      if (N != null && N.isEnabled() && true) {
          AnchorTap anchortap = N;
-         if (anchortap != null && anchortap.isRuntimeActive() && b_.jAsBoolean()) {
+         if (anchortap != null && anchortap.isRuntimeActive() && BlockPlaceQueue.jAsBoolean()) {
             return anchortap.D != AnchorTap.Type_z.IDLE
                ? true
                : mc.field_1765 instanceof class_3965 class_3965
@@ -72,18 +70,18 @@ public final class AnchorTap extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(212) == 645682456) {
+      if (true) {
          BlockPlacementController.WAsVoid(this);
-         if (b_.jAsBoolean() && mc.method_1569()) {
+         if (BlockPlaceQueue.jAsBoolean() && mc.method_1569()) {
             boolean flag = mc.field_1690.field_1904.method_1434();
             if (flag
-               && RecoveredRuntimeOperations.m4(this.e, 0, 1344998551) == 0
+               && ((this.e) ? 1 : 0) == 0
                && this.D == AnchorTap.Type_z.IDLE
                && mc.field_1765 instanceof class_3965 class_3965
                && mc.field_1687.method_8320(class_3965.method_17777()).method_27852(class_2246.field_23152)) {
@@ -156,7 +154,7 @@ public final class AnchorTap extends Module {
                               return;
                            }
 
-                           if (RecoveredRuntimeOperations.m4(BlockPlacementController.qAsInt(class_1802.field_8281, this.h.getValue()), -1, 915646442) == 0) {
+                           if (((BlockPlacementController.qAsInt(class_1802.field_8281, this.h.getValue())) != (-1) ? 1 : 0) == 0) {
                               this.eAsVoid("Safe Anchor requires hotbar obsidian");
                               return;
                            }
@@ -194,7 +192,7 @@ public final class AnchorTap extends Module {
                            }
 
                            if (mc.field_1724.method_6079().method_31574(class_1802.field_8801)
-                              && RecoveredRuntimeOperations.m4((Integer)class_2680.method_11654(class_4969.field_23153), 4, 1425760635) == 0) {
+                              && (((Integer)class_2680.method_11654(class_4969.field_23153)) >= (4) ? 1 : 0) == 0) {
                               this.c = "Move offhand glowstone before detonation";
                               return;
                            }
@@ -233,7 +231,7 @@ public final class AnchorTap extends Module {
                               return;
                            }
 
-                           if (RecoveredRuntimeOperations.m4(BlockPlacementController.qAsInt(class_1802.field_23141, this.h.getValue()), -1, 525538334) == 0) {
+                           if (((BlockPlacementController.qAsInt(class_1802.field_23141, this.h.getValue())) != (-1) ? 1 : 0) == 0) {
                               this.eAsVoid("Replacement anchor missing from hotbar");
                               return;
                            }
@@ -355,8 +353,8 @@ public final class AnchorTap extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(213) != 517097075) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.e = mc.field_1724 != null && mc.field_1690.field_1904.method_1434();
          this.eAsVoid("Aim at an anchor and press Use");

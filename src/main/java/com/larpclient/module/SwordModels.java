@@ -1,14 +1,12 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.KnifeAssets;
 import com.larpclient.KnifeType;
 import com.larpclient.WatchInspectAnimation;
-import com.larpclient.bj;
-import com.larpclient.mb;
-import com.larpclient.r8;
+import com.larpclient.GuiScrollHelper;
+import com.larpclient.HighResClock;
+import com.larpclient.CapeWaveSampler;
 import java.util.List;
 import net.minecraft.class_1268;
 import net.minecraft.class_1799;
@@ -35,8 +33,8 @@ public final class SwordModels extends Module {
    public final BooleanSetting D = this.addSetting(new BooleanSetting("Enchantment Glint", "Show enchantment shimmer on the model geometry", true));
    private final BooleanSetting M = this.addSetting(new BooleanSetting("Reset Defaults", "Restore all Sword Skins settings", false));
    private static SwordModels y;
-   private final bj[] b = new bj[]{new bj(), new bj()};
-   private final r8[] B = new r8[]{new r8(), new r8()};
+   private final GuiScrollHelper[] b = new GuiScrollHelper[]{new GuiScrollHelper(), new GuiScrollHelper()};
+   private final CapeWaveSampler[] B = new CapeWaveSampler[]{new CapeWaveSampler(), new CapeWaveSampler()};
    private final WatchInspectAnimation[] Q = new WatchInspectAnimation[]{new WatchInspectAnimation(), new WatchInspectAnimation()};
    private final class_1799[] g = new class_1799[]{class_1799.field_8037, class_1799.field_8037};
    private int O = -1;
@@ -83,11 +81,11 @@ public final class SwordModels extends Module {
       return KnifeType.bAsBc(this.W.getValue());
    }
 
-   public bj WAsBj(class_1268 arg1) {
+   public GuiScrollHelper WAsBj(class_1268 arg1) {
       return this.b[arg1 == class_1268.field_5808 ? 0 : 1];
    }
 
-   public r8 NAsR8(class_1268 arg1) {
+   public CapeWaveSampler NAsR8(class_1268 arg1) {
       return this.B[arg1 == class_1268.field_5808 ? 0 : 1];
    }
 
@@ -102,7 +100,7 @@ public final class SwordModels extends Module {
    }
 
    public boolean rAsBoolean(class_1799 arg1) {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(41) == 1826968739
+      return this.isEnabled() && true
          ? this.isOperational() && PAsBoolean(arg1) && KnifeAssets.lAsDe(this.fAsBc()) != null
          : false;
    }
@@ -130,8 +128,8 @@ public final class SwordModels extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(42) != 1030980719) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.AAsVoid();
       }
@@ -144,13 +142,13 @@ public final class SwordModels extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(43) == 1784867673) {
+      if (true) {
          class_746 class_746 = this.getPlayer();
          if (class_746 == null) {
             this.AAsVoid();
          } else {
             int i = class_746.method_31548().method_67532();
-            if (RecoveredRuntimeOperations.m4(i, this.O, 1319525230) == 0) {
+            if (((i) == (this.O) ? 1 : 0) == 0) {
                this.HAsVoid(0);
                this.O = i;
             }
@@ -172,7 +170,7 @@ public final class SwordModels extends Module {
    }
 
    public void oAsVoid(int arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(44) == 1145516293) {
+      if (this.isEnabled() && true) {
          class_310 class_310 = getMc();
          int i = arg1 == this.U.getValue()
                && this.isOperational()
@@ -189,7 +187,7 @@ public final class SwordModels extends Module {
                && this.rAsBoolean(class_746.method_5998(class_1268))
                && !class_746.field_6252
                && !class_746.method_6115()
-               && this.WAsBj(class_1268).oAsBoolean(mb.RAsDouble(), this.A.getValue())
+               && this.WAsBj(class_1268).oAsBoolean(HighResClock.RAsDouble(), this.A.getValue())
                && this.fAsBc() == KnifeType.WATCH) {
                ClientLog.XAsVoid("SwordModels", "Watch inspect started in {} at speed {}", class_1268, this.A.getValue());
             }

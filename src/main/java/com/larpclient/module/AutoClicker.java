@@ -1,13 +1,11 @@
 package com.larpclient.module;
 
 import com.google.gson.JsonObject;
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.b_;
-import com.larpclient.p5;
-import com.larpclient.r6;
-import com.larpclient.x7;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.FreecamCamera;
+import com.larpclient.MovementInputHelper;
+import com.larpclient.RenderLayerCache;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
@@ -34,8 +32,8 @@ public final class AutoClicker extends Module {
    private final BooleanSetting A = this.addSetting(new BooleanSetting("Wait Cooldown", "Wait for a fully charged attack", false));
    private final BooleanSetting k = this.addSetting(new BooleanSetting("Only Entities", "Left clicks require an entity under your actual aim", false));
    private final BooleanSetting p = this.addSetting(new BooleanSetting("Break Blocks", "Keep native continuous mining while aiming at blocks", true));
-   private final x7 y = new x7();
-   private final x7 T = new x7();
+   private final RenderLayerCache y = new RenderLayerCache();
+   private final RenderLayerCache T = new RenderLayerCache();
    private boolean L;
    private boolean j;
    private String H = "Waiting for input";
@@ -75,8 +73,8 @@ public final class AutoClicker extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.VANILLA_INPUT);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.VANILLA_INPUT);
    }
 
    public List<Setting<?>> nAsList() {
@@ -104,13 +102,13 @@ public final class AutoClicker extends Module {
    }
 
    public boolean NAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(186) == 1798696978
+      return this.isEnabled() && true
          ? this.tAsBoolean() && this.a.getValue() && !mc.field_1724.method_6047().method_57826(class_9334.field_63631)
          : false;
    }
 
    public boolean jAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(187) == 180729686 ? this.tAsBoolean() && this.S.getValue() : false;
+      return this.isEnabled() && true ? this.tAsBoolean() && this.S.getValue() : false;
    }
 
    public boolean gAsBoolean() {
@@ -122,13 +120,13 @@ public final class AutoClicker extends Module {
    }
 
    private boolean qAsBoolean() {
-      return r6.NAsBoolean("Aura") || p5.NAsP5_Type_u() != p5.Type_u.NONE;
+      return MovementInputHelper.NAsBoolean("Aura") || FreecamCamera.NAsP5_Type_u() != FreecamCamera.Type_u.NONE;
    }
 
    private boolean qAsBoolean(boolean arg1) {
       return (arg1 ? this.jAsBoolean() : this.NAsBoolean())
          && this.AAsBoolean(arg1)
-         && b_.jAsBoolean()
+         && BlockPlaceQueue.jAsBoolean()
          && !this.qAsBoolean()
          && !mc.field_1724.method_6115()
          && !mc.field_1724.method_3144()
@@ -136,15 +134,15 @@ public final class AutoClicker extends Module {
    }
 
    public boolean RAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(188) == 127765420
-         ? this.jAsBoolean() && this.N.pAsBoolean("Automatic") && !this.qAsBoolean() && b_.jAsBoolean() && mc.field_1724.method_6115()
+      return this.isEnabled() && true
+         ? this.jAsBoolean() && this.N.pAsBoolean("Automatic") && !this.qAsBoolean() && BlockPlaceQueue.jAsBoolean() && mc.field_1724.method_6115()
          : false;
    }
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(189) == 809638193) {
-         if (this.tAsBoolean() && b_.jAsBoolean() && RecoveredRuntimeOperations.m4(this.qAsBoolean(), 0, 599492079) != 0) {
+      if (true) {
+         if (this.tAsBoolean() && BlockPlaceQueue.jAsBoolean() && ((this.qAsBoolean()) ? 0 : 1) != 0) {
             long i = System.nanoTime();
             this.H = mc.field_1724.method_6115() ? "Using held item" : "Waiting for input";
             if (!this.qAsBoolean(false)) {
@@ -156,19 +154,19 @@ public final class AutoClicker extends Module {
             }
 
             int j = this.qAsBoolean(true) && this.T.dAsBoolean(i) ? 1 : 0;
-            if (j != 0 && RecoveredRuntimeOperations.m4(this.j, 0, 452042327) == 0) {
+            if (j != 0 && ((this.j) ? 0 : 1) == 0) {
                this.vAsVoid();
             } else {
                byte b0 = 0;
                if (this.qAsBoolean(false) && this.y.dAsBoolean(i)) {
                   class_239 class_239 = this.vAsHitResult();
-                  if (RecoveredRuntimeOperations.m4(class_239 instanceof class_3966, 0, 1038752237) == 0) {
+                  if (((class_239 instanceof class_3966) ? 0 : 1) == 0) {
                      class_3966 class_3966 = (class_3966)class_239;
-                     if (this.A.getValue() && !b_.VAsBoolean()) {
+                     if (this.A.getValue() && !BlockPlaceQueue.VAsBoolean()) {
                         this.H = "Waiting for attack cooldown";
                      } else {
                         class_1297 class_1297 = class_3966.method_17782();
-                        b_.tAsVoid(
+                        BlockPlaceQueue.tAsVoid(
                            this,
                            class_1297,
                            mc.field_1724.method_55755(),
@@ -181,7 +179,7 @@ public final class AutoClicker extends Module {
                         b0 = 1;
                      }
                   } else if (class_239.method_17783() == class_240.field_1333 && !this.k.getValue()) {
-                     b_.UAsVoid(
+                     BlockPlaceQueue.UAsVoid(
                         this,
                         () -> this.cAsVoid(() -> {
                            mc.method_1536();
@@ -190,13 +188,13 @@ public final class AutoClicker extends Module {
                         () -> this.qAsBoolean(false)
                            && !this.k.getValue()
                            && this.vAsHitResult().method_17783() == class_240.field_1333
-                           && (!this.A.getValue() || b_.VAsBoolean())
+                           && (!this.A.getValue() || BlockPlaceQueue.VAsBoolean())
                      );
                      b0 = 1;
                   }
                }
 
-               if (RecoveredRuntimeOperations.m4(j, 0, 1991038384) == 0 && b0 == 0) {
+               if (((j) == 0 ? 1 : 0) == 0 && b0 == 0) {
                   this.vAsVoid();
                }
             }
@@ -208,7 +206,7 @@ public final class AutoClicker extends Module {
    }
 
    private void vAsVoid() {
-      b_.UAsVoid(this, () -> this.cAsVoid(() -> {
+      BlockPlaceQueue.UAsVoid(this, () -> this.cAsVoid(() -> {
          mc.method_1583();
          this.RAsVoid(true);
       }), () -> this.qAsBoolean(true));
@@ -268,13 +266,13 @@ public final class AutoClicker extends Module {
    private void cAsVoid() {
       this.y.YAsVoid();
       this.T.YAsVoid();
-      b_.KAsVoid(this);
+      BlockPlaceQueue.KAsVoid(this);
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(190) != 780702228) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.cAsVoid();
          this.g = this.U = 0;

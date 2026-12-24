@@ -18,9 +18,9 @@ public final class EntityMaterialRenderer {
          );
       }
 
-      x = mb.RAsDouble();
-      if (w3.QAsBoolean()) {
-         Vector4fc vector4fc = w3.VAsVector4fc();
+      x = HighResClock.RAsDouble();
+      if (RenderContext.QAsBoolean()) {
+         Vector4fc vector4fc = RenderContext.VAsVector4fc();
          K = 0xFF000000
             | Math.clamp((long)Math.round(vector4fc.x() * 255.0F), 0, 255) << 16
             | Math.clamp((long)Math.round(vector4fc.y() * 255.0F), 0, 255) << 8

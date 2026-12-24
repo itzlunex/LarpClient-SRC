@@ -1,8 +1,6 @@
 package com.larpclient.module;
 
 import com.google.gson.JsonObject;
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.DonutAuctionApi;
 import com.larpclient.FakeSpawnerController;
@@ -11,8 +9,8 @@ import com.larpclient.RealStackExemptions;
 import com.larpclient.ShopPurchaseController;
 import com.larpclient.SpawnerEntityCatalog;
 import com.larpclient.VisualInventory;
-import com.larpclient.al;
-import com.larpclient.r2;
+import com.larpclient.TickRateTracker;
+import com.larpclient.BlockRenderHelper;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -314,14 +312,14 @@ public final class FakeSpawner extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.RENDER_ONLY, k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.RENDER_ONLY, ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(417) != 1608326491) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.pAsVoid();
          FakeSpawnerController.ZAsMa().YAsVoid();
@@ -337,15 +335,15 @@ public final class FakeSpawner extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(418) == 170614239) {
+      if (true) {
          class_310 class_310 = getMc();
          RealStackExemptions.yAsVoid();
          FakeSpawnerController.ZAsMa().YAsVoid();
          ShopPurchaseController.AAsVoid(class_310);
-         r2.RAsVoid();
+         BlockRenderHelper.RAsVoid();
          VisualInventory.GAsVoid();
-         com.larpclient.o.eAsVoid();
-         al.tAsVoid();
+         com.larpclient.GuiTooltipHelper.eAsVoid();
+         TickRateTracker.tAsVoid();
          DonutAuctionApi.ZAsA6().AAsVoid();
       }
    }
@@ -355,8 +353,8 @@ public final class FakeSpawner extends Module {
       ShopPurchaseController.WAsVoid();
       FakeSpawnerController.ZAsMa().rAsVoid();
       VisualInventory.XAsVoid();
-      al.eAsVoid();
-      com.larpclient.o.IAsVoid();
+      TickRateTracker.eAsVoid();
+      com.larpclient.GuiTooltipHelper.IAsVoid();
       ClientLog.GAsVoid("FakeSpawner", "Runtime released; saved piles retained for matching world/player restoration");
    }
 }

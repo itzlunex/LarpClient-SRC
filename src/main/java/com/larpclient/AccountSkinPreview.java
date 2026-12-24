@@ -54,6 +54,6 @@ public final class AccountSkinPreview {
    }
 
    public void fAsVoid(class_332 arg1, int arg2, int arg3, int arg4) {
-      class_7532.method_44443(arg1, this.FAsSkinTextures(), arg2, arg3, arg4, qg.iAsInt(-1));
+      class_7532.method_44443(arg1, this.FAsSkinTextures(), arg2, arg3, arg4, AlphaScope.iAsInt(-1));
    }
 }

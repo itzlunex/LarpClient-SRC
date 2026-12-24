@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 
 public class NoWeather extends Module {
    private static boolean F = false;
@@ -12,8 +10,8 @@ public class NoWeather extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(252) != 879467681) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          F = true;
       }
@@ -25,6 +23,6 @@ public class NoWeather extends Module {
    }
 
    public static boolean iAsBoolean() {
-      return RecoveredRuntimeOperations.m2(253) != 1590173737 ? false : F;
+      return false ? false : F;
    }
 }

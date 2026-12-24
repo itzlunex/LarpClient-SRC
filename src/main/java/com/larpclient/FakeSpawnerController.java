@@ -747,7 +747,7 @@ public final class FakeSpawnerController {
                return;
             }
 
-            r2.xAsVoid(arg1);
+            BlockRenderHelper.xAsVoid(arg1);
             this.Dx.remove(i);
          }
 
@@ -1246,7 +1246,7 @@ public final class FakeSpawnerController {
 
    public void gAsVoid(class_2338 arg1) {
       if (arg1 != null && this.Dx.contains(arg1.method_10063())) {
-         r2.xAsVoid(arg1);
+         BlockRenderHelper.xAsVoid(arg1);
       }
 
       if (arg1 != null && this.c.contains(arg1.method_10063())) {
@@ -2078,7 +2078,7 @@ public final class FakeSpawnerController {
 
          for (int k = 0; k < 36; k++) {
             class_1799 class_1799 = class_310.field_1724.method_31548().method_5438(k);
-            if (class_1799.method_31574(arg1) && !class_1799.method_57826(class_9334.field_49631) && !w0.dAsBoolean(class_1799) && class_1799.method_7947() > j
+            if (class_1799.method_31574(arg1) && !class_1799.method_57826(class_9334.field_49631) && !FakeSpawnerItemAccess.dAsBoolean(class_1799) && class_1799.method_7947() > j
                )
              {
                i = k;
@@ -2412,7 +2412,7 @@ public final class FakeSpawnerController {
          }
 
          if (i > 0L) {
-            com.larpclient.o.qAsVoid(i);
+            com.larpclient.GuiTooltipHelper.qAsVoid(i);
          }
       }
    }

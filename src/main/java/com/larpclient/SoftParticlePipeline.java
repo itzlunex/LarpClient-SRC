@@ -94,7 +94,7 @@ public final class SoftParticlePipeline {
          }
 
          n = true;
-         op.YAsVoid("Soft particle depth consumers", 1L);
+         RenderProfiler.YAsVoid("Soft particle depth consumers", 1L);
       } catch (RuntimeException runtimeexception1) {
          Q = true;
 
@@ -108,7 +108,7 @@ public final class SoftParticlePipeline {
       }
    }
 
-   static boolean FAsBoolean(ImmediateMaterialState arg0, bk.Type_c arg1) {
+   static boolean FAsBoolean(ImmediateMaterialState arg0, VertexBufferHelper.Type_c arg1) {
       if (!arg0.pipeline().getShaderDefines().comp_3104().contains("SOFT_PARTICLE")) {
          return false;
       } else if (!n) {

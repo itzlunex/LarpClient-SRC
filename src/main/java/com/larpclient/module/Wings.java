@@ -1,18 +1,16 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.CosmeticSubmissionHandler;
 import com.larpclient.DragonWingRenderer;
 import com.larpclient.EffectDrawBuffers;
 import com.larpclient.EffectGeometryRenderer;
 import com.larpclient.LarpClient;
-import com.larpclient.bd;
-import com.larpclient.bg;
-import com.larpclient.mb;
-import com.larpclient.op;
-import com.larpclient.ro;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.ColorMath;
+import com.larpclient.HighResClock;
+import com.larpclient.RenderProfiler;
+import com.larpclient.RotationTrackHelper;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -49,7 +47,7 @@ public final class Wings extends Module {
    public static final int p = 32;
    private List<Wings.Type_h> G = List.of();
    private List<Wings.Type_v> P = List.of();
-   private final IdentityHashMap<Object, ro.Type_j> L = new IdentityHashMap<>();
+   private final IdentityHashMap<Object, RotationTrackHelper.Type_j> L = new IdentityHashMap<>();
    private class_638 I;
    private class_638 T;
    private DragonWingRenderer.Type_q u;
@@ -79,11 +77,11 @@ public final class Wings extends Module {
    }
 
    public boolean eAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(33) == 1687018417 ? this.M.pAsBoolean("Ender Dragon") : false;
+      return this.isEnabled() && true ? this.M.pAsBoolean("Ender Dragon") : false;
    }
 
    public Wings.Type_n PAsWings_Type_n() {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(34) != 383178513) {
+      if (!this.isEnabled() || false) {
          return null;
       } else if (!this.isOperational() || !this.B.getValue()) {
          return null;
@@ -91,23 +89,23 @@ public final class Wings extends Module {
          return this.r.getValue() >>> 24 == 0 ? null : new Wings.Type_n(true, this.k.getValue().floatValue(), 0, 0, this.r.getValue());
       } else {
          return new Wings.Type_n(
-            false, this.k.getValue().floatValue(), this.X.getValue() ? this.o.getValue() : bd.w, this.X.getValue() ? this.R.getValue() : bd.Q, 0
+            false, this.k.getValue().floatValue(), this.X.getValue() ? this.o.getValue() : ShaderOverlayStyle.w, this.X.getValue() ? this.R.getValue() : ShaderOverlayStyle.Q, 0
          );
       }
    }
 
    public static int OAsInt(int arg0, int arg1, double arg2) {
-      return bg.xAsInt(arg0, arg1, (Math.sin(arg2 * 2.0) + 1.0) / 2.0);
+      return ColorMath.xAsInt(arg0, arg1, (Math.sin(arg2 * 2.0) + 1.0) / 2.0);
    }
 
    public static int DAsInt(int arg0, int arg1, double arg2) {
-      return bg.xAsInt(arg0, arg1, (Math.sin(arg2 * 2.0 + 2.1) + 1.0) / 2.0);
+      return ColorMath.xAsInt(arg0, arg1, (Math.sin(arg2 * 2.0 + 2.1) + 1.0) / 2.0);
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(35) != 1197339318) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.GAsVoid(
             "Wings",
@@ -128,7 +126,7 @@ public final class Wings extends Module {
    }
 
    public void JAsVoid(float arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(36) == 947913580) {
+      if (this.isEnabled() && true) {
          this.G = List.of();
          this.P = List.of();
          this.I = null;
@@ -146,10 +144,10 @@ public final class Wings extends Module {
             float f = this.k.getValue().floatValue();
             boolean flag = this.eAsBoolean();
             int j = this.r.getValue();
-            int k = this.X.getValue() ? this.o.getValue() : bd.w;
-            int l = this.X.getValue() ? this.R.getValue() : bd.Q;
-            int i1 = OAsInt(k, l, mb.RAsDouble());
-            int j1 = DAsInt(k, l, mb.RAsDouble());
+            int k = this.X.getValue() ? this.o.getValue() : ShaderOverlayStyle.w;
+            int l = this.X.getValue() ? this.R.getValue() : ShaderOverlayStyle.Q;
+            int i1 = OAsInt(k, l, HighResClock.RAsDouble());
+            int j1 = DAsInt(k, l, HighResClock.RAsDouble());
 
             for (class_742 class_742 : mc.field_1687.method_18456()) {
                if (class_742 == mc.field_1724) {
@@ -179,7 +177,7 @@ public final class Wings extends Module {
                   float f1 = class_742.field_6012 + arg1;
                   float f2 = class_742.field_42108.method_48570(arg1);
                   class_243 class_243 = class_742.method_30950(arg1);
-                  ro.Type_j ro$type_j = this.L.computeIfAbsent(class_742, arg0 -> new ro.Type_j());
+                  RotationTrackHelper.Type_j ro$type_j = this.L.computeIfAbsent(class_742, arg0 -> new RotationTrackHelper.Type_j());
                   ro$type_j.cAsVoid(f1, class_742.method_18276(), f2, class_742.method_6128(), FAsBoolean(class_742), class_243);
                   set.add(class_742);
                   if (flag) {
@@ -202,18 +200,18 @@ public final class Wings extends Module {
                      float f5 = class_4665 == null
                         ? ro$type_j.YAsFloat()
                         : DragonWingRenderer.IAsFloat(ro$type_j.YAsFloat(), class_742.method_6128(), class_742.method_6003() + arg1);
-                     ro.Type_h ro$type_h = ro.rAsRo_Type_h(ro$type_j.eAsFloat(), f5, class_742.method_6003() + arg1, class_742.method_5695(arg1));
-                     ro.Type_v ro$type_v = ro.vAsRo_Type_v(f1, ro$type_j.aAsFloat(), ro$type_j.eAsFloat(), f5);
+                     RotationTrackHelper.Type_h ro$type_h = RotationTrackHelper.rAsRo_Type_h(ro$type_j.eAsFloat(), f5, class_742.method_6003() + arg1, class_742.method_5695(arg1));
+                     RotationTrackHelper.Type_v ro$type_v = RotationTrackHelper.vAsRo_Type_v(f1, ro$type_j.aAsFloat(), ro$type_j.eAsFloat(), f5);
                      class_243 class_243x = class_4665 == null ? class_243 : mc.field_1773.method_19418().method_71156();
                      Matrix4f matrix4f = class_4665 == null
-                        ? ro.lAsMatrix4f(ro$type_h, f3, f1, ro$type_j.aAsFloat(), f, -1)
-                        : new Matrix4f(class_4665.method_23761()).mul(ro.RAsMatrix4f(ro$type_h, f1, ro$type_j.aAsFloat(), f, -1, l1 != 0));
+                        ? RotationTrackHelper.lAsMatrix4f(ro$type_h, f3, f1, ro$type_j.aAsFloat(), f, -1)
+                        : new Matrix4f(class_4665.method_23761()).mul(RotationTrackHelper.RAsMatrix4f(ro$type_h, f1, ro$type_j.aAsFloat(), f, -1, l1 != 0));
                      Matrix4f matrix4f1 = class_4665 == null
-                        ? ro.lAsMatrix4f(ro$type_h, f3, f1, ro$type_j.aAsFloat(), f, 1)
-                        : new Matrix4f(class_4665.method_23761()).mul(ro.RAsMatrix4f(ro$type_h, f1, ro$type_j.aAsFloat(), f, 1, l1 != 0));
+                        ? RotationTrackHelper.lAsMatrix4f(ro$type_h, f3, f1, ro$type_j.aAsFloat(), f, 1)
+                        : new Matrix4f(class_4665.method_23761()).mul(RotationTrackHelper.RAsMatrix4f(ro$type_h, f1, ro$type_j.aAsFloat(), f, 1, l1 != 0));
                      arraylist.add(
                         new Wings.Type_h(
-                           ro.gAsRo_Type_r(class_243x, matrix4f, -1, ro$type_v, i1, j1, f), ro.gAsRo_Type_r(class_243x, matrix4f1, 1, ro$type_v, i1, j1, f)
+                           RotationTrackHelper.gAsRo_Type_r(class_243x, matrix4f, -1, ro$type_v, i1, j1, f), RotationTrackHelper.gAsRo_Type_r(class_243x, matrix4f1, 1, ro$type_v, i1, j1, f)
                         )
                      );
                   }
@@ -236,14 +234,14 @@ public final class Wings extends Module {
    }
 
    public boolean sAsBoolean(class_4587 arg1, EffectDrawBuffers arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(37) == 621711733) {
+      if (this.isEnabled() && true) {
          if (this.isOperational() && this.I == mc.field_1687 && !this.P.isEmpty()) {
             if (this.u == null) {
                this.u = DragonWingRenderer.Type_q.XAsMe_Type_q();
                ClientLog.GAsVoid("Wings", "Ender Dragon wing parts ready from the vanilla layer definition; texture={}", DragonWingRenderer.C);
             }
 
-            long i = op.RAsLong();
+            long i = RenderProfiler.RAsLong();
             byte b0 = 0;
 
             for (Wings.Type_v wings$type_v : this.P) {
@@ -265,7 +263,7 @@ public final class Wings extends Module {
                }
             }
 
-            op.aAsVoid("Wings Ender Dragon attachment and submission", i);
+            RenderProfiler.aAsVoid("Wings Ender Dragon attachment and submission", i);
             return b0 != 0;
          } else {
             return false;
@@ -276,11 +274,11 @@ public final class Wings extends Module {
    }
 
    public void dAsVoid(EffectGeometryRenderer arg1, EffectDrawBuffers arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(38) == 288071763 && this.isOperational() && this.I == mc.field_1687) {
-         for (ro.Type_x ro$type_x : ro.Type_x.values()) {
+      if (this.isEnabled() && true && this.isOperational() && this.I == mc.field_1687) {
+         for (RotationTrackHelper.Type_x ro$type_x : RotationTrackHelper.Type_x.values()) {
             for (Wings.Type_h wings$type_h : this.G) {
-               ro.vAsVoid(arg1, wings$type_h.left, ro$type_x);
-               ro.vAsVoid(arg1, wings$type_h.right, ro$type_x);
+               RotationTrackHelper.vAsVoid(arg1, wings$type_h.left, ro$type_x);
+               RotationTrackHelper.vAsVoid(arg1, wings$type_h.right, ro$type_x);
             }
 
             arg2.CAsVoid();
@@ -289,23 +287,23 @@ public final class Wings extends Module {
    }
 
    public boolean kAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(39) == 1842527754
-         ? this.isOperational() && this.I == mc.field_1687 && this.G.stream().anyMatch(arg0 -> ro.UAsBoolean(arg0.left))
+      return this.isEnabled() && true
+         ? this.isOperational() && this.I == mc.field_1687 && this.G.stream().anyMatch(arg0 -> RotationTrackHelper.UAsBoolean(arg0.left))
          : false;
    }
 
    public void GAsVoid(EffectGeometryRenderer arg1, EffectDrawBuffers arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(40) == 1127296063 && this.kAsBoolean()) {
+      if (this.isEnabled() && true && this.kAsBoolean()) {
          for (Wings.Type_h wings$type_h : this.G) {
-            ro.MAsVoid(arg1, wings$type_h.left);
-            ro.MAsVoid(arg1, wings$type_h.right);
+            RotationTrackHelper.MAsVoid(arg1, wings$type_h.left);
+            RotationTrackHelper.MAsVoid(arg1, wings$type_h.right);
          }
 
          arg2.CAsVoid();
       }
    }
 
-   private record Type_h(ro.Type_r left, ro.Type_r right) {
+   private record Type_h(RotationTrackHelper.Type_r left, RotationTrackHelper.Type_r right) {
    }
 
    public record Type_n(boolean dragon, float size, int first, int second, int dragonColor) {

@@ -11,16 +11,16 @@ public final class RibbonTrailEngine {
    private final Map<Integer, RibbonTrailEngine.Type_y> D = new LinkedHashMap<>();
    private long M;
    public RibbonTrailEngine.Type_b N = RibbonTrailEngine.Type_b.TAPER_TAIL;
-   public ay.Type_r u = ay.Type_r.LINEAR;
-   public x4.Type_g d = x4.Type_g.ALPHA;
+   public NoiseOscillator.Type_r u = NoiseOscillator.Type_r.LINEAR;
+   public BlendMode.Type_g d = BlendMode.Type_g.ALPHA;
    public double i = 1.2;
    public double c = 0.12;
    public boolean A = true;
    public boolean h = true;
    public boolean x;
    private boolean G;
-   public int g = bd.w;
-   public int z = bd.Q;
+   public int g = ShaderOverlayStyle.w;
+   public int z = ShaderOverlayStyle.Q;
 
    public RibbonTrailEngine() {
       ClientLog.GAsVoid("Trails", "Ribbon engine initialized: 32 sources, 128 points per source");
@@ -115,7 +115,7 @@ public final class RibbonTrailEngine {
 
    public void TAsVoid(class_243 arg1, float arg2) {
       this.G = false;
-      double d0 = mb.RAsDouble();
+      double d0 = HighResClock.RAsDouble();
 
       for (RibbonTrailEngine.Type_y ribbontrailengine$type_y : this.D.values()) {
          ribbontrailengine$type_y.P.rAsVoid();
@@ -127,7 +127,7 @@ public final class RibbonTrailEngine {
          int j = ribbontrailengine$type_f == null ? this.z : ribbontrailengine$type_f.to();
          boolean flag = ribbontrailengine$type_f == null ? this.h : ribbontrailengine$type_f.smoothing();
          RibbonTrailEngine.Type_b ribbontrailengine$type_b = ribbontrailengine$type_f == null ? this.N : ribbontrailengine$type_f.widthCurve();
-         ay.Type_r ay$type_r = ribbontrailengine$type_f == null ? this.u : ribbontrailengine$type_f.alphaCurve();
+         NoiseOscillator.Type_r ay$type_r = ribbontrailengine$type_f == null ? this.u : ribbontrailengine$type_f.alphaCurve();
          ribbontrailengine$type_y.o = ribbontrailengine$type_f == null ? this.d : ribbontrailengine$type_f.blend();
          ribbontrailengine$type_y.f = ribbontrailengine$type_f == null ? this.A : ribbontrailengine$type_f.glow();
          ribbontrailengine$type_y.h = this.x;
@@ -191,20 +191,20 @@ public final class RibbonTrailEngine {
    }
 
    private void gAsVoid(
-      RibbonCapacity.Type_v arg1, class_243 arg2, double arg3, int arg5, int arg6, ay.Type_r arg7, RibbonTrailEngine.Type_b arg8, double arg9, double arg11
+      RibbonCapacity.Type_v arg1, class_243 arg2, double arg3, int arg5, int arg6, NoiseOscillator.Type_r arg7, RibbonTrailEngine.Type_b arg8, double arg9, double arg11
    ) {
-      int i = bg.pAsInt(bg.xAsInt(arg6, arg5, arg3), arg7.fAsDouble(1.0 - arg3));
+      int i = ColorMath.pAsInt(ColorMath.xAsInt(arg6, arg5, arg3), arg7.fAsDouble(1.0 - arg3));
       double d0 = arg9 * this.cAsDouble(arg3, arg8);
       if (this.x) {
          d0 *= (1.0 + 0.075 * Math.sin(arg2.field_1352 * 7.0 + arg2.field_1351 * 3.0 + arg2.field_1350 * 5.0 - arg11 * 1.7)) * (1.0 + 0.3 * arg3);
-         i = bg.pAsInt(i, arg3 * arg3);
+         i = ColorMath.pAsInt(i, arg3 * arg3);
       }
 
       arg1.bAsVoid(arg2, d0, i);
    }
 
    public void RAsVoid(EffectGeometryRenderer arg1, float arg2, boolean arg3) {
-      long i = op.RAsLong();
+      long i = RenderProfiler.RAsLong();
 
       for (RibbonTrailEngine.Type_y ribbontrailengine$type_y : this.D.values()) {
          if (ribbontrailengine$type_y.x && (!arg3 || ribbontrailengine$type_y.f)) {
@@ -213,8 +213,8 @@ public final class RibbonTrailEngine {
          }
       }
 
-      arg1.blend(x4.Type_g.ALPHA);
-      op.aAsVoid("Trails", i);
+      arg1.blend(BlendMode.Type_g.ALPHA);
+      RenderProfiler.aAsVoid("Trails", i);
    }
 
    private double cAsDouble(double arg1, RibbonTrailEngine.Type_b arg3) {
@@ -240,9 +240,9 @@ public final class RibbonTrailEngine {
       int to,
       boolean glow,
       boolean smoothing,
-      x4.Type_g blend,
+      BlendMode.Type_g blend,
       RibbonTrailEngine.Type_b widthCurve,
-      ay.Type_r alphaCurve
+      NoiseOscillator.Type_r alphaCurve
    ) {
       public Type_f(
          double lifetime,
@@ -251,9 +251,9 @@ public final class RibbonTrailEngine {
          int to,
          boolean glow,
          boolean smoothing,
-         x4.Type_g blend,
+         BlendMode.Type_g blend,
          RibbonTrailEngine.Type_b widthCurve,
-         ay.Type_r alphaCurve
+         NoiseOscillator.Type_r alphaCurve
       ) {
          if (Double.isFinite(lifetime) && !(lifetime <= 0.0) && Double.isFinite(width) && !(width <= 0.0)) {
             Objects.requireNonNull(blend);
@@ -282,7 +282,7 @@ public final class RibbonTrailEngine {
       RibbonTrailEngine.Type_f w;
       final RibbonCapacity.Type_v P = new RibbonCapacity.Type_v(512);
       final RibbonCapacity.Type_f I = new RibbonCapacity.Type_f();
-      x4.Type_g o;
+      BlendMode.Type_g o;
       boolean f;
       boolean h;
       boolean x;

@@ -1,15 +1,13 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.EmoteCatalog;
 import com.larpclient.EmoteWheelScreen;
 import com.larpclient.EmotecraftJsonReader;
 import com.larpclient.KeybindNames;
-import com.larpclient.du;
-import com.larpclient.o6;
-import com.larpclient.p5;
+import com.larpclient.PlayerMoveHelper;
+import com.larpclient.EmoteRenderAccess;
+import com.larpclient.FreecamCamera;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
@@ -77,7 +75,7 @@ public final class Emotes extends Module {
    private int O;
    private Object z;
    private Object v;
-   private du m;
+   private PlayerMoveHelper m;
    public static boolean B;
    private static final String[] a = new String[]{"none", "none", "Emotes", "Playing {} from slot {} (camera switch={}, prop={})"};
 
@@ -92,8 +90,8 @@ public final class Emotes extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.RENDER_ONLY);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.RENDER_ONLY);
    }
 
    public List<String> TAsList() {
@@ -105,7 +103,7 @@ public final class Emotes extends Module {
    }
 
    public boolean qAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(381) == 2007819457 ? this.I != null && !this.s : false;
+      return this.isEnabled() && true ? this.I != null && !this.s : false;
    }
 
    public String TAsString() {
@@ -114,8 +112,8 @@ public final class Emotes extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(382) != 1983844277) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.n = this.QAsBoolean();
          ClientLog.XAsVoid("Emotes", "Ready; wheel key={}, slots={}", this.F.getValue(), this.TAsList());
@@ -133,16 +131,16 @@ public final class Emotes extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(383) == 850123582) {
+      if (true) {
          class_310 class_310 = getMc();
          byte b0 = (byte)(this.QAsBoolean() ? 1 : 0);
-         if (RecoveredRuntimeOperations.m4(b0, 0, 1328784306) == 0
-            && RecoveredRuntimeOperations.m4(this.n, 0, 2076083800) == 0
+         if (((b0) == 0 ? 1 : 0) == 0
+            && ((this.n) ? 1 : 0) == 0
             && class_310.field_1755 == null
             && class_310.method_18506() == null
-            && RecoveredRuntimeOperations.m4(class_310.method_1569(), 0, 801885840) == 0
+            && ((class_310.method_1569()) ? 0 : 1) == 0
             && class_310.field_1724 != null
-            && RecoveredRuntimeOperations.m4(class_310.field_1724.method_5805(), 0, 1538979889) == 0) {
+            && ((class_310.field_1724.method_5805()) ? 0 : 1) == 0) {
             class_310.method_1507(new EmoteWheelScreen(this));
             ClientLog.XAsVoid("Emotes", "Wheel opened");
          }
@@ -158,7 +156,7 @@ public final class Emotes extends Module {
    }
 
    public void IAsVoid(int arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(384) == 627304158 && arg1 >= 0 && arg1 < this.g.length && this.isRuntimeActive() && this.isInGame()
+      if (this.isEnabled() && true && arg1 >= 0 && arg1 < this.g.length && this.isRuntimeActive() && this.isInGame()
          )
        {
          EmoteCatalog.Type_a emotecatalog$type_a = EmoteCatalog.LAsA2_Type_a(this.g[arg1].getValue());
@@ -204,7 +202,7 @@ public final class Emotes extends Module {
       class_5498 class_5498x = arg1.prop() != null ? class_5498.field_26666 : class_5498.field_26665;
       int i = this.f && class_5498 == this.L ? 1 : 0;
       int j = class_5498.method_31034() || i != 0 || arg1.prop() != null && class_5498 == class_5498.field_26665 ? 1 : 0;
-      if (this.k.getValue() && p5.NAsP5_Type_u() == p5.Type_u.NONE && j != 0 && class_5498 != class_5498x) {
+      if (this.k.getValue() && FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.NONE && j != 0 && class_5498 != class_5498x) {
          if (i == 0) {
             this.N = class_5498;
          }
@@ -248,7 +246,7 @@ public final class Emotes extends Module {
          if (getMc().method_1483().method_4869(arg1.music()) == null) {
             ClientLog.XAsVoid("Emotes", "No music for {}: add {} with the emote music resource pack", arg1.label(), arg1.music());
          } else {
-            du du = new du(arg1, this.x::getValue, 4);
+            PlayerMoveHelper du = new PlayerMoveHelper(arg1, this.x::getValue, 4);
 
             try {
                class_11518 class_11518 = getMc().method_1483().method_4873(du);
@@ -263,7 +261,7 @@ public final class Emotes extends Module {
 
    private void iAsVoid() {
       if (this.m != null) {
-         du du = this.m;
+         PlayerMoveHelper du = this.m;
          this.m = null;
 
          try {
@@ -330,8 +328,8 @@ public final class Emotes extends Module {
    }
 
    public static void gAsVoid(class_11890 arg0, class_10055 arg1, float arg2) {
-      if (T != null && T.isEnabled() && RecoveredRuntimeOperations.m2(385) == 596767639) {
-         o6 o6 = (o6)arg1;
+      if (T != null && T.isEnabled() && true) {
+         EmoteRenderAccess o6 = (EmoteRenderAccess)arg1;
          Emotes emotes = T;
          if (emotes != null && emotes.I != null && emotes.isRuntimeActive() && arg0 == getMc().field_1724) {
             float f = emotes.ZAsFloat(arg2);
@@ -398,7 +396,7 @@ public final class Emotes extends Module {
    }
 
    public static boolean LAsBoolean(class_10055 arg0) {
-      return T != null && T.isEnabled() && RecoveredRuntimeOperations.m2(386) == 948492166 ? arg0 instanceof o6 o6 && o6.lunex$emoteWeight() > 0.0F : false;
+      return T != null && T.isEnabled() && true ? arg0 instanceof EmoteRenderAccess o6 && o6.lunex$emoteWeight() > 0.0F : false;
    }
 
    @Override

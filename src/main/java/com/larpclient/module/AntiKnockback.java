@@ -1,6 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.RecoveredRuntimeOperations;
 import java.util.Set;
 
 public class AntiKnockback extends Module {
@@ -8,8 +7,8 @@ public class AntiKnockback extends Module {
    private final NumberSetting h = this.addSetting(new NumberSetting("Vertical", "Vertical KB multiplier", 0.0, 0.0, 1.0, 0.05));
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    public AntiKnockback() {
@@ -17,10 +16,10 @@ public class AntiKnockback extends Module {
    }
 
    public double CAsDouble() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(193) == 914701054 ? this.g.getValue() : 1.0;
+      return this.isEnabled() && true ? this.g.getValue() : 1.0;
    }
 
    public double nAsDouble() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(194) == 1259666903 ? this.h.getValue() : 1.0;
+      return this.isEnabled() && true ? this.h.getValue() : 1.0;
    }
 }

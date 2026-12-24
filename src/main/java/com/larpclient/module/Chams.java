@@ -1,14 +1,12 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ChamsOutlineEffect;
 import com.larpclient.ClientLog;
 import com.larpclient.CosmeticSubmissionHandler;
 import com.larpclient.EffectDrawBuffers;
 import com.larpclient.ThemeSettings;
-import com.larpclient.bg;
-import com.larpclient.bp;
+import com.larpclient.ColorMath;
+import com.larpclient.OutlineRenderParams;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.class_1297;
@@ -30,13 +28,13 @@ public class Chams extends Module {
    private final BooleanSetting x = this.addSetting(new BooleanSetting("Through Walls", "Draw the occluded material pass", true));
    private final BooleanSetting D = this.addSetting(new BooleanSetting("Outline", "Add a vanilla silhouette outline", false));
    private final NumberSetting t = this.addSetting(new NumberSetting("Max Entities", "Nearest models drawn", 32.0, 8.0, 128.0, 8.0));
-   public final bp h = new bp(var1x -> this.addSetting(var1x));
+   public final OutlineRenderParams h = new OutlineRenderParams(var1x -> this.addSetting(var1x));
    private final BooleanSetting u = this.addSetting(new BooleanSetting("Render Self", "Include your model in third person", false));
    private final BooleanSetting a = this.addSetting(new BooleanSetting("Team Colors", "Use entity team colors instead of the gradient", false));
    private final ChamsOutlineEffect H = new ChamsOutlineEffect("Chams");
    private static Chams v;
    private List<ChamsOutlineEffect.Type_a> E = List.of();
-   private bp.Type_e R;
+   private OutlineRenderParams.Type_e R;
    private Object V;
    private Object g;
    private boolean z;
@@ -59,8 +57,8 @@ public class Chams extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(342) != 1742463196) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.GAsVoid("Chams", "Echo gradient enabled; nearest model surfaces, stable wall visibility and native skin retained");
       }
@@ -83,11 +81,11 @@ public class Chams extends Module {
    }
 
    public boolean VAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(343) == 70197496 ? this.isOperational() && this.J.getValue() : false;
+      return this.isEnabled() && true ? this.isOperational() && this.J.getValue() : false;
    }
 
    public boolean NAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(344) == 499417734 ? this.isOperational() && this.j.getValue() : false;
+      return this.isEnabled() && true ? this.isOperational() && this.j.getValue() : false;
    }
 
    public float TAsFloat() {
@@ -103,11 +101,11 @@ public class Chams extends Module {
    }
 
    public int uAsInt(class_1309 arg1) {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(345) == 470232430 ? 0 : 0;
+      return this.isEnabled() && true ? 0 : 0;
    }
 
    public void WAsVoid(float arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(346) == 92552908) {
+      if (this.isEnabled() && true) {
          this.E = List.of();
          this.R = null;
          if (this.isRuntimeActive() && this.isInGame()) {
@@ -132,7 +130,7 @@ public class Chams extends Module {
                arraylist.add(
                   new ChamsOutlineEffect.Type_a(
                      CosmeticSubmissionHandler.oAsEntityRenderState(class_1297, arg1),
-                     bg.pAsInt(this.iAsInt(class_1297), ThemeSettings.RAsDouble(mc.field_1724.method_5739(class_1297), this.N.getValue()))
+                     ColorMath.pAsInt(this.iAsInt(class_1297), ThemeSettings.RAsDouble(mc.field_1724.method_5739(class_1297), this.N.getValue()))
                   )
                );
             }
@@ -143,7 +141,7 @@ public class Chams extends Module {
    }
 
    public void FAsVoid(class_4587 arg1, EffectDrawBuffers arg2, float arg3) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(347) == 346208330) {
+      if (this.isEnabled() && true) {
          if (this.isRuntimeActive() && this.isInGame() && this.V == mc.field_1687 && this.g == mc.field_1724 && this.R != null) {
             arg2.CAsVoid();
             this.H.GAsVoid(this.E, arg1, this.R, this.z);
@@ -172,7 +170,7 @@ public class Chams extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(348) == 830133079 && (!this.isInGame() || this.V != null && (this.V != mc.field_1687 || this.g != mc.field_1724))) {
+      if (true && (!this.isInGame() || this.V != null && (this.V != mc.field_1687 || this.g != mc.field_1724))) {
          this.jAsVoid();
       }
    }

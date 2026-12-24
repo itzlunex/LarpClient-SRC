@@ -36,8 +36,8 @@ public final class GuiWorkspace {
       JsonObject jsonobject = new JsonObject();
       jsonobject.addProperty("category", I);
       jsonobject.add("clickGui", y.save());
-      jsonobject.addProperty("accent", bd.w);
-      jsonobject.addProperty("secondary", bd.Q);
+      jsonobject.addProperty("accent", ShaderOverlayStyle.w);
+      jsonobject.addProperty("secondary", ShaderOverlayStyle.Q);
       jsonobject.addProperty("bloom", BloomQuality.U.name());
       jsonobject.addProperty("blur", BloomQuality.v.name());
       jsonobject.addProperty("bloomIntensity", BloomQuality.h);
@@ -106,10 +106,10 @@ public final class GuiWorkspace {
                   y = GuiWorkspace.Type_e.load(jsonelement.getAsJsonObject());
                   break;
                case "accent":
-                  bd.w = jsonelement.getAsInt();
+                  ShaderOverlayStyle.w = jsonelement.getAsInt();
                   break;
                case "secondary":
-                  bd.Q = jsonelement.getAsInt();
+                  ShaderOverlayStyle.Q = jsonelement.getAsInt();
                   break;
                case "bloom":
                   BloomQuality.U = BloomQuality.Type_w.valueOf(jsonelement.getAsString());

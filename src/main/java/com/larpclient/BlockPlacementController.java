@@ -1,7 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.AntiTrap;
 import com.larpclient.module.AutoAnchor;
 import com.larpclient.module.AutoTrap;
@@ -81,7 +79,7 @@ public final class BlockPlacementController {
 
    public static void WAsVoid(Module arg0) {
       b.remove(arg0);
-      b_.KAsVoid(arg0);
+      BlockPlaceQueue.KAsVoid(arg0);
    }
 
    public static void dAsVoid() {
@@ -143,7 +141,7 @@ public final class BlockPlacementController {
    }
 
    private static class_3965 hAsBlockHitResult(class_2338 arg0, class_243 arg1, double arg2, boolean arg4) {
-      if (!b_.jAsBoolean()) {
+      if (!BlockPlaceQueue.jAsBoolean()) {
          return null;
       } else {
          class_310 class_310 = net.minecraft.class_310.method_1551();
@@ -164,7 +162,7 @@ public final class BlockPlacementController {
                      && !class_1297.method_7325()
                      && !AntiTrap.TAsBoolean(class_1297)
                      && !IgnoreEntity.yAsBoolean(class_1297)
-                     && o5.EAsBoolean(class_243, class_3965.method_17784(), class_1297.method_5829())) {
+                     && TextWrapHelper.EAsBoolean(class_243, class_3965.method_17784(), class_1297.method_5829())) {
                      return null;
                   }
                }
@@ -241,7 +239,7 @@ public final class BlockPlacementController {
    }
 
    public static class_3965 HAsBlockHitResult(class_2338 arg0, class_1792 arg1, double arg2, boolean arg4, boolean arg5) {
-      if (arg1 instanceof class_1747 && b_.jAsBoolean()) {
+      if (arg1 instanceof class_1747 && BlockPlaceQueue.jAsBoolean()) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          return MAsBlockHitResult(
             arg0,
@@ -349,7 +347,7 @@ public final class BlockPlacementController {
    public static boolean xAsBoolean(
       Module arg0, class_2338 arg1, class_1792 arg2, double arg3, boolean arg5, boolean arg6, BooleanSupplier arg7, Consumer<Boolean> arg8
    ) {
-      if (b_.jAsBoolean() && qAsInt(arg2, arg6) != -1) {
+      if (BlockPlaceQueue.jAsBoolean() && qAsInt(arg2, arg6) != -1) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          class_243 class_243 = arg5 ? net.minecraft.class_243.method_24953(arg1).method_1020(class_310.field_1724.method_33571()) : class_310.field_1724.method_5720();
          class_3965 class_3965 = hAsBlockHitResult(arg1, class_243, arg3, false);
@@ -411,7 +409,7 @@ public final class BlockPlacementController {
          class_310.field_1724.field_6012
       );
       b.put(arg0, blockplacementcontroller$type_e);
-      b_.UAsVoid(
+      BlockPlaceQueue.UAsVoid(
          arg0,
          () -> tAsVoid(blockplacementcontroller$type_e, arg8),
          () -> JAsBoolean(blockplacementcontroller$type_e)
@@ -429,7 +427,7 @@ public final class BlockPlacementController {
             arg0.world, class_310.field_1687, arg0.player, class_310.field_1724, arg0.tick, class_310.field_1724 == null ? 0 : class_310.field_1724.field_6012
          )
          && arg0.source.isRuntimeActive()
-         && b_.jAsBoolean()
+         && BlockPlaceQueue.jAsBoolean()
          && class_310.method_1569()
          && arg0.valid.getAsBoolean();
    }
@@ -472,35 +470,35 @@ public final class BlockPlacementController {
       });
       Optional optional = b.values()
          .stream()
-         .filter(var0x -> var0x.visible && JAsBoolean(var0x) && b_.nAsBoolean(var0x.source))
-         .max(Comparator.comparingInt(var0x -> b_.bAsInt(var0x.source.getName())));
+         .filter(var0x -> var0x.visible && JAsBoolean(var0x) && BlockPlaceQueue.nAsBoolean(var0x.source))
+         .max(Comparator.comparingInt(var0x -> BlockPlaceQueue.bAsInt(var0x.source.getName())));
       if (optional.isEmpty() || !(((BlockPlacementController.Type_e)optional.get()).source instanceof AutoTrap)) {
-         p5.GAsVoid(p5.Type_u.AUTOTRAP);
+         FreecamCamera.GAsVoid(FreecamCamera.Type_u.AUTOTRAP);
       }
 
       if (optional.isEmpty() || !(((BlockPlacementController.Type_e)optional.get()).source instanceof AutoWeb)) {
-         p5.GAsVoid(p5.Type_u.AUTOWEB);
+         FreecamCamera.GAsVoid(FreecamCamera.Type_u.AUTOWEB);
       }
 
       if (optional.isEmpty() || !(((BlockPlacementController.Type_e)optional.get()).source instanceof AutoAnchor)) {
-         p5.GAsVoid(p5.Type_u.AUTOANCHOR);
+         FreecamCamera.GAsVoid(FreecamCamera.Type_u.AUTOANCHOR);
       }
 
       if (optional.isPresent() && !(((BlockPlacementController.Type_e)optional.get()).source instanceof Scaffold)) {
-         p5.GAsVoid(p5.Type_u.SCAFFOLD);
+         FreecamCamera.GAsVoid(FreecamCamera.Type_u.SCAFFOLD);
       }
 
       if (!optional.isEmpty()) {
          BlockPlacementController.Type_e blockplacementcontroller$type_e = (BlockPlacementController.Type_e)optional.get();
          class_310 class_310 = net.minecraft.class_310.method_1551();
-         float[] afloat = dq.QAsFloatArray(class_310.field_1724.method_33571(), blockplacementcontroller$type_e.hit.method_17784());
+         float[] afloat = AimAngleHelper.QAsFloatArray(class_310.field_1724.method_33571(), blockplacementcontroller$type_e.hit.method_17784());
          if (blockplacementcontroller$type_e.source instanceof BlockPlacementController.Type_n blockplacementcontroller$type_n) {
             blockplacementcontroller$type_n.aimPlacement(afloat[0], afloat[1]);
          } else {
-            dq.yAsVoid(dq.Type_s.PLACEMENT, afloat[0], afloat[1], 1.0);
+            AimAngleHelper.yAsVoid(AimAngleHelper.Type_s.PLACEMENT, afloat[0], afloat[1], 1.0);
          }
 
-         dq.aAsVoid();
+         AimAngleHelper.aAsVoid();
       }
    }
 
@@ -582,14 +580,14 @@ public final class BlockPlacementController {
       }
 
       protected void aim(float arg1, float arg2) {
-         if (this.isEnabled() && RecoveredRuntimeOperations.m2(567) == 1160208790) {
-            dq.yAsVoid(dq.Type_s.PLACEMENT, arg1, arg2, 1.0);
+         if (this.isEnabled() && true) {
+            AimAngleHelper.yAsVoid(AimAngleHelper.Type_s.PLACEMENT, arg1, arg2, 1.0);
          }
       }
 
       @Override
       public final void aimPlacement(float arg1, float arg2) {
-         if (this.isEnabled() && RecoveredRuntimeOperations.m2(568) == 1088387025) {
+         if (this.isEnabled() && true) {
             this.aim(arg1, arg2);
          }
       }
@@ -613,8 +611,8 @@ public final class BlockPlacementController {
       }
 
       @Override
-      public Set<com.larpclient.module.k> getNetworkImpacts() {
-         return Set.of(com.larpclient.module.k.SERVER_STATE_MODIFYING);
+      public Set<com.larpclient.module.ReachHelper> getNetworkImpacts() {
+         return Set.of(com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
       }
 
       protected final void KAsVoid(String arg1) {
@@ -631,12 +629,12 @@ public final class BlockPlacementController {
       }
 
       protected final boolean rAsBoolean() {
-         return this.isEnabled() && RecoveredRuntimeOperations.m2(569) == 1065650859 ? this.cAsBoolean() && mc.field_1687.method_75260() >= this.k : false;
+         return this.isEnabled() && true ? this.cAsBoolean() && mc.field_1687.method_75260() >= this.k : false;
       }
 
       protected final boolean cAsBoolean() {
-         return this.isEnabled() && RecoveredRuntimeOperations.m2(570) == 1974409394
-            ? b_.jAsBoolean()
+         return this.isEnabled() && true
+            ? BlockPlaceQueue.jAsBoolean()
                && mc.method_1569()
                && (!this.Q.getValue() || !mc.field_1724.method_6115())
                && (!this.j.getValue() || !mc.field_1690.field_1886.method_1434())
@@ -644,7 +642,7 @@ public final class BlockPlacementController {
       }
 
       protected final boolean PAsBoolean(class_2338 arg1, class_1792 arg2) {
-         return this.isEnabled() && RecoveredRuntimeOperations.m2(571) == 2103246684
+         return this.isEnabled() && true
             ? BlockPlacementController.qAsInt(arg2, this.J.getValue()) != -1
                && BlockPlacementController.HAsBlockHitResult(arg1, arg2, this.h.getValue(), this.Z.pAsBoolean("Visible"), this.J.getValue()) != null
             : false;
@@ -671,7 +669,7 @@ public final class BlockPlacementController {
       }
 
       protected final boolean LAsBoolean(class_2338 arg1, class_1792 arg2, class_1657 arg3) {
-         return this.isEnabled() && RecoveredRuntimeOperations.m2(572) == 1330642030
+         return this.isEnabled() && true
             ? BlockPlacementController.sAsBoolean(
                this,
                arg1,
@@ -687,8 +685,8 @@ public final class BlockPlacementController {
 
       @Override
       public void onEnable() {
-         if (RecoveredRuntimeOperations.m2(573) != 1183717903) {
-            throw new AuthorizationChangedException();
+         if (false) {
+            throw new IllegalStateException();
          } else {
             this.k = 0L;
             BlockPlacementController.T.remove(this);

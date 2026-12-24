@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BloomQuality;
 import com.larpclient.ClientLog;
 import com.larpclient.CosmeticSubmissionHandler;
@@ -11,18 +9,18 @@ import com.larpclient.HalloweenShockwaveGeometry;
 import com.larpclient.PumpkinRenderer;
 import com.larpclient.SahurPetRenderer;
 import com.larpclient.SharedRenderEffects;
-import com.larpclient.aa;
-import com.larpclient.az;
-import com.larpclient.b0;
-import com.larpclient.bd;
-import com.larpclient.d;
-import com.larpclient.dj;
-import com.larpclient.lq;
-import com.larpclient.mb;
-import com.larpclient.op;
-import com.larpclient.r0;
-import com.larpclient.w3;
-import com.larpclient.wm;
+import com.larpclient.CameraProjectionHelper;
+import com.larpclient.KillEffectStyle;
+import com.larpclient.WorldRenderStateHelper;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.BipedWalkPose;
+import com.larpclient.FontMetricsHelper;
+import com.larpclient.ShaderUniformHelper;
+import com.larpclient.HighResClock;
+import com.larpclient.RenderProfiler;
+import com.larpclient.RenderPassHelper;
+import com.larpclient.RenderContext;
+import com.larpclient.WorldMatrixHelper;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
@@ -71,8 +69,8 @@ public final class KillFX extends Module {
    private final BooleanSetting O = this.addSetting(new BooleanSetting("Sound", "Local windup and finishing cues", true));
    private final NumberSetting Q = this.addSetting(new NumberSetting("Volume", "Local sound volume", 0.55, 0.0, 1.0, 0.05));
    private final NumberSetting v = this.addSetting(new NumberSetting("Render Distance", "Maximum distance in blocks", 48.0, 8.0, 64.0, 4.0));
-   private final wm B = new wm();
-   private final r0 z = new r0();
+   private final WorldMatrixHelper B = new WorldMatrixHelper();
+   private final RenderPassHelper z = new RenderPassHelper();
    private final ArrayList<KillFX.Type_g> L = new ArrayList<>();
    private List<KillFX.Type_e> g = List.of();
    private Object t;
@@ -131,8 +129,8 @@ public final class KillFX extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(287) != 1194557271) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.lAsVoid();
          ClientLog.GAsVoid("KillFX", "Enabled: {}; server death events only, four detached finishers maximum", this.W.getValue());
@@ -176,17 +174,17 @@ public final class KillFX extends Module {
    }
 
    public void aAsVoid(class_8143 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(288) == 27886497 && this.XAsBoolean()) {
+      if (this.isEnabled() && true && this.XAsBoolean()) {
          class_310 class_310 = getMc();
          class_1297 class_1297 = class_310.field_1687.method_8469(arg1.comp_1267());
          if (class_1297 instanceof class_1657 && class_1297 != class_310.field_1724) {
-            this.B.SAsVoid(class_1297, arg1.comp_1269() == class_310.field_1724.method_5628(), mb.dAsDouble());
+            this.B.SAsVoid(class_1297, arg1.comp_1269() == class_310.field_1724.method_5628(), HighResClock.dAsDouble());
          }
       }
    }
 
    public void lAsVoid(class_2663 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(289) == 594452235 && this.XAsBoolean()) {
+      if (this.isEnabled() && true && this.XAsBoolean()) {
          class_310 class_310 = getMc();
          if (arg1.method_11469(class_310.field_1687) instanceof class_742 class_742 && class_742 != class_310.field_1724) {
             if (arg1.method_11470() == 35) {
@@ -194,17 +192,17 @@ public final class KillFX extends Module {
                this.L.removeIf(var1x -> var1x.E == class_742);
                this.g = this.g.stream().filter(var1x -> var1x.owner.E != class_742).toList();
             } else if (arg1.method_11470() == 3
-               && this.B.VAsBoolean(class_742, mb.dAsDouble())
+               && this.B.VAsBoolean(class_742, HighResClock.dAsDouble())
                && !(class_742.method_73189().method_1025(class_310.field_1724.method_73189()) > this.v.getValue() * this.v.getValue())) {
-               az.Type_f az$type_f = Halloween.RAsBoolean() ? az.Type_f.SOUL_PYRE : this.QAsAz_Type_f();
-               int i = az$type_f == az.Type_f.SOUL_PYRE ? -19633 : (az$type_f == az.Type_f.SINGULARITY ? -5144321 : -10101505);
-               int j = az$type_f == az.Type_f.SOUL_PYRE ? -8915729 : (az$type_f == az.Type_f.SINGULARITY ? -8328705 : -32547);
-               if (az$type_f == az.Type_f.STAR_OF_DAVID) {
+               KillEffectStyle.Type_f az$type_f = Halloween.RAsBoolean() ? KillEffectStyle.Type_f.SOUL_PYRE : this.QAsAz_Type_f();
+               int i = az$type_f == KillEffectStyle.Type_f.SOUL_PYRE ? -19633 : (az$type_f == KillEffectStyle.Type_f.SINGULARITY ? -5144321 : -10101505);
+               int j = az$type_f == KillEffectStyle.Type_f.SOUL_PYRE ? -8915729 : (az$type_f == KillEffectStyle.Type_f.SINGULARITY ? -8328705 : -32547);
+               if (az$type_f == KillEffectStyle.Type_f.STAR_OF_DAVID) {
                   i = -8474625;
                   j = -1444097;
                }
 
-               if (az$type_f == az.Type_f.TUNG_TUNG || az$type_f == az.Type_f.TUNG_TUNG_FLOSS) {
+               if (az$type_f == KillEffectStyle.Type_f.TUNG_TUNG || az$type_f == KillEffectStyle.Type_f.TUNG_TUNG_FLOSS) {
                   i = -18594;
                   j = -5188;
                }
@@ -213,15 +211,15 @@ public final class KillFX extends Module {
                   i = this.V.getValue();
                   j = this.q.getValue();
                } else if (this.F.pAsBoolean("Theme")) {
-                  i = bd.w;
-                  j = bd.Q;
+                  i = ShaderOverlayStyle.w;
+                  j = ShaderOverlayStyle.Q;
                }
 
                long k = class_742.method_5667().getMostSignificantBits() ^ class_742.method_5667().getLeastSignificantBits() ^ ++this.N;
                double d0 = Halloween.RAsBoolean()
                   ? Math.atan2(class_310.field_1724.method_23317() - class_742.method_23317(), class_310.field_1724.method_23321() - class_742.method_23321())
                   : Math.toRadians(class_742.field_6283);
-               az az = new az(az$type_f, class_742.method_73189(), d0, mb.dAsDouble(), k, class_742.method_52814().comp_1629() == class_7920.field_41122);
+               KillEffectStyle az = new KillEffectStyle(az$type_f, class_742.method_73189(), d0, HighResClock.dAsDouble(), k, class_742.method_52814().comp_1629() == class_7920.field_41122);
                if (this.L.size() >= 4) {
                   this.L.removeFirst();
                }
@@ -232,12 +230,12 @@ public final class KillFX extends Module {
                if (!killfx$type_g.o) {
                   this.EAsVoid(
                      killfx$type_g,
-                     az$type_f == com.larpclient.az.Type_f.SOUL_PYRE
+                     az$type_f == com.larpclient.KillEffectStyle.Type_f.SOUL_PYRE
                         ? class_3417.field_15013
                         : (
-                           az$type_f == com.larpclient.az.Type_f.TUNG_TUNG_FLOSS
+                           az$type_f == com.larpclient.KillEffectStyle.Type_f.TUNG_TUNG_FLOSS
                               ? class_3417.field_14706
-                              : (az$type_f == com.larpclient.az.Type_f.TUNG_TUNG ? class_3417.field_14649 : class_3417.field_43154)
+                              : (az$type_f == com.larpclient.KillEffectStyle.Type_f.TUNG_TUNG ? class_3417.field_14649 : class_3417.field_43154)
                         ),
                      0.8F
                   );
@@ -254,34 +252,34 @@ public final class KillFX extends Module {
       }
    }
 
-   private az.Type_f QAsAz_Type_f() {
+   private KillEffectStyle.Type_f QAsAz_Type_f() {
       if (!this.W.pAsBoolean("Random")) {
          String s = this.W.getValue();
 
          return switch (s) {
-            case "Execution" -> az.Type_f.EXECUTION;
-            case "Singularity" -> az.Type_f.SINGULARITY;
-            case "Star of David" -> az.Type_f.STAR_OF_DAVID;
-            case "Tung Tung" -> az.Type_f.TUNG_TUNG;
-            case "Tung Tung Floss" -> az.Type_f.TUNG_TUNG_FLOSS;
-            default -> az.Type_f.SOUL_PYRE;
+            case "Execution" -> KillEffectStyle.Type_f.EXECUTION;
+            case "Singularity" -> KillEffectStyle.Type_f.SINGULARITY;
+            case "Star of David" -> KillEffectStyle.Type_f.STAR_OF_DAVID;
+            case "Tung Tung" -> KillEffectStyle.Type_f.TUNG_TUNG;
+            case "Tung Tung Floss" -> KillEffectStyle.Type_f.TUNG_TUNG_FLOSS;
+            default -> KillEffectStyle.Type_f.SOUL_PYRE;
          };
       } else {
-         int i = az.Type_f.values().length;
-         int j = Math.floorMod(this.N * 31L + Double.doubleToLongBits(mb.dAsDouble()), i);
+         int i = KillEffectStyle.Type_f.values().length;
+         int j = Math.floorMod(this.N * 31L + Double.doubleToLongBits(HighResClock.dAsDouble()), i);
          if (j == this.J) {
             j = (j + 1) % i;
          }
 
          this.J = j;
-         return az.Type_f.values()[j];
+         return KillEffectStyle.Type_f.values()[j];
       }
    }
 
    public void kAsVoid() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(290) == 1420314347 && this.XAsBoolean()) {
+      if (this.isEnabled() && true && this.XAsBoolean()) {
          class_310 class_310 = getMc();
-         double d0 = mb.dAsDouble();
+         double d0 = HighResClock.dAsDouble();
          this.B
             .JAsVoid(d0, var1xx -> var1xx instanceof class_1297 class_1297 && !class_1297.method_31481() && class_1297.method_73183() == class_310.field_1687);
          this.L
@@ -300,34 +298,34 @@ public final class KillFX extends Module {
                   ClientLog.XAsVoid("Halloween", "Pumpkin smash impact: victim={}, age={}s", killfx$type_g.E.method_5628(), d0 - killfx$type_g.a.U);
                }
             } else {
-               killfx$type_g.a.bAsVoid(d0, (var1xx, var2x) -> lq.AAsLq_Type_l(class_310.field_1687, var1xx, var2x));
-               double d1 = killfx$type_g.a.C == az.Type_f.EXECUTION
+               killfx$type_g.a.bAsVoid(d0, (var1xx, var2x) -> ShaderUniformHelper.AAsLq_Type_l(class_310.field_1687, var1xx, var2x));
+               double d1 = killfx$type_g.a.C == KillEffectStyle.Type_f.EXECUTION
                   ? 0.85
                   : (
-                     killfx$type_g.a.C == az.Type_f.SINGULARITY
+                     killfx$type_g.a.C == KillEffectStyle.Type_f.SINGULARITY
                         ? 1.9
                         : (
-                           killfx$type_g.a.C == az.Type_f.TUNG_TUNG_FLOSS
+                           killfx$type_g.a.C == KillEffectStyle.Type_f.TUNG_TUNG_FLOSS
                               ? 1.62
-                              : (killfx$type_g.a.C == az.Type_f.TUNG_TUNG ? 1.56 : (killfx$type_g.a.C == az.Type_f.STAR_OF_DAVID ? 1.85 : 1.25))
+                              : (killfx$type_g.a.C == KillEffectStyle.Type_f.TUNG_TUNG ? 1.56 : (killfx$type_g.a.C == KillEffectStyle.Type_f.STAR_OF_DAVID ? 1.85 : 1.25))
                         )
                   );
                if (!killfx$type_g.Z && d0 - killfx$type_g.a.U >= d1) {
                   killfx$type_g.Z = true;
                   this.EAsVoid(
                      killfx$type_g,
-                     killfx$type_g.a.C == az.Type_f.EXECUTION
+                     killfx$type_g.a.C == KillEffectStyle.Type_f.EXECUTION
                         ? (class_3414)class_3417.field_14896.comp_349()
                         : (
-                           killfx$type_g.a.C == az.Type_f.SINGULARITY
+                           killfx$type_g.a.C == KillEffectStyle.Type_f.SINGULARITY
                               ? (class_3414)class_3417.field_23117.comp_349()
                               : (
-                                 killfx$type_g.a.C == az.Type_f.TUNG_TUNG_FLOSS
+                                 killfx$type_g.a.C == KillEffectStyle.Type_f.TUNG_TUNG_FLOSS
                                     ? class_3417.field_14794
                                     : (
-                                       killfx$type_g.a.C == az.Type_f.TUNG_TUNG
+                                       killfx$type_g.a.C == KillEffectStyle.Type_f.TUNG_TUNG
                                           ? class_3417.field_14833
-                                          : (killfx$type_g.a.C == az.Type_f.STAR_OF_DAVID ? class_3417.field_43154 : class_3417.field_19344)
+                                          : (killfx$type_g.a.C == KillEffectStyle.Type_f.STAR_OF_DAVID ? class_3417.field_43154 : class_3417.field_19344)
                                     )
                               )
                         ),
@@ -348,7 +346,7 @@ public final class KillFX extends Module {
    }
 
    public void pAsVoid(class_12075 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(291) == 956930851) {
+      if (this.isEnabled() && true) {
          class_243 class_243 = arg1.field_63078;
          this.g = List.of();
          if (this.XAsBoolean() && !this.L.isEmpty()) {
@@ -363,10 +361,10 @@ public final class KillFX extends Module {
                if (!(killfx$type_g.a.X.method_1025(class_243) > this.v.getValue() * this.v.getValue())) {
                   if (killfx$type_g.o) {
                      if (Halloween.RAsBoolean()) {
-                        double d1 = mb.RAsDouble() - killfx$type_g.a.U;
+                        double d1 = HighResClock.RAsDouble() - killfx$type_g.a.U;
                         class_243 class_243xxx = killfx$type_g.a.X;
-                        if (w3.BAsFrustum() == null
-                           || w3.BAsFrustum()
+                        if (RenderContext.BAsFrustum() == null
+                           || RenderContext.BAsFrustum()
                               .method_23093(
                                  new class_238(
                                     class_243xxx.field_1352 - 3.5,
@@ -386,7 +384,7 @@ public final class KillFX extends Module {
                               }
                            }
 
-                           az.Type_x[] aaz$type_x1 = killfx$type_g.T == null ? null : HalloweenShockwaveGeometry.wAsAz_xArray(killfx$type_g.a, d1);
+                           KillEffectStyle.Type_x[] aaz$type_x1 = killfx$type_g.T == null ? null : HalloweenShockwaveGeometry.wAsAz_xArray(killfx$type_g.a, d1);
                            arraylist.add(
                               new KillFX.Type_e(
                                  killfx$type_g,
@@ -413,32 +411,32 @@ public final class KillFX extends Module {
                         killfx$type_g.T = class_10055;
                      }
 
-                     double d0 = Math.max(0.0, mb.RAsDouble() - killfx$type_g.a.U);
-                     aa.Type_z aa$type_z = killfx$type_g.a.C == az.Type_f.STAR_OF_DAVID
-                        ? aa.iAsAa_Type_z(aa.IAsVec3d(killfx$type_g.a, d0), class_243, class_243x, class_243xx)
-                        : aa.a;
-                     az.Type_x[] aaz$type_x = new az.Type_x[6];
+                     double d0 = Math.max(0.0, HighResClock.RAsDouble() - killfx$type_g.a.U);
+                     CameraProjectionHelper.Type_z aa$type_z = killfx$type_g.a.C == KillEffectStyle.Type_f.STAR_OF_DAVID
+                        ? CameraProjectionHelper.iAsAa_Type_z(CameraProjectionHelper.IAsVec3d(killfx$type_g.a, d0), class_243, class_243x, class_243xx)
+                        : CameraProjectionHelper.a;
+                     KillEffectStyle.Type_x[] aaz$type_x = new KillEffectStyle.Type_x[6];
 
                      for (int i = 0; i < aaz$type_x.length; i++) {
-                        aaz$type_x[i] = killfx$type_g.a.JAsAz_Type_x(i, d0, mb.LAsFloat(), aa$type_z);
+                        aaz$type_x[i] = killfx$type_g.a.JAsAz_Type_x(i, d0, HighResClock.LAsFloat(), aa$type_z);
                      }
 
-                     dj.Type_z dj$type_z = null;
-                     d.Type_g d$type_g = null;
-                     if (killfx$type_g.a.C == az.Type_f.TUNG_TUNG) {
+                     FontMetricsHelper.Type_z dj$type_z = null;
+                     BipedWalkPose.Type_g d$type_g = null;
+                     if (killfx$type_g.a.C == KillEffectStyle.Type_f.TUNG_TUNG) {
                         SahurPetRenderer.OAsVoid();
                         if (killfx$type_g.d == null) {
-                           killfx$type_g.d = new dj(SahurPetRenderer.TAsAo_Type_u());
+                           killfx$type_g.d = new FontMetricsHelper(SahurPetRenderer.TAsAo_Type_u());
                            ClientLog.XAsVoid("KillFX", "Tung Tung ready: shared Sahur mesh, height={} blocks, articulated bat strike at {}s", 3.6, 1.56);
                         }
 
                         dj$type_z = killfx$type_g.d.oAsDj_Type_z(killfx$type_g.a, d0, class_243);
                      }
 
-                     if (killfx$type_g.a.C == az.Type_f.TUNG_TUNG_FLOSS) {
+                     if (killfx$type_g.a.C == KillEffectStyle.Type_f.TUNG_TUNG_FLOSS) {
                         SahurPetRenderer.OAsVoid();
                         if (killfx$type_g.c == null) {
-                           killfx$type_g.c = new d(SahurPetRenderer.TAsAo_Type_u());
+                           killfx$type_g.c = new BipedWalkPose(SahurPetRenderer.TAsAo_Type_u());
                            ClientLog.XAsVoid("KillFX", "Tung Tung Floss ready: articulated jump, landing at {}s, four Floss cycles, expiry={}s", 1.62, 7.5);
                         }
 
@@ -456,7 +454,7 @@ public final class KillFX extends Module {
    }
 
    public void LAsVoid(class_1297 arg1, class_10017 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(292) == 231192916 && this.TAsBoolean() && arg1.method_73183() == this.t) {
+      if (this.isEnabled() && true && this.TAsBoolean() && arg1.method_73183() == this.t) {
          for (KillFX.Type_g killfx$type_g : this.L) {
             if (killfx$type_g.E == arg1) {
                /* setData disabled */
@@ -467,7 +465,7 @@ public final class KillFX extends Module {
    }
 
    public boolean uAsBoolean(class_10017 arg1) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(293) != 560452470) {
+      if (!this.isEnabled() || false) {
          return false;
       } else if (this.TAsBoolean() && SharedRenderEffects.RAsBoolean() && SharedRenderEffects.ZAsBoolean("KillFX") && !CosmeticSubmissionHandler.bAsBoolean()) {
          KillFX.Type_a killfx$type_a = ((KillFX.Type_a)null);
@@ -497,7 +495,7 @@ public final class KillFX extends Module {
    }
 
    public boolean oAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(294) == 1170979587
+      return this.isEnabled() && true
          ? this.TAsBoolean()
             && this.g
                .stream()
@@ -506,8 +504,8 @@ public final class KillFX extends Module {
    }
 
    public void CAsVoid(EffectGeometryRenderer arg1, class_4587 arg2, EffectDrawBuffers arg3, boolean arg4) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(295) == 705747154 && this.TAsBoolean()) {
-         long i = op.RAsLong();
+      if (this.isEnabled() && true && this.TAsBoolean()) {
+         long i = RenderProfiler.RAsLong();
 
          try {
             for (KillFX.Type_e killfx$type_e : this.g) {
@@ -543,7 +541,7 @@ public final class KillFX extends Module {
                      );
                   }
 
-                  b0.yAsVoid(
+                  WorldRenderStateHelper.yAsVoid(
                      arg1,
                      killfx$type_e.owner.a,
                      killfx$type_e.parts,
@@ -558,7 +556,7 @@ public final class KillFX extends Module {
                }
             }
          } finally {
-            op.aAsVoid("KillFX", i);
+            RenderProfiler.aAsVoid("KillFX", i);
          }
       }
    }
@@ -569,12 +567,12 @@ public final class KillFX extends Module {
    private record Type_e(
       KillFX.Type_g owner,
       class_10055 skin,
-      az.Type_x[] parts,
+      KillEffectStyle.Type_x[] parts,
       double age,
       class_243 camera,
-      aa.Type_z starPlane,
-      dj.Type_z strike,
-      d.Type_g floss,
+      CameraProjectionHelper.Type_z starPlane,
+      FontMetricsHelper.Type_z strike,
+      BipedWalkPose.Type_g floss,
       HalloweenShockwaveGeometry.Type_k soul,
       int generation
    ) {
@@ -582,20 +580,20 @@ public final class KillFX extends Module {
 
    private static final class Type_g {
       final class_742 E;
-      final az a;
+      final KillEffectStyle a;
       final int J;
       final int I;
       final boolean B;
       final boolean C;
       final double u;
       class_10055 T;
-      dj d;
-      d c;
+      FontMetricsHelper d;
+      BipedWalkPose c;
       boolean Z;
       boolean v;
       boolean o;
 
-      Type_g(class_742 arg1, az arg2, int arg3, int arg4, boolean arg5, boolean arg6, double arg7) {
+      Type_g(class_742 arg1, KillEffectStyle arg2, int arg3, int arg4, boolean arg5, boolean arg6, double arg7) {
          this.E = arg1;
          this.a = arg2;
          this.J = arg3;

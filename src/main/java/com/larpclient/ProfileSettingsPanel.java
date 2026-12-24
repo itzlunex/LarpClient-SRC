@@ -17,7 +17,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
    final PlatformService wq = PlatformService.x;
    final ProfileManager wv = LarpClient.CAsLarpClient().fAsBo();
    final ProfileImportPreview wI = new ProfileImportPreview(this);
-   private final bv p = new bv(this);
+   private final ScreenFadeHelper p = new ScreenFadeHelper(this);
    String Z = "";
    String Y = "";
    String G = "";
@@ -43,8 +43,8 @@ public final class ProfileSettingsPanel extends SettingsPanel {
    private int u;
    private int j;
    private int y = 62;
-   private final w2 F = new w2(0.0);
-   private final dr<JsonObject> I = new dr<>(var1x -> this.JAsMinecraftClient().execute(var1x), this::fAsBoolean);
+   private final SmoothValue F = new SmoothValue(0.0);
+   private final EntityFilterHelper<JsonObject> I = new EntityFilterHelper<>(var1x -> this.JAsMinecraftClient().execute(var1x), this::fAsBoolean);
 
    ProfileSettingsPanel(ClickGuiScreen arg1) {
       super("Configs");
@@ -505,19 +505,19 @@ public final class ProfileSettingsPanel extends SettingsPanel {
       int l = Math.min(180, Math.max(1, j - k));
       this.wB.bounds(i + k, this.P.bodyTop(), l);
       this.wB.F = 20;
-      j.Type_u j$type_u = com.larpclient.j.LAsJ_Type_u(j, this.e.stream().map(arg0 -> TextDrawing.jAsInt(arg0.X, TextDrawing.Type_s.HELP) + 12).toList());
+      InputKeyHelper.Type_u j$type_u = com.larpclient.InputKeyHelper.LAsJ_Type_u(j, this.e.stream().map(arg0 -> TextDrawing.jAsInt(arg0.X, TextDrawing.Type_s.HELP) + 12).toList());
       this.y = 27 + j$type_u.height() + 8;
 
       for (int i1 = 0; i1 < this.e.size(); i1++) {
          ActionButton actionbutton = this.e.get(i1);
-         j.Type_m j$type_m = j$type_u.cells().get(i1);
+         InputKeyHelper.Type_m j$type_m = j$type_u.cells().get(i1);
          actionbutton.l = true;
          actionbutton.bounds(i + j$type_m.x(), this.P.bodyTop() + 27 + j$type_m.y(), j$type_m.width());
          actionbutton.F = 24;
       }
 
       super.layout();
-      o1 o1 = com.larpclient.o1.calculate(j, this.w.size());
+      ProfileGridLayout o1 = com.larpclient.ProfileGridLayout.calculate(j, this.w.size());
       int k1 = Math.max(1, this.P.bottom() - this.bodyTop());
       this.j = o1.height();
       this.u = Math.clamp((long)this.u, 0, Math.max(0, this.j - k1));
@@ -556,7 +556,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
          TextDrawing.zAsString("Configs", Math.max(1, this.wB.k - this.P.contentX() - 6), TextDrawing.Type_s.TITLE),
          this.P.contentX(),
          this.P.bodyTop() + 3,
-         bd.u,
+         ShaderOverlayStyle.u,
          TextDrawing.Type_s.TITLE
       );
       this.wB.render(arg1, arg2, arg3);
@@ -585,7 +585,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
 
       GuiDrawing.aAsVoid(arg1, this.UAsInt() - 3, this.bodyTop(), Math.max(1, this.P.bottom() - this.bodyTop()), this.j, (int)Math.round(this.F.yAsDouble()));
       if (this.w.isEmpty()) {
-         TextDrawing.UAsVoid(arg1, this.wg ? "Loading..." : "No configs found", this.P.contentX() + 8, this.bodyTop() + 8, bd.e);
+         TextDrawing.UAsVoid(arg1, this.wg ? "Loading..." : "No configs found", this.P.contentX() + 8, this.bodyTop() + 8, ShaderOverlayStyle.e);
       }
    }
 

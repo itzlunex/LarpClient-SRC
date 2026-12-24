@@ -1,16 +1,14 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.ScoreboardHealthResolver;
 import com.larpclient.TextDrawing;
-import com.larpclient.bd;
-import com.larpclient.bg;
-import com.larpclient.d5;
-import com.larpclient.ml;
-import com.larpclient.op;
-import com.larpclient.w3;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.ColorMath;
+import com.larpclient.ScreenProjection;
+import com.larpclient.NameTagCache;
+import com.larpclient.RenderProfiler;
+import com.larpclient.RenderContext;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -59,7 +57,7 @@ public class Nametags extends Module {
    }
 
    public boolean CAsBoolean(class_1297 arg1) {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(326) == 1072204159 ? this.isOperational() && this.f.contains(arg1.method_5628()) : false;
+      return this.isEnabled() && true ? this.isOperational() && this.f.contains(arg1.method_5628()) : false;
    }
 
    public List<Setting<?>> KAsList() {
@@ -76,8 +74,8 @@ public class Nametags extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(327) != 1417377243) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.XAsVoid("Nametags", "Replacement labels suppress native names and below-name scoreboard text");
       }
@@ -95,10 +93,10 @@ public class Nametags extends Module {
    private void kAsVoid(class_332 arg1, class_9779 arg2) {
       this.f.clear();
       if (this.isOperational() && this.isInGame() && !mc.field_1690.field_1842) {
-         long i = op.RAsLong();
+         long i = RenderProfiler.RAsLong();
          class_4184 class_4184 = mc.field_1773.method_19418();
          class_243 class_243 = class_4184.method_71156();
-         Matrix4f matrix4f = w3.pAsMatrix4f(new Matrix4f());
+         Matrix4f matrix4f = RenderContext.pAsMatrix4f(new Matrix4f());
          Vector3f vector3f = class_4184.method_23767().transform(new Vector3f(0.0F, 0.025F * this.u.getValue().floatValue(), 0.0F));
          int j = mc.method_22683().method_4486();
          int k = mc.method_22683().method_4502();
@@ -119,7 +117,7 @@ public class Nametags extends Module {
                   class_243 class_243x = class_1297.method_30950(f);
                   class_243 class_243xx = class_1297.method_56072().method_55675(class_9064.field_47745, 0, class_1297.method_61415(f));
                   double d1 = Math.max((double)class_1297.method_17682(), class_243xx == null ? 0.0 : class_243xx.field_1351);
-                  d5.Type_e d5$type_e = d5.vAsD5_Type_e(
+                  ScreenProjection.Type_e d5$type_e = ScreenProjection.vAsD5_Type_e(
                      class_243x.method_1031(
                         class_243xx == null ? 0.0 : class_243xx.field_1352, d1 + this.Y.getValue(), class_243xx == null ? 0.0 : class_243xx.field_1350
                      ),
@@ -157,13 +155,13 @@ public class Nametags extends Module {
                      try {
                         arg1.method_51448().translate(d5$type_e.x(), d5$type_e.y()).scale(d5$type_e.scale());
                         class_2561 class_2561 = TextDrawing.ZAsText(
-                           TextDrawing.sAsString(ml.cAsString(class_1297.method_5667(), class_1297.method_5477().getString()), 160, TextDrawing.Type_x.MEDIUM),
+                           TextDrawing.sAsString(NameTagCache.cAsString(class_1297.method_5667(), class_1297.method_5477().getString()), 160, TextDrawing.Type_x.MEDIUM),
                            TextDrawing.Type_x.MEDIUM
                         );
                         class_2561 class_2561x = TextDrawing.ZAsText(TextDrawing.LAsString(s.trim(), 180), TextDrawing.Type_x.REGULAR);
-                        int i1 = this.z.getValue() ? bg.XAsInt(bd.M, this.p.getValue()) : 0;
+                        int i1 = this.z.getValue() ? ColorMath.XAsInt(ShaderOverlayStyle.M, this.p.getValue()) : 0;
                         int j1 = s.isEmpty() ? -16 : -30;
-                        this.IAsVoid(arg1, class_2561, j1, bd.u, i1);
+                        this.IAsVoid(arg1, class_2561, j1, ShaderOverlayStyle.u, i1);
                         if (!s.isEmpty()) {
                            this.IAsVoid(arg1, class_2561x, -16, -3090461, i1);
                         }
@@ -209,7 +207,7 @@ public class Nametags extends Module {
             }
          }
 
-         op.aAsVoid("Nametags", i);
+         RenderProfiler.aAsVoid("Nametags", i);
       }
    }
 

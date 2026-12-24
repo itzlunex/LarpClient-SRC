@@ -52,7 +52,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
    private int J;
    private Set<String> G = Set.of();
    private Map<String, Integer> T = Map.of();
-   private final w2 L = new w2(0.0);
+   private final SmoothValue L = new SmoothValue(0.0);
 
    public AuctionItemSelectionPanel(class_437 arg1, AutoSell arg2, boolean arg3) {
       super(arg3 ? "Never sell" : "Choose sell items");
@@ -261,11 +261,11 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
       double d0 = this.L.bAsDouble(1.0, 200);
       GuiTextureDrawing.CAsVoid(arg1, 0, 0, this.field_22789, this.field_22790, -1609560044);
 
-      try (qg qg = com.larpclient.qg.nAsQg(d0)) {
-         GuiDrawing.OAsVoid(arg1, this.f, this.I, this.E, this.M, bd.l, bd.m, 0.6);
-         TextDrawing.NAsVoid(arg1, this.K ? "Never sell" : "Choose sell items", this.f + 12, this.I + 12, bd.u, TextDrawing.Type_s.TITLE);
+      try (AlphaScope qg = com.larpclient.AlphaScope.nAsQg(d0)) {
+         GuiDrawing.OAsVoid(arg1, this.f, this.I, this.E, this.M, ShaderOverlayStyle.l, ShaderOverlayStyle.m, 0.6);
+         TextDrawing.NAsVoid(arg1, this.K ? "Never sell" : "Choose sell items", this.f + 12, this.I + 12, ShaderOverlayStyle.u, TextDrawing.Type_s.TITLE);
          String s = this.n.size() + " / 32";
-         TextDrawing.UAsVoid(arg1, s, this.f + this.E - 12 - TextDrawing.UAsInt(s), this.I + 16, bd.e);
+         TextDrawing.UAsVoid(arg1, s, this.f + this.E - 12 - TextDrawing.UAsInt(s), this.I + 16, ShaderOverlayStyle.e);
 
          for (GuiWidget guiwidget : this.Q) {
             if (!this.P.contains(guiwidget)) {
@@ -284,7 +284,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
          }
 
          if (this.x.isEmpty()) {
-            TextDrawing.UAsVoid(arg1, "No matching items", this.f + 16, this.C + 12, bd.e);
+            TextDrawing.UAsVoid(arg1, "No matching items", this.f + 16, this.C + 12, ShaderOverlayStyle.e);
          }
 
          int i = (this.x.size() + this.a - 1) / this.a * 34;
@@ -297,7 +297,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
             TextDrawing.zAsString(s1, this.E - 24, TextDrawing.Type_s.HELP),
             this.f + 12,
             this.I + this.M - 50,
-            this.k.isEmpty() ? bd.e : -24915,
+            this.k.isEmpty() ? ShaderOverlayStyle.e : -24915,
             TextDrawing.Type_s.HELP
          );
       }
@@ -347,7 +347,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
 
    private final class Type_u extends GuiWidget {
       private final AuctionItemSelectionPanel.Type_n L;
-      private final w2 X = new w2(0.0);
+      private final SmoothValue X = new SmoothValue(0.0);
 
       Type_u(AuctionItemSelectionPanel.Type_n arg2) {
          this.L = arg2;
@@ -357,21 +357,21 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
       public void render(class_332 arg1, int arg2, int arg3) {
          boolean flag = AuctionItemSelectionPanel.this.n.contains(this.L.id);
          double d0 = this.X.bAsDouble(!this.contains(arg2, arg3) && !this.y ? 0.0 : 1.0, 160);
-         GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, bd.T, bg.xAsInt(flag ? bd.y : bd._Z, bd.h, d0 * 0.6));
+         GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, ShaderOverlayStyle.T, ColorMath.xAsInt(flag ? ShaderOverlayStyle.y : ShaderOverlayStyle._Z, ShaderOverlayStyle.h, d0 * 0.6));
          if (!this.L.icon.method_7960()) {
             arg1.method_51427(this.L.icon, this.k + 7, this.x + 7);
          }
 
-         TextDrawing.UAsVoid(arg1, TextDrawing.HAsString(this.L.name, this.V - 54), this.k + 29, this.x + 5, bd.u);
+         TextDrawing.UAsVoid(arg1, TextDrawing.HAsString(this.L.name, this.V - 54), this.k + 29, this.x + 5, ShaderOverlayStyle.u);
          TextDrawing.NAsVoid(
-            arg1, TextDrawing.zAsString(this.L.id, this.V - 54, TextDrawing.Type_s.HELP), this.k + 29, this.x + 18, bd.e, TextDrawing.Type_s.HELP
+            arg1, TextDrawing.zAsString(this.L.id, this.V - 54, TextDrawing.Type_s.HELP), this.k + 29, this.x + 18, ShaderOverlayStyle.e, TextDrawing.Type_s.HELP
          );
          if (flag) {
-            TextDrawing.UAsVoid(arg1, "+", this.k + this.V - 15, this.x + 10, bd.tAsInt(this.k));
+            TextDrawing.UAsVoid(arg1, "+", this.k + this.V - 15, this.x + 10, ShaderOverlayStyle.tAsInt(this.k));
          }
 
          if (this.y && this.Q) {
-            GuiDrawing.dAsVoid(arg1, this.k, this.x, this.V, this.F, bd.T);
+            GuiDrawing.dAsVoid(arg1, this.k, this.x, this.V, this.F, ShaderOverlayStyle.T);
          }
 
          if (this.contains(arg2, arg3)) {

@@ -138,7 +138,7 @@ public final class ClickGuiTextRenderer {
             && matrix3x2fstack.m10() == 0.0F
             && matrix3x2fstack.m00() > 0.0F
             && Math.abs(matrix3x2fstack.m00() - matrix3x2fstack.m11()) < 1.0E-4F
-            && !xt.zAsBoolean()
+            && !TextureBindHelper.zAsBoolean()
          ? 1
          : 0;
       float f1 = i != 0

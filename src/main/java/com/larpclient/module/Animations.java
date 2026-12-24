@@ -1,13 +1,11 @@
 package com.larpclient.module;
 
 import com.google.gson.JsonObject;
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.ProfileManager;
-import com.larpclient.dx;
-import com.larpclient.mb;
-import com.larpclient.pq;
+import com.larpclient.HitboxHelper;
+import com.larpclient.HighResClock;
+import com.larpclient.ParticleQuadHelper;
 import java.util.List;
 import net.minecraft.class_1306;
 import net.minecraft.class_310;
@@ -16,7 +14,7 @@ import net.minecraft.class_746;
 import net.minecraft.class_7833;
 
 public class Animations extends Module {
-   private final ModeSetting G = this.addSetting(new ModeSetting("Swing", "Swing preset", "Module 6", dx.N) {
+   private final ModeSetting G = this.addSetting(new ModeSetting("Swing", "Swing preset", "Module 6", HitboxHelper.N) {
       @Override
       public String getDisplayName() {
          return "Mode";
@@ -42,10 +40,10 @@ public class Animations extends Module {
    private final NumberSetting K = this.aAsNumberSetting("Spin Speed", "Continuous spin speed", 3.6, 0.2, 12.0, 0.1);
    private final BooleanSetting A = this.JAsBooleanSetting("Slow", "Override local hand swing duration", false);
    private final NumberSetting i = this.aAsNumberSetting("Speed", "Swing duration in ticks", 12.0, 1.0, 50.0, 1.0);
-   private final dx.Type_r y = new dx.Type_r();
+   private final HitboxHelper.Type_r y = new HitboxHelper.Type_r();
    private Object Z;
    private Object H;
-   private final pq L = new pq();
+   private final ParticleQuadHelper L = new ParticleQuadHelper();
    private static Animations R;
    public static int d;
    private static final String[] b = new String[]{
@@ -129,7 +127,7 @@ public class Animations extends Module {
    }
 
    public boolean UAsBoolean(class_1306 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(393) == 1496589807) {
+      if (this.isEnabled() && true) {
          class_746 class_746 = getMc().field_1724;
          return this.isRuntimeActive() && class_746 != null && class_746.method_6068() == arg1;
       } else {
@@ -138,7 +136,7 @@ public class Animations extends Module {
    }
 
    public boolean KAsBoolean(class_1306 arg1) {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(394) == 753992072 ? this.UAsBoolean(arg1) && (!this.W.getValue() || this.BAsBoolean()) : false;
+      return this.isEnabled() && true ? this.UAsBoolean(arg1) && (!this.W.getValue() || this.BAsBoolean()) : false;
    }
 
    public boolean qAsBoolean() {
@@ -146,11 +144,11 @@ public class Animations extends Module {
    }
 
    public boolean CAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(395) == 912529518 ? this.A.getValue() : false;
+      return this.isEnabled() && true ? this.A.getValue() : false;
    }
 
    public int vAsInt(int arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(396) == 1450467228) {
+      if (this.isEnabled() && true) {
          return this.A.getValue() ? this.i.getValue().intValue() : arg1;
       } else {
          return arg1;
@@ -168,14 +166,14 @@ public class Animations extends Module {
    }
 
    public void sAsVoid(class_4587 arg1, class_1306 arg2, float arg3) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(397) == 172725971) {
+      if (this.isEnabled() && true) {
          this.BAsVoid();
-         dx.kAsVoid(
+         HitboxHelper.kAsVoid(
             arg1,
             this.G.getValue(),
             arg2 == class_1306.field_6182,
             arg3,
-            new dx.Type_j(
+            new HitboxHelper.Type_j(
                this.U.getValue().floatValue(),
                this.V.getValue().floatValue(),
                this.I.getValue().floatValue(),
@@ -192,9 +190,9 @@ public class Animations extends Module {
    }
 
    public void xAsVoid(class_4587 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(398) == 527315960 && this.isRuntimeActive() && this.w.getValue()) {
+      if (this.isEnabled() && true && this.isRuntimeActive() && this.w.getValue()) {
          this.BAsVoid();
-         float f = (float)Math.toDegrees(this.L.uAsDouble(mb.RAsDouble(), this.K.getValue() / 4.0) % 6.283185307179586);
+         float f = (float)Math.toDegrees(this.L.uAsDouble(HighResClock.RAsDouble(), this.K.getValue() / 4.0) % 6.283185307179586);
          String s = this.Y.getValue();
 
          arg1.method_22907(switch (s) {
@@ -207,8 +205,8 @@ public class Animations extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(399) != 881092045) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.oAsVoid();
          ClientLog.GAsVoid("SwingAnimation", "Activated preset {}", this.G.getValue());

@@ -1,13 +1,11 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BloomQuality;
 import com.larpclient.ClientLog;
 import com.larpclient.LarpClient;
 import com.larpclient.ProfileManager;
 import com.larpclient.SoftParticlePipeline;
-import com.larpclient.x9;
+import com.larpclient.ScreenInputHelper;
 import java.util.List;
 import net.minecraft.class_6597;
 
@@ -57,7 +55,7 @@ public final class Performance extends Module {
          "Blur", "Blur quality behind the ClickGUI window and HUD panels", BloomQuality.v.name(), "Off", "Low", "Medium", "High", "Ultra"
       );
       modesetting1.onChanged(arg0 -> BloomQuality.v = BloomQuality.Type_w.valueOf(arg0));
-      BloomQuality.Type_w bloomquality$type_w = x9.K;
+      BloomQuality.Type_w bloomquality$type_w = ScreenInputHelper.K;
       ModeSetting modesetting2 = new ModeSetting(
          "Effects",
          "Particle detail, glow and refraction for trails, weather and After Dark",
@@ -87,7 +85,7 @@ public final class Performance extends Module {
    }
 
    public static class_6597 tAsChunkBuilderMode(class_6597 arg0) {
-      if (L != null && L.isEnabled() && RecoveredRuntimeOperations.m2(412) == 405386002) {
+      if (L != null && L.isEnabled() && true) {
          Performance performance = L;
          if (performance == null || !performance.isRuntimeActive()) {
             return arg0;
@@ -102,7 +100,7 @@ public final class Performance extends Module {
    }
 
    public static int QAsInt(int arg0) {
-      if (L != null && L.isEnabled() && RecoveredRuntimeOperations.m2(413) == 669210412) {
+      if (L != null && L.isEnabled() && true) {
          Performance performance = L;
          return performance != null && performance.isRuntimeActive() && performance.w.getValue() ? Math.min(arg0, performance.X.getValue().intValue()) : arg0;
       } else {
@@ -122,8 +120,8 @@ public final class Performance extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(414) != 1639417896) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.tAsVoid();
       }

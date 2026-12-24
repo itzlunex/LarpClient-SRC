@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.DurationHistory;
 import io.netty.channel.ChannelFutureListener;
@@ -54,8 +52,8 @@ public final class FakeLag extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -70,7 +68,7 @@ public final class FakeLag extends Module {
    }
 
    public static boolean JAsBoolean() {
-      return x != null && x.isEnabled() && RecoveredRuntimeOperations.m2(494) == 64329509 ? x != null && x.isRuntimeActive() : false;
+      return x != null && x.isEnabled() && true ? x != null && x.isRuntimeActive() : false;
    }
 
    public static boolean HAsBoolean(class_2596<?> arg0) {
@@ -83,8 +81,8 @@ public final class FakeLag extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(495) != 1077228440) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.u.gAsVoid();
          this.C = 0;
@@ -145,22 +143,22 @@ public final class FakeLag extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(496) == 506363599) {
+      if (true) {
          if (!this.UAsBoolean()) {
             this.QAsVoid("Player or world changed; retain live pong replies");
          } else {
             this.NAsVoid();
-            if (RecoveredRuntimeOperations.m4(this.g, 0, 529837941) == 0) {
+            if (((this.g) ? 0 : 1) == 0) {
                this.d = System.nanoTime();
                class_243 class_243 = this.M.method_18798();
                double d0;
                if (!this.M.method_24828()
-                  || RecoveredRuntimeOperations.m4((d0 = class_243.method_37268() - 1.0E-6) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 1767511436) == 0) {
+                  || (((d0 = class_243.method_37268() - 1.0E-6) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) <= 0 ? 1 : 0) == 0) {
                   this.Q = 0;
                   return;
                }
 
-               if (RecoveredRuntimeOperations.m4(++this.Q, 10, 1614657282) == 0) {
+               if (((++this.Q) >= (10) ? 1 : 0) == 0) {
                   return;
                }
 
@@ -169,7 +167,7 @@ public final class FakeLag extends Module {
                ClientLog.GAsVoid("FakeLag", "Correction recovery complete; resuming {} ms delay after grounded settling", this.s);
             }
 
-            this.e = Math.min(2, RecoveredRuntimeOperations.m4(this.e, 1, 88913262));
+            this.e = Math.min(2, ((this.e) + (1)));
             long i = System.nanoTime();
             this.mAsVoid(i);
             this.u.zAsVoid(i, false, this::eAsBoolean);
@@ -242,7 +240,7 @@ public final class FakeLag extends Module {
    }
 
    public static boolean FAsBoolean(class_2535 arg0, class_2596<?> arg1, ChannelFutureListener arg2, boolean arg3) {
-      if (x != null && x.isEnabled() && RecoveredRuntimeOperations.m2(497) == 591253268) {
+      if (x != null && x.isEnabled() && true) {
          FakeLag fakelag = x;
          class_310 class_310 = getMc();
          if (fakelag == null || class_310 == null || !class_310.method_18854() || !fakelag.isRuntimeActive() || fakelag.u.YAsBoolean()) {

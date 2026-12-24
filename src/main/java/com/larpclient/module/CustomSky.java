@@ -1,10 +1,8 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.SkyEffectManager;
 import com.larpclient.ThemePreset;
-import com.larpclient.mb;
+import com.larpclient.HighResClock;
 import java.util.List;
 import net.minecraft.class_310;
 import net.minecraft.class_5636;
@@ -206,8 +204,8 @@ public class CustomSky extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(410) != 26562817) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          SkyEffectManager.KAsVoid();
       }
@@ -218,7 +216,7 @@ public class CustomSky extends Module {
    }
 
    public static boolean yAsBoolean() {
-      if (v != null && v.isEnabled() && RecoveredRuntimeOperations.m2(411) == 2045643796) {
+      if (v != null && v.isEnabled() && true) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          return v != null
             && v.isOperational()
@@ -261,7 +259,7 @@ public class CustomSky extends Module {
    }
 
    public float fAsFloat() {
-      return (float)(mb.RAsDouble() * this.N.getValue());
+      return (float)(HighResClock.RAsDouble() * this.N.getValue());
    }
 
    public float KAsFloat() {

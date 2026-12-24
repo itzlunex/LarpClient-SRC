@@ -1,10 +1,8 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.ThemeSettings;
-import com.larpclient.bg;
+import com.larpclient.ColorMath;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -99,8 +97,8 @@ public class XRay extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(84) != 2116538884) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          t = this.m.getValue();
          this.OAsBoolean();
@@ -149,25 +147,25 @@ public class XRay extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(85) == 1407805455 && this.isInGame()) {
+      if (true && this.isInGame()) {
          String s = this.m.getValue();
          byte b0 = (byte)(AAsBoolean() ? 1 : 0);
          boolean flag = this.OAsBoolean();
-         if (RecoveredRuntimeOperations.m4(s.equals(t), 0, 1551470221) == 0) {
+         if (((s.equals(t)) ? 1 : 0) == 0) {
             t = s;
             this.TAsVoid();
          }
 
          byte b1 = (byte)(AAsBoolean() ? 1 : 0);
          bAsVoid(b1 != 0);
-         if (RecoveredRuntimeOperations.m4(b0, b1, 1904237062) != 0 || flag && b1 != 0) {
+         if (((b0) != (b1) ? 1 : 0) != 0 || flag && b1 != 0) {
             ClientLog.XAsVoid("XRay", "Rebuilding terrain: mode {}, filters changed {}", t, flag);
             this.iAsVoid();
          }
 
-         if (RecoveredRuntimeOperations.m4(bAsBoolean(), 0, 1278775879) == 0) {
+         if (((bAsBoolean()) ? 0 : 1) == 0) {
             this.QAsVoid();
-         } else if (RecoveredRuntimeOperations.m4(this.D.isEmpty(), 0, 597144047) != 0 || this.w != null) {
+         } else if (((this.D.isEmpty()) ? 0 : 1) != 0 || this.w != null) {
             this.TAsVoid();
          }
       }
@@ -348,7 +346,7 @@ public class XRay extends Module {
                      }
 
                      int k = this.I.getValue()
-                        ? bg.pAsInt(xray$type_p.color(), ThemeSettings.RAsDouble(d1, d0))
+                        ? ColorMath.pAsInt(xray$type_p.color(), ThemeSettings.RAsDouble(d1, d0))
                         : this.k.iAsInt(xray$type_p.color(), d1, d0, 1.0, class_2338.hashCode());
                      this.k.AAsVoid(new class_238(class_2338).method_1014(0.003), this.H.getValue(), k);
                      if (this.B.getValue() && xray$type_p.vein() > 0 && j < 32 && k >>> 24 != 0) {
@@ -383,11 +381,11 @@ public class XRay extends Module {
    }
 
    public static boolean kAsBoolean() {
-      return K != null && K.isEnabled() && RecoveredRuntimeOperations.m2(86) == 2006920942 ? T : false;
+      return K != null && K.isEnabled() && true ? T : false;
    }
 
    public static boolean AAsBoolean() {
-      return K != null && K.isEnabled() && RecoveredRuntimeOperations.m2(87) == 449372272 ? T && (t.equals("See Through") || t.equals("Both")) : false;
+      return K != null && K.isEnabled() && true ? T && (t.equals("See Through") || t.equals("Both")) : false;
    }
 
    public static boolean aAsBoolean() {
@@ -395,7 +393,7 @@ public class XRay extends Module {
    }
 
    public static boolean bAsBoolean() {
-      return K != null && K.isEnabled() && RecoveredRuntimeOperations.m2(88) == 1976117401 ? T && (t.equals("ESP Outline") || t.equals("Both")) : false;
+      return K != null && K.isEnabled() && true ? T && (t.equals("ESP Outline") || t.equals("Both")) : false;
    }
 
    public static boolean ZAsBoolean(class_2248 arg0) {

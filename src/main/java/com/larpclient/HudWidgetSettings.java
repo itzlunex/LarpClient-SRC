@@ -10,14 +10,14 @@ public final class HudWidgetSettings {
    private final List<GuiWidget> V = new ArrayList<>();
    private final Runnable y;
    private final Runnable b;
-   private d7.Type_p x;
+   private HudBounds.Type_p x;
    private HudRenderer.Type_m Z;
    private GuiWidget l;
    private boolean B;
    private double w;
    private double P;
    private int t;
-   private final w2 h = new w2(0.0);
+   private final SmoothValue h = new SmoothValue(0.0);
 
    public HudWidgetSettings(Runnable arg1, Runnable arg2) {
       this.y = arg1;
@@ -28,7 +28,7 @@ public final class HudWidgetSettings {
       return this.x != null;
    }
 
-   public d7.Type_p lAsD7_Type_p() {
+   public HudBounds.Type_p lAsD7_Type_p() {
       return this.x;
    }
 
@@ -107,7 +107,7 @@ public final class HudWidgetSettings {
 
    private void KAsVoid(int arg1, int arg2, int arg3, int arg4, int arg5) {
       int i = Math.min(arg5 - 10, 46 + this.V.stream().mapToInt(arg0 -> arg0.F + 2).sum());
-      this.x = new d7.Type_p(d7.LAsInt(arg1, Math.min(arg3, arg4 - 10), arg4), d7.LAsInt(arg2, i, arg5), Math.max(1, Math.min(arg3, arg4 - 10)), Math.max(1, i));
+      this.x = new HudBounds.Type_p(HudBounds.LAsInt(arg1, Math.min(arg3, arg4 - 10), arg4), HudBounds.LAsInt(arg2, i, arg5), Math.max(1, Math.min(arg3, arg4 - 10)), Math.max(1, i));
       this.t = 0;
       this.h.aAsVoid(0.0);
       this.h.bAsDouble(1.0, 300);
@@ -204,9 +204,9 @@ public final class HudWidgetSettings {
       if (!this.rAsBoolean()) {
          return false;
       } else if (this.B) {
-         this.x = new d7.Type_p(
-            d7.LAsInt((int)Math.round(arg1 - this.w), this.x.width(), arg5),
-            d7.LAsInt((int)Math.round(arg3 - this.P), this.x.height(), arg6),
+         this.x = new HudBounds.Type_p(
+            HudBounds.LAsInt((int)Math.round(arg1 - this.w), this.x.width(), arg5),
+            HudBounds.LAsInt((int)Math.round(arg3 - this.P), this.x.height(), arg6),
             this.x.width(),
             this.x.height()
          );
@@ -278,10 +278,10 @@ public final class HudWidgetSettings {
       if (this.rAsBoolean()) {
          this.BAsVoid();
 
-         try (qg qg = com.larpclient.qg.nAsQg(this.h.yAsDouble())) {
+         try (AlphaScope qg = com.larpclient.AlphaScope.nAsQg(this.h.yAsDouble())) {
             GuiTextureDrawing.AAsVoid(arg1, this.x.x() - 3, this.x.y() - 3, this.x.width() + 6, this.x.height() + 6, 13.0F, 1593835520);
             GuiTextureDrawing.AAsVoid(arg1, this.x.x(), this.x.y(), this.x.width(), this.x.height(), 10.0F, -183957239);
-            ww.fAsVoid(arg1, this.Z == null ? "HUD Elements" : HudRenderer.XAsString(this.Z.a), this.x.x() + 12, this.x.y() + 11, 13.0, -1250068);
+            FontTextRenderer.fAsVoid(arg1, this.Z == null ? "HUD Elements" : HudRenderer.XAsString(this.Z.a), this.x.x() + 12, this.x.y() + 11, 13.0, -1250068);
             GuiIcons.aAsVoid(arg1, GuiIcons.PAsIdentifier("x"), this.x.x() + this.x.width() - 20, this.x.y() + 12, 12, -5592406);
             GuiTextureDrawing.CAsVoid(arg1, this.x.x() + 2, this.x.y() + 32, this.x.width() - 4, 1, 675036230);
             arg1.method_44379(this.x.x(), this.x.y() + 39, this.x.x() + this.x.width(), this.x.y() + this.x.height() - 7);

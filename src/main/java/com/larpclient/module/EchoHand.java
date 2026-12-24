@@ -1,9 +1,8 @@
 package com.larpclient.module;
 
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.HandEffectRenderer;
-import com.larpclient.bd;
-import com.larpclient.mb;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.HighResClock;
 import java.awt.Color;
 import java.util.List;
 import java.util.Locale;
@@ -84,8 +83,8 @@ public final class EchoHand extends Module {
          String s = this.I.getValue();
 
          return switch (s) {
-            case "Client" -> -436207616 | bd.w & 16777215;
-            case "Rainbow" -> -436207616 | Color.HSBtoRGB((float)(mb.RAsDouble() / 4.0 % 1.0), 0.72F, 1.0F) & 16777215;
+            case "Client" -> -436207616 | ShaderOverlayStyle.w & 16777215;
+            case "Rainbow" -> -436207616 | Color.HSBtoRGB((float)(HighResClock.RAsDouble() / 4.0 % 1.0), 0.72F, 1.0F) & 16777215;
             default -> this.p.getValue();
          };
       }
@@ -98,7 +97,7 @@ public final class EchoHand extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(269) == 697248471) {
+      if (true) {
          HandEffectRenderer.hAsVoid();
       }
    }

@@ -11,7 +11,7 @@ public final class ChatOverlayEditor {
    private final BooleanSupplier A;
    private class_1268 O;
    private class_1268 K;
-   private li.Type_w E;
+   private ViewModelCameraData.Type_w E;
    private double Z;
    private double Q;
    private double o;
@@ -59,7 +59,7 @@ public final class ChatOverlayEditor {
    }
 
    private static boolean GAsBoolean(class_1268 arg0, double arg1, double arg3) {
-      li.Type_w li$type_w = li.YAsLi_Type_w(arg0);
+      ViewModelCameraData.Type_w li$type_w = ViewModelCameraData.YAsLi_Type_w(arg0);
       return li$type_w != null && li$type_w.contains(arg1, arg3);
    }
 
@@ -73,7 +73,7 @@ public final class ChatOverlayEditor {
             this.vAsVoid();
             return false;
          } else if (arg5 == 0) {
-            this.E = li.YAsLi_Type_w(class_1268);
+            this.E = ViewModelCameraData.YAsLi_Type_w(class_1268);
             this.O = this.K = class_1268;
             this.Z = arg1;
             this.Q = arg3;
@@ -194,16 +194,16 @@ public final class ChatOverlayEditor {
          }
 
          class_1268 class_1268 = !arg4 && !this.SAsBoolean() ? this.QAsHand(arg2, arg3) : null;
-         ow.gAsVoid(this.O, class_1268);
+         HandChamsOutline.gAsVoid(this.O, class_1268);
 
          for (class_1268 class_1268x : class_1268.values()) {
-            li.Type_w li$type_w = li.YAsLi_Type_w(class_1268x);
+            ViewModelCameraData.Type_w li$type_w = ViewModelCameraData.YAsLi_Type_w(class_1268x);
             if (li$type_w != null && (class_1268x == this.O || class_1268x == class_1268)) {
                String s = BAsString(class_1268x) + " " + String.format(Locale.ROOT, "%.2fx", viewmodel.RAsDouble(class_1268x));
                int i = li$type_w.y() > 16 ? li$type_w.y() - 13 : li$type_w.y() + li$type_w.height() + 3;
-               ww.fAsVoid(arg1, s, Math.max(2, li$type_w.x()), i, 10.0, class_1268x == this.O ? -1 : -1325400065);
+               FontTextRenderer.fAsVoid(arg1, s, Math.max(2, li$type_w.x()), i, 10.0, class_1268x == this.O ? -1 : -1325400065);
                if (class_1268x == this.O && !this.SAsBoolean()) {
-                  ww.fAsVoid(
+                  FontTextRenderer.fAsVoid(
                      arg1,
                      "Drag to move, scroll to resize, right-click to reset",
                      Math.max(2, li$type_w.x()),

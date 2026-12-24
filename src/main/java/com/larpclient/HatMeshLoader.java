@@ -139,7 +139,7 @@ public final class HatMeshLoader {
                float f7 = bytebuffer.getFloat();
                int l = bytebuffer.getInt() & 16777215;
                aboolean[j] = bytebuffer.getInt() != 0;
-               aint[j] = aboolean[j] ? l : mo.wAsInt(0xFF000000 | l, kAsDouble(f5, f6, f7)) & 16777215;
+               aint[j] = aboolean[j] ? l : ChinaHatRingRenderer.wAsInt(0xFF000000 | l, kAsDouble(f5, f6, f7)) & 16777215;
             }
 
             return new HatMeshLoader.Type_y(afloat, aint, aboolean, f);
@@ -168,13 +168,13 @@ public final class HatMeshLoader {
       return hatmeshloader$type_y == null ? 0.0 : hatmeshloader$type_y.rise() * arg1;
    }
 
-   public static void gAsVoid(o_ arg0, Matrix4f arg1, HatMeshLoader.Type_l arg2, double arg3, double arg5, boolean arg7) {
+   public static void gAsVoid(GeometryBatchWriter arg0, Matrix4f arg1, HatMeshLoader.Type_l arg2, double arg3, double arg5, boolean arg7) {
       HatMeshLoader.Type_y hatmeshloader$type_y = tAsNu_Type_y(arg2);
       if (hatmeshloader$type_y != null) {
          float f = (float)arg3;
          int i = (int)(Math.clamp(arg5, 0.0, 1.0) * 255.0) << 24;
          float[] afloat = hatmeshloader$type_y.points;
-         arg0.blend(x4.Type_g.ALPHA);
+         arg0.blend(BlendMode.Type_g.ALPHA);
          arg0.solid(arg5 >= 0.995);
 
          try {

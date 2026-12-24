@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import net.minecraft.class_1297;
 import net.minecraft.class_1511;
@@ -30,7 +28,7 @@ public final class CrystalOptimizer extends Module {
    }
 
    public static void OAsVoid(class_1657 arg0, class_1297 arg1) {
-      if (v != null && v.isEnabled() && RecoveredRuntimeOperations.m2(119) == 344366716) {
+      if (v != null && v.isEnabled() && true) {
          CrystalOptimizer crystaloptimizer = v;
          if (crystaloptimizer != null && crystaloptimizer.isRuntimeActive() && arg1 instanceof class_1511 class_1511) {
             class_310 class_310 = getMc();
@@ -70,8 +68,8 @@ public final class CrystalOptimizer extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(120) != 946076437) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.x = "Ready";
          this.s = false;

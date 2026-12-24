@@ -1,8 +1,7 @@
 package com.larpclient.module;
 
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larpclient.d4;
-import com.larpclient.o9;
+import com.larpclient.GuiAnimationCurve;
+import com.larpclient.ModuleListHelper;
 import net.minecraft.class_1799;
 import net.minecraft.class_4174;
 import net.minecraft.class_9334;
@@ -16,12 +15,10 @@ public class AutoEat extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(439) == 1602782380) {
+      if (true) {
          double d0;
          if (this.isInGame()
-            && RecoveredRuntimeOperations.m4(
-                  (d0 = mc.field_1724.method_7344().method_7586() - this.T.getValue()) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 516690536
-               )
+            && (((d0 = mc.field_1724.method_7344().method_7586() - this.T.getValue()) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) < 0 ? 1 : 0)
                != 0) {
             int i = -1;
             int j = 0;
@@ -35,7 +32,7 @@ public class AutoEat extends Module {
                }
             }
 
-            o9.cAsVoid(d4.Type_q.FOOD, i, arg0 -> arg0.method_58694(class_9334.field_50075) != null);
+            ModuleListHelper.cAsVoid(GuiAnimationCurve.Type_q.FOOD, i, arg0 -> arg0.method_58694(class_9334.field_50075) != null);
          } else {
             this.onDisable();
          }
@@ -44,6 +41,6 @@ public class AutoEat extends Module {
 
    @Override
    public void onDisable() {
-      o9.cAsVoid(d4.Type_q.FOOD);
+      ModuleListHelper.cAsVoid(GuiAnimationCurve.Type_q.FOOD);
    }
 }

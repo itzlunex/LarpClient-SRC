@@ -1,14 +1,12 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BloomQuality;
 import com.larpclient.ClientLog;
 import com.larpclient.EffectDrawBuffers;
 import com.larpclient.SahurPetRenderer;
-import com.larpclient.bw;
-import com.larpclient.p5;
-import com.larpclient.qy;
+import com.larpclient.PetWalkPose;
+import com.larpclient.FreecamCamera;
+import com.larpclient.YawPitchHelper;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.class_10017;
@@ -36,7 +34,7 @@ public final class PlayerModel extends Module {
    private final Matrix4f u = new Matrix4f();
    private float Z;
    private boolean O;
-   private bw d;
+   private PetWalkPose d;
 
    public PlayerModel() {
       super("Player Model", "Replace your rendered player with Tung Tung Tung Sahur", Category.VISUALS, -1);
@@ -56,25 +54,25 @@ public final class PlayerModel extends Module {
    }
 
    public boolean zAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(54) == 1399119291
+      return this.isEnabled() && true
          ? this.isRuntimeActive() && this.h != BloomQuality.J && SahurPetRenderer.SAsBoolean()
          : false;
    }
 
    public boolean FAsBoolean(class_10017 arg1) {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(55) == 1124113650 ? this.zAsBoolean() && this.P == arg1 : false;
+      return this.isEnabled() && true ? this.zAsBoolean() && this.P == arg1 : false;
    }
 
    public void LAsVoid(class_10042 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(56) == 284547227) {
+      if (this.isEnabled() && true) {
          this.P = arg1;
       }
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(57) != 630200636) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.LAsVoid();
 
@@ -90,7 +88,7 @@ public final class PlayerModel extends Module {
    private void FAsVoid() {
       SahurPetRenderer.bAsVoid();
       if (this.d == null || this.d.pAsAo_Type_u() != SahurPetRenderer.TAsAo_Type_u()) {
-         this.d = new bw(SahurPetRenderer.TAsAo_Type_u());
+         this.d = new PetWalkPose(SahurPetRenderer.TAsAo_Type_u());
       }
 
       ClientLog.XAsVoid("PlayerModel", "Sahur ready: walk rig, {} triangles, scale={}", this.d.aAsAo_Type_u().triangles(), this.F.getValue());
@@ -114,7 +112,7 @@ public final class PlayerModel extends Module {
    }
 
    public void qAsVoid(float arg1, class_243 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(58) == 2017495199) {
+      if (this.isEnabled() && true) {
          this.b = false;
          if (this.isRuntimeActive() && this.isInGame() && this.h != BloomQuality.J) {
             if (!SahurPetRenderer.SAsBoolean() || this.d == null || this.d.pAsAo_Type_u() != SahurPetRenderer.TAsAo_Type_u()) {
@@ -131,11 +129,11 @@ public final class PlayerModel extends Module {
                   this.c = mc.field_1687;
                }
 
-               if ((!mc.field_1690.method_31044().method_31034() || p5.oAsBoolean()) && this.P != null) {
+               if ((!mc.field_1690.method_31044().method_31034() || FreecamCamera.oAsBoolean()) && this.P != null) {
                   this.Z = this.F.getValue().floatValue();
                   this.O = class_746.method_18276();
                   this.d.xAsFloatArray(this.P.field_53450, this.P.field_53451);
-                  qy.cAsMatrix4f(
+                  YawPitchHelper.cAsMatrix4f(
                      this.u,
                      SahurPetRenderer.TAsAo_Type_u(),
                      (float)(class_3532.method_16436(arg1, class_746.field_6038, class_746.method_23317()) - arg2.field_1352),
@@ -154,7 +152,7 @@ public final class PlayerModel extends Module {
 
    public void MAsVoid(class_4587 arg1, EffectDrawBuffers arg2) {
       if (this.isEnabled()
-         && RecoveredRuntimeOperations.m2(59) == 2094663685
+         && true
          && this.b
          && this.zAsBoolean()
          && this.k == mc.field_1724
@@ -187,11 +185,11 @@ public final class PlayerModel extends Module {
    }
 
    public boolean vAsBoolean(class_10017 arg1, class_1306 arg2, class_4587 arg3) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(60) != 616115040) {
+      if (!this.isEnabled() || false) {
          return false;
       } else if (this.FAsBoolean(arg1) && this.b) {
          int i = arg2 == class_1306.field_6183 ? 1 : 0;
-         qy.JAsVoid(arg3, SahurPetRenderer.TAsAo_Type_u(), i != 0, this.d.NAsVector3f(i != 0, qy.gAsVector3f(i != 0)), this.Z, this.O, this.P.field_53453);
+         YawPitchHelper.JAsVoid(arg3, SahurPetRenderer.TAsAo_Type_u(), i != 0, this.d.NAsVector3f(i != 0, YawPitchHelper.gAsVector3f(i != 0)), this.Z, this.O, this.P.field_53453);
          return true;
       } else {
          return false;

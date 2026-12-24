@@ -97,7 +97,7 @@ final class EmoteWheelRenderer {
                emotewheelrenderer$type_o.j,
                emotewheelrenderer$type_o.p,
                emotewheelrenderer$type_o.j * 2,
-               qg.iAsInt(arg4)
+               AlphaScope.iAsInt(arg4)
             );
             if (arg5 >>> 24 != 0) {
                arg0.method_25293(
@@ -113,7 +113,7 @@ final class EmoteWheelRenderer {
                   emotewheelrenderer$type_o.j,
                   emotewheelrenderer$type_o.p,
                   emotewheelrenderer$type_o.j * 2,
-                  qg.iAsInt(arg5)
+                  AlphaScope.iAsInt(arg5)
                );
             }
          } finally {

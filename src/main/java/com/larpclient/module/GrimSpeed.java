@@ -1,10 +1,8 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.AutoTunnel;
 import com.larpclient.ClientLog;
-import com.larpclient.r6;
+import com.larpclient.MovementInputHelper;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.class_10185;
@@ -91,8 +89,8 @@ public final class GrimSpeed extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(434) != 1435734200) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.onDisable();
          ClientLog.XAsVoid(
@@ -114,8 +112,8 @@ public final class GrimSpeed extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -125,16 +123,16 @@ public final class GrimSpeed extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(435) == 376862620) {
+      if (true) {
          this.x = false;
          this.AAsVoid();
-         if (RecoveredRuntimeOperations.m4(this.k, 0, 1034421624) == 0) {
-            if (RecoveredRuntimeOperations.m4(this.k = RecoveredRuntimeOperations.m4(this.k, 1, 892400873), 0, 1450349454) == 0) {
+         if (((this.k) <= 0 ? 1 : 0) == 0) {
+            if (((this.k = ((this.k) - (1))) != 0 ? 1 : 0) == 0) {
                ClientLog.XAsVoid("GrimSpeed", "Correction recovery complete; checking contact next tick");
             }
 
             this.B = "Recovering after correction";
-         } else if (RecoveredRuntimeOperations.m4(this.yAsBoolean(), 0, 250152683) != 0) {
+         } else if (((this.yAsBoolean()) ? 1 : 0) != 0) {
             this.B = "Waiting for collision";
             this.h = mc.field_1724;
             this.w = mc.field_1687;
@@ -152,13 +150,13 @@ public final class GrimSpeed extends Module {
    }
 
    private boolean yAsBoolean() {
-      if (!this.isInGame() || !r6.VAsBoolean()) {
+      if (!this.isInGame() || !MovementInputHelper.VAsBoolean()) {
          this.B = "Movement unavailable";
          return false;
       } else if (TargetStrafe.HAsBoolean()) {
          this.B = "Pause: Target Strafe is orbiting";
          return false;
-      } else if (r6.NAsBoolean("Speed")) {
+      } else if (MovementInputHelper.NAsBoolean("Speed")) {
          this.B = "Pause: Speed is enabled";
          return false;
       } else {
@@ -207,7 +205,7 @@ public final class GrimSpeed extends Module {
    }
 
    public static class_10185 xAsPlayerInput(class_746 arg0, class_10185 arg1) {
-      if (f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(436) == 1275004671) {
+      if (f != null && f.isEnabled() && true) {
          GrimSpeed grimspeed = f;
          if (arg0 != null
             && grimspeed != null
@@ -255,7 +253,7 @@ public final class GrimSpeed extends Module {
    }
 
    public static void yAsVoid(class_746 arg0) {
-      if (f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(437) == 2661436) {
+      if (f != null && f.isEnabled() && true) {
          GrimSpeed grimspeed = f;
          if (arg0 != null && grimspeed != null && grimspeed.isRuntimeActive() && grimspeed.h == arg0) {
             try {

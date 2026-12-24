@@ -1,0 +1,28 @@
+package com.larpclient.mixin;
+
+import com.larpclient.BloomQuality;
+import com.larpclient.FlameParticles;
+import com.larpclient.HandEffectRenderer;
+import com.larpclient.KnifeAssets;
+import net.minecraft.class_10151;
+import net.minecraft.class_3300;
+import net.minecraft.class_3695;
+import net.minecraft.class_10151.class_10153;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin({class_10151.class})
+public class ShaderLoaderMixin {
+   @Inject(
+      method = {"method_62945(Lnet/minecraft/class_10151$class_10153;Lnet/minecraft/class_3300;Lnet/minecraft/class_3695;)V"},
+      at = {@At("TAIL")}
+   )
+   private void P(class_10153 arg1, class_3300 arg2, class_3695 arg3, CallbackInfo arg4) {
+      BloomQuality.yAsVoid();
+      FlameParticles.UAsVoid();
+      HandEffectRenderer.KAsVoid();
+      KnifeAssets.LAsVoid();
+   }
+}

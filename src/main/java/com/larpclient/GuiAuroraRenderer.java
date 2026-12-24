@@ -142,7 +142,7 @@ public final class GuiAuroraRenderer {
                         1.0F,
                         1.0F,
                         0.0F,
-                        bg.XAsInt(-1, arg3),
+                        ColorMath.XAsInt(-1, arg3),
                         arg0.field_44659.method_70863()
                      )
                   );
@@ -165,8 +165,8 @@ public final class GuiAuroraRenderer {
 
    public static Vector4f[] tAsVector4fArray(int arg0, int arg1, float arg2, int arg3, int arg4, boolean arg5, GuiAuroraRenderer.Type_d arg6, double arg7) {
       float f = (float)Math.clamp(arg7, 0.0, 1.0) * (arg5 ? 0.73F : 1.0F);
-      int i = bg.xAsInt(arg3, arg4, 0.5);
-      int j = bg.xAsInt(arg3, -1, 0.35);
+      int i = ColorMath.xAsInt(arg3, arg4, 0.5);
+      int j = ColorMath.xAsInt(arg3, -1, 0.35);
       float f1 = (float)Math.clamp(Math.max(kAsDouble(arg3), kAsDouble(arg4)) / 0.5, 0.0, 1.0);
       float f2 = arg5 ? 0.12F + 0.14F * f1 : 0.14F + 0.18F * f1;
       return new Vector4f[]{

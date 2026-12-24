@@ -124,7 +124,7 @@ public final class SkyPalette implements AutoCloseable {
       }
    }
 
-   public void dAsVoid(bl arg1, SkyShaderEffect arg2, ByteBuffer arg3) {
+   public void dAsVoid(EntityBoxRenderer arg1, SkyShaderEffect arg2, ByteBuffer arg3) {
       boolean flag = arg2.LAsRenderPipeline().getFragmentShader().method_12832().startsWith("larp/");
       this.yAsVoid(flag);
       if (flag && this.T == null) {

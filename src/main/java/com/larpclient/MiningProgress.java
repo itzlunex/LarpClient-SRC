@@ -21,7 +21,7 @@ import net.minecraft.class_3959.class_242;
 import net.minecraft.class_3959.class_3960;
 
 public final class MiningProgress {
-   private static nd y;
+   private static WorldModule y;
    private static class_2338 W;
    private static Object S;
    private static Object Y;
@@ -49,9 +49,9 @@ public final class MiningProgress {
       return BAsBlockHitResult(null, arg0, arg1);
    }
 
-   static class_3965 BAsBlockHitResult(nd arg0, class_2338 arg1, double arg2) {
+   static class_3965 BAsBlockHitResult(WorldModule arg0, class_2338 arg1, double arg2) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
-      if (!b_.tAsBoolean(arg0)) {
+      if (!BlockPlaceQueue.tAsBoolean(arg0)) {
          return null;
       } else {
          class_243 class_243 = class_310.field_1724.method_33571();
@@ -128,7 +128,7 @@ public final class MiningProgress {
       return class_3965.method_17783() == class_240.field_1332 && class_3965.method_17777().equals(arg0) ? class_3965 : null;
    }
 
-   static boolean UAsBoolean(nd arg0, class_2338 arg1, double arg2, boolean arg4, float arg5, boolean arg6, BooleanSupplier arg7) {
+   static boolean UAsBoolean(WorldModule arg0, class_2338 arg1, double arg2, boolean arg4, float arg5, boolean arg6, BooleanSupplier arg7) {
       if (arg0.fAsBoolean() && VAsBoolean(arg1)) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          class_2338 class_2338 = arg1.method_10062();
@@ -149,11 +149,11 @@ public final class MiningProgress {
             cAsVoid(arg0);
             return false;
          } else {
-            if (arg4 && b_.nAsBoolean(arg0)) {
+            if (arg4 && BlockPlaceQueue.nAsBoolean(arg0)) {
                arg0.aimAt(class_3965.method_17784(), arg5);
             }
 
-            b_.UAsVoid(
+            BlockPlaceQueue.UAsVoid(
                arg0,
                () -> {
                   if (booleansupplier.getAsBoolean()) {

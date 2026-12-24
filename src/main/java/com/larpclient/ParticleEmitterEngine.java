@@ -83,7 +83,7 @@ public final class ParticleEmitterEngine {
       return arg1 + this.K.nextDouble() * (arg3 - arg1);
    }
 
-   public void pAsVoid(class_243 arg1, x4 arg2) {
+   public void pAsVoid(class_243 arg1, BlendMode arg2) {
       int i = Math.clamp((long)this.B, 0, 2048);
       int j = arg2.O < 2048 ? this.iAsInt(arg2.K) : 0;
       int k = Math.clamp((long)arg2.O, 0, 2048);
@@ -134,7 +134,7 @@ public final class ParticleEmitterEngine {
          particleemitterengine$type_y.u = -Math.max(0.0, arg2.N);
          particleemitterengine$type_y.T = Math.max(0.05, this.CAsDouble(arg2.x, arg2.v));
          particleemitterengine$type_y.j = Math.max(0.001, this.CAsDouble(arg2.g, arg2.R));
-         if (arg2.E != x4.Type_s.NONE && Double.isFinite(arg2.h)) {
+         if (arg2.E != BlendMode.Type_s.NONE && Double.isFinite(arg2.h)) {
             particleemitterengine$type_y.w = particleemitterengine$type_y.r = Math.max(
                particleemitterengine$type_y.w, arg2.h + particleemitterengine$type_y.j * 1.2 + 0.002
             );
@@ -169,7 +169,7 @@ public final class ParticleEmitterEngine {
          particleemitterengine$type_y.H = arg2.t;
          particleemitterengine$type_y.m = arg2.o;
          particleemitterengine$type_y.y = arg2.j;
-         particleemitterengine$type_y.b = arg2.q == ParticleEmitterEngine.Type_a.Cash ? arg2.I : bg.xAsInt(arg2.I, arg2.A, this.K.nextDouble() * 0.35);
+         particleemitterengine$type_y.b = arg2.q == ParticleEmitterEngine.Type_a.Cash ? arg2.I : ColorMath.xAsInt(arg2.I, arg2.A, this.K.nextDouble() * 0.35);
          particleemitterengine$type_y.d = arg2.A;
          particleemitterengine$type_y.J = arg2.i;
          if (particleemitterengine$type_y.J) {
@@ -203,7 +203,7 @@ public final class ParticleEmitterEngine {
    }
 
    public void tAsVoid(class_243 arg1, ParticleEmitterEngine.Type_a arg2, int arg3, double arg4, double arg6, int arg8, int arg9, boolean arg10, double arg11) {
-      x4 x4 = new x4();
+      BlendMode x4 = new BlendMode();
       x4.q = arg2;
       x4.M = arg3;
       x4.g = x4.R = arg4;
@@ -223,7 +223,7 @@ public final class ParticleEmitterEngine {
       this.eAsVoid(arg1, null);
    }
 
-   public void eAsVoid(double arg1, lq.Type_a arg3) {
+   public void eAsVoid(double arg1, ShaderUniformHelper.Type_a arg3) {
       if (Double.isFinite(arg1) && !(arg1 < 0.0)) {
          int i = 0;
 
@@ -272,7 +272,7 @@ public final class ParticleEmitterEngine {
                      WAsVoid(particleemitterengine$type_y, arg1);
                   }
 
-                  if (arg3 != null && particleemitterengine$type_y.P != x4.Type_s.NONE) {
+                  if (arg3 != null && particleemitterengine$type_y.P != BlendMode.Type_s.NONE) {
                      tAsVoid(particleemitterengine$type_y, arg3);
                   }
                }
@@ -285,13 +285,13 @@ public final class ParticleEmitterEngine {
       }
    }
 
-   private static void tAsVoid(ParticleEmitterEngine.Type_y arg0, lq.Type_a arg1) {
+   private static void tAsVoid(ParticleEmitterEngine.Type_y arg0, ShaderUniformHelper.Type_a arg1) {
       class_243 class_243 = new class_243(arg0.Q, arg0.r, arg0.W);
       class_243 class_243x = new class_243(arg0.Z, arg0.w, arg0.x);
       if (!(class_243.method_1025(class_243x) < 1.0E-12)) {
          double d0 = arg0.l == ParticleEmitterEngine.Type_a.Shard ? arg0.j * 1.2 : 0.015;
-         op.FAsVoid("Particle surface queries", 1L);
-         lq.Type_l lq$type_l = arg1.HAsLq_Type_l(class_243.method_1031(0.0, -d0, 0.0), class_243x.method_1031(0.0, -d0, 0.0));
+         RenderProfiler.FAsVoid("Particle surface queries", 1L);
+         ShaderUniformHelper.Type_l lq$type_l = arg1.HAsLq_Type_l(class_243.method_1031(0.0, -d0, 0.0), class_243x.method_1031(0.0, -d0, 0.0));
          if (lq$type_l != null) {
             class_243 class_243xx = lq$type_l.normal();
             arg0.Z = lq$type_l.point().field_1352 + class_243xx.field_1352 * 0.002;
@@ -299,7 +299,7 @@ public final class ParticleEmitterEngine {
             arg0.x = lq$type_l.point().field_1350 + class_243xx.field_1350 * 0.002;
             double d1 = arg0.Y * class_243xx.field_1352 + arg0.q * class_243xx.field_1351 + arg0.A * class_243xx.field_1350;
             if (!(d1 >= 0.0)) {
-               int i = class_243xx.field_1351 > 0.5 && (arg0.P == x4.Type_s.SETTLE || -d1 < 0.55) ? 1 : 0;
+               int i = class_243xx.field_1351 > 0.5 && (arg0.P == BlendMode.Type_s.SETTLE || -d1 < 0.55) ? 1 : 0;
                if (i != 0) {
                   arg0.n = true;
                   arg0.Y = arg0.q = arg0.A = 0.0;
@@ -308,10 +308,10 @@ public final class ParticleEmitterEngine {
                   arg0.f = arg0.f + arg0.u * arg0.F;
                   arg0.B = arg0.L = arg0.F = 0.0;
                   if (arg0.l == ParticleEmitterEngine.Type_a.Shard) {
-                     arg0.w = lq$type_l.point().field_1351 + bz.TAsDouble(arg0.j, arg0.I, arg0.f) + 0.002;
+                     arg0.w = lq$type_l.point().field_1351 + LowPolyMeshShade.TAsDouble(arg0.j, arg0.I, arg0.f) + 0.002;
                   }
                } else {
-                  double d2 = arg0.P == x4.Type_s.BOUNCE ? 0.38 : 0.08;
+                  double d2 = arg0.P == BlendMode.Type_s.BOUNCE ? 0.38 : 0.08;
                   arg0.Y = (arg0.Y - (1.0 + d2) * d1 * class_243xx.field_1352) * 0.72;
                   arg0.q = (arg0.q - (1.0 + d2) * d1 * class_243xx.field_1351) * 0.72;
                   arg0.A = (arg0.A - (1.0 + d2) * d1 * class_243xx.field_1350) * 0.72;
@@ -364,7 +364,7 @@ public final class ParticleEmitterEngine {
 
    public static int cAsInt(double arg0, int arg2) {
       long i = ((long)(arg0 * 1000.0) / 12L + arg2 * 14L) % 360L;
-      return bg.sAsInt((float)i / 360.0F, 0.7F, 1.0F);
+      return ColorMath.sAsInt((float)i / 360.0F, 0.7F, 1.0F);
    }
 
    public void fAsVoid(class_243 arg1, float arg2, class_4604 arg3) {
@@ -372,11 +372,11 @@ public final class ParticleEmitterEngine {
    }
 
    public void nAsVoid(class_243 arg1, float arg2, class_4604 arg3, double arg4, double arg6) {
-      long i = op.RAsLong();
+      long i = RenderProfiler.RAsLong();
       this.w = this.q = 0;
       this.T = false;
       if (arg6 <= 0.0) {
-         op.aAsVoid("Particles prepare", i);
+         RenderProfiler.aAsVoid("Particles prepare", i);
       } else {
          byte b0 = 0;
 
@@ -394,8 +394,8 @@ public final class ParticleEmitterEngine {
                   double d7 = Math.clamp(d0 / particleemitterengine$type_y.T, 0.0, 1.0);
                   double d8 = particleemitterengine$type_y.j * particleemitterengine$type_y.m.vAsDouble(d7);
                   int k = particleemitterengine$type_y.K
-                     ? cAsInt(mb.RAsDouble(), particleemitterengine$type_y.O)
-                     : bg.xAsInt(particleemitterengine$type_y.b, particleemitterengine$type_y.d, d7);
+                     ? cAsInt(HighResClock.RAsDouble(), particleemitterengine$type_y.O)
+                     : ColorMath.xAsInt(particleemitterengine$type_y.b, particleemitterengine$type_y.d, d7);
                   double d9 = particleemitterengine$type_y.N == 1.0
                      ? particleemitterengine$type_y.H.fAsDouble(d7)
                      : Math.pow(particleemitterengine$type_y.H.fAsDouble(d7), particleemitterengine$type_y.N);
@@ -405,10 +405,10 @@ public final class ParticleEmitterEngine {
 
                   if (arg4 < 1.0) {
                      double d10 = particleemitterengine$type_y.D * particleemitterengine$type_y.D;
-                     d9 *= ay.RAsDouble((d10 - d4 * d4 - d5 * d5 - d6 * d6) / Math.max(0.001, d10 * (1.0 - arg4 * arg4)));
+                     d9 *= NoiseOscillator.RAsDouble((d10 - d4 * d4 - d5 * d5 - d6 * d6) / Math.max(0.001, d10 * (1.0 - arg4 * arg4)));
                   }
 
-                  int l = particleemitterengine$type_y.C ? k & 16777215 | Math.clamp(Math.round((k >>> 24) * d9), 0, 255) << 24 : bg.pAsInt(k, d9);
+                  int l = particleemitterengine$type_y.C ? k & 16777215 | Math.clamp(Math.round((k >>> 24) * d9), 0, 255) << 24 : ColorMath.pAsInt(k, d9);
                   if (l >>> 24 != 0) {
                      double d11 = particleemitterengine$type_y.l == ParticleEmitterEngine.Type_a.Ring
                         ? particleemitterengine$type_y.v * (1.0 - Math.pow(1.0 - d7, 3.0))
@@ -442,7 +442,7 @@ public final class ParticleEmitterEngine {
                         particleemitterengine$type_m.Y = particleemitterengine$type_y.l == ParticleEmitterEngine.Type_a.Smoke
                            || particleemitterengine$type_y.l == ParticleEmitterEngine.Type_a.Glow;
                         particleemitterengine$type_m.A = d4 * d4 + d5 * d5 + d6 * d6;
-                        b0 = (byte)(b0 | (particleemitterengine$type_m.w != x4.Type_g.ADDITIVE ? 1 : 0));
+                        b0 = (byte)(b0 | (particleemitterengine$type_m.w != BlendMode.Type_g.ADDITIVE ? 1 : 0));
                         this.X[this.w++] = particleemitterengine$type_m;
                         if (particleemitterengine$type_m.b) {
                            this.q++;
@@ -459,20 +459,20 @@ public final class ParticleEmitterEngine {
             Arrays.sort(this.X, 0, this.w, S);
          }
 
-         op.FAsVoid("Particles prepared", this.w);
-         op.aAsVoid("Particles prepare", i);
+         RenderProfiler.FAsVoid("Particles prepared", this.w);
+         RenderProfiler.aAsVoid("Particles prepare", i);
       }
    }
 
    public void MAsVoid(EffectGeometryRenderer arg1, class_243 arg2, float arg3, boolean arg4) {
-      long i = op.RAsLong();
+      long i = RenderProfiler.RAsLong();
       ParticleEmitterEngine.Type_m particleemitterengine$type_m = null;
 
       for (int j = 0; j < this.w; j++) {
          ParticleEmitterEngine.Type_m particleemitterengine$type_m1 = this.X[j];
          if (!arg4 || particleemitterengine$type_m1.b) {
             if (particleemitterengine$type_m != null
-               && (particleemitterengine$type_m1.w != x4.Type_g.ADDITIVE || particleemitterengine$type_m.w != x4.Type_g.ADDITIVE)
+               && (particleemitterengine$type_m1.w != BlendMode.Type_g.ADDITIVE || particleemitterengine$type_m.w != BlendMode.Type_g.ADDITIVE)
                && !jAsBoolean(particleemitterengine$type_m, particleemitterengine$type_m1)) {
                arg1.CAsVoid();
             }
@@ -535,8 +535,8 @@ public final class ParticleEmitterEngine {
       }
 
       arg1.QAsVoid(false);
-      arg1.blend(x4.Type_g.ALPHA);
-      op.aAsVoid("Particles", i);
+      arg1.blend(BlendMode.Type_g.ALPHA);
+      RenderProfiler.aAsVoid("Particles", i);
    }
 
    private static boolean jAsBoolean(ParticleEmitterEngine.Type_m arg0, ParticleEmitterEngine.Type_m arg1) {
@@ -586,8 +586,8 @@ public final class ParticleEmitterEngine {
       boolean b;
       boolean Y;
       ParticleEmitterEngine.Type_a e;
-      x4.Type_i o;
-      x4.Type_g w;
+      BlendMode.Type_i o;
+      BlendMode.Type_g w;
    }
 
    private static final class Type_y {
@@ -629,7 +629,7 @@ public final class ParticleEmitterEngine {
       double i;
       double U;
       double R;
-      x4.Type_s P;
+      BlendMode.Type_s P;
       boolean n;
       int b;
       int d;
@@ -640,9 +640,9 @@ public final class ParticleEmitterEngine {
       boolean K;
       double N;
       ParticleEmitterEngine.Type_a l;
-      x4.Type_i g;
-      ay.Type_r H;
-      ay.Type_z m;
-      x4.Type_g y;
+      BlendMode.Type_i g;
+      NoiseOscillator.Type_r H;
+      NoiseOscillator.Type_z m;
+      BlendMode.Type_g y;
    }
 }

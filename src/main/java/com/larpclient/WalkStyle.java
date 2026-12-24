@@ -1,7 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.Category;
 import com.larpclient.module.Emotes;
 import com.larpclient.module.ModeSetting;
@@ -43,16 +41,16 @@ public final class WalkStyle extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(509) == 1022149133) {
+      if (true) {
          this.N = this.isInGame() ? getMc().field_1724.method_5628() : -2147483648;
-         this.h = this.isInGame() && RecoveredRuntimeOperations.m4(getMc().field_1690.method_31044().method_31034(), 0, 1263380229) == 0;
+         this.h = this.isInGame() && ((getMc().field_1690.method_31044().method_31034()) ? 1 : 0) == 0;
       }
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(510) != 33222671) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.onTick();
          ClientLog.XAsVoid("WalkStyle", "Local articulated walking activated");

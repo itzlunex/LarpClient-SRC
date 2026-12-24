@@ -18,7 +18,7 @@ public final class LyricsController implements AutoCloseable {
    private final LinkedHashMap<String, LyricsController.Type_j> v = new LinkedHashMap<>(16, 0.75F, true);
    private volatile LyricsController.Type_r p = new LyricsController.Type_r(null, null, "Looking for Spotify desktop…");
    private volatile boolean a;
-   private volatile CompletableFuture<mr> T;
+   private volatile CompletableFuture<ParticleColorHelper> T;
    private String f;
    private long c;
    private static LyricsController w;
@@ -64,7 +64,7 @@ public final class LyricsController implements AutoCloseable {
          try {
             long i = System.nanoTime();
             if (this.T != null && this.T.isDone()) {
-               mr mr = this.T.join();
+               ParticleColorHelper mr = this.T.join();
                long j = Math.min(mr.retryAfterSeconds(), 31536000L);
                long k = TimeUnit.SECONDS.toNanos(j);
                long l = j > 0L ? ThreadLocalRandom.current().nextLong(k / 4L + 1L) : 0L;
@@ -104,7 +104,7 @@ public final class LyricsController implements AutoCloseable {
                this.c = i + TimeUnit.SECONDS.toNanos(1L);
             }
 
-            mr mrx = lyricscontroller$type_j == null ? null : lyricscontroller$type_j.value;
+            ParticleColorHelper mrx = lyricscontroller$type_j == null ? null : lyricscontroller$type_j.value;
             String s = lyricscontroller$type_j == null ? "Looking up lyrics…" : mrx.status();
             if (!mediasessionmetadata.playing()) {
                s = "Spotify paused: " + s;
@@ -145,9 +145,9 @@ public final class LyricsController implements AutoCloseable {
       this.p = new LyricsController.Type_r(null, null, "Spotify lyrics stopped");
    }
 
-   private record Type_j(mr value, long expires) {
+   private record Type_j(ParticleColorHelper value, long expires) {
    }
 
-   public record Type_r(MediaSessionMetadata playback, mr lyrics, String status) {
+   public record Type_r(MediaSessionMetadata playback, ParticleColorHelper lyrics, String status) {
    }
 }

@@ -2,11 +2,11 @@ package com.larpclient.module;
 
 import com.larpclient.EffectGeometryRenderer;
 import com.larpclient.ParticleEmitterEngine;
-import com.larpclient.bd;
-import com.larpclient.bg;
-import com.larpclient.mb;
-import com.larpclient.ng;
-import com.larpclient.x4;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.ColorMath;
+import com.larpclient.HighResClock;
+import com.larpclient.CameraShakeHelper;
+import com.larpclient.BlendMode;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -29,7 +29,7 @@ public final class AttackRaycast {
    private static double R;
    private static double J;
    private static boolean O;
-   private static ng.Type_e G;
+   private static CameraShakeHelper.Type_e G;
    private static int v;
    private static class_243 F;
 
@@ -52,14 +52,14 @@ public final class AttackRaycast {
                   aura,
                   GAsVec3d(class_243, d0 + aura.zAsDouble() * j / i, aura.uAsDouble()),
                   GAsVec3d(class_243, d0 + aura.zAsDouble() * (j + 1) / i, aura.uAsDouble()),
-                  bg.xAsInt(bd.w, -1, 0.3),
+                  ColorMath.xAsInt(ShaderOverlayStyle.w, -1, 0.3),
                   aura.JAsFloat()
                );
             }
 
             if (aura.zAsDouble() < 360.0) {
-               pAsVoid(aura, class_243, GAsVec3d(class_243, d0, aura.uAsDouble()), bg.xAsInt(bd.w, -1, 0.3), aura.JAsFloat());
-               pAsVoid(aura, class_243, GAsVec3d(class_243, d0 + aura.zAsDouble(), aura.uAsDouble()), bg.xAsInt(bd.w, -1, 0.3), aura.JAsFloat());
+               pAsVoid(aura, class_243, GAsVec3d(class_243, d0, aura.uAsDouble()), ColorMath.xAsInt(ShaderOverlayStyle.w, -1, 0.3), aura.JAsFloat());
+               pAsVoid(aura, class_243, GAsVec3d(class_243, d0 + aura.zAsDouble(), aura.uAsDouble()), ColorMath.xAsInt(ShaderOverlayStyle.w, -1, 0.3), aura.JAsFloat());
             }
          }
       }
@@ -77,9 +77,9 @@ public final class AttackRaycast {
          xAsVoid(aura, class_310);
          String s = aura.SAsString();
          int i = s.equals("Valid attack ray")
-            ? bg.xAsInt(bd.w, -8327246, 0.35)
-            : (s.equals("Outside reach") ? bg.xAsInt(bd.w, -1277295, 0.55) : bg.xAsInt(bd.w, -12672, 0.5));
-         v = v == 0 ? i : bg.xAsInt(v, i, 1.0 - Math.exp(-mb.YAsDouble() * 9.0));
+            ? ColorMath.xAsInt(ShaderOverlayStyle.w, -8327246, 0.35)
+            : (s.equals("Outside reach") ? ColorMath.xAsInt(ShaderOverlayStyle.w, -1277295, 0.55) : ColorMath.xAsInt(ShaderOverlayStyle.w, -12672, 0.5));
+         v = v == 0 ? i : ColorMath.xAsInt(v, i, 1.0 - Math.exp(-HighResClock.YAsDouble() * 9.0));
       } else {
          G = null;
          A = null;
@@ -97,7 +97,7 @@ public final class AttackRaycast {
          HashMap<Long, List<class_238>> hashmap = new HashMap<>();
          double d2 = class_1309.method_23318();
          class_3726 class_3726 = net.minecraft.class_3726.method_16195(arg1.field_1724);
-         ng.Type_u ng$type_u = (arg5, arg7) -> {
+         CameraShakeHelper.Type_u ng$type_u = (arg5, arg7) -> {
             int j = (int)Math.floor(arg5);
             int k = (int)Math.floor(arg7);
             long l = class_2338.method_10064(j, 0, k);
@@ -115,9 +115,9 @@ public final class AttackRaycast {
 
                return arraylist;
             });
-            return ng.XAsNg_Type_n(list, arg5, arg7, d2);
+            return CameraShakeHelper.XAsNg_Type_n(list, arg5, arg7, d2);
          };
-         G = ng.HAsNg_Type_e(class_238, d0, d1, ng$type_u, arg0.TAsBoolean());
+         G = CameraShakeHelper.HAsNg_Type_e(class_238, d0, d1, ng$type_u, arg0.TAsBoolean());
          if (A != arg1.field_1687 || D != class_1309.method_5628()) {
             v = 0;
          }
@@ -144,10 +144,10 @@ public final class AttackRaycast {
       if (G != null && aura != null && (!arg1 || aura.LAsBoolean())) {
          double d0 = aura.sAsDouble() * (arg1 ? 0.65 : 1.0);
          double d1 = aura.GAsFloat() * 0.035;
-         double d2 = aura.pAsBoolean() ? mb.RAsDouble() : 0.0;
-         arg0.blend(x4.Type_g.ADDITIVE);
+         double d2 = aura.pAsBoolean() ? HighResClock.RAsDouble() : 0.0;
+         arg0.blend(BlendMode.Type_g.ADDITIVE);
 
-         for (ng.Type_p ng$type_p : G.outline()) {
+         for (CameraShakeHelper.Type_p ng$type_p : G.outline()) {
             class_243 class_243 = ng$type_p.from();
             class_243 class_243x = ng$type_p.to();
             int i = bAsInt(class_243, d2, d0, aura.pAsBoolean());
@@ -174,7 +174,7 @@ public final class AttackRaycast {
                double d3 = 1.0 / 0.0;
                class_243 class_243 = null;
 
-               for (ng.Type_p ng$type_p : G.outline()) {
+               for (CameraShakeHelper.Type_p ng$type_p : G.outline()) {
                   class_243 class_243x = ng$type_p.from();
                   class_243 class_243xx = ng$type_p.to();
                   double d4 = class_243x.field_1352 - F.field_1352;
@@ -196,14 +196,14 @@ public final class AttackRaycast {
                }
 
                if (class_243 != null && d3 < 0.08) {
-                  int i1 = bg.pAsInt(bg.xAsInt(v, -1, 0.65), d0);
+                  int i1 = ColorMath.pAsInt(ColorMath.xAsInt(v, -1, 0.65), d0);
                   arg0.cAsVoid(
                      class_243.field_1352,
                      class_243.field_1351 + 0.018,
                      class_243.field_1350,
                      d1 * 1.6,
                      d2 * 0.6,
-                     bg.pAsInt(i1, 0.45),
+                     ColorMath.pAsInt(i1, 0.45),
                      ParticleEmitterEngine.Type_a.Glow,
                      0.0,
                      0.0,
@@ -214,11 +214,11 @@ public final class AttackRaycast {
             }
          }
 
-         arg0.blend(x4.Type_g.ALPHA);
+         arg0.blend(BlendMode.Type_g.ALPHA);
          if (!arg1) {
-            int l = bg.pAsInt(v, d0 * 0.065);
+            int l = ColorMath.pAsInt(v, d0 * 0.065);
 
-            for (ng.Type_d ng$type_d : G.fill()) {
+            for (CameraShakeHelper.Type_d ng$type_d : G.fill()) {
                cAsVoid(arg0, ng$type_d.a(), l);
                cAsVoid(arg0, ng$type_d.b(), l);
                cAsVoid(arg0, ng$type_d.c(), l);
@@ -235,7 +235,7 @@ public final class AttackRaycast {
    private static int bAsInt(class_243 arg0, double arg1, double arg3, boolean arg5) {
       double d0 = Math.atan2(arg0.field_1350 - F.field_1350, arg0.field_1352 - F.field_1352);
       double d1 = arg5 ? Math.pow(0.5 + 0.5 * Math.cos(d0 * 3.0 - arg1 * 1.65), 12.0) : 0.0;
-      return bg.pAsInt(bg.xAsInt(v, -1, 0.15 + d1 * 0.55), arg3 * (0.65 + d1 * 0.35));
+      return ColorMath.pAsInt(ColorMath.xAsInt(v, -1, 0.15 + d1 * 0.55), arg3 * (0.65 + d1 * 0.35));
    }
 
    private static void pAsVoid(Aura arg0, class_243 arg1, class_243 arg2, int arg3, float arg4) {

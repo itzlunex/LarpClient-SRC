@@ -1,7 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.BooleanSetting;
 import com.larpclient.module.ModeSetting;
 import com.larpclient.module.NumberSetting;
@@ -52,7 +50,7 @@ import net.minecraft.class_638;
 import net.minecraft.class_642;
 import net.minecraft.class_7923;
 
-public final class AutoTunnel extends nd {
+public final class AutoTunnel extends WorldModule {
    private static AutoTunnel L;
    private final BooleanSetting j = this.QAsBooleanSetting("Legit", "Select the best hotbar tool while smoothly aiming at each block", false);
    private final ModeSetting e = this.addSetting(
@@ -106,7 +104,7 @@ public final class AutoTunnel extends nd {
    private class_2350 k;
    private class_2338 l;
    private class_2338 Y;
-   private final x H = new x();
+   private final GuiEventHelper H = new GuiEventHelper();
    private final SplittableRandom U = new SplittableRandom();
    private class_243 Z = class_243.field_1353;
    private boolean m;
@@ -200,8 +198,8 @@ public final class AutoTunnel extends nd {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(523) != 226684990) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          super.onEnable();
          this.dAsVoid();
@@ -220,12 +218,12 @@ public final class AutoTunnel extends nd {
    }
 
    public static boolean IAsBoolean() {
-      if (L != null && L.isEnabled() && RecoveredRuntimeOperations.m2(524) == 256471970) {
+      if (L != null && L.isEnabled() && true) {
          AutoTunnel autotunnel = L;
          class_310 class_310 = net.minecraft.class_310.method_1551();
          return autotunnel != null
             && autotunnel.isRuntimeActive()
-            && b_.tAsBoolean(autotunnel)
+            && BlockPlaceQueue.tAsBoolean(autotunnel)
             && class_310.method_18506() == null
             && class_310.field_1724.field_3944.method_76760();
       } else {
@@ -235,7 +233,7 @@ public final class AutoTunnel extends nd {
 
    @Override
    void aimAt(class_243 arg1, float arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(525) == 372705436 && !this.h) {
+      if (this.isEnabled() && true && !this.h) {
          double d0 = Math.min(this.s.getValue(), mc.field_1724.method_55754());
          class_243 class_243 = arg1;
          if (this.Y != null) {
@@ -250,15 +248,15 @@ public final class AutoTunnel extends nd {
             }
          }
 
-         float[] afloat1 = dq.QAsFloatArray(mc.field_1724.method_33571(), class_243);
+         float[] afloat1 = AimAngleHelper.QAsFloatArray(mc.field_1724.method_33571(), class_243);
          int i = this.Y != null && MiningProgress.NAsBlockHitResult(this.Y, d0) == null ? 0 : 1;
          float[] afloat = this.H.eAsFloatArray(mc.field_1724.method_36454(), mc.field_1724.method_36455(), afloat1[0], afloat1[1], i != 0);
-         dq.RAsVoid(this, dq.Type_s.TUNNEL, afloat[0], afloat[1], 1.0);
+         AimAngleHelper.RAsVoid(this, AimAngleHelper.Type_s.TUNNEL, afloat[0], afloat[1], 1.0);
       }
    }
 
    private void dAsVoid() {
-      b_.KAsVoid(this);
+      BlockPlaceQueue.KAsVoid(this);
       MiningProgress.cAsVoid(this);
       this.m = this.h = false;
       this.k = this.t = null;
@@ -278,12 +276,12 @@ public final class AutoTunnel extends nd {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(526) == 400679528) {
+      if (true) {
          this.m = false;
          this.Z = class_243.field_1353;
          if (this.fAsBoolean() && !this.wAsBoolean()) {
             byte b0 = (byte)(this.KAsBoolean() ? 1 : 0);
-            if (RecoveredRuntimeOperations.m4(b0, this.h, 847501798) == 0) {
+            if (((b0) == (this.h) ? 1 : 0) == 0) {
                this.h = b0 != 0;
                ClientLog.GAsVoid(
                   this.getName(),
@@ -299,7 +297,7 @@ public final class AutoTunnel extends nd {
             double d0;
             if (this.v != mc.field_1687
                || this.A != null
-                  && RecoveredRuntimeOperations.m4((d0 = mc.field_1724.method_73189().method_1025(this.A) - 64.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 3196741)
+                  && (((d0 = mc.field_1724.method_73189().method_1025(this.A) - 64.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) <= 0 ? 1 : 0)
                      == 0) {
                this.dAsVoid();
                this.v = mc.field_1687;
@@ -309,7 +307,7 @@ public final class AutoTunnel extends nd {
 
             class_2350 class_2350 = this.t;
             double d1;
-            if (RecoveredRuntimeOperations.m4((d1 = this.u.getValue() - 0.0) == 0.0 ? 0 : (d1 < 0.0 ? -1 : 1), 0, 972936216) == 0
+            if ((((d1 = this.u.getValue() - 0.0) == 0.0 ? 0 : (d1 < 0.0 ? -1 : 1)) <= 0 ? 1 : 0) == 0
                && mc.field_1724.method_6032() <= this.u.getValue()) {
                this.ZAsVoid("Low health");
             } else if (this.e.pAsBoolean("1x1") && !mc.field_1724.method_20448()) {
@@ -390,7 +388,7 @@ public final class AutoTunnel extends nd {
             this.H.eAsVoid();
             this.Y = null;
             this.SAsVoid(
-               RecoveredRuntimeOperations.m4(this.wAsBoolean(), 0, 1971396357) == 0 ? "Paused for manual movement" : "Waiting for world or interaction control"
+               ((this.wAsBoolean()) ? 0 : 1) == 0 ? "Paused for manual movement" : "Waiting for world or interaction control"
             );
          }
       }
@@ -399,12 +397,12 @@ public final class AutoTunnel extends nd {
    private void BAsVoid(class_2350 arg1, class_2338 arg2) {
       class_243 class_243 = net.minecraft.class_243.method_24955(this.l);
       boolean flag = this.zAsBoolean(this.l, arg1);
-      double d0 = com.larpclient.x.vAsDouble(mc.field_1724.method_73189(), class_243, arg1) - (flag ? -0.5 : 0.85);
+      double d0 = com.larpclient.GuiEventHelper.vAsDouble(mc.field_1724.method_73189(), class_243, arg1) - (flag ? -0.5 : 0.85);
       class_243 class_243x = mc.field_1724.method_18798();
       double d1 = class_243x.field_1352 * arg1.method_10148() + class_243x.field_1350 * arg1.method_10165();
-      class_243 class_243xx = com.larpclient.x.WAsVec3d(mc.field_1724.method_73189(), class_243, arg1);
+      class_243 class_243xx = com.larpclient.GuiEventHelper.WAsVec3d(mc.field_1724.method_73189(), class_243, arg1);
       boolean flag1 = this.H.UAsBoolean();
-      int i = b_.nAsBoolean(this) && !this.h && !qm.hAsBoolean() && this.eAsBoolean(OAsVec3d(class_243xx)) ? 1 : 0;
+      int i = BlockPlaceQueue.nAsBoolean(this) && !this.h && !MatrixStackHelper.hAsBoolean() && this.eAsBoolean(OAsVec3d(class_243xx)) ? 1 : 0;
       this.m = this.H.fAsBoolean(d0, d1, i != 0);
       this.Z = this.m ? class_243xx : class_243.field_1353;
       if (this.m != flag1) {
@@ -413,7 +411,7 @@ public final class AutoTunnel extends nd {
          );
       }
 
-      if (arg2 == null && b_.nAsBoolean(this)) {
+      if (arg2 == null && BlockPlaceQueue.nAsBoolean(this)) {
          class_243 class_243xxx = class_243.method_1031(arg1.method_10148() * 6, 0.0, arg1.method_10165() * 6);
          if (mc.field_1724.field_6012 % 60 == 0 && this.U.nextInt(4) == 0) {
             this.Q = this.U.nextDouble(0.35, 1.1);
@@ -443,7 +441,7 @@ public final class AutoTunnel extends nd {
    }
 
    public static class_2338 pAsBlockPos(class_2338 arg0, class_243 arg1, class_2350 arg2, boolean arg3) {
-      return arg3 && com.larpclient.x.vAsDouble(arg1, class_243.method_24955(arg0), arg2) < 0.12 ? arg0.method_10093(arg2) : arg0;
+      return arg3 && com.larpclient.GuiEventHelper.vAsDouble(arg1, class_243.method_24955(arg0), arg2) < 0.12 ? arg0.method_10093(arg2) : arg0;
    }
 
    private boolean KAsBoolean() {
@@ -456,12 +454,12 @@ public final class AutoTunnel extends nd {
          && mc.method_1569()
          && mc.field_1755 == null
          && (
-            r6.pAsBoolean(mc.field_1690.field_1894)
-               || r6.pAsBoolean(mc.field_1690.field_1881)
-               || r6.pAsBoolean(mc.field_1690.field_1913)
-               || r6.pAsBoolean(mc.field_1690.field_1849)
-               || r6.pAsBoolean(mc.field_1690.field_1903)
-               || r6.pAsBoolean(mc.field_1690.field_1832)
+            MovementInputHelper.pAsBoolean(mc.field_1690.field_1894)
+               || MovementInputHelper.pAsBoolean(mc.field_1690.field_1881)
+               || MovementInputHelper.pAsBoolean(mc.field_1690.field_1913)
+               || MovementInputHelper.pAsBoolean(mc.field_1690.field_1849)
+               || MovementInputHelper.pAsBoolean(mc.field_1690.field_1903)
+               || MovementInputHelper.pAsBoolean(mc.field_1690.field_1832)
          );
    }
 
@@ -497,7 +495,7 @@ public final class AutoTunnel extends nd {
       for (int i = 0; i < Math.ceil(arg2); i++) {
          class_2338 class_2338 = this.l.method_10079(arg1, i);
          if (!this.K.isEmpty()
-               && com.larpclient.x.vAsDouble(class_243.method_24955(class_2338), class_243.method_24955((class_2382)this.K.peekFirst()), arg1) < -0.01
+               && com.larpclient.GuiEventHelper.vAsDouble(class_243.method_24955(class_2338), class_243.method_24955((class_2382)this.K.peekFirst()), arg1) < -0.01
             || this.hAsString(class_2338, arg1) != null) {
             break;
          }
@@ -529,7 +527,7 @@ public final class AutoTunnel extends nd {
    }
 
    private double aAsDouble(class_2338 arg1) {
-      float[] afloat = dq.QAsFloatArray(mc.field_1724.method_33571(), class_243.method_24953(arg1));
+      float[] afloat = AimAngleHelper.QAsFloatArray(mc.field_1724.method_33571(), class_243.method_24953(arg1));
       return Math.hypot(class_3532.method_15393(afloat[0] - mc.field_1724.method_36454()), afloat[1] - mc.field_1724.method_36455());
    }
 
@@ -733,14 +731,14 @@ public final class AutoTunnel extends nd {
          && autotunnel.m
          && !autotunnel.h
          && autotunnel.k != null
-         && !p5.oAsBoolean()
-         && !qm.hAsBoolean()
+         && !FreecamCamera.oAsBoolean()
+         && !MatrixStackHelper.hAsBoolean()
          && !autotunnel.wAsBoolean()) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          if (autotunnel.v == class_310.field_1687
             && !(autotunnel.Z.method_1027() < 1.0E-6)
             && autotunnel.eAsBoolean(OAsVec3d(autotunnel.Z))
-            && (!dq.YAsBoolean() || dq.CAsBoolean(dq.Type_s.TUNNEL))) {
+            && (!AimAngleHelper.YAsBoolean() || AimAngleHelper.CAsBoolean(AimAngleHelper.Type_s.TUNNEL))) {
             class_10185 class_10185 = autotunnel.H.jAsPlayerInput(class_310.field_1724.method_36454(), autotunnel.Z);
             return class_10185.comp_3160() ? null : class_10185;
          } else {
@@ -753,7 +751,7 @@ public final class AutoTunnel extends nd {
 
    public static class_241 SAsVec2f() {
       class_10185 class_10185 = LAsPlayerInput();
-      return class_10185 == null ? null : com.larpclient.x.sAsVec2f(class_10185);
+      return class_10185 == null ? null : com.larpclient.GuiEventHelper.sAsVec2f(class_10185);
    }
 
    public static boolean tAsBoolean(boolean arg0, boolean arg1) {

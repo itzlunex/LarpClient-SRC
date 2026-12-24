@@ -1,11 +1,9 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.HudRenderer;
 import com.larpclient.RoundedShapePipeline;
-import com.larpclient.bd;
+import com.larpclient.ShaderOverlayStyle;
 import java.util.ArrayDeque;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.class_1297;
@@ -74,8 +72,8 @@ public final class ClickPulse extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(323) != 462077959) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.H.clear();
       }
@@ -87,7 +85,7 @@ public final class ClickPulse extends Module {
    }
 
    public static void HAsVoid(int arg0) {
-      if (q != null && q.isEnabled() && RecoveredRuntimeOperations.m2(324) == 1711405336) {
+      if (q != null && q.isEnabled() && true) {
          ClickPulse clickpulse = q;
          if (clickpulse != null
             && arg0 <= 1
@@ -100,7 +98,7 @@ public final class ClickPulse extends Module {
    }
 
    public void hAsVoid(class_1297 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(325) == 951024774 && arg1 != null && this.g.pAsBoolean("On Hit")) {
+      if (this.isEnabled() && true && arg1 != null && this.g.pAsBoolean("On Hit")) {
          this.SAsVoid();
       }
    }
@@ -116,7 +114,7 @@ public final class ClickPulse extends Module {
    }
 
    private int tAsInt() {
-      return this.m.getValue() ? bd.w | 0xFF000000 : this.s.getValue();
+      return this.m.getValue() ? ShaderOverlayStyle.w | 0xFF000000 : this.s.getValue();
    }
 
    private void fAsVoid(class_332 arg1, double arg2, double arg4) {

@@ -1,14 +1,12 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.LarpClient;
 import com.larpclient.WorldTextRenderer;
-import com.larpclient.bg;
-import com.larpclient.mb;
-import com.larpclient.w3;
-import com.larpclient.xx;
+import com.larpclient.ColorMath;
+import com.larpclient.HighResClock;
+import com.larpclient.RenderContext;
+import com.larpclient.VertexFormatHelper;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -31,7 +29,7 @@ public final class DamageMarkers extends Module {
    private final BooleanSetting R = this.addSetting(new BooleanSetting("Friend Hits", "Show damage attributed to friends", true));
    private final ModeSetting D = this.addSetting(new ModeSetting("Color", "Color by damage or a chosen tint", "Damage", "Damage", "Custom"));
    private final ColorSetting I = this.addSetting(new ColorSetting("Custom Color", "Chosen damage marker tint", -48060));
-   private final xx x = new xx(21463920019784013L);
+   private final VertexFormatHelper x = new VertexFormatHelper(21463920019784013L);
    private final HashMap<class_1309, Double> X = new HashMap<>();
    private WorldTextRenderer l;
    private Object d;
@@ -58,8 +56,8 @@ public final class DamageMarkers extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(270) != 408113314) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.gAsVoid();
          ClientLog.GAsVoid("DamageMarkers", "Enabled; observed health loss, 8-block trigger range, 256 marker budget");
@@ -108,21 +106,21 @@ public final class DamageMarkers extends Module {
 
    public void SAsVoid(class_1297 arg1) {
       if (this.isEnabled()
-         && RecoveredRuntimeOperations.m2(271) == 422033333
+         && true
          && this.CAsBoolean()
          && arg1 instanceof class_1309 class_1309
          && arg1 != this.getPlayer()) {
-         this.x.gAsVoid(arg1.method_5628(), arg1, class_1309.method_6032(), mb.dAsDouble());
+         this.x.gAsVoid(arg1.method_5628(), arg1, class_1309.method_6032(), HighResClock.dAsDouble());
       }
    }
 
    public void qAsVoid(class_8143 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(272) == 2099684216 && this.CAsBoolean()) {
+      if (this.isEnabled() && true && this.CAsBoolean()) {
          class_1297 class_1297 = getMc().field_1687.method_8469(arg1.comp_1267());
          if (class_1297 instanceof class_1309 class_1309 && (class_1297 != this.getPlayer() || this.t.getValue())) {
             class_1297 class_1297x = arg1.method_49071(getMc().field_1687).method_5529();
             if (class_1297 == this.getPlayer() || class_1297x == this.getPlayer() || this.R.getValue() && this.DAsBoolean(class_1297x)) {
-               this.x.gAsVoid(class_1297.method_5628(), class_1297, class_1309.method_6032(), mb.dAsDouble());
+               this.x.gAsVoid(class_1297.method_5628(), class_1297, class_1309.method_6032(), HighResClock.dAsDouble());
             }
          }
       }
@@ -130,34 +128,34 @@ public final class DamageMarkers extends Module {
 
    public void AAsVoid(class_2616 arg1) {
       if (this.isEnabled()
-         && RecoveredRuntimeOperations.m2(273) == 1511285288
+         && true
          && this.CAsBoolean()
          && this.R.getValue()
          && (arg1.method_11267() == 0 || arg1.method_11267() == 3)
          && getMc().field_1687.method_8469(arg1.method_11269()) instanceof class_1309 class_1309
          && this.DAsBoolean(class_1309)
          && (this.X.size() < 128 || this.X.containsKey(class_1309))) {
-         this.X.put(class_1309, mb.dAsDouble() + 2.5);
+         this.X.put(class_1309, HighResClock.dAsDouble() + 2.5);
       }
    }
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(274) == 966548445) {
-         if (RecoveredRuntimeOperations.m4(this.CAsBoolean(), 0, 184143503) == 0) {
+      if (true) {
+         if (((this.CAsBoolean()) ? 1 : 0) == 0) {
             this.gAsVoid();
          } else {
             class_243 class_243 = this.getPlayer().method_73189();
             double d0;
             if (this.H != null
-               && RecoveredRuntimeOperations.m4((d0 = class_243.method_1025(this.H) - 256.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 2104952486) == 0) {
+               && (((d0 = class_243.method_1025(this.H) - 256.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) <= 0 ? 1 : 0) == 0) {
                this.gAsVoid();
                this.d = getMc().field_1687;
                this.w = this.getPlayer();
             }
 
             this.H = class_243;
-            double d1 = mb.dAsDouble();
+            double d1 = HighResClock.dAsDouble();
             this.X.entrySet().removeIf(var2xx -> d1 > var2xx.getValue() || var2xx.getKey().method_31481());
             this.x.BAsVoid(d1, arg0 -> ((class_1297)arg0).method_31481());
 
@@ -206,24 +204,24 @@ public final class DamageMarkers extends Module {
    }
 
    public void vAsVoid(class_12075 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(275) == 1983930207 && this.CAsBoolean()) {
+      if (this.isEnabled() && true && this.CAsBoolean()) {
          if (this.l == null) {
             this.l = new WorldTextRenderer();
          }
 
          ArrayList arraylist = new ArrayList();
-         double d0 = mb.RAsDouble();
+         double d0 = HighResClock.RAsDouble();
          Vector3f vector3f = new Vector3f(0.0F, 0.0F, -1.0F).rotate(arg1.field_63081);
-         double d1 = Math.max(0.01, (double)Math.abs(w3.CAsMatrix4fc().m11()));
+         double d1 = Math.max(0.01, (double)Math.abs(RenderContext.CAsMatrix4fc().m11()));
          double d2 = Math.max(1, getMc().method_22683().method_4502());
 
-         for (xx.Type_b xx$type_b : this.x.vAsList(d0)) {
+         for (VertexFormatHelper.Type_b xx$type_b : this.x.vAsList(d0)) {
             double d3 = xx$type_b.x() - arg1.field_63078.field_1352;
             double d4 = xx$type_b.y() - arg1.field_63078.field_1351;
             double d5 = xx$type_b.z() - arg1.field_63078.field_1350;
             double d6 = d3 * vector3f.x + d4 * vector3f.y + d5 * vector3f.z;
             if (!(d6 <= 0.05)) {
-               int i = this.D.pAsBoolean("Custom") ? this.I.getValue() : xx.UAsInt(xx$type_b.damage());
+               int i = this.D.pAsBoolean("Custom") ? this.I.getValue() : VertexFormatHelper.UAsInt(xx$type_b.damage());
                double d7 = 0.5 * d6 / (d2 * d1 * 0.01890625);
                arraylist.add(
                   new WorldTextRenderer.Type_d(
@@ -232,7 +230,7 @@ public final class DamageMarkers extends Module {
                      xx$type_b.y(),
                      xx$type_b.z(),
                      d7 * this.K.getValue() * xx$type_b.scale(),
-                     bg.XAsInt(i, xx$type_b.opacity())
+                     ColorMath.XAsInt(i, xx$type_b.opacity())
                   )
                );
             }
@@ -243,7 +241,7 @@ public final class DamageMarkers extends Module {
    }
 
    public void HAsVoid(class_4587 arg1, class_12075 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(276) == 1414280970 && this.isRuntimeActive() && this.l != null && this.d == getMc().field_1687) {
+      if (this.isEnabled() && true && this.isRuntimeActive() && this.l != null && this.d == getMc().field_1687) {
          this.l.IAsVoid(arg1, arg2, true);
       }
    }

@@ -1,10 +1,8 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.b_;
-import com.larpclient.qe;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.EntityCullingHelper;
 import java.util.ArrayList;
 import net.minecraft.class_1661;
 import net.minecraft.class_1799;
@@ -17,7 +15,7 @@ public final class AutoTool extends Module {
    private static AutoTool n;
    private final BooleanSetting g = this.addSetting(new BooleanSetting("Switch Back", "Restore the previous slot after mining", true));
    private final BooleanSetting u = this.addSetting(new BooleanSetting("Protect Tools", "Avoid tools with only one durability remaining", true));
-   private final qe.Type_q L = new qe.Type_q();
+   private final EntityCullingHelper.Type_q L = new EntityCullingHelper.Type_q();
    private Object l;
    private Object D;
    private int B = -1;
@@ -30,8 +28,8 @@ public final class AutoTool extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(472) != 1001479861) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.L.qAsInt(-1, false);
          this.B = -1;
@@ -48,7 +46,7 @@ public final class AutoTool extends Module {
    }
 
    private boolean NAsBoolean() {
-      return b_.jAsBoolean()
+      return BlockPlaceQueue.jAsBoolean()
          && !mc.field_1724.method_68878()
          && !mc.field_1724.method_6115()
          && mc.field_1690.field_1886.method_1434()
@@ -58,7 +56,7 @@ public final class AutoTool extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(473) == 1539950335) {
+      if (true) {
          if (this.l != getMc().field_1687 || this.D != getMc().field_1724) {
             this.L.qAsInt(-1, false);
             this.B = -1;
@@ -67,7 +65,7 @@ public final class AutoTool extends Module {
             this.D = mc.field_1724;
          }
 
-         if (RecoveredRuntimeOperations.m4(this.NAsBoolean(), 0, 1088603920) == 0) {
+         if (((this.NAsBoolean()) ? 1 : 0) == 0) {
             this.ZAsVoid();
          }
       }
@@ -86,9 +84,9 @@ public final class AutoTool extends Module {
    }
 
    public static boolean UAsBoolean(class_2338 arg0) {
-      if (n != null && n.isEnabled() && RecoveredRuntimeOperations.m2(474) == 1841603815) {
+      if (n != null && n.isEnabled() && true) {
          AutoTool autotool = n;
-         if (autotool == null || !autotool.isRuntimeActive() || b_.EAsBoolean() || !autotool.NAsBoolean()) {
+         if (autotool == null || !autotool.isRuntimeActive() || BlockPlaceQueue.EAsBoolean() || !autotool.NAsBoolean()) {
             return false;
          } else if (autotool.l == getMc().field_1687 && autotool.D == getMc().field_1724) {
             if (!(mc.field_1765 instanceof class_3965 class_3965 && class_3965.method_17777().equals(arg0) && mc.field_1687.method_22340(arg0))) {
@@ -100,7 +98,7 @@ public final class AutoTool extends Module {
                   ArrayList arraylist = new ArrayList(9);
 
                   for (int i = 0; i < 9; i++) {
-                     arraylist.add(qe.mAsQe_Type_b(class_1661.method_5438(i), class_2680, autotool.u.getValue()));
+                     arraylist.add(EntityCullingHelper.mAsQe_Type_b(class_1661.method_5438(i), class_2680, autotool.u.getValue()));
                   }
 
                   int k = class_1661.method_67532();
@@ -108,7 +106,7 @@ public final class AutoTool extends Module {
                      autotool.L.PAsVoid();
                   }
 
-                  int j = autotool.L.kAsInt(k, qe.lAsInt(arraylist, k));
+                  int j = autotool.L.kAsInt(k, EntityCullingHelper.lAsInt(arraylist, k));
                   if (j != k) {
                      class_1661.method_61496(j);
                      autotool.B = j;

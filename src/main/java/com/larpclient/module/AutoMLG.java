@@ -1,15 +1,13 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larp.obf.q240a4660874b1b31.ClientPlayerInteractionManagerAccessor;
-import com.larp.obf.q240a4660874b1b31.MinecraftClientAccessor;
+import com.larpclient.mixin.ClientPlayerInteractionManagerAccessor;
+import com.larpclient.mixin.MinecraftClientAccessor;
 import com.larpclient.BlockPlacementController;
 import com.larpclient.ClientLog;
-import com.larpclient.b_;
-import com.larpclient.dq;
-import com.larpclient.p5;
-import com.larpclient.pg;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.AimAngleHelper;
+import com.larpclient.FreecamCamera;
+import com.larpclient.GuiClipHelper;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.class_12206;
@@ -33,7 +31,7 @@ public final class AutoMLG extends Module {
    public static final int o = 40;
    private final NumberSetting X = this.addSetting(new NumberSetting("Fall Distance", "Blocks fallen before the water bucket is readied", 8.0, 3.0, 40.0, 1.0));
    private final BooleanSetting j = this.addSetting(new BooleanSetting("Pick Up", "Pick the water back up after landing", true));
-   private final pg A = new pg(this);
+   private final GuiClipHelper A = new GuiClipHelper(this);
    private AutoMLG.Type_c d = AutoMLG.Type_c.IDLE;
    private class_746 e;
    private class_638 g;
@@ -59,8 +57,8 @@ public final class AutoMLG extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.VANILLA_INPUT, com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.VANILLA_INPUT, com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -70,8 +68,8 @@ public final class AutoMLG extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(463) != 1934899339) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.tAsVoid();
          this.e = mc.field_1724;
@@ -83,7 +81,7 @@ public final class AutoMLG extends Module {
 
    @Override
    public void onDisable() {
-      b_.KAsVoid(this);
+      BlockPlaceQueue.KAsVoid(this);
       if (this.d != AutoMLG.Type_c.IDLE && this.e != null && this.e == getMc().field_1724) {
          this.A.vAsVoid(mc, true);
          this.e.method_36457(this.l);
@@ -95,19 +93,19 @@ public final class AutoMLG extends Module {
    }
 
    private void tAsVoid() {
-      b_.KAsVoid(this);
+      BlockPlaceQueue.KAsVoid(this);
       this.d = AutoMLG.Type_c.IDLE;
       this.r = 0;
    }
 
    private boolean FAsBoolean() {
-      p5.Type_u p5$type_u = p5.NAsP5_Type_u();
-      return !b_.jAsBoolean() || mc.field_1755 != null || p5$type_u != p5.Type_u.NONE;
+      FreecamCamera.Type_u p5$type_u = FreecamCamera.NAsP5_Type_u();
+      return !BlockPlaceQueue.jAsBoolean() || mc.field_1755 != null || p5$type_u != FreecamCamera.Type_u.NONE;
    }
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(464) == 1199654389) {
+      if (true) {
          if (this.e != mc.field_1724 || this.g != mc.field_1687) {
             this.A.vAsVoid(getMc(), false);
             this.tAsVoid();
@@ -115,7 +113,7 @@ public final class AutoMLG extends Module {
             this.g = mc.field_1687;
          }
 
-         if (RecoveredRuntimeOperations.m4(this.FAsBoolean(), 0, 655756046) == 0) {
+         if (((this.FAsBoolean()) ? 0 : 1) == 0) {
             if (this.d != AutoMLG.Type_c.IDLE) {
                this.k = "Paused";
             }
@@ -170,7 +168,7 @@ public final class AutoMLG extends Module {
          this.CAsVoid();
          this.k = "Falling";
          if (this.sAsVec3d(this.e.method_36454(), 89.5F) != null) {
-            b_.UAsVoid(this, this::XAsVoid, this::cAsBoolean);
+            BlockPlaceQueue.UAsVoid(this, this::XAsVoid, this::cAsBoolean);
          }
       } else {
          this.d = AutoMLG.Type_c.RESTORE;
@@ -185,7 +183,7 @@ public final class AutoMLG extends Module {
          this.k = "Pick up timed out";
          this.d = AutoMLG.Type_c.RESTORE;
       } else if (lAsBoolean(this.e.method_24828(), this.e.method_5799(), this.r)) {
-         b_.UAsVoid(this, this::yAsVoid, () -> this.d == AutoMLG.Type_c.PICKUP && this.NAsBoolean(class_1802.field_8550));
+         BlockPlaceQueue.UAsVoid(this, this::yAsVoid, () -> this.d == AutoMLG.Type_c.PICKUP && this.NAsBoolean(class_1802.field_8550));
       }
    }
 
@@ -196,13 +194,13 @@ public final class AutoMLG extends Module {
          ((ClientPlayerInteractionManagerAccessor)mc.field_1761).lunexSyncCarriedItem();
       }
 
-      dq.RAsVoid(this, dq.Type_s.AUTOMLG, this.e.method_36454(), this.l, 1.0);
+      AimAngleHelper.RAsVoid(this, AimAngleHelper.Type_s.AUTOMLG, this.e.method_36454(), this.l, 1.0);
       this.tAsVoid();
       this.k = "Ready";
    }
 
    private void CAsVoid() {
-      dq.RAsVoid(this, dq.Type_s.AUTOMLG, this.e.method_36454(), 89.5F, 1.0);
+      AimAngleHelper.RAsVoid(this, AimAngleHelper.Type_s.AUTOMLG, this.e.method_36454(), 89.5F, 1.0);
    }
 
    private class_243 sAsVec3d(float arg1, float arg2) {
@@ -224,7 +222,7 @@ public final class AutoMLG extends Module {
 
    private boolean NAsBoolean(class_1792 arg1) {
       int i = BlockPlacementController.qAsInt(arg1, true);
-      return i == -2 || i >= 0 && (i == this.e.method_31548().method_67532() || pg.yAsBoolean(this));
+      return i == -2 || i >= 0 && (i == this.e.method_31548().method_67532() || GuiClipHelper.yAsBoolean(this));
    }
 
    private class_1268 BAsHand(class_1792 arg1) {

@@ -1,17 +1,15 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BodyTrailEngine;
 import com.larpclient.ClientLog;
 import com.larpclient.ParticleEmitterEngine;
 import com.larpclient.RibbonTrailEngine;
 import com.larpclient.SharedRenderEffects;
-import com.larpclient.ay;
-import com.larpclient.bd;
-import com.larpclient.bg;
-import com.larpclient.ok;
-import com.larpclient.x4;
+import com.larpclient.NoiseOscillator;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.ColorMath;
+import com.larpclient.StatusEffectHelper;
+import com.larpclient.BlendMode;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.class_1297;
@@ -46,11 +44,11 @@ public final class PlayerTrail extends Module {
    private final NumberSetting D = this.addSetting(new NumberSetting("Lifetime", "Seconds", 1.2, 0.2, 5.0, 0.1));
    private final BooleanSetting c = this.addSetting(new BooleanSetting("Bloom", "Submit glow mask", true));
    private final BooleanSetting g = this.addSetting(new BooleanSetting("Smoothing", "Smooth trail curves", true));
-   private final ColorSetting n = this.addSetting(new ColorSetting("Color", "Head color", bd.w));
-   private final ColorSetting N = this.addSetting(new ColorSetting("Gradient", "Tail color", bd.Q));
+   private final ColorSetting n = this.addSetting(new ColorSetting("Color", "Head color", ShaderOverlayStyle.w));
+   private final ColorSetting N = this.addSetting(new ColorSetting("Gradient", "Tail color", ShaderOverlayStyle.Q));
    private final BooleanSetting S = this.addSetting(new BooleanSetting("Trail Particles", "Style particles shed from the whole body while moving", true));
    private final NumberSetting d = this.addSetting(new NumberSetting("Particle Density", "Particles per block travelled", 1.0, 0.25, 3.0, 0.05));
-   private final x4 T = new x4();
+   private final BlendMode T = new BlendMode();
 
    public PlayerTrail() {
       super("Player Trail", "Leave fading trails and player copies", Category.VISUALS, -1);
@@ -96,8 +94,8 @@ public final class PlayerTrail extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(13) != 525893230) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.GAsVoid(
             "Trails", "Style: {}; full body: {}; particles: {} at density {}", this.R.getValue(), this.z.getValue(), this.S.getValue(), this.d.getValue()
@@ -108,9 +106,9 @@ public final class PlayerTrail extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(14) == 853635986 && this.isInGame()) {
-         if (RecoveredRuntimeOperations.m4(this.R.pAsBoolean("Ghost Echo"), 0, 343483269) == 0) {
-            ok ok = SharedRenderEffects.H;
+      if (true && this.isInGame()) {
+         if (((this.R.pAsBoolean("Ghost Echo")) ? 0 : 1) == 0) {
+            StatusEffectHelper ok = SharedRenderEffects.H;
             ok.n = this.P.getValue();
             ok.R = this.V.getValue();
             ok.t = this.u.getValue().intValue();
@@ -120,16 +118,16 @@ public final class PlayerTrail extends Module {
             ok.E = this.c.getValue();
             ok.Y = this.n.getValue();
             ok.pAsVoid();
-            if (RecoveredRuntimeOperations.m4(this.S.getValue(), 0, 997940476) == 0) {
+            if (((this.S.getValue()) ? 0 : 1) == 0) {
                this.MAsVoid(mc.field_1724, mc.field_1724.method_17682(), 1.0);
             }
          } else {
-            RibbonTrailEngine.Type_b ribbontrailengine$type_b = RecoveredRuntimeOperations.m4(this.R.pAsBoolean("Comet"), 0, 24418325) == 0
+            RibbonTrailEngine.Type_b ribbontrailengine$type_b = ((this.R.pAsBoolean("Comet")) ? 0 : 1) == 0
                ? RibbonTrailEngine.Type_b.HEAD_HEAVY
                : (this.R.pAsBoolean("Stardust") ? RibbonTrailEngine.Type_b.TAPER_TAIL : RibbonTrailEngine.Type_b.valueOf(this.E.getValue()));
             BodyTrailEngine bodytrailengine = SharedRenderEffects.Z;
             bodytrailengine.l = this.EAsOu_Type_i();
-            bodytrailengine.b = ay.Type_r.valueOf(this.Z.getValue());
+            bodytrailengine.b = NoiseOscillator.Type_r.valueOf(this.Z.getValue());
             bodytrailengine.R = ribbontrailengine$type_b;
             bodytrailengine.x = this.J.getValue();
             bodytrailengine.U = this.D.getValue();
@@ -141,7 +139,7 @@ public final class PlayerTrail extends Module {
             ribbontrailengine.u = bodytrailengine.b;
             ribbontrailengine.x = !this.R.pAsBoolean("Ribbon");
             ribbontrailengine.N = ribbontrailengine$type_b;
-            ribbontrailengine.d = RecoveredRuntimeOperations.m4(this.R.pAsBoolean("Ribbon"), 0, 1844773146) == 0 ? x4.Type_g.ALPHA : x4.Type_g.ADDITIVE;
+            ribbontrailengine.d = ((this.R.pAsBoolean("Ribbon")) ? 0 : 1) == 0 ? BlendMode.Type_g.ALPHA : BlendMode.Type_g.ADDITIVE;
             ribbontrailengine.c = this.J.getValue();
             ribbontrailengine.i = this.D.getValue();
             ribbontrailengine.A = this.c.getValue();
@@ -215,7 +213,7 @@ public final class PlayerTrail extends Module {
       double d2 = (d1 * d0 + d5) * this.d.getValue() * arg4;
       int i = (int)d2 + (threadlocalrandom.nextDouble() < d2 - (int)d2 ? 1 : 0);
       if (i != 0) {
-         x4 x4 = this.T;
+         BlendMode x4 = this.T;
          this.eAsVoid(x4, arg2);
          x4.z = x4.c = arg1.method_17681() * 1.15;
          double d3 = this.R.pAsBoolean("Comet") ? 7.0 : (this.R.pAsBoolean("Stardust") ? 1.2 : 3.0);
@@ -231,18 +229,18 @@ public final class PlayerTrail extends Module {
       }
    }
 
-   private void eAsVoid(x4 arg1, double arg2) {
+   private void eAsVoid(BlendMode arg1, double arg2) {
       int i = this.n.getValue();
       int j = this.N.getValue();
       arg1.K = 3;
       arg1.M = 1;
-      arg1.B = x4.Type_o.CYLINDER;
+      arg1.B = BlendMode.Type_o.CYLINDER;
       arg1.s = arg2;
-      arg1.j = x4.Type_g.ADDITIVE;
+      arg1.j = BlendMode.Type_g.ADDITIVE;
       arg1.i = this.c.getValue();
       arg1.O = (int)Math.round(140.0 + 260.0 * this.d.getValue());
-      arg1.I = bg.pAsInt(i, 0.9);
-      arg1.A = bg.pAsInt(j, 0.25);
+      arg1.I = ColorMath.pAsInt(i, 0.9);
+      arg1.A = ColorMath.pAsInt(j, 0.25);
       arg1.J = 0.0;
       arg1.Q = 1.0;
       arg1.e = 0.0;
@@ -260,8 +258,8 @@ public final class PlayerTrail extends Module {
             arg1.a = -0.35;
             arg1.D = 1.6;
             arg1.L = 0.4;
-            arg1.t = ay.Type_r.FADE_IN_OUT;
-            arg1.o = ay.Type_z.SHRINK;
+            arg1.t = NoiseOscillator.Type_r.FADE_IN_OUT;
+            arg1.o = NoiseOscillator.Type_z.SHRINK;
             break;
          case "Comet":
             arg1.s = arg2 * 0.5;
@@ -274,9 +272,9 @@ public final class PlayerTrail extends Module {
             arg1.a = 0.7;
             arg1.D = 1.8;
             arg1.L = 0.1;
-            arg1.t = ay.Type_r.QUICK_FADE;
-            arg1.o = ay.Type_z.SHRINK;
-            arg1.A = bg.pAsInt(bg.xAsInt(i, j, 0.6), 0.3);
+            arg1.t = NoiseOscillator.Type_r.QUICK_FADE;
+            arg1.o = NoiseOscillator.Type_z.SHRINK;
+            arg1.A = ColorMath.pAsInt(ColorMath.xAsInt(i, j, 0.6), 0.3);
             break;
          case "Helix":
             arg1.g = 0.02;
@@ -290,8 +288,8 @@ public final class PlayerTrail extends Module {
             arg1.L = 0.15;
             arg1.J = 3.2;
             arg1.Q = 1.2;
-            arg1.t = ay.Type_r.FADE_IN_OUT;
-            arg1.o = ay.Type_z.POP;
+            arg1.t = NoiseOscillator.Type_r.FADE_IN_OUT;
+            arg1.o = NoiseOscillator.Type_z.POP;
             break;
          case "Stardust":
             arg1.g = 0.016;
@@ -304,10 +302,10 @@ public final class PlayerTrail extends Module {
             arg1.D = 2.5;
             arg1.L = 0.15;
             arg1.V = 1.2;
-            arg1.t = ay.Type_r.HOLD_FADE;
-            arg1.o = ay.Type_z.PULSE;
-            arg1.I = bg.pAsInt(bg.xAsInt(i, -1, 0.35), 0.95);
-            arg1.A = bg.pAsInt(j, 0.35);
+            arg1.t = NoiseOscillator.Type_r.HOLD_FADE;
+            arg1.o = NoiseOscillator.Type_z.PULSE;
+            arg1.I = ColorMath.pAsInt(ColorMath.xAsInt(i, -1, 0.35), 0.95);
+            arg1.A = ColorMath.pAsInt(j, 0.35);
             break;
          default:
             arg1.g = 0.02;
@@ -319,8 +317,8 @@ public final class PlayerTrail extends Module {
             arg1.a = -0.04;
             arg1.D = 2.0;
             arg1.L = 0.25;
-            arg1.t = ay.Type_r.FADE_IN_OUT;
-            arg1.o = ay.Type_z.SHRINK;
+            arg1.t = NoiseOscillator.Type_r.FADE_IN_OUT;
+            arg1.o = NoiseOscillator.Type_z.SHRINK;
       }
    }
 

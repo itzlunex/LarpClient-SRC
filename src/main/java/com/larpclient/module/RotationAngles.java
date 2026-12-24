@@ -21,7 +21,7 @@ public final class RotationAngles {
    }
 
    public class_243 rAsVec3d() {
-      return lk.MAsVec3d(this.n, this.m);
+      return RotationMath.MAsVec3d(this.n, this.m);
    }
 
    @Override

@@ -189,8 +189,8 @@ public final class ChinaHatFireRenderer {
    }
 
    public void RAsVoid(ChinaHatFireRenderer.Type_v arg1, int arg2, int arg3, double arg4) {
-      int i = bg.xAsInt(arg2, -13631488, 0.3);
-      int j = bg.xAsInt(arg3, -1, 0.35);
+      int i = ColorMath.xAsInt(arg2, -13631488, 0.3);
+      int j = ColorMath.xAsInt(arg3, -1, 0.35);
 
       for (int k = 0; k < 2; k++) {
          for (int l = 0; l < this.J; l++) {
@@ -202,11 +202,11 @@ public final class ChinaHatFireRenderer {
                if (this.Z[l]) {
                   d1 = 1.0 - 0.55 * d0;
                   d2 = FAsDouble(d0, 0.18) * (1.0 - d0) * 0.9;
-                  i1 = bg.xAsInt(j, arg3, d0);
+                  i1 = ColorMath.xAsInt(j, arg3, d0);
                } else {
                   d1 = d0 < 0.15 ? 0.55 + 0.45 * d0 / 0.15 : 1.0 - 0.6 * (d0 - 0.15) / 0.85;
                   d2 = FAsDouble(d0, 0.22) * (1.0 - d0) * 0.62;
-                  i1 = d0 < 0.4 ? bg.xAsInt(arg3, arg2, d0 / 0.4) : bg.xAsInt(arg2, i, (d0 - 0.4) / 0.6);
+                  i1 = d0 < 0.4 ? ColorMath.xAsInt(arg3, arg2, d0 / 0.4) : ColorMath.xAsInt(arg2, i, (d0 - 0.4) / 0.6);
                }
 
                int j1 = (int)Math.round(Math.clamp(d2 * arg4, 0.0, 1.0) * 255.0);

@@ -76,7 +76,7 @@ public class LarpClient implements ClientModInitializer {
       this.T.lAsVoid();
       NotificationHud.GAsW8().nAsVoid();
       AttackRaycast.kAsVoid();
-      com.larpclient.module.g.hAsVoid();
+      com.larpclient.module.ModuleRegistryHelper.hAsVoid();
       ClientLifecycleEvents.CLIENT_STOPPING.register((ClientStopping)arg1 -> {
          this.d.close();
          ActivityReporter.lAsVoid();

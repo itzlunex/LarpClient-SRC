@@ -1,11 +1,9 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.b_;
-import com.larpclient.o5;
-import com.larpclient.pa;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.TextWrapHelper;
+import com.larpclient.ParticleBatchHelper;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.class_1297;
@@ -18,7 +16,7 @@ public class TriggerBot extends Module {
    private final NumberSetting a = this.addSetting(new NumberSetting("Delay", "Attack delay (ticks)", 0.0, 0.0, 10.0, 1.0));
    private final BooleanSetting j = this.addSetting(new BooleanSetting("Players Only", "Only attack players", false));
    private final BooleanSetting E = this.addSetting(new BooleanSetting("Smart Delay", "Wait for attack cooldown", true));
-   private final pa U = new pa();
+   private final ParticleBatchHelper U = new ParticleBatchHelper();
    private class_1297 c;
    private String I = "Waiting for a target";
    private long z;
@@ -29,8 +27,8 @@ public class TriggerBot extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.VANILLA_INPUT);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.VANILLA_INPUT);
    }
 
    @Override
@@ -42,7 +40,7 @@ public class TriggerBot extends Module {
    private void uAsVoid(String arg1) {
       this.c = null;
       this.U.KAsVoid();
-      b_.KAsVoid(this);
+      BlockPlaceQueue.KAsVoid(this);
       this.VAsVoid(arg1);
    }
 
@@ -52,27 +50,27 @@ public class TriggerBot extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(131) == 34960751) {
-         if (RecoveredRuntimeOperations.m4(this.JAsBoolean(), 0, 1989871379) == 0) {
+      if (true) {
+         if (((this.JAsBoolean()) ? 1 : 0) == 0) {
             this.uAsVoid("Paused: input unavailable");
          } else {
             class_1297 class_1297 = this.LAsEntity();
-            if (RecoveredRuntimeOperations.m4(this.aAsBoolean(class_1297), 0, 18107355) == 0) {
+            if (((this.aAsBoolean(class_1297)) ? 1 : 0) == 0) {
                this.uAsVoid("Waiting for a target");
             } else {
-               String s = b_.MAsString(class_1297, mc.field_1724.method_55755(), mc.field_1724.method_5720());
+               String s = BlockPlaceQueue.MAsString(class_1297, mc.field_1724.method_55755(), mc.field_1724.method_5720());
                if (s != null) {
                   this.uAsVoid("Waiting: " + s);
                } else {
                   this.c = class_1297;
-                  if (RecoveredRuntimeOperations.m4(this.U.bAsBoolean(class_1297, mc.field_1687.method_75260(), this.a.getValue().intValue()), 0, 615139553)
+                  if (((this.U.bAsBoolean(class_1297, mc.field_1687.method_75260(), this.a.getValue().intValue())) ? 1 : 0)
                      == 0) {
                      this.VAsVoid("Waiting for delay");
-                  } else if (RecoveredRuntimeOperations.m4(this.E.getValue(), 0, 1753579033) == 0 && !b_.VAsBoolean()) {
+                  } else if (((this.E.getValue()) ? 0 : 1) == 0 && !BlockPlaceQueue.VAsBoolean()) {
                      this.VAsVoid("Waiting for attack cooldown");
                   } else {
                      this.VAsVoid("Ready");
-                     b_.tAsVoid(
+                     BlockPlaceQueue.tAsVoid(
                         this,
                         class_1297,
                         mc.field_1724.method_55755(),
@@ -94,7 +92,7 @@ public class TriggerBot extends Module {
 
    private boolean JAsBoolean() {
       return this.isInGame()
-         && b_.jAsBoolean()
+         && BlockPlaceQueue.jAsBoolean()
          && mc.method_1569()
          && mc.method_18506() == null
          && !mc.field_1724.method_6115()
@@ -130,7 +128,7 @@ public class TriggerBot extends Module {
             && !class_1297x.method_7325()
             && !class_1297x.method_31481()
             && class_1297x.method_5668() != arg0.method_5668()) {
-            Optional optional = o5.iAsOptional(arg1, arg2, class_1297x.method_5829(), arg3);
+            Optional optional = TextWrapHelper.iAsOptional(arg1, arg2, class_1297x.method_5829(), arg3);
             if (!optional.isEmpty()) {
                double d1 = arg1.method_1025((class_243)optional.get());
                if (d1 < d0) {
@@ -157,8 +155,8 @@ public class TriggerBot extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(132) != 1970679829) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.uAsVoid("Waiting for a target");
          ClientLog.XAsVoid(

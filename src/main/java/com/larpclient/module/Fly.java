@@ -1,7 +1,6 @@
 package com.larpclient.module;
 
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larpclient.r6;
+import com.larpclient.MovementInputHelper;
 import java.util.Set;
 import net.minecraft.class_1656;
 import net.minecraft.class_243;
@@ -20,8 +19,8 @@ public class Fly extends Module {
    private float T;
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    public Fly() {
@@ -35,7 +34,7 @@ public class Fly extends Module {
    }
 
    public boolean vAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(457) == 562345808
+      return this.isEnabled() && true
          ? this.isRuntimeActive() && getMc().field_1724 != null && getMc().field_1724.method_5805()
          : false;
    }
@@ -51,8 +50,8 @@ public class Fly extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(458) == 1512641075) {
-         if (!this.isInGame() || !this.vAsBoolean() || RecoveredRuntimeOperations.m4(r6.VAsBoolean(), 0, 1582243006) == 0) {
+      if (true) {
+         if (!this.isInGame() || !this.vAsBoolean() || ((MovementInputHelper.VAsBoolean()) ? 1 : 0) == 0) {
             this.YAsVoid();
          } else if (this.i.pAsBoolean("Vanilla")) {
             class_1656 class_1656 = mc.field_1724.method_31549();
@@ -64,7 +63,7 @@ public class Fly extends Module {
                this.R = class_1656.field_7481;
             }
 
-            if (RecoveredRuntimeOperations.m4(class_1656.field_7479, this.C, 998721535) == 0) {
+            if (((class_1656.field_7479) == (this.C) ? 1 : 0) == 0) {
                this.c = class_1656.field_7479;
             }
 
@@ -72,11 +71,11 @@ public class Fly extends Module {
                this.R = class_1656.field_7481;
             }
 
-            if (RecoveredRuntimeOperations.m4(class_1656.field_7478, 0, 1411906367) == 0) {
+            if (((class_1656.field_7478) ? 1 : 0) == 0) {
                this.S = false;
             }
 
-            int i = RecoveredRuntimeOperations.m4(class_1656.field_7479, 0, 1487863711) == 0 ? 1 : 0;
+            int i = ((class_1656.field_7479) ? 1 : 0) == 0 ? 1 : 0;
             class_1656.field_7478 = true;
             class_1656.field_7479 = this.C = true;
             class_1656.field_7481 = this.T = this.g.getValue().floatValue() * 0.05F;
@@ -87,8 +86,8 @@ public class Fly extends Module {
             this.YAsVoid();
             class_243 class_243 = mc.field_1724.method_18798();
             if (!mc.field_1724.method_24828() && class_243.field_1351 < 0.0 && !mc.field_1724.method_5799() && !mc.field_1724.method_5771()) {
-               class_243 class_243x = r6.JAsVec3d().method_1021(this.g.getValue() * 0.15);
-               class_243 class_243xx = r6.PAsVec3d(new class_243(class_243.field_1352, 0.0, class_243.field_1350), class_243x, 0.04);
+               class_243 class_243x = MovementInputHelper.JAsVec3d().method_1021(this.g.getValue() * 0.15);
+               class_243 class_243xx = MovementInputHelper.PAsVec3d(new class_243(class_243.field_1352, 0.0, class_243.field_1350), class_243x, 0.04);
                mc.field_1724
                   .method_18800(
                      class_243xx.field_1352,

@@ -55,7 +55,7 @@ public final class DiscordAvatarRenderer {
             if (!this.HAsBoolean(crosshairsettings$type_q, j)) {
                return false;
             } else {
-               arg1.method_25293(class_10799.field_56883, this.g, arg2, arg3, 0.0F, 0.0F, arg4, arg4, this.y, this.y, this.y, this.y, qg.iAsInt(-1));
+               arg1.method_25293(class_10799.field_56883, this.g, arg2, arg3, 0.0F, 0.0F, arg4, arg4, this.y, this.y, this.y, this.y, AlphaScope.iAsInt(-1));
                return true;
             }
          }

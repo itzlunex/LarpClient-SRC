@@ -1,14 +1,12 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.EffectDrawBuffers;
 import com.larpclient.GlyphAtlas;
-import com.larpclient.ay;
-import com.larpclient.bd;
-import com.larpclient.bg;
-import com.larpclient.mb;
+import com.larpclient.NoiseOscillator;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.ColorMath;
+import com.larpclient.HighResClock;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -75,8 +73,8 @@ public final class PearlParticles extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(265) != 1772624151) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.XAsVoid();
          ClientLog.GAsVoid("PearlParticles", "Enabled; max 32 observed pearls, 4096 particles; source bloom sprite");
@@ -90,21 +88,21 @@ public final class PearlParticles extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(266) == 633274640) {
+      if (true) {
          if (this.isRuntimeActive() && this.isInGame()) {
             class_243 class_243 = this.getPlayer().method_73189();
             double d0;
             if (this.J != getMc().field_1687
                || this.x != this.getPlayer()
                || this.a != null
-                  && RecoveredRuntimeOperations.m4((d0 = class_243.method_1025(this.a) - 256.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 799574656) == 0) {
+                  && (((d0 = class_243.method_1025(this.a) - 256.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) <= 0 ? 1 : 0) == 0) {
                this.XAsVoid();
             }
 
             this.J = getMc().field_1687;
             this.x = this.getPlayer();
             this.a = class_243;
-            double d1 = mb.dAsDouble();
+            double d1 = HighResClock.dAsDouble();
             this.M.entrySet().removeIf(arg0 -> getMc().field_1687.method_8469(arg0.getKey()) != arg0.getValue() || arg0.getValue().method_31481());
             HashSet hashset = new HashSet();
             int i = 0;
@@ -152,11 +150,11 @@ public final class PearlParticles extends Module {
    }
 
    public boolean LAsBoolean(double arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(267) == 872692513) {
+      if (this.isEnabled() && true) {
          if (this.isRuntimeActive() && this.isInGame() && this.J == getMc().field_1687) {
             for (PearlParticles.Type_y pearlparticles$type_y : this.F) {
                double d0 = this.hAsDouble(pearlparticles$type_y, arg1);
-               if (d0 >= 0.001 && bg.pAsInt(this.iAsInt(pearlparticles$type_y, arg1), d0) >>> 24 != 0) {
+               if (d0 >= 0.001 && ColorMath.pAsInt(this.iAsInt(pearlparticles$type_y, arg1), d0) >>> 24 != 0) {
                   return true;
                }
             }
@@ -176,21 +174,21 @@ public final class PearlParticles extends Module {
    }
 
    private int iAsInt(PearlParticles.Type_y arg1, double arg2) {
-      return this.i.getValue() ? bg.xAsInt(bd.w, bd.Q, 0.5 + 0.5 * Math.sin(arg2 * 2.0 + arg1.O * 0.04)) : this.Q.getValue();
+      return this.i.getValue() ? ColorMath.xAsInt(ShaderOverlayStyle.w, ShaderOverlayStyle.Q, 0.5 + 0.5 * Math.sin(arg2 * 2.0 + arg1.O * 0.04)) : this.Q.getValue();
    }
 
    public void aAsVoid(class_4587 arg1, EffectDrawBuffers arg2, class_12075 arg3, double arg4, boolean arg6) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(268) == 208449963 && this.isRuntimeActive() && this.J == getMc().field_1687) {
+      if (this.isEnabled() && true && this.isRuntimeActive() && this.J == getMc().field_1687) {
          GlyphAtlas glyphatlas = new GlyphAtlas(arg1, arg2, arg3);
 
          for (PearlParticles.Type_y pearlparticles$type_y : this.F) {
             double d0 = this.hAsDouble(pearlparticles$type_y, arg4);
             if (!(d0 < 0.001)) {
-               class_243 class_243 = pearlparticles$type_y.D.method_35590(pearlparticles$type_y.P, mb.LAsFloat());
+               class_243 class_243 = pearlparticles$type_y.D.method_35590(pearlparticles$type_y.P, HighResClock.LAsFloat());
                int i = this.iAsInt(pearlparticles$type_y, arg4);
                double d1 = Math.clamp((arg4 - pearlparticles$type_y.G) / this.K.getValue(), 0.0, 1.0);
-               i = bg.xAsInt(i, i & 0xFF000000 | 16777215, 0.22 * Math.pow(1.0 - d1, 4.0));
-               glyphatlas.aAsVoid(class_243, xAsDouble(this.V.getValue(), d1, pearlparticles$type_y.O), bg.pAsInt(i, d0));
+               i = ColorMath.xAsInt(i, i & 0xFF000000 | 16777215, 0.22 * Math.pow(1.0 - d1, 4.0));
+               glyphatlas.aAsVoid(class_243, xAsDouble(this.V.getValue(), d1, pearlparticles$type_y.O), ColorMath.pAsInt(i, d0));
             }
          }
       }
@@ -200,7 +198,7 @@ public final class PearlParticles extends Module {
       int i = arg4 * -1640531527;
       i ^= i >>> 16;
       double d0 = 0.74 + 0.26 * (i >>> 8 & 65535) / 65535.0;
-      return arg0 * d0 * (1.0 - 0.55 * ay.RAsDouble(arg2));
+      return arg0 * d0 * (1.0 - 0.55 * NoiseOscillator.RAsDouble(arg2));
    }
 
    private static final class Type_y {

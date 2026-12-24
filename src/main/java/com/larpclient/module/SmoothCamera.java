@@ -1,9 +1,7 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.p5;
+import com.larpclient.FreecamCamera;
 import java.util.Locale;
 import net.minecraft.class_1309;
 import net.minecraft.class_243;
@@ -48,16 +46,16 @@ public final class SmoothCamera extends Module {
       return w;
    }
 
-   public static boolean oAsBoolean(p5.Type_u arg0) {
-      return arg0 == p5.Type_u.NONE
-         || arg0 == p5.Type_u.AURA
-         || arg0 == p5.Type_u.AUTOTRAP
-         || arg0 == p5.Type_u.AUTOWEB
-         || arg0 == p5.Type_u.AUTOANCHOR
-         || arg0 == p5.Type_u.MACE
-         || arg0 == p5.Type_u.AUTOCRYSTAL
-         || arg0 == p5.Type_u.PEARLCATCH
-         || arg0 == p5.Type_u.WINDHOP;
+   public static boolean oAsBoolean(FreecamCamera.Type_u arg0) {
+      return arg0 == FreecamCamera.Type_u.NONE
+         || arg0 == FreecamCamera.Type_u.AURA
+         || arg0 == FreecamCamera.Type_u.AUTOTRAP
+         || arg0 == FreecamCamera.Type_u.AUTOWEB
+         || arg0 == FreecamCamera.Type_u.AUTOANCHOR
+         || arg0 == FreecamCamera.Type_u.MACE
+         || arg0 == FreecamCamera.Type_u.AUTOCRYSTAL
+         || arg0 == FreecamCamera.Type_u.PEARLCATCH
+         || arg0 == FreecamCamera.Type_u.WINDHOP;
    }
 
    private NumberSetting EAsNumberSetting(String arg1, String arg2, double arg3) {
@@ -70,7 +68,7 @@ public final class SmoothCamera extends Module {
    }
 
    public class_243 JAsVec3d(class_4184 arg1, class_243 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(419) == 279862748) {
+      if (this.isEnabled() && true) {
          class_310 class_310 = getMc();
          if (this.isRuntimeActive()
             && class_310 != null
@@ -80,7 +78,7 @@ public final class SmoothCamera extends Module {
             && arg1.method_19331() != null
             && !(arg1.method_19331() instanceof class_1309 class_1309 && class_1309.method_6113())
             && !mc.field_1773.method_35765()
-            && oAsBoolean(p5.NAsP5_Type_u())
+            && oAsBoolean(FreecamCamera.NAsP5_Type_u())
             && (!class_310.field_1690.method_31044().method_31034() || this.p.getValue())) {
             long j = System.nanoTime();
             class_5498 class_5498 = class_310.field_1690.method_31044();
@@ -121,8 +119,8 @@ public final class SmoothCamera extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(420) != 761731862) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.wAsVoid();
          ClientLog.XAsVoid("SmoothCamera", "Position smoothing enabled; mode={}, first POV={}", this.n.getValue(), this.p.getValue());

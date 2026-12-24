@@ -21,10 +21,10 @@ import org.joml.Matrix4f;
 import org.joml.Quaternionfc;
 import org.joml.Vector3f;
 
-public final class EffectGeometryRenderer implements o_ {
+public final class EffectGeometryRenderer implements GeometryBatchWriter {
    public static final class_1921 x = class_1921.method_75940("larp_effects", class_12247.method_75927(WorldLabelLayout.g).method_75937().method_75938());
-   private static final class_1921[][] I = new class_1921[x4.Type_i.values().length][3];
-   private static final class_1921[][] j = new class_1921[x4.Type_i.values().length][3];
+   private static final class_1921[][] I = new class_1921[BlendMode.Type_i.values().length][3];
+   private static final class_1921[][] j = new class_1921[BlendMode.Type_i.values().length][3];
    private static final class_1921 m;
    private static final double[] c = new double[60];
    private final double[] Q = new double[18];
@@ -43,7 +43,7 @@ public final class EffectGeometryRenderer implements o_ {
          .method_75938()
    );
    private boolean C;
-   private x4.Type_g B = x4.Type_g.ALPHA;
+   private BlendMode.Type_g B = BlendMode.Type_g.ALPHA;
    private boolean W;
    private final EffectDrawBuffers u;
    private final class_4587 e;
@@ -86,7 +86,7 @@ public final class EffectGeometryRenderer implements o_ {
    }
 
    @Override
-   public void blend(x4.Type_g arg1) {
+   public void blend(BlendMode.Type_g arg1) {
       this.B = arg1;
    }
 
@@ -95,7 +95,7 @@ public final class EffectGeometryRenderer implements o_ {
       this.W = arg1;
    }
 
-   public static class_1921 fAsRenderLayer(x4.Type_g arg0) {
+   public static class_1921 fAsRenderLayer(BlendMode.Type_g arg0) {
       return f[arg0.ordinal()];
    }
 
@@ -104,7 +104,7 @@ public final class EffectGeometryRenderer implements o_ {
    }
 
    public static void YAsVoid() {
-      for (class_1921 class_1921 : I[x4.Type_i.DEFAULT.ordinal()]) {
+      for (class_1921 class_1921 : I[BlendMode.Type_i.DEFAULT.ordinal()]) {
          WorldLabelLayout.DAsVoid(class_1921.method_73243());
       }
 
@@ -127,7 +127,7 @@ public final class EffectGeometryRenderer implements o_ {
    }
 
    public static void aAsVoid() {
-      for (class_1921 class_1921 : j[x4.Type_i.DEFAULT.ordinal()]) {
+      for (class_1921 class_1921 : j[BlendMode.Type_i.DEFAULT.ordinal()]) {
          WorldLabelLayout.DAsVoid(class_1921.method_73243());
       }
    }
@@ -152,7 +152,7 @@ public final class EffectGeometryRenderer implements o_ {
    public void dAsVoid(class_10017 arg1, double arg2, double arg4, double arg6, int arg8, int arg9, boolean arg10) {
       Matrix4f matrix4f = CosmeticSubmissionHandler.dAsMatrix4f(arg1, this.e);
       if (matrix4f != null) {
-         xh.YAsVoid(this, matrix4f, arg2, arg4, arg6, arg8, arg9, arg10);
+         HatMeshHelper.YAsVoid(this, matrix4f, arg2, arg4, arg6, arg8, arg9, arg10);
       }
    }
 
@@ -216,7 +216,7 @@ public final class EffectGeometryRenderer implements o_ {
             arg7
          );
          this.pAsVoid(arg1, arg9, arg10, 1.0);
-         op.YAsVoid("China Hat fire particles", arg1.aAsInt());
+         RenderProfiler.YAsVoid("China Hat fire particles", arg1.aAsInt());
       }
    }
 
@@ -283,7 +283,7 @@ public final class EffectGeometryRenderer implements o_ {
       this.u
          .XAsVertexConsumer(f[this.B.ordinal()])
          .method_22918(this.H, (float)(arg1 - this.K.field_1352), (float)(arg3 - this.K.field_1351), (float)(arg5 - this.K.field_1350))
-         .method_39415(this.B == x4.Type_g.PREMULTIPLIED_ALPHA ? JAsInt(arg7) : arg7);
+         .method_39415(this.B == BlendMode.Type_g.PREMULTIPLIED_ALPHA ? JAsInt(arg7) : arg7);
    }
 
    private void DAsVoid(class_4588 arg1, double arg2, double arg4, double arg6, int arg8) {
@@ -325,8 +325,8 @@ public final class EffectGeometryRenderer implements o_ {
    }
 
    public void zAsVoid(double arg1, double arg3, double arg5, double arg7, double arg9, double arg11, double arg13, double arg15, int arg17, int arg18) {
-      this.ZAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, arg13 * 2.5, arg15 * 2.5, bg.pAsInt(arg17, 0.07), bg.pAsInt(arg18, 0.07));
-      this.ZAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, arg13 * 1.25, arg15 * 1.25, bg.pAsInt(arg17, 0.3), bg.pAsInt(arg18, 0.3));
+      this.ZAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, arg13 * 2.5, arg15 * 2.5, ColorMath.pAsInt(arg17, 0.07), ColorMath.pAsInt(arg18, 0.07));
+      this.ZAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, arg13 * 1.25, arg15 * 1.25, ColorMath.pAsInt(arg17, 0.3), ColorMath.pAsInt(arg18, 0.3));
       this.ZAsVoid(
          arg1,
          arg3,
@@ -336,8 +336,8 @@ public final class EffectGeometryRenderer implements o_ {
          arg11,
          arg13 * 0.23,
          arg15 * 0.23,
-         bg.xAsInt(arg17, arg17 & 0xFF000000 | 16777215, 0.48),
-         bg.xAsInt(arg18, arg18 & 0xFF000000 | 16777215, 0.48)
+         ColorMath.xAsInt(arg17, arg17 & 0xFF000000 | 16777215, 0.48),
+         ColorMath.xAsInt(arg18, arg18 & 0xFF000000 | 16777215, 0.48)
       );
    }
 
@@ -445,14 +445,14 @@ public final class EffectGeometryRenderer implements o_ {
       if (!arg2) {
          return arg0;
       } else {
-         return arg1 < 2 ? bg.pAsInt(arg0, arg1 == 0 ? 0.07 : 0.3) : bg.xAsInt(arg0, arg0 & 0xFF000000 | 16777215, 0.48);
+         return arg1 < 2 ? ColorMath.pAsInt(arg0, arg1 == 0 ? 0.07 : 0.3) : ColorMath.xAsInt(arg0, arg0 & 0xFF000000 | 16777215, 0.48);
       }
    }
 
    public void UAsVoid(class_10017 arg1, class_243 arg2, double arg3, double arg5, double arg7, int arg9, int arg10, boolean arg11) {
       Matrix4f matrix4f = CosmeticSubmissionHandler.dAsMatrix4f(arg1, this.e);
       if (matrix4f != null) {
-         mo.JAsVoid(this, matrix4f, arg3, arg5, arg7, arg9, arg10, arg11);
+         ChinaHatRingRenderer.JAsVoid(this, matrix4f, arg3, arg5, arg7, arg9, arg10, arg11);
       } else {
          this.bAsVoid(arg2, arg3, arg5, arg9, arg10, arg11);
       }
@@ -467,7 +467,7 @@ public final class EffectGeometryRenderer implements o_ {
       }
 
       if (arg8) {
-         this.oAsVoid(arg1, arg2, 0.009, bg.xAsInt(arg7, arg7 & 0xFF000000 | 16777215, 0.4));
+         this.oAsVoid(arg1, arg2, 0.009, ColorMath.xAsInt(arg7, arg7 & 0xFF000000 | 16777215, 0.4));
       }
    }
 
@@ -506,15 +506,15 @@ public final class EffectGeometryRenderer implements o_ {
       double d7 = d3 * arg12 - d1 * arg16;
       double d8 = d1 * arg14 - d2 * arg12;
       class_4588 class_4588 = this.u.XAsVertexConsumer(f[this.B.ordinal()]);
-      int premul = this.B == x4.Type_g.PREMULTIPLIED_ALPHA ? 1 : 0;
+      int premul = this.B == BlendMode.Type_g.PREMULTIPLIED_ALPHA ? 1 : 0;
 
       for (int j = 0; j < 4; j++) {
          double d9 = Math.max(0.0, arg7 + (j / 2.0 - 1.0) * arg9);
          double d10 = Math.max(0.0, arg7 + ((j + 1) / 2.0 - 1.0) * arg9);
          double d11 = j == 0 ? 0.0 : (j == 2 ? 1.0 : 0.22);
          double d12 = j == 3 ? 0.0 : (j == 1 ? 1.0 : 0.22);
-         int k = bg.pAsInt(arg11, d11);
-         int l = bg.pAsInt(arg11, d12);
+         int k = ColorMath.pAsInt(arg11, d11);
+         int l = ColorMath.pAsInt(arg11, d12);
          if (premul != 0) {
             k = JAsInt(k);
             l = JAsInt(l);
@@ -536,13 +536,13 @@ public final class EffectGeometryRenderer implements o_ {
    }
 
    public void IAsVoid(double arg1, double arg3, double arg5, double arg7, double arg9, double arg11, double arg13, int arg15) {
-      bz.XAsVoid(this.Q, arg7, arg9, arg11, arg13);
+      LowPolyMeshShade.XAsVoid(this.Q, arg7, arg9, arg11, arg13);
 
-      for (int i = 0; i < bz.uAsInt(); i++) {
-         int j = bz.lAsInt(this.Q, i, arg15);
+      for (int i = 0; i < LowPolyMeshShade.uAsInt(); i++) {
+         int j = LowPolyMeshShade.lAsInt(this.Q, i, arg15);
 
          for (int k = 0; k < 4; k++) {
-            int l = bz.CAsInt(i, k) * 3;
+            int l = LowPolyMeshShade.CAsInt(i, k) * 3;
             this.vertex(arg1 + this.Q[l], arg3 + this.Q[l + 1], arg5 + this.Q[l + 2], j);
          }
       }
@@ -606,7 +606,7 @@ public final class EffectGeometryRenderer implements o_ {
    public void cAsVoid(
       double arg1, double arg3, double arg5, double arg7, double arg9, int arg11, ParticleEmitterEngine.Type_a arg12, double arg13, double arg15, double arg17
    ) {
-      this.hAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, arg12, arg13, arg15, arg17, x4.Type_i.DEFAULT);
+      this.hAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, arg12, arg13, arg15, arg17, BlendMode.Type_i.DEFAULT);
    }
 
    public void hAsVoid(
@@ -620,7 +620,7 @@ public final class EffectGeometryRenderer implements o_ {
       double arg13,
       double arg15,
       double arg17,
-      x4.Type_i arg19
+      BlendMode.Type_i arg19
    ) {
       byte b0 = switch (arg12) {
          case Glow -> 0;
@@ -660,18 +660,18 @@ public final class EffectGeometryRenderer implements o_ {
    }
 
    public void gAsVoid(double arg1, double arg3, double arg5, double arg7, double arg9, double arg11, double arg13, double arg15, int arg17) {
-      ol.cAsVoid(c, arg7, arg9, arg11, arg13, arg15);
+      KeybindHudHelper.cAsVoid(c, arg7, arg9, arg11, arg13, arg15);
       class_4588 class_4588 = this.u.XAsVertexConsumer(m);
 
       for (int i = 0; i < 18; i++) {
-         int j = ol.UAsInt(c, i, arg17);
+         int j = KeybindHudHelper.UAsInt(c, i, arg17);
 
          for (int k = 0; k < 4; k++) {
-            int l = ol.LAsInt(i, k) * 3;
+            int l = KeybindHudHelper.LAsInt(i, k) * 3;
             class_4588.method_22918(
                   this.H, (float)(arg1 - this.K.field_1352 + c[l]), (float)(arg3 - this.K.field_1351 + c[l + 1]), (float)(arg5 - this.K.field_1350 + c[l + 2])
                )
-               .method_22913((float)ol.IAsDouble(i, k), (float)ol.wAsDouble(i, k))
+               .method_22913((float)KeybindHudHelper.IAsDouble(i, k), (float)KeybindHudHelper.wAsDouble(i, k))
                .method_39415(j);
          }
       }
@@ -685,14 +685,14 @@ public final class EffectGeometryRenderer implements o_ {
          double d1 = (double)(j + 1) / i;
          double d2 = arg6 + (arg8 - arg6) * d0;
          double d3 = arg6 + (arg8 - arg6) * d1;
-         int k = bg.xAsInt(arg10, arg11, d0);
-         int l = bg.xAsInt(arg10, arg11, d1);
+         int k = ColorMath.xAsInt(arg10, arg11, d0);
+         int l = ColorMath.xAsInt(arg10, arg11, d1);
          double d4 = arg1.field_1351 + Math.sin(d2 * 2.0) * arg12;
          double d5 = arg1.field_1351 + Math.sin(d3 * 2.0) * arg12;
          this.vertex(arg1.field_1352 + Math.cos(d2) * arg2, d4, arg1.field_1350 + Math.sin(d2) * arg2, k);
          this.vertex(arg1.field_1352 + Math.cos(d3) * arg2, d5, arg1.field_1350 + Math.sin(d3) * arg2, l);
-         this.vertex(arg1.field_1352 + Math.cos(d3) * (arg2 + arg4), d5, arg1.field_1350 + Math.sin(d3) * (arg2 + arg4), bg.pAsInt(l, 0.15));
-         this.vertex(arg1.field_1352 + Math.cos(d2) * (arg2 + arg4), d4, arg1.field_1350 + Math.sin(d2) * (arg2 + arg4), bg.pAsInt(k, 0.15));
+         this.vertex(arg1.field_1352 + Math.cos(d3) * (arg2 + arg4), d5, arg1.field_1350 + Math.sin(d3) * (arg2 + arg4), ColorMath.pAsInt(l, 0.15));
+         this.vertex(arg1.field_1352 + Math.cos(d2) * (arg2 + arg4), d4, arg1.field_1350 + Math.sin(d2) * (arg2 + arg4), ColorMath.pAsInt(k, 0.15));
       }
    }
 
@@ -724,7 +724,7 @@ public final class EffectGeometryRenderer implements o_ {
             .method_75938()
       );
 
-      for (x4.Type_g x4$type_g : x4.Type_g.values()) {
+      for (BlendMode.Type_g x4$type_g : BlendMode.Type_g.values()) {
          BlendFunction blendfunction = switch (x4$type_g) {
             case ALPHA -> BlendFunction.TRANSLUCENT;
             case ADDITIVE -> BlendFunction.LIGHTNING;
@@ -737,7 +737,7 @@ public final class EffectGeometryRenderer implements o_ {
             .withDepthWrite(false)
             .withBlend(blendfunction)
             .withCull(false);
-         if (x4$type_g == x4.Type_g.PREMULTIPLIED_ALPHA) {
+         if (x4$type_g == BlendMode.Type_g.PREMULTIPLIED_ALPHA) {
             builder.withShaderDefine("PREMULTIPLIED");
          }
 
@@ -748,7 +748,7 @@ public final class EffectGeometryRenderer implements o_ {
             )
             .build();
 
-         for (x4.Type_i x4$type_i : x4.Type_i.values()) {
+         for (BlendMode.Type_i x4$type_i : BlendMode.Type_i.values()) {
             I[x4$type_i.ordinal()][x4$type_g.ordinal()] = class_1921.method_75940(
                "larp_sprites_" + x4$type_i + "_" + x4$type_g,
                class_12247.method_75927(renderpipeline1)
@@ -758,7 +758,7 @@ public final class EffectGeometryRenderer implements o_ {
             );
          }
 
-         for (x4.Type_i x4$type_i : x4.Type_i.values()) {
+         for (BlendMode.Type_i x4$type_i : BlendMode.Type_i.values()) {
             j[x4$type_i.ordinal()][x4$type_g.ordinal()] = class_1921.method_75940(
                "larp_soft_sprites_" + x4$type_i + "_" + x4$type_g,
                class_12247.method_75927(renderpipeline2)

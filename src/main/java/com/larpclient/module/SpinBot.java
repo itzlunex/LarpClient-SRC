@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import net.minecraft.class_3532;
 import net.minecraft.class_408;
@@ -25,8 +23,8 @@ public final class SpinBot extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(158) != 1561730283) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          getMc();
          this.u = this.B = mc.field_1724 == null ? 0.0F : mc.field_1724.field_6283;
@@ -41,16 +39,16 @@ public final class SpinBot extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(159) == 1016810748) {
+      if (true) {
          this.B = this.u;
          this.u = class_3532.method_15393(
-            this.u + this.E.getValue().floatValue() / 20.0F * (RecoveredRuntimeOperations.m4(this.M.pAsBoolean("Clockwise"), 0, 561727524) == 0 ? 1 : -1)
+            this.u + this.E.getValue().floatValue() / 20.0F * (((this.M.pAsBoolean("Clockwise")) ? 0 : 1) == 0 ? 1 : -1)
          );
       }
    }
 
    public float gAsFloat(float arg1, float arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(160) == 1647465073) {
+      if (this.isEnabled() && true) {
          return this.mAsBoolean() ? class_3532.method_15393(class_3532.method_17821(arg2, this.B, this.u)) : arg1;
       } else {
          return arg1;
@@ -58,7 +56,7 @@ public final class SpinBot extends Module {
    }
 
    public float gAsFloat(float arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(161) == 454557011) {
+      if (this.isEnabled() && true) {
          return this.mAsBoolean() ? 0.0F : arg1;
       } else {
          return arg1;

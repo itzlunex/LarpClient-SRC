@@ -60,7 +60,7 @@ import com.larpclient.module.Wings;
 import com.larpclient.module.WorldColor;
 import com.larpclient.module.XRay;
 import com.larpclient.module.Zoom;
-import com.larpclient.module.sf;
+import com.larpclient.module.ScaffoldHelper;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -69,7 +69,7 @@ import java.util.Set;
 
 public final class ControlSettings {
    public static List<ControlSettings.Type_h> FAsList(Module arg0) {
-      if (arg0 instanceof nk nk) {
+      if (arg0 instanceof WorldRenderHelper nk) {
          ArrayList arraylist1 = new ArrayList();
          arraylist1.add(new ControlSettings.Type_h("Sky", List.of(nk.wAsModeSetting())));
          if (nk.IAsModule() instanceof CustomSky customsky) {
@@ -408,7 +408,7 @@ public final class ControlSettings {
             arraylist.add(new ControlSettings.Type_h("Animation", blockoverlay.vAsList()));
          }
 
-         if (arg0 instanceof sf sf) {
+         if (arg0 instanceof ScaffoldHelper sf) {
             arraylist.add(new ControlSettings.Type_h("Detection", sf.detectionSettings()));
             if (sf instanceof BaseFinder basefinder) {
                arraylist.add(new ControlSettings.Type_h("Diagnostics", basefinder.WAsList()));

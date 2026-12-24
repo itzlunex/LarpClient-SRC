@@ -1,14 +1,12 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BloomQuality;
 import com.larpclient.ClientLog;
 import com.larpclient.SkyShaderPreset;
-import com.larpclient.bd;
-import com.larpclient.bl;
-import com.larpclient.dt;
-import com.larpclient.mb;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.EntityBoxRenderer;
+import com.larpclient.HotbarHelper;
+import com.larpclient.HighResClock;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -46,8 +44,8 @@ public final class SkyShader extends Module {
    private final BooleanSetting G = this.addSetting(new BooleanSetting("Theme Color", "Use the client accent", true));
    private final ColorSetting D = this.addSetting(new ColorSetting("Custom Color", "Sky tint", -1));
    private final NumberSetting l = this.iAsNumberSetting("Lightning Rate", "How often lightning strikes", 1.0, 0.25, 3.0, 0.05);
-   private final bl I = new bl();
-   private final HashMap<String, dt> Y = new HashMap<>();
+   private final EntityBoxRenderer I = new EntityBoxRenderer();
+   private final HashMap<String, HotbarHelper> Y = new HashMap<>();
    private final HashSet<String> w = new HashSet<>();
    private int F = -1;
    private Object M;
@@ -96,7 +94,7 @@ public final class SkyShader extends Module {
    }
 
    public int ZAsInt() {
-      return this.G.getValue() ? bd.w : this.D.getValue();
+      return this.G.getValue() ? ShaderOverlayStyle.w : this.D.getValue();
    }
 
    public float TAsFloat() {
@@ -134,7 +132,7 @@ public final class SkyShader extends Module {
    }
 
    public boolean CAsBoolean() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(45) == 1426505984) {
+      if (this.isEnabled() && true) {
          CustomSky customsky = CustomSky.NAsCustomSky();
          return this.isRuntimeActive()
             && this.isInGame()
@@ -152,13 +150,13 @@ public final class SkyShader extends Module {
    }
 
    public boolean aAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(46) == 1084591713 ? this.P && this.CAsBoolean() && this.f.getValue().equals(this.r) : false;
+      return this.isEnabled() && true ? this.P && this.CAsBoolean() && this.f.getValue().equals(this.r) : false;
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(47) != 520311325) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.YAsVoid();
          ClientLog.GAsVoid("SkyShader", "Enabled; mode={}; CustomSky takes precedence when enabled", this.f.getValue());
@@ -172,7 +170,7 @@ public final class SkyShader extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(48) == 1020552038) {
+      if (true) {
          if (this.M != getMc().field_1687) {
             this.YAsVoid();
             this.M = getMc().field_1687;
@@ -180,12 +178,12 @@ public final class SkyShader extends Module {
 
          CustomSky customsky = CustomSky.NAsCustomSky();
          int i = customsky != null && customsky.isOperational() ? 1 : 0;
-         if (RecoveredRuntimeOperations.m4(i, 0, 1489395635) == 0 && RecoveredRuntimeOperations.m4(this.q, 0, 1384476203) == 0) {
+         if (i != 0 && !this.q) {
             ClientLog.GAsVoid("SkyShader", "CustomSky is enabled; Larp sky is suspended without changing either preference");
          }
 
          this.q = i != 0;
-         if (RecoveredRuntimeOperations.m4(i, 0, 855606668) == 0) {
+         if (((i) == 0 ? 1 : 0) == 0) {
             this.eAsVoid();
             this.a = 0.0 / 0.0;
          }
@@ -193,7 +191,7 @@ public final class SkyShader extends Module {
    }
 
    public boolean ZAsBoolean(class_276 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(49) == 215184430) {
+      if (this.isEnabled() && true) {
          this.P = false;
          if (!this.CAsBoolean()) {
             return false;
@@ -220,8 +218,8 @@ public final class SkyShader extends Module {
                   case "Core Nebula" -> "core_nebula";
                   default -> s.toLowerCase(Locale.ROOT);
                };
-               dt dt = this.Y.computeIfAbsent(s, var2x -> new dt(s1, this));
-               double d0 = mb.RAsDouble();
+               HotbarHelper dt = this.Y.computeIfAbsent(s, var2x -> new HotbarHelper(s1, this));
+               double d0 = HighResClock.RAsDouble();
                this.I.a = Double.isNaN(this.a) ? 0.0 : Math.clamp(d0 - this.a, 0.0, 0.1);
                this.a = d0;
                this.I.L = arg1;
@@ -246,7 +244,7 @@ public final class SkyShader extends Module {
    }
 
    private void eAsVoid() {
-      for (dt dt : this.Y.values()) {
+      for (HotbarHelper dt : this.Y.values()) {
          dt.close();
       }
 

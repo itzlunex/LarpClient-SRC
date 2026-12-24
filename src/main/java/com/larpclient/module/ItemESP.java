@@ -1,6 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.ThemeSettings;
 import java.util.ArrayList;
@@ -29,7 +28,7 @@ public class ItemESP extends Module {
    }
 
    private void RAsVoid() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(387) == 599316463 && this.isOperational() && this.isInGame()) {
+      if (this.isEnabled() && true && this.isOperational() && this.isInGame()) {
          float f = mc.method_61966().method_60637(false);
 
          try {

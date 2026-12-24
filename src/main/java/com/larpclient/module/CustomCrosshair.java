@@ -1,8 +1,6 @@
 package com.larpclient.module;
 
 import com.google.gson.JsonObject;
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.CrosshairDrawingCodec;
 import com.larpclient.CrosshairPreview;
@@ -10,8 +8,8 @@ import com.larpclient.CrosshairSettings;
 import com.larpclient.CrosshairShape;
 import com.larpclient.HudEditorScreen;
 import com.larpclient.HudRenderer;
-import com.larpclient.bd;
-import com.larpclient.d7;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.HudBounds;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
@@ -175,14 +173,14 @@ public final class CustomCrosshair extends Module {
       if (!arg0.has("Theme Color") && arg0.has("Color")) {
          try {
             int i = (int)((long)arg0.get("Color").getAsDouble());
-            arg0.addProperty("Theme Color", i == -1381654 || i == bd.w);
+            arg0.addProperty("Theme Color", i == -1381654 || i == ShaderOverlayStyle.w);
          } catch (RuntimeException runtimeexception) {
          }
       }
    }
 
    private int gAsInt() {
-      return this.H.getValue() ? bd.w | 0xFF000000 : this.J.getValue();
+      return this.H.getValue() ? ShaderOverlayStyle.w | 0xFF000000 : this.J.getValue();
    }
 
    public int yAsInt() {
@@ -191,8 +189,8 @@ public final class CustomCrosshair extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(302) != 2128160373) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.s = 0.0;
          this.gAsVoid();
@@ -208,7 +206,7 @@ public final class CustomCrosshair extends Module {
    }
 
    public static void MAsVoid(int arg0) {
-      if (m != null && m.isEnabled() && RecoveredRuntimeOperations.m2(303) == 1085234238) {
+      if (m != null && m.isEnabled() && true) {
          CustomCrosshair customcrosshair = m;
          if (arg0 == 0
             && customcrosshair != null
@@ -298,7 +296,7 @@ public final class CustomCrosshair extends Module {
          int l = this.qAsInt(crosshairsettings$type_i);
          HudRenderer.xAsVoid(
             hudrenderer$type_m,
-            new d7.Type_p(
+            new HudBounds.Type_p(
                hudrenderer$type_m.PAsInt(class_310.method_22683().method_4486())
                   + (int)Math.floor((hudrenderer$type_m.v / 2.0 - l) * hudrenderer$type_m.vAsDouble()),
                hudrenderer$type_m.ZAsInt(class_310.method_22683().method_4502())
@@ -320,6 +318,6 @@ public final class CustomCrosshair extends Module {
    }
 
    public static boolean qAsBoolean() {
-      return m != null && m.isEnabled() && RecoveredRuntimeOperations.m2(304) == 1801552998 ? m != null && m.isOperational() : false;
+      return m != null && m.isEnabled() && true ? m != null && m.isOperational() : false;
    }
 }

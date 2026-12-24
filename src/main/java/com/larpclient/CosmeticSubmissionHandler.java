@@ -1,6 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.SelfVisuals;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderPipeline.Builder;
@@ -152,7 +151,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
    }
 
    public static void TAsVoid(class_630 arg0, class_4587 arg1, EffectDrawBuffers arg2, class_2960 arg3, int arg4, double arg5, double arg7, boolean arg9) {
-      if (RecoveredRuntimeOperations.m2(556) == 883306959) {
+      if (true) {
          if (x.M != BloomQuality.J) {
             XAsVoid();
             x.M = BloomQuality.J;
@@ -180,7 +179,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
    public static void AAsVoid(
       class_10017 arg0, class_4587 arg1, EffectDrawBuffers arg2, CosmeticSubmissionHandler.Type_n arg3, int arg4, double arg5, boolean arg7
    ) {
-      if (RecoveredRuntimeOperations.m2(557) == 1229582452) {
+      if (true) {
          xAsVoid(arg0, arg1, arg2, arg3, arg4, arg5, arg7, true);
       }
    }
@@ -188,7 +187,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
    public static void xAsVoid(
       class_10017 arg0, class_4587 arg1, EffectDrawBuffers arg2, CosmeticSubmissionHandler.Type_n arg3, int arg4, double arg5, boolean arg7, boolean arg8
    ) {
-      if (RecoveredRuntimeOperations.m2(558) == 1217235105) {
+      if (true) {
          x.fAsVoid(arg0, arg1, arg2, arg3, arg4, arg5, arg7, arg8);
       }
    }
@@ -372,7 +371,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
    }
 
    public static class_11659 sAsOrderedRenderCommandQueue(class_11659 arg0) {
-      if (RecoveredRuntimeOperations.m2(559) != 137466891) {
+      if (false) {
          return arg0;
       } else {
          SelfVisuals selfvisuals = SelfVisuals.zAsSelfVisuals();
@@ -432,7 +431,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
                         LAsRenderLayer((class_2960)entry.getKey(), arg2, true),
                         (var12x, arg13) -> {
                            CosmeticSubmissionHandler.Type_r cosmeticsubmissionhandler$type_r = new CosmeticSubmissionHandler.Type_r(
-                              arg13, arg2, bd.w, d0, d1, d2, arg1
+                              arg13, arg2, ShaderOverlayStyle.w, d0, d1, d2, arg1
                            );
 
                            for (Object o777 : list1) {
@@ -452,7 +451,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
    }
 
    public static boolean TAsBoolean(class_630 arg0, class_4587 arg1, class_11659 arg2, class_1921 arg3, int arg4, int arg5, class_1058 arg6) {
-      if (RecoveredRuntimeOperations.m2(560) != 25817567) {
+      if (false) {
          return false;
       } else {
          SelfVisuals selfvisuals = SelfVisuals.zAsSelfVisuals();
@@ -474,11 +473,11 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
                   arg1,
                   LAsRenderLayer(class_12338.comp_5228(), cosmeticsubmissionhandler$type_n, true),
                   (var10xx, arg11) -> {
-                     long i = op.RAsLong();
+                     long i = RenderProfiler.RAsLong();
                      class_4587 class_4587 = new class_4587();
                      class_4587.method_23760().method_66521(var10xx);
                      class_4588 class_4588 = new CosmeticSubmissionHandler.Type_r(
-                        arg11, cosmeticsubmissionhandler$type_n, bd.w, selfvisuals.hAsDouble(), d1, d0, selfvisuals
+                        arg11, cosmeticsubmissionhandler$type_n, ShaderOverlayStyle.w, selfvisuals.hAsDouble(), d1, d0, selfvisuals
                      );
                      if (arg6 != null) {
                         class_4588 = arg6.method_24108(class_4588);
@@ -496,7 +495,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
                            selfvisuals.disable();
                         }
                      } finally {
-                        op.aAsVoid("SelfVisuals", i);
+                        RenderProfiler.aAsVoid("SelfVisuals", i);
                      }
                   }
                );
@@ -731,8 +730,8 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
          this.h = this.m && arg10.U.pAsBoolean("Horizontal");
          this.x = this.m ? arg10.M.getValue() : 0.0;
          this.K = this.W
-            ? mb.RAsDouble() * arg10.X.getValue() % 1.0
-            : (this.m && !arg10.U.pAsBoolean("Static") ? mb.RAsDouble() * arg10.Y.getValue() * (arg10.U.pAsBoolean("Upward") ? -1 : 1) % 1.0 : 0.0);
+            ? HighResClock.RAsDouble() * arg10.X.getValue() % 1.0
+            : (this.m && !arg10.U.pAsBoolean("Static") ? HighResClock.RAsDouble() * arg10.Y.getValue() * (arg10.U.pAsBoolean("Upward") ? -1 : 1) % 1.0 : 0.0);
          this.o = this.m
             || this.P
             || this.W
@@ -744,7 +743,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
          int j = this.m
             ? 0xFF000000 | (int)(arg10.n.getValue() * 255.0) << 16 | (int)(arg10.K.getValue() * 255.0) << 8
             : (this.P ? EntityMaterialRenderer.rAsInt(arg10, 1.0) : (this.W ? arg10.pAsInt() : arg3));
-         this.c = bg.pAsInt(j, arg4);
+         this.c = ColorMath.pAsInt(j, arg4);
       }
 
       public class_4588 method_22912(float arg1, float arg2, float arg3) {
@@ -776,7 +775,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
 
          int j = this.k & 3;
          this.d.method_22921(i, this.P ? (j == 2 ? 3 : (j == 3 ? 2 : j)) : (this.W ? this.Q : 0));
-         this.d.method_39415(this.o ? this.c : bg.pAsInt(this.B == CosmeticSubmissionHandler.Type_n.ORIGINAL ? arg1 : bg.xAsInt(arg1, this.H, 0.85), this.X));
+         this.d.method_39415(this.o ? this.c : ColorMath.pAsInt(this.B == CosmeticSubmissionHandler.Type_n.ORIGINAL ? arg1 : ColorMath.xAsInt(arg1, this.H, 0.85), this.X));
          return this;
       }
 

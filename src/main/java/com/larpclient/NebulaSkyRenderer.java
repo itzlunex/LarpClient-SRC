@@ -19,19 +19,19 @@ public final class NebulaSkyRenderer extends SkyShaderEffect {
    }
 
    @Override
-   protected void load(bl arg1) throws IOException {
+   protected void load(EntityBoxRenderer arg1) throws IOException {
       this.b = new class_1049(I);
       this.b.method_65857(this.b.method_65809(class_310.method_1551().method_1478()));
    }
 
    @Override
-   protected void advance(bl arg1) {
+   protected void advance(EntityBoxRenderer arg1) {
       this.i = this.i + arg1.a * arg1.U.vAsFloat();
       this.T = (this.T + arg1.a * Math.toRadians(arg1.U.YAsFloat())) % 6.283185307179586;
    }
 
    @Override
-   protected void write(bl arg1, ByteBuffer arg2) {
+   protected void write(EntityBoxRenderer arg1, ByteBuffer arg2) {
       CustomSky customsky = arg1.U;
       ThemePreset themepreset = customsky.YAsNv();
       fAsVoid(arg2, themepreset.zenith());

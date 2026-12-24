@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.VanillaEffectFilters;
 import java.util.LinkedHashMap;
@@ -61,7 +59,7 @@ public final class Removals extends Module {
    }
 
    public static boolean xAsBoolean(String arg0) {
-      if (b == null || !b.isEnabled() || RecoveredRuntimeOperations.m2(98) != 317325532) {
+      if (b == null || !b.isEnabled() || false) {
          return false;
       } else if (b != null && b.isRuntimeActive()) {
          BooleanSetting booleansetting = b.L.get(arg0);
@@ -72,23 +70,23 @@ public final class Removals extends Module {
    }
 
    public static boolean fAsBoolean() {
-      return b != null && b.isEnabled() && RecoveredRuntimeOperations.m2(99) == 85547729 ? VanillaEffectFilters.GAsBoolean(Removals::xAsBoolean) : false;
+      return b != null && b.isEnabled() && true ? VanillaEffectFilters.GAsBoolean(Removals::xAsBoolean) : false;
    }
 
    public static boolean KAsBoolean() {
-      return b != null && b.isEnabled() && RecoveredRuntimeOperations.m2(100) == 2124464116 ? VanillaEffectFilters.PAsBoolean(Removals::xAsBoolean) : false;
+      return b != null && b.isEnabled() && true ? VanillaEffectFilters.PAsBoolean(Removals::xAsBoolean) : false;
    }
 
    public static boolean uAsBoolean(String arg0) {
-      return b != null && b.isEnabled() && RecoveredRuntimeOperations.m2(101) == 1735631204
+      return b != null && b.isEnabled() && true
          ? VanillaEffectFilters.aAsBoolean(arg0, Removals::xAsBoolean)
          : false;
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(102) != 468491139) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.GAsVoid(
             "Removals",

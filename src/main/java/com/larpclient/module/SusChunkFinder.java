@@ -4,10 +4,10 @@ import com.larpclient.ChunkLightCapture;
 import com.larpclient.FindingZoneBounds;
 import com.larpclient.GrowthClueSummary;
 import com.larpclient.ThemeSettings;
-import com.larpclient.ae;
-import com.larpclient.u;
-import com.larpclient.wl;
-import com.larpclient.xc;
+import com.larpclient.PlacementSearchMode;
+import com.larpclient.ClientUtil;
+import com.larpclient.WorldColorHelper;
+import com.larpclient.ColorBlendHelper;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -20,7 +20,7 @@ import net.minecraft.class_243;
 import net.minecraft.class_2680;
 import net.minecraft.class_2818;
 
-public final class SusChunkFinder extends sf {
+public final class SusChunkFinder extends ScaffoldHelper {
    private final NumberSetting u = this.addSetting(
       new NumberSetting("Max Scan Y", "Highest growth/light height to inspect, capped at Y60", 48.0, -64.0, 60.0, 1.0)
    );
@@ -46,7 +46,7 @@ public final class SusChunkFinder extends sf {
    private GrowthClueSummary D = GrowthClueSummary.EMPTY;
    private List<FindingZoneBounds.Type_c> U = List.of();
    private final Set<Long> w = new HashSet<>();
-   private com.larpclient.s P;
+   private com.larpclient.GuiDrawHelper P;
    private int Q;
    private class_2818 f;
 
@@ -81,7 +81,7 @@ public final class SusChunkFinder extends sf {
          || arg0.method_27852(class_2246.field_27162);
    }
 
-   private boolean TAsBoolean(u.Type_o arg1) {
+   private boolean TAsBoolean(ClientUtil.Type_o arg1) {
       return switch (arg1) {
          case KELP -> this.F.getValue();
          case BAMBOO -> this.J.getValue();
@@ -93,7 +93,7 @@ public final class SusChunkFinder extends sf {
 
    @Override
    protected boolean candidate(class_2680 arg1) {
-      return pAsBoolean(arg1) || com.larpclient.u.gAsBoolean(arg1);
+      return pAsBoolean(arg1) || com.larpclient.ClientUtil.gAsBoolean(arg1);
    }
 
    @Override
@@ -170,21 +170,21 @@ public final class SusChunkFinder extends sf {
    protected void scanBlock(class_2818 arg1, class_2680 arg2, int arg3, int arg4, int arg5) {
       if (arg4 >= this.minimumY() && arg4 <= this.maximumY()) {
          this.count(arg2, arg4);
-         if (com.larpclient.u.gAsBoolean(arg2) || this.I.getValue() && this.D.light() < 16) {
+         if (com.larpclient.ClientUtil.gAsBoolean(arg2) || this.I.getValue() && this.D.light() < 16) {
             class_2338 class_2338 = new class_2338(arg1.method_12004().method_8326() + arg3, arg4, arg1.method_12004().method_8328() + arg5);
             if (this.I.getValue()
                && this.D.light() < 16
                && this.P != null
                && (
-                  com.larpclient.u.DAsBoolean(arg2, this.P.OAsInt(class_2338.method_10263(), arg4, class_2338.method_10260()), class_2338, this::nAsBlockState)
-                     || xc.qAsBoolean(class_2338, var1x -> this.P.OAsInt(var1x.method_10263(), var1x.method_10264(), var1x.method_10260()), this::nAsBlockState)
+                  com.larpclient.ClientUtil.DAsBoolean(arg2, this.P.OAsInt(class_2338.method_10263(), arg4, class_2338.method_10260()), class_2338, this::nAsBlockState)
+                     || ColorBlendHelper.qAsBoolean(class_2338, var1x -> this.P.OAsInt(var1x.method_10263(), var1x.method_10264(), var1x.method_10260()), this::nAsBlockState)
                )) {
                this.D = this.D.plus(new GrowthClueSummary(1, 0, 0, 0, 0, 0));
                this.Q = arg4;
             }
 
-            if (com.larpclient.u.gAsBoolean(arg2)) {
-               u.Type_o u$type_o = com.larpclient.u.IAsU_Type_o(arg2, class_2338, this::nAsBlockState);
+            if (com.larpclient.ClientUtil.gAsBoolean(arg2)) {
+               ClientUtil.Type_o u$type_o = com.larpclient.ClientUtil.IAsU_Type_o(arg2, class_2338, this::nAsBlockState);
                if (u$type_o != null && this.TAsBoolean(u$type_o)) {
                   this.D = this.D.plus(switch (u$type_o) {
                      case KELP -> new GrowthClueSummary(0, 1, 0, 0, 0, 0);
@@ -201,13 +201,13 @@ public final class SusChunkFinder extends sf {
    }
 
    @Override
-   protected wl.Type_v evidence() {
-      wl.Type_v wl$type_v = super.evidence();
-      return new wl.Type_v(wl$type_v.mature(), wl$type_v.buds(), 0, this.Q == -2147483648 ? wl$type_v.sampleY() : this.Q, ae.EMPTY, this.D, List.of());
+   protected WorldColorHelper.Type_v evidence() {
+      WorldColorHelper.Type_v wl$type_v = super.evidence();
+      return new WorldColorHelper.Type_v(wl$type_v.mature(), wl$type_v.buds(), 0, this.Q == -2147483648 ? wl$type_v.sampleY() : this.Q, PlacementSearchMode.EMPTY, this.D, List.of());
    }
 
    @Override
-   protected boolean qualifies(wl.Type_v arg1) {
+   protected boolean qualifies(WorldColorHelper.Type_v arg1) {
       return arg1.matureAmethyst(this.s.getValue().intValue(), this.H.getValue().intValue()) || arg1.sus().score() >= this.rAsInt();
    }
 
@@ -222,7 +222,7 @@ public final class SusChunkFinder extends sf {
 
    @Override
    protected void afterScan() {
-      Map<Long, wl.Type_v> map = this.FAsWl().EAsMap();
+      Map<Long, WorldColorHelper.Type_v> map = this.FAsWl().EAsMap();
       HashSet hashset = new HashSet();
       map.forEach((var2xx, var3x) -> {
          if (var3x.sus().score() > 0 || this.qualifies(var3x)) {
@@ -237,7 +237,7 @@ public final class SusChunkFinder extends sf {
          byte b0 = 0;
 
          for (long i : findingzonebounds$type_c.members()) {
-            wl.Type_v wl$type_v = map.get(i);
+            WorldColorHelper.Type_v wl$type_v = map.get(i);
             growthcluesummary = growthcluesummary.plus(wl$type_v.sus());
             b0 |= (byte)(this.qualifies(wl$type_v) ? 1 : 0);
          }
@@ -262,7 +262,7 @@ public final class SusChunkFinder extends sf {
    }
 
    @Override
-   protected void drawEvidence(class_1923 arg1, wl.Type_v arg2, ThemeSettings arg3, int arg4) {
+   protected void drawEvidence(class_1923 arg1, WorldColorHelper.Type_v arg2, ThemeSettings arg3, int arg4) {
       if (this.L.getValue() && this.W.getValue()) {
          for (FindingZoneBounds.Type_c findingzonebounds$type_c : this.U) {
             if (findingzonebounds$type_c.members().contains(arg1.method_8324())) {
@@ -281,7 +281,7 @@ public final class SusChunkFinder extends sf {
    }
 
    @Override
-   protected String describe(wl.Type_v arg1) {
+   protected String describe(WorldColorHelper.Type_v arg1) {
       return arg1.sus().score() > 0 ? arg1.sus().describe() : arg1.mature() + " mature, " + arg1.buds() + " buds (" + arg1.maturePercent() + "% mature)";
    }
 

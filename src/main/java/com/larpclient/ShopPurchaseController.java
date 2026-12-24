@@ -137,7 +137,7 @@ public final class ShopPurchaseController {
                D.merge(class_1799.method_7909(), class_1799.method_7947(), Integer::sum);
             }
 
-            D.replaceAll((var0x, var1x) -> com.larpclient.m.mAsInt(var1x));
+            D.replaceAll((var0x, var1x) -> com.larpclient.ShopPriceFilter.mAsInt(var1x));
             u = true;
             l = true;
             B = g + 120;
@@ -176,7 +176,7 @@ public final class ShopPurchaseController {
          K++;
          if (l && v && !z) {
             z = true;
-            al.UAsVoid(0L, () -> {
+            TickRateTracker.UAsVoid(0L, () -> {
                z = false;
                if (l && v) {
                   rAsVoid(class_310.method_1551());
@@ -269,8 +269,8 @@ public final class ShopPurchaseController {
                         if (class_1735.field_7871 != arg0.field_1724.method_31548() && class_1735.method_7677().method_31574(X)) {
                            class_9290 class_9290 = (class_9290)class_1735.method_7677().method_58694(class_9334.field_49632);
                            List list = class_9290 == null ? List.of() : class_9290.comp_2400().stream().map(class_2561::getString).toList();
-                           m.Type_i m$type_i = com.larpclient.m.CAsM_Type_i(list);
-                           if (m$type_i == com.larpclient.m.Type_i.SAFE) {
+                           ShopPriceFilter.Type_i m$type_i = com.larpclient.ShopPriceFilter.CAsM_Type_i(list);
+                           if (m$type_i == com.larpclient.ShopPriceFilter.Type_i.SAFE) {
                               if (E.method_34255().method_7960() && MAsInt(X) >= 64) {
                                  e = false;
                                  s = OAsInt(X);
@@ -286,11 +286,11 @@ public final class ShopPurchaseController {
                               return;
                            }
 
-                           if (m$type_i == com.larpclient.m.Type_i.UNREADABLE && !e) {
+                           if (m$type_i == com.larpclient.ShopPriceFilter.Type_i.UNREADABLE && !e) {
                               ClientLog.oAsVoid("FakeSpawner", "Waiting for shop price for {}. Server lore: {}", class_7923.field_41178.method_10221(X), list);
                            }
 
-                           if (m$type_i != com.larpclient.m.Type_i.UNREADABLE) {
+                           if (m$type_i != com.larpclient.ShopPriceFilter.Type_i.UNREADABLE) {
                               ClientLog.oAsVoid(
                                  "FakeSpawner", "Purchase blocked for {}: {}. Server lore: {}", class_7923.field_41178.method_10221(X), m$type_i, list
                               );

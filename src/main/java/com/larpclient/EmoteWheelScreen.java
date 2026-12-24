@@ -14,8 +14,8 @@ public final class EmoteWheelScreen extends class_437 {
    private static final int S = 32;
    private static final int q = 5;
    private final Emotes C;
-   private final w2 h = new w2(0.0);
-   private final w2[] X = new w2[]{new w2(0.0), new w2(0.0), new w2(0.0), new w2(0.0)};
+   private final SmoothValue h = new SmoothValue(0.0);
+   private final SmoothValue[] X = new SmoothValue[]{new SmoothValue(0.0), new SmoothValue(0.0), new SmoothValue(0.0), new SmoothValue(0.0)};
    private int r = -1;
    private double g = 0.0 / 0.0;
    private float Z = 1.0F;
@@ -99,7 +99,7 @@ public final class EmoteWheelScreen extends class_437 {
    }
 
    public void method_25420(class_332 arg1, int arg2, int arg3, float arg4) {
-      GuiTextureDrawing.CAsVoid(arg1, 0, 0, this.field_22789, this.field_22790, bg.XAsInt(-16777216, 0.25 * this.h.yAsDouble()));
+      GuiTextureDrawing.CAsVoid(arg1, 0, 0, this.field_22789, this.field_22790, ColorMath.XAsInt(-16777216, 0.25 * this.h.yAsDouble()));
    }
 
    public void method_25394(class_332 arg1, int arg2, int arg3, float arg4) {
@@ -112,7 +112,7 @@ public final class EmoteWheelScreen extends class_437 {
       this.Z = (float)((0.9 + 0.1 * d0) * f);
       this.tAsVoid(arg2, arg3);
 
-      try (qg qg = com.larpclient.qg.nAsQg(d0)) {
+      try (AlphaScope qg = com.larpclient.AlphaScope.nAsQg(d0)) {
          arg1.method_51448().pushMatrix();
 
          try {
@@ -136,9 +136,9 @@ public final class EmoteWheelScreen extends class_437 {
       boolean flag = "Empty".equals(arg3);
       EmoteCatalog.Type_a emotecatalog$type_a = EmoteCatalog.LAsA2_Type_a(arg3);
       double d0 = this.X[arg2].bAsDouble(arg2 == this.r ? 1.0 : 0.0, 160);
-      int i = flag ? bg.XAsInt(bd.m, 0.5) : bg.XAsInt(bd.m, 0.84);
-      int j = bg.xAsInt(i, bg.XAsInt(bg.xAsInt(bd.m, bd.w, 0.2), 0.94), flag ? d0 * 0.4 : d0);
-      int k = bg.xAsInt(bg.XAsInt(-1381654, 0.09), flag ? bg.XAsInt(-1381654, 0.3) : bd.w, d0);
+      int i = flag ? ColorMath.XAsInt(ShaderOverlayStyle.m, 0.5) : ColorMath.XAsInt(ShaderOverlayStyle.m, 0.84);
+      int j = ColorMath.xAsInt(i, ColorMath.XAsInt(ColorMath.xAsInt(ShaderOverlayStyle.m, ShaderOverlayStyle.w, 0.2), 0.94), flag ? d0 * 0.4 : d0);
+      int k = ColorMath.xAsInt(ColorMath.XAsInt(-1381654, 0.09), flag ? ColorMath.XAsInt(-1381654, 0.3) : ShaderOverlayStyle.w, d0);
       EmoteWheelRenderer.IAsVoid(arg1, arg2, d0 * 5.0, j, k);
       double d1 = (arg2 - 1) * 3.141592653589793 / 2.0;
       double d2 = 67.0 + d0 * 5.0;
@@ -146,12 +146,12 @@ public final class EmoteWheelScreen extends class_437 {
       int i1 = (int)Math.round(Math.sin(d1) * d2);
       TextDrawing.Type_s textdrawing$type_s = TextDrawing.Type_s.BODY;
       if (!flag && emotecatalog$type_a != null) {
-         int l1 = bg.xAsInt(bd.e, -1381654, 0.55 + 0.45 * d0);
-         arg1.method_25293(class_10799.field_56883, emotecatalog$type_a.icon(), l - 19, i1 - 19 - 5, 0.0F, 0.0F, 38, 38, 96, 96, 96, 96, qg.iAsInt(l1));
-         int k1 = bg.xAsInt(bd.u, -1381654, d0);
+         int l1 = ColorMath.xAsInt(ShaderOverlayStyle.e, -1381654, 0.55 + 0.45 * d0);
+         arg1.method_25293(class_10799.field_56883, emotecatalog$type_a.icon(), l - 19, i1 - 19 - 5, 0.0F, 0.0F, 38, 38, 96, 96, 96, 96, AlphaScope.iAsInt(l1));
+         int k1 = ColorMath.xAsInt(ShaderOverlayStyle.u, -1381654, d0);
          TextDrawing.NAsVoid(arg1, arg3, l - TextDrawing.jAsInt(arg3, textdrawing$type_s) / 2, i1 + 19 - 4, k1, textdrawing$type_s);
       } else {
-         int j1 = bg.xAsInt(bd.W, bd.e, d0);
+         int j1 = ColorMath.xAsInt(ShaderOverlayStyle.W, ShaderOverlayStyle.e, d0);
          GuiTextureDrawing.CAsVoid(arg1, l - 5, i1 - 9, 11, 1, j1);
          GuiTextureDrawing.CAsVoid(arg1, l, i1 - 14, 1, 11, j1);
          TextDrawing.NAsVoid(arg1, "Empty", l - TextDrawing.jAsInt("Empty", textdrawing$type_s) / 2, i1 + 4, j1, textdrawing$type_s);
@@ -159,8 +159,8 @@ public final class EmoteWheelScreen extends class_437 {
    }
 
    private void QAsVoid(class_332 arg1, List<String> arg2) {
-      GuiTextureDrawing.RAsVoid(arg1, 0, 0, 32, bg.XAsInt(bd.m, 0.9));
-      GuiDrawing.wAsVoid(arg1, -32, -32, 65, 65, 32, bg.XAsInt(-1381654, 0.12));
+      GuiTextureDrawing.RAsVoid(arg1, 0, 0, 32, ColorMath.XAsInt(ShaderOverlayStyle.m, 0.9));
+      GuiDrawing.wAsVoid(arg1, -32, -32, 65, 65, 32, ColorMath.XAsInt(-1381654, 0.12));
       int i = -1381654;
       String s;
       String s1;
@@ -169,12 +169,12 @@ public final class EmoteWheelScreen extends class_437 {
          boolean flag = "Empty".equals(s);
          s1 = flag ? "No emote" : (this.C.qAsBoolean() && s.equals(this.C.TAsString()) ? "Playing" : "Release");
          if (flag) {
-            i = bd.W;
+            i = ShaderOverlayStyle.W;
          }
       } else {
          s = this.C.qAsBoolean() ? "Stop" : "Cancel";
          s1 = this.C.qAsBoolean() ? this.C.TAsString() : "Emotes";
-         i = bd.e;
+         i = ShaderOverlayStyle.e;
       }
 
       TextDrawing.Type_s textdrawing$type_s1 = TextDrawing.Type_s.MODULE;
@@ -182,11 +182,11 @@ public final class EmoteWheelScreen extends class_437 {
       TextDrawing.NAsVoid(arg1, s, -TextDrawing.jAsInt(s, textdrawing$type_s1) / 2, -8, i, textdrawing$type_s1);
       TextDrawing.Type_s textdrawing$type_s = TextDrawing.Type_s.EYEBROW;
       s1 = RAsString(s1, textdrawing$type_s, 50);
-      TextDrawing.NAsVoid(arg1, s1, -TextDrawing.jAsInt(s1, textdrawing$type_s) / 2, 5, bd.W, textdrawing$type_s);
+      TextDrawing.NAsVoid(arg1, s1, -TextDrawing.jAsInt(s1, textdrawing$type_s) / 2, 5, ShaderOverlayStyle.W, textdrawing$type_s);
       if (!Double.isNaN(this.g)) {
          int j = (int)Math.round(Math.cos(this.g) * 35.0);
          int k = (int)Math.round(Math.sin(this.g) * 35.0);
-         GuiTextureDrawing.RAsVoid(arg1, j, k, 2, bd.w);
+         GuiTextureDrawing.RAsVoid(arg1, j, k, 2, ShaderOverlayStyle.w);
       }
    }
 
@@ -194,7 +194,7 @@ public final class EmoteWheelScreen extends class_437 {
       String s = KeybindNames.eAsString(this.C.hAsInt());
       String s1 = "Release " + s + " to play  ·  Esc to cancel";
       TextDrawing.Type_s textdrawing$type_s = TextDrawing.Type_s.HELP;
-      TextDrawing.NAsVoid(arg1, s1, arg2 - TextDrawing.jAsInt(s1, textdrawing$type_s) / 2, arg3, bd.e, textdrawing$type_s);
+      TextDrawing.NAsVoid(arg1, s1, arg2 - TextDrawing.jAsInt(s1, textdrawing$type_s) / 2, arg3, ShaderOverlayStyle.e, textdrawing$type_s);
    }
 
    private static String RAsString(String arg0, TextDrawing.Type_s arg1, int arg2) {

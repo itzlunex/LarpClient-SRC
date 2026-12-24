@@ -3,9 +3,7 @@ package com.larpclient.module;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larp.obf.q240a4660874b1b31.PlayerSkinTextureDownloaderInvoker;
+import com.larpclient.mixin.PlayerSkinTextureDownloaderInvoker;
 import com.larpclient.ClientLog;
 import com.larpclient.HttpsJsonClient;
 import com.larpclient.SkinImageValidation;
@@ -153,8 +151,8 @@ public final class SkinChanger extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(64) != 398840042) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.f = "";
          this.h = 0L;
@@ -174,19 +172,19 @@ public final class SkinChanger extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(65) == 825538850) {
+      if (true) {
          String s = this.U.getValue().strip();
          long i = System.nanoTime();
-         if (RecoveredRuntimeOperations.m4(s.equals(this.i), 0, 411543553) == 0) {
+         if (((s.equals(this.i)) ? 1 : 0) == 0) {
             this.i = s;
             this.g = i;
          }
 
-         if (RecoveredRuntimeOperations.m4(this.O, 0, 1888281602) == 0
+         if (((this.O) ? 1 : 0) == 0
             && (
-               RecoveredRuntimeOperations.m4(this.L, 0, 1958351861) != 0
+               ((this.L) ? 1 : 0) != 0
                   || !s.equals(this.f)
-                  || RecoveredRuntimeOperations.m4(this.p.getValue().equals(this.Q), 0, 1265091476) == 0
+                  || ((this.p.getValue().equals(this.Q)) ? 1 : 0) == 0
             )
             && i - this.g >= 600000000L
             && i >= this.h) {
@@ -196,7 +194,7 @@ public final class SkinChanger extends Module {
    }
 
    public void KAsVoid() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(66) == 1635748135 && this.OAsBoolean()) {
+      if (this.isEnabled() && true && this.OAsBoolean()) {
          if (this.O) {
             this.T.incrementAndGet();
             this.L = true;
@@ -383,7 +381,7 @@ public final class SkinChanger extends Module {
    }
 
    public class_8685 aAsSkinTextures(UUID arg1, class_8685 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(67) == 2044249746) {
+      if (this.isEnabled() && true) {
          return this.isRuntimeActive() && arg2 != null && mc.field_1724 != null && arg1.equals(mc.field_1724.method_5667()) ? this.ZAsSkinTextures(arg2) : arg2;
       } else {
          return arg2;

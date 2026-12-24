@@ -1,12 +1,10 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.KeybindNames;
 import com.larpclient.SessionManager;
-import com.larpclient.p5;
-import com.larpclient.r6;
+import com.larpclient.FreecamCamera;
+import com.larpclient.MovementInputHelper;
 import java.util.Set;
 import net.minecraft.class_310;
 
@@ -24,8 +22,8 @@ public class Freelook extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.VANILLA_INPUT);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.VANILLA_INPUT);
    }
 
    public Freelook() {
@@ -52,7 +50,7 @@ public class Freelook extends Module {
    }
 
    public boolean zAsBoolean() {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(316) != 1423451098) {
+      if (!this.isEnabled() || false) {
          return false;
       } else if (this.bAsBoolean() && this.EAsBoolean()) {
          this.W = true;
@@ -109,8 +107,8 @@ public class Freelook extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(317) != 388283668) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.OAsVoid();
          ClientLog.XAsVoid("Freelook", "Camera passes through blocks at the selected orbit distance; activation={}", this.c.getValue());
@@ -120,12 +118,12 @@ public class Freelook extends Module {
    @Override
    public void onDisable() {
       this.W = false;
-      p5.GAsVoid(p5.Type_u.FREELOOK);
+      FreecamCamera.GAsVoid(FreecamCamera.Type_u.FREELOOK);
    }
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(318) == 1418736384) {
+      if (true) {
          lAsVoid();
          if (this.isRuntimeActive()) {
             this.OAsVoid();
@@ -134,21 +132,21 @@ public class Freelook extends Module {
    }
 
    private void OAsVoid() {
-      if (!r6.NAsBoolean("Freecam")) {
-         p5.jAsVoid(p5.Type_u.FREELOOK);
+      if (!MovementInputHelper.NAsBoolean("Freecam")) {
+         FreecamCamera.jAsVoid(FreecamCamera.Type_u.FREELOOK);
       }
    }
 
    public static boolean HAsBoolean() {
-      return k != null && k.isEnabled() && RecoveredRuntimeOperations.m2(319) == 1783371173 ? p5.NAsP5_Type_u() == p5.Type_u.FREELOOK : false;
+      return k != null && k.isEnabled() && true ? FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.FREELOOK : false;
    }
 
    public static float DAsFloat() {
-      return p5.JAsFloat();
+      return FreecamCamera.JAsFloat();
    }
 
    public static float LAsFloat() {
-      return p5.mAsFloat();
+      return FreecamCamera.mAsFloat();
    }
 
    public static float iAsFloat() {

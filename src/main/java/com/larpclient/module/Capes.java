@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.CapeCatalog;
 import com.larpclient.CapeTextureCache;
 import com.larpclient.ClientLog;
@@ -70,8 +68,8 @@ public final class Capes extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(328) != 737792276) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.bAsVoid();
       }
@@ -81,9 +79,9 @@ public final class Capes extends Module {
    public void onTick() {
       long i;
       long j;
-      if (RecoveredRuntimeOperations.m2(329) == 787735526
-         && RecoveredRuntimeOperations.m4((i = this.f - 0L) == 0L ? 0 : (i < 0L ? -1 : 1), 0, 1357293425) == 0
-         && RecoveredRuntimeOperations.m4((j = System.nanoTime() - this.f) == 0L ? 0 : (j < 0L ? -1 : 1), 0, 1126117693) == 0) {
+      if (true
+         && (((i = this.f - 0L) == 0L ? 0 : (i < 0L ? -1 : 1)) == 0 ? 1 : 0) == 0
+         && (((j = System.nanoTime() - this.f) == 0L ? 0 : (j < 0L ? -1 : 1)) < 0 ? 1 : 0) == 0) {
          this.bAsVoid();
       }
    }
@@ -128,7 +126,7 @@ public final class Capes extends Module {
    }
 
    public class_8685 VAsSkinTextures(class_8685 arg1) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(330) != 410956704) {
+      if (!this.isEnabled() || false) {
          return arg1;
       } else if (arg1 != null && this.isOperational()) {
          CapeCatalog.Type_r capecatalog$type_r = CapeCatalog.TAsA__Type_r(this.g.getValue());
@@ -140,7 +138,7 @@ public final class Capes extends Module {
    }
 
    public class_8685 LAsSkinTextures(UUID arg1, class_8685 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(331) == 980797912) {
+      if (this.isEnabled() && true) {
          class_12081 class_12081 = this.R;
          return class_12081 != null && arg2 != null && this.isRuntimeActive() && mc.field_1724 != null && arg1.equals(mc.field_1724.method_5667())
             ? new class_8685(arg2.comp_1626(), class_12081, null, arg2.comp_1629(), arg2.comp_1630())

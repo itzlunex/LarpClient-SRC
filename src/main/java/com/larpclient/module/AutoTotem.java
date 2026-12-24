@@ -1,12 +1,10 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larp.obf.q240a4660874b1b31.ClientPlayerEntityAccessor;
+import com.larpclient.mixin.ClientPlayerEntityAccessor;
 import com.larpclient.ClientLog;
-import com.larpclient.at;
-import com.larpclient.p5;
-import com.larpclient.pk;
+import com.larpclient.KeyStateHelper;
+import com.larpclient.FreecamCamera;
+import com.larpclient.PacketQueueHelper;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.class_10185;
@@ -66,9 +64,9 @@ public final class AutoTotem extends Module {
       new NumberSetting("Hotbar Reserves", "Desired number of hotbar slots holding spare totems", 1.0, 1.0, 9.0, 1.0)
    );
    private final BooleanSetting C = this.addSetting(new BooleanSetting("In Inventory", "Allow swaps in the survival inventory when the cursor is empty", true));
-   private final at.Type_s K = new at.Type_s();
-   private final at.Type_a q = new at.Type_a();
-   private final at.Type_r v = new at.Type_r();
+   private final KeyStateHelper.Type_s K = new KeyStateHelper.Type_s();
+   private final KeyStateHelper.Type_a q = new KeyStateHelper.Type_a();
+   private final KeyStateHelper.Type_r v = new KeyStateHelper.Type_r();
    private class_746 k;
    private Object A;
    private class_437 r;
@@ -88,14 +86,14 @@ public final class AutoTotem extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(249) != 550068767) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.K.MAsVoid();
          this.m = this.G = null;
@@ -111,7 +109,7 @@ public final class AutoTotem extends Module {
    }
 
    public static boolean TAsBoolean(class_746 arg0) {
-      if (J != null && J.isEnabled() && RecoveredRuntimeOperations.m2(250) == 1852767849) {
+      if (J != null && J.isEnabled() && true) {
          AutoTotem autototem = J;
          return autototem != null && arg0 != null && autototem.q.pAsBoolean() && autototem.k == arg0 && autototem.isRuntimeActive();
       } else {
@@ -137,7 +135,7 @@ public final class AutoTotem extends Module {
                && class_310.field_1687 != null
                && class_746.method_5805()
                && !class_746.method_7325()
-               && !p5.oAsBoolean()
+               && !FreecamCamera.oAsBoolean()
                && class_746.field_7512 == class_746.field_7498
                && class_746.field_7498.method_34255().method_7960()
                && (class_310.field_1755 == null || autototem.C.getValue() && class_310.field_1755 instanceof class_490)) {
@@ -146,7 +144,7 @@ public final class AutoTotem extends Module {
                } else if (autototem.m == class_746 && autototem.G == class_310.field_1687 && class_156.method_658() - autototem.e < 100L) {
                   return true;
                } else {
-                  boolean flag = at.oAsBoolean(
+                  boolean flag = KeyStateHelper.oAsBoolean(
                      class_746.method_6079().method_31574(class_1802.field_8288),
                      class_746.method_6079().method_7960(),
                      autototem.W.pAsBoolean("Always"),
@@ -167,7 +165,7 @@ public final class AutoTotem extends Module {
                      }
                   }
 
-                  return at.rAsAt_Type_e(i, j, flag, autototem.F.pAsBoolean("Hotbar"), autototem.D.getValue(), autototem.X.getValue().intValue()) != null;
+                  return KeyStateHelper.rAsAt_Type_e(i, j, flag, autototem.F.pAsBoolean("Hotbar"), autototem.D.getValue(), autototem.X.getValue().intValue()) != null;
                }
             } else {
                return false;
@@ -182,7 +180,7 @@ public final class AutoTotem extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(251) == 572271269) {
+      if (true) {
          if (this.k != null && (this.k != mc.field_1724 || this.A != mc.field_1687)) {
             ClientLog.XAsVoid("AutoTotem", "Player or world changed during a swap; state dropped without packets");
             this.lAsVoid();
@@ -190,9 +188,9 @@ public final class AutoTotem extends Module {
 
          if (this.isInGame()
             && mc.field_1761 != null
-            && RecoveredRuntimeOperations.m4(mc.field_1724.method_5805(), 0, 1406601125) == 0
+            && ((mc.field_1724.method_5805()) ? 0 : 1) == 0
             && !mc.field_1724.method_7325()
-            && !p5.oAsBoolean()
+            && !FreecamCamera.oAsBoolean()
             && mc.field_1724.field_7512 == mc.field_1724.field_7498
             && mc.field_1724.field_7498.method_34255().method_7960()
             && this.EAsBoolean(mc.field_1755)) {
@@ -201,7 +199,7 @@ public final class AutoTotem extends Module {
             this.d = mc.field_1724.method_6115();
             if (this.v.iAsBoolean()) {
                this.cAsVoid(i, flag);
-            } else if (RecoveredRuntimeOperations.m4(this.q.pAsBoolean(), 0, 691095033) == 0) {
+            } else if (((this.q.pAsBoolean()) ? 0 : 1) == 0) {
                this.VAsVoid(i);
             } else {
                boolean flag1 = this.CAsBoolean();
@@ -209,7 +207,7 @@ public final class AutoTotem extends Module {
                   this.K.SAsVoid();
                }
 
-               at.Type_e at$type_e = this.rAsAt_Type_e(flag1);
+               KeyStateHelper.Type_e at$type_e = this.rAsAt_Type_e(flag1);
                if (at$type_e == null) {
                   this.K.SAsVoid();
                } else {
@@ -219,8 +217,8 @@ public final class AutoTotem extends Module {
                      }
                   } else {
                      double d0;
-                     int j = RecoveredRuntimeOperations.m4(this.K.lAsBoolean(), 0, 502189913) == 0
-                           && RecoveredRuntimeOperations.m4((d0 = this.I.getValue() - 0.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 1842394398) == 0
+                     int j = ((this.K.lAsBoolean()) ? 1 : 0) == 0
+                           && (((d0 = this.I.getValue() - 0.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) <= 0 ? 1 : 0) == 0
                         ? ThreadLocalRandom.current().nextInt(this.I.getValue().intValue() + 1)
                         : 0;
                      if (!this.K.eAsBoolean(i, this.V.getValue().intValue() + j)) {
@@ -249,7 +247,7 @@ public final class AutoTotem extends Module {
       }
    }
 
-   private void dAsVoid(long arg1, at.Type_e arg3, boolean arg4) {
+   private void dAsVoid(long arg1, KeyStateHelper.Type_e arg3, boolean arg4) {
       class_437 class_437 = mc.field_1755;
       if (arg3.equips() && arg3.source() < 9 && this.t.getValue() && class_437 == null) {
          if (!mc.field_1724.method_6115()) {
@@ -303,7 +301,7 @@ public final class AutoTotem extends Module {
                   return;
                }
 
-               at.Type_e at$type_e = this.rAsAt_Type_e(this.CAsBoolean());
+               KeyStateHelper.Type_e at$type_e = this.rAsAt_Type_e(this.CAsBoolean());
                if (at$type_e != null && this.eAsBoolean(at$type_e)) {
                   class_1723 class_1723 = mc.field_1724.field_7498;
                   mc.field_1761.method_2906(class_1723.field_7763, at$type_e.menuSlot(), at$type_e.button(), class_1713.field_7791, mc.field_1724);
@@ -384,7 +382,7 @@ public final class AutoTotem extends Module {
                   return;
                }
 
-               if (arg3 || !pk.hAsBoolean(mc, class_746) || class_746.field_6252 && class_746.field_6279 < 0) {
+               if (arg3 || !PacketQueueHelper.hAsBoolean(mc, class_746) || class_746.field_6252 && class_746.field_6279 < 0) {
                   return;
                }
 
@@ -424,7 +422,7 @@ public final class AutoTotem extends Module {
          ClientLog.XAsVoid("AutoTotem", "Inventory visit stopped ({}) after {} clicks", arg1, this.q.PAsInt());
       }
 
-      if (this.v.iAsBoolean() && i != 0 && this.v.aAsAt_Type_r_Type_v() != at.Type_r.Type_v.SELECT && this.v.GAsBoolean(this.k.method_31548().method_67532())) {
+      if (this.v.iAsBoolean() && i != 0 && this.v.aAsAt_Type_r_Type_v() != KeyStateHelper.Type_r.Type_v.SELECT && this.v.GAsBoolean(this.k.method_31548().method_67532())) {
          this.k.method_31548().method_61496(this.v.sAsInt());
          ClientLog.XAsVoid("AutoTotem", "Swap hands route stopped ({}); restored hotbar {}", arg1, this.v.sAsInt() + 1);
       }
@@ -473,7 +471,7 @@ public final class AutoTotem extends Module {
       ClientPlayerEntityAccessor clientplayerentityaccessor = (ClientPlayerEntityAccessor)mc.field_1724;
       class_10185 class_10185 = clientplayerentityaccessor.lunexLastSentInput();
       return class_10185 != null
-         && at.cAsBoolean(
+         && KeyStateHelper.cAsBoolean(
             clientplayerentityaccessor.lunexWasSprinting(),
             class_10185.comp_3159(),
             class_10185.comp_3160(),
@@ -485,12 +483,12 @@ public final class AutoTotem extends Module {
    }
 
    private int hAsInt() {
-      return at.yAsInt(this.y.getValue().intValue(), this.Z.getValue().intValue(), ThreadLocalRandom.current().nextDouble());
+      return KeyStateHelper.yAsInt(this.y.getValue().intValue(), this.Z.getValue().intValue(), ThreadLocalRandom.current().nextDouble());
    }
 
    private boolean CAsBoolean() {
       class_1799 class_1799 = mc.field_1724.method_6079();
-      return at.oAsBoolean(
+      return KeyStateHelper.oAsBoolean(
          class_1799.method_31574(class_1802.field_8288),
          class_1799.method_7960(),
          this.W.pAsBoolean("Always"),
@@ -501,7 +499,7 @@ public final class AutoTotem extends Module {
       );
    }
 
-   private at.Type_e rAsAt_Type_e(boolean arg1) {
+   private KeyStateHelper.Type_e rAsAt_Type_e(boolean arg1) {
       long i = 0L;
       int j = 0;
 
@@ -514,10 +512,10 @@ public final class AutoTotem extends Module {
          }
       }
 
-      return at.rAsAt_Type_e(i, j, arg1, this.F.pAsBoolean("Hotbar"), this.D.getValue(), this.X.getValue().intValue());
+      return KeyStateHelper.rAsAt_Type_e(i, j, arg1, this.F.pAsBoolean("Hotbar"), this.D.getValue(), this.X.getValue().intValue());
    }
 
-   private boolean eAsBoolean(at.Type_e arg1) {
+   private boolean eAsBoolean(KeyStateHelper.Type_e arg1) {
       class_1735 class_1735 = mc.field_1724.field_7498.method_7611(arg1.menuSlot());
       return class_1735.method_7677().method_31574(class_1802.field_8288)
          && class_1735.method_7674(mc.field_1724)

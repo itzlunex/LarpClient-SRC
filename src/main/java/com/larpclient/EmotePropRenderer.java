@@ -158,7 +158,7 @@ public final class EmotePropRenderer {
                emoteproprenderer$type_z.ground.field_1350,
                1.1 * emoteproprenderer$type_z.puff,
                0.5 + 0.4 * emoteproprenderer$type_z.puff,
-               bg.XAsInt(-1446155, emoteproprenderer$type_z.puffAlpha)
+               ColorMath.XAsInt(-1446155, emoteproprenderer$type_z.puffAlpha)
             );
             arg0.bAsVoid(
                emoteproprenderer$type_z.ground.field_1352,
@@ -166,7 +166,7 @@ public final class EmotePropRenderer {
                emoteproprenderer$type_z.ground.field_1350,
                0.6 * emoteproprenderer$type_z.puff,
                0.35,
-               bg.XAsInt(-1, emoteproprenderer$type_z.puffAlpha * 0.7)
+               ColorMath.XAsInt(-1, emoteproprenderer$type_z.puffAlpha * 0.7)
             );
          }
 
@@ -192,7 +192,7 @@ public final class EmotePropRenderer {
                ((PropMeshReader.Type_h)list.get(1)).vertices(),
                emoteproprenderer$type_z.prop.S[1]
             );
-            op.FAsVoid("Emote prop triangles", emoteproprenderer$type_z.prop.Z.triangles());
+            RenderProfiler.FAsVoid("Emote prop triangles", emoteproprenderer$type_z.prop.Z.triangles());
          }
       }
    }
@@ -202,7 +202,7 @@ public final class EmotePropRenderer {
       float f1 = 0.86F * arg1.scale;
       float f2 = 2.25F * arg1.scale;
       float f3 = 0.05F * arg1.scale;
-      int i = bg.XAsInt(-16777216, arg1.shadow);
+      int i = ColorMath.XAsInt(-16777216, arg1.shadow);
       byte b0 = 0;
       float[][] afloat = new float[][]{{-f1, f3 - f2}, {f1, f3 - f2}, {f1, f3 + f2}, {-f1, f3 + f2}};
       float[][] afloat1 = new float[][]{{-f1 - f, f3 - f2 - f}, {f1 + f, f3 - f2 - f}, {f1 + f, f3 + f2 + f}, {-f1 - f, f3 + f2 + f}};

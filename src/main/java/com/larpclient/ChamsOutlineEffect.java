@@ -146,7 +146,7 @@ public final class ChamsOutlineEffect implements AutoCloseable {
       }
    }
 
-   public void GAsVoid(List<ChamsOutlineEffect.Type_a> arg1, class_4587 arg2, bp.Type_e arg3, boolean arg4) {
+   public void GAsVoid(List<ChamsOutlineEffect.Type_a> arg1, class_4587 arg2, OutlineRenderParams.Type_e arg3, boolean arg4) {
       if (arg1.isEmpty()) {
          this.close();
       } else if (this.wAsBoolean()) {
@@ -226,7 +226,7 @@ public final class ChamsOutlineEffect implements AutoCloseable {
       }
    }
 
-   public void oAsVoid(bp.Type_e arg1) {
+   public void oAsVoid(OutlineRenderParams.Type_e arg1) {
       class_276 class_276 = this.kAsFramebuffer();
       if (class_276 != null) {
          try {
@@ -240,7 +240,7 @@ public final class ChamsOutlineEffect implements AutoCloseable {
    public void tAsVoid(List<ChamsOutlineEffect.Type_k> arg1) {
       class_276 class_276 = this.kAsFramebuffer();
       if (class_276 != null) {
-         long i = op.RAsLong();
+         long i = RenderProfiler.RAsLong();
 
          try {
             for (ChamsOutlineEffect.Type_k chamsoutlineeffect$type_k : arg1) {
@@ -252,7 +252,7 @@ public final class ChamsOutlineEffect implements AutoCloseable {
          } catch (RuntimeException runtimeexception) {
             this.fAsVoid("hand region composite", runtimeexception);
          } finally {
-            op.aAsVoid(this.i + " gradient post", i);
+            RenderProfiler.aAsVoid(this.i + " gradient post", i);
          }
       }
    }
@@ -308,8 +308,8 @@ public final class ChamsOutlineEffect implements AutoCloseable {
       }
    }
 
-   private void wAsVoid(bp.Type_e arg1) {
-      long i = op.RAsLong();
+   private void wAsVoid(OutlineRenderParams.Type_e arg1) {
+      long i = RenderProfiler.RAsLong();
 
       try {
          if (this.T) {
@@ -325,15 +325,15 @@ public final class ChamsOutlineEffect implements AutoCloseable {
          this.oAsVoid(C, this.X, class_310.method_1551().method_1522(), arg1, 0.0F, 0.0F);
          SceneRenderResources.cAsVoid();
       } finally {
-         op.aAsVoid(this.i + " gradient post", i);
+         RenderProfiler.aAsVoid(this.i + " gradient post", i);
       }
    }
 
-   private void oAsVoid(RenderPipeline arg1, class_276 arg2, class_276 arg3, bp.Type_e arg4, float arg5, float arg6) {
+   private void oAsVoid(RenderPipeline arg1, class_276 arg2, class_276 arg3, OutlineRenderParams.Type_e arg4, float arg5, float arg6) {
       this.DAsVoid(arg1, arg2, arg3, arg4, arg5, arg6, null);
    }
 
-   private void DAsVoid(RenderPipeline arg1, class_276 arg2, class_276 arg3, bp.Type_e arg4, float arg5, float arg6, ChamsOutlineEffect.Type_k arg7) {
+   private void DAsVoid(RenderPipeline arg1, class_276 arg2, class_276 arg3, OutlineRenderParams.Type_e arg4, float arg5, float arg6, ChamsOutlineEffect.Type_k arg7) {
       CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
       MemoryStack memorystack = MemoryStack.stackPush();
 
@@ -391,7 +391,7 @@ public final class ChamsOutlineEffect implements AutoCloseable {
          }
 
          renderpass.draw(0, 3);
-         op.FAsVoid(this.i + " fullscreen draws", 1L);
+         RenderProfiler.FAsVoid(this.i + " fullscreen draws", 1L);
       } catch (Throwable throwable3) {
          if (renderpass != null) {
             try {
@@ -467,6 +467,6 @@ public final class ChamsOutlineEffect implements AutoCloseable {
    public record Type_a(class_10017 state, int color) {
    }
 
-   public record Type_k(int x, int y, int width, int height, bp.Type_e frame) {
+   public record Type_k(int x, int y, int width, int height, OutlineRenderParams.Type_e frame) {
    }
 }

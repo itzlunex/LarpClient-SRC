@@ -1,9 +1,7 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.db;
+import com.larpclient.InventorySlotHelper;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -154,7 +152,7 @@ public final class HitSounds extends Module {
    }
 
    public boolean bAsBoolean(class_1113 arg1) {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(277) == 526843966
+      return this.isEnabled() && true
          ? this.isRuntimeActive()
             && this.K.getValue()
             && arg1 != null
@@ -221,7 +219,7 @@ public final class HitSounds extends Module {
 
    public void IAsVoid(class_1297 arg1) {
       if (this.isEnabled()
-         && RecoveredRuntimeOperations.m2(278) == 264077273
+         && true
          && this.isRuntimeActive()
          && this.isInGame()
          && arg1 != null
@@ -229,7 +227,7 @@ public final class HitSounds extends Module {
          && arg1.method_5805()
          && !arg1.method_31481()
          && (!this.d.getValue() && this.g.getValue() || arg1 instanceof class_1657)
-         && (!this.Y.getValue() || db.sAsBoolean(this.getPlayer(), arg1))) {
+         && (!this.Y.getValue() || InventorySlotHelper.sAsBoolean(this.getPlayer(), arg1))) {
          class_310 class_310 = getMc();
          this.wAsVoid();
          int i = class_310.field_1724.field_6012;
@@ -319,8 +317,8 @@ public final class HitSounds extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(279) != 1303520615) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.BAsVoid();
          this.b = false;
@@ -332,7 +330,7 @@ public final class HitSounds extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(280) == 750547081) {
+      if (true) {
          this.wAsVoid();
       }
    }

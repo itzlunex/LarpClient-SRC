@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.AppearanceAssets;
 
 public final class Lunex extends Module {
@@ -22,8 +20,8 @@ public final class Lunex extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(377) != 170414715) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          AppearanceAssets.GAsVoid();
       }

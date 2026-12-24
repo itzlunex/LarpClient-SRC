@@ -1,18 +1,16 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BlockPlacementController;
 import com.larpclient.ClientLog;
 import com.larpclient.LarpClient;
 import com.larpclient.PlacementPreview;
 import com.larpclient.SharedRenderEffects;
-import com.larpclient.b_;
-import com.larpclient.dl;
-import com.larpclient.dq;
-import com.larpclient.nf;
-import com.larpclient.o5;
-import com.larpclient.p5;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.GuiColorPalette;
+import com.larpclient.AimAngleHelper;
+import com.larpclient.FogRenderHelper;
+import com.larpclient.TextWrapHelper;
+import com.larpclient.FreecamCamera;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.IdentityHashMap;
@@ -138,9 +136,9 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
    private class_1309 s;
    private long O;
    private long X;
-   private final com.larpclient.t A = new com.larpclient.t();
+   private final com.larpclient.TimerUtil A = new com.larpclient.TimerUtil();
    private static AutoCrystal Kn;
-   private final dl t = new dl();
+   private final GuiColorPalette t = new GuiColorPalette();
    private String b = "Waiting for a target";
 
    @Override
@@ -227,8 +225,8 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.VANILLA_INPUT, com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.VANILLA_INPUT, com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -238,8 +236,8 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(140) != 2067352649) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.ZAsVoid();
          this.a.SAsVoid();
@@ -275,7 +273,7 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
    private boolean wAsBoolean() {
       return this.isRuntimeActive()
          && this.isInGame()
-         && b_.jAsBoolean()
+         && BlockPlaceQueue.jAsBoolean()
          && mc.method_1569()
          && this.yAsBoolean()
          && (!this.f.getValue() || !mc.field_1724.method_6115())
@@ -283,17 +281,17 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
    }
 
    private boolean yAsBoolean() {
-      p5.Type_u p5$type_u = p5.NAsP5_Type_u();
-      return this.u.pAsBoolean("Visible") ? p5.fAsBoolean(p5.Type_u.AUTOCRYSTAL) : p5$type_u == p5.Type_u.NONE;
+      FreecamCamera.Type_u p5$type_u = FreecamCamera.NAsP5_Type_u();
+      return this.u.pAsBoolean("Visible") ? FreecamCamera.fAsBoolean(FreecamCamera.Type_u.AUTOCRYSTAL) : p5$type_u == FreecamCamera.Type_u.NONE;
    }
 
    private void tAsVoid() {
       this.P = this.v = null;
-      p5.GAsVoid(p5.Type_u.AUTOCRYSTAL);
+      FreecamCamera.GAsVoid(FreecamCamera.Type_u.AUTOCRYSTAL);
    }
 
    public boolean zAsBoolean() {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(141) != 875589580) {
+      if (!this.isEnabled() || false) {
          return false;
       } else if (this.isRuntimeActive()
          && this.u.pAsBoolean("Visible")
@@ -310,9 +308,9 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
    }
 
    public float DAsFloat(float arg1) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(142) != 1288615518) {
+      if (!this.isEnabled() || false) {
          return arg1;
-      } else if (this.isRuntimeActive() && p5.NAsP5_Type_u() == p5.Type_u.AUTOCRYSTAL) {
+      } else if (this.isRuntimeActive() && FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.AUTOCRYSTAL) {
          mc.field_1724.method_5847(mc.field_1724.method_36454());
          return mc.field_1724.method_36454();
       } else {
@@ -388,8 +386,8 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
    }
 
    private AutoCrystal.Type_b qAsAutoCrystal_Type_b(class_243 arg1, List<class_1309> arg2, AutoCrystal.Type_h arg3, class_2338 arg4, boolean arg5, boolean arg6) {
-      double d0 = nf.aAsFloat(mc.field_1724, arg1, arg4);
-      if (this.N.getValue() && !nf.uAsBoolean(d0, this.x.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067())) {
+      double d0 = FogRenderHelper.aAsFloat(mc.field_1724, arg1, arg4);
+      if (this.N.getValue() && !FogRenderHelper.uAsBoolean(d0, this.x.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067())) {
          if (arg3 != null) {
             arg3.E++;
             arg3.Y = Math.min(arg3.Y, d0);
@@ -401,7 +399,7 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
 
          for (class_1309 class_1309 : arg2) {
             if (this.UAsBoolean(class_1309)) {
-               double d1 = nf.DAsFloat(class_1309, arg1, arg4, arg5 ? this.BAsVec3d(class_1309) : class_243.field_1353);
+               double d1 = FogRenderHelper.DAsFloat(class_1309, arg1, arg4, arg5 ? this.BAsVec3d(class_1309) : class_243.field_1353);
                if (!(d1 <= 0.0) && !(d1 < this.GAsDouble(class_1309))) {
                   if (!arg6 || !(d1 < aAsDouble(class_1309))) {
                      AutoCrystal.Type_b autocrystal$type_b1 = new AutoCrystal.Type_b(class_1309, d1, d0, d1 >= aAsDouble(class_1309));
@@ -423,7 +421,7 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
    }
 
    private Optional<class_243> PAsOptional(class_1511 arg1, class_243 arg2) {
-      return b_.nAsOptional(arg1, this.ZAsDouble(), arg2 == null ? arg1.method_5829().method_1005() : arg2, arg2);
+      return BlockPlaceQueue.nAsOptional(arg1, this.ZAsDouble(), arg2 == null ? arg1.method_5829().method_1005() : arg2, arg2);
    }
 
    public static class_238 ZAsBox(class_2338 arg0) {
@@ -463,7 +461,7 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(143) == 874945727) {
+      if (true) {
          this.a.mAsVoid(null);
          if (!this.isInGame()) {
             this.ZAsVoid();
@@ -475,8 +473,8 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
             }
 
             this.hAsVoid();
-            String s = RecoveredRuntimeOperations.m4(this.b.contains(":"), 0, 203822203) == 0 ? this.b.substring(0, this.b.indexOf(58)) : this.b;
-            if (RecoveredRuntimeOperations.m4(s.equals(this.K8), 0, 1733126945) == 0) {
+            String s = ((this.b.contains(":")) ? 0 : 1) == 0 ? this.b.substring(0, this.b.indexOf(58)) : this.b;
+            if (((s.equals(this.K8)) ? 1 : 0) == 0) {
                this.K8 = s;
                ClientLog.XAsVoid("AutoCrystal", "Status: {}", this.b);
             }
@@ -540,7 +538,7 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
                      for (class_1297 class_1297x : mc.field_1687.method_18112()) {
                         if (class_1297x instanceof class_1511 class_1511x
                            && this.t.cAsBoolean(i, class_1297x.method_5628())
-                           && !(b_.HAsDouble(class_1297x) > this.ZAsDouble())) {
+                           && !(BlockPlaceQueue.HAsDouble(class_1297x) > this.ZAsDouble())) {
                            AutoCrystal.Type_b autocrystal$type_b = this.NAsAutoCrystal_Type_b(class_1297x.method_73189(), arraylist);
                            if (autocrystal$type_b != null && (autocrystal$type_b2 == null || !(autocrystal$type_b.value() <= autocrystal$type_b2.value()))) {
                               Optional optional = this.PAsOptional(class_1511x, null);
@@ -647,7 +645,7 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
                      d4 = Math.max(d4, Math.min(aAsDouble(class_1309), d0 + this.G.getValue()));
                   }
 
-                  if (nf.vAsFloat(d3, 1.0) * 1.5 >= d4) {
+                  if (FogRenderHelper.vAsFloat(d3, 1.0) * 1.5 >= d4) {
                      d2 = Math.min(d2, d3);
                   }
                }
@@ -704,7 +702,7 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
       if (!(arg2.method_1025(class_243.method_24953(arg1)) > (arg3 + 1.0) * (arg3 + 1.0))
          && BlockPlacementController.jAsBoolean(arg1)
          && mc.field_1687.method_22347(arg1.method_10084())) {
-         if (this.KE.getValue() && o5.lAsDouble(arg2, ZAsBox(arg1)) > this.ZAsDouble()) {
+         if (this.KE.getValue() && TextWrapHelper.lAsDouble(arg2, ZAsBox(arg1)) > this.ZAsDouble()) {
             return false;
          } else {
             for (class_2350 class_2350 : class_2350.values()) {
@@ -760,7 +758,7 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
 
    public void AAsVoid(class_2663 arg1) {
       if (this.isEnabled()
-         && RecoveredRuntimeOperations.m2(144) == 1534867425
+         && true
          && arg1.method_11470() == 3
          && this.l.getValue()
          && this.isRuntimeActive()
@@ -798,7 +796,7 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
       this.j = null;
       this.s = null;
       this.A.VAsVoid();
-      b_.KAsVoid(this);
+      BlockPlaceQueue.KAsVoid(this);
    }
 
    private double JAsDouble() {
@@ -854,34 +852,34 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
       if (arg1.support() != null) {
          return this.JAsBlockHitResult(arg1.support(), arg1.base(), mc.field_1724.method_5720()) != null;
       } else {
-         return arg1.crystal() != null ? b_.nAsBoolean(arg1.crystal(), this.ZAsDouble()) : b_.TAsBlockHitResult(arg1.base(), this.JAsDouble()) != null;
+         return arg1.crystal() != null ? BlockPlaceQueue.nAsBoolean(arg1.crystal(), this.ZAsDouble()) : BlockPlaceQueue.TAsBlockHitResult(arg1.base(), this.JAsDouble()) != null;
       }
    }
 
    public void LAsVoid() {
       if (this.isEnabled()
-         && RecoveredRuntimeOperations.m2(145) == 209138375
+         && true
          && this.isRuntimeActive()
          && this.isInGame()
          && this.KD != null
          && this.O == mc.field_1687.method_75260()) {
-         if (b_.nAsBoolean(this) && this.aAsBoolean(this.KD)) {
+         if (BlockPlaceQueue.nAsBoolean(this) && this.aAsBoolean(this.KD)) {
             if (this.u.pAsBoolean("Visible")) {
-               if (!p5.fAsBoolean(p5.Type_u.AUTOCRYSTAL)) {
+               if (!FreecamCamera.fAsBoolean(FreecamCamera.Type_u.AUTOCRYSTAL)) {
                   this.A.VAsVoid();
                   return;
                }
 
-               p5.jAsVoid(p5.Type_u.AUTOCRYSTAL);
+               FreecamCamera.jAsVoid(FreecamCamera.Type_u.AUTOCRYSTAL);
                this.P = mc.field_1724;
                this.v = mc.field_1687;
                this.KY = mc.field_1724.field_6012;
-               float[] afloat = dq.QAsFloatArray(mc.field_1724.method_33571(), this.KD.aim());
-               float[] afloat1 = com.larpclient.t.JAsFloatArray(
+               float[] afloat = AimAngleHelper.QAsFloatArray(mc.field_1724.method_33571(), this.KD.aim());
+               float[] afloat1 = com.larpclient.TimerUtil.JAsFloatArray(
                   mc.field_1724.method_36454(), mc.field_1724.method_36455(), afloat[0], afloat[1], this.T.getValue()
                );
-               dq.yAsVoid(dq.Type_s.AUTOCRYSTAL, afloat1[0], afloat1[1], 1.0);
-               dq.aAsVoid();
+               AimAngleHelper.yAsVoid(AimAngleHelper.Type_s.AUTOCRYSTAL, afloat1[0], afloat1[1], 1.0);
+               AimAngleHelper.aAsVoid();
             }
 
             this.A.hAsVoid(mc.field_1724.field_6012, this.UAsBoolean(this.KD));
@@ -920,7 +918,7 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
       this.j = object;
       this.s = arg1.victim();
       if (arg1.crystal() != null) {
-         b_.tAsVoid(this, arg1.crystal(), this.ZAsDouble(), false, () -> this.qAsBoolean(arg1), 1, () -> {
+         BlockPlaceQueue.tAsVoid(this, arg1.crystal(), this.ZAsDouble(), false, () -> this.qAsBoolean(arg1), 1, () -> {
             this.t.gAsVoid(mc.field_1687.method_75260(), arg1.crystal().method_5628(), this.y.getValue().intValue(), this.Kw.getValue().intValue());
             this.KO = class_2338;
             this.b = "Waiting for crystal removal";
@@ -931,9 +929,9 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
             }
          });
       } else if (arg1.support() != null) {
-         b_.UAsVoid(this, () -> this.tAsVoid(arg1), () -> this.qAsBoolean(arg1));
+         BlockPlaceQueue.UAsVoid(this, () -> this.tAsVoid(arg1), () -> this.qAsBoolean(arg1));
       } else {
-         b_.UAsVoid(this, () -> this.XAsVoid(arg1.base()), () -> this.qAsBoolean(arg1));
+         BlockPlaceQueue.UAsVoid(this, () -> this.XAsVoid(arg1.base()), () -> this.qAsBoolean(arg1));
       }
    }
 
@@ -1005,18 +1003,18 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
             double d0 = this.JAsDouble();
             if (class_243.method_1025(class_243.method_24953(arg1)) > (d0 + 1.0) * (d0 + 1.0)) {
                return null;
-            } else if (this.KE.getValue() && o5.lAsDouble(class_243, ZAsBox(arg1)) > this.ZAsDouble()) {
+            } else if (this.KE.getValue() && TextWrapHelper.lAsDouble(class_243, ZAsBox(arg1)) > this.ZAsDouble()) {
                return null;
             } else {
                if (arg2 != null) {
-                  class_3965 class_3965 = b_.eAsBlockHitResult(arg1, d0, arg2.method_1020(class_243));
+                  class_3965 class_3965 = BlockPlaceQueue.eAsBlockHitResult(arg1, d0, arg2.method_1020(class_243));
                   if (class_3965 != null) {
                      return class_3965;
                   }
                }
 
                for (class_243 class_243x : HAsList(arg1, class_243)) {
-                  class_3965 class_3965 = b_.eAsBlockHitResult(arg1, d0, class_243x.method_1020(class_243));
+                  class_3965 class_3965 = BlockPlaceQueue.eAsBlockHitResult(arg1, d0, class_243x.method_1020(class_243));
                   if (class_3965 != null) {
                      return class_3965;
                   }
@@ -1033,7 +1031,7 @@ public final class AutoCrystal extends Module implements PlacementPreview.Type_e
    }
 
    private void XAsVoid(class_2338 arg1) {
-      class_3965 class_3965 = b_.TAsBlockHitResult(arg1, this.JAsDouble());
+      class_3965 class_3965 = BlockPlaceQueue.TAsBlockHitResult(arg1, this.JAsDouble());
       int i = this.jAsInt();
       if (class_3965 != null && i != -1 && this.gAsBlockHitResult(arg1, class_3965.method_17784()) != null) {
          int j = mc.field_1724.method_31548().method_67532();

@@ -1,11 +1,9 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.AutoTunnel;
 import com.larpclient.ClientLog;
-import com.larpclient.p5;
-import com.larpclient.r6;
+import com.larpclient.FreecamCamera;
+import com.larpclient.MovementInputHelper;
 import java.util.Set;
 import net.minecraft.class_10185;
 import net.minecraft.class_1309;
@@ -56,8 +54,8 @@ public final class TargetStrafe extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.VANILLA_INPUT, k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.VANILLA_INPUT, ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -67,8 +65,8 @@ public final class TargetStrafe extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(444) != 725560787) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.KAsVoid();
          this.I = 0;
@@ -118,11 +116,11 @@ public final class TargetStrafe extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(445) == 740554922) {
+      if (true) {
          this.yAsVoid();
          this.x = false;
-         if (RecoveredRuntimeOperations.m4(this.I, 0, 100756883) == 0) {
-            this.I = RecoveredRuntimeOperations.m4(this.I, 1, 382724034);
+         if (((this.I) <= 0 ? 1 : 0) == 0) {
+            this.I = ((this.I) - (1));
             this.KAsVoid();
             this.FAsVoid("Recovering after position correction");
          } else {
@@ -130,8 +128,8 @@ public final class TargetStrafe extends Module {
             if (class_1309 == null) {
                this.KAsVoid();
             } else {
-               if (class_1309 != this.N || RecoveredRuntimeOperations.m4(this.H.getValue().equals(this.W), 0, 1586147129) == 0) {
-                  this.V = RecoveredRuntimeOperations.m4(this.H.pAsBoolean("Clockwise"), 0, 1041554839) == 0 ? 1 : -1;
+               if (class_1309 != this.N || ((this.H.getValue().equals(this.W)) ? 1 : 0) == 0) {
+                  this.V = ((this.H.pAsBoolean("Clockwise")) ? 0 : 1) == 0 ? 1 : -1;
                   this.W = this.H.getValue();
                   this.jAsVoid("Orbit target acquired: entity=" + class_1309.method_5628());
                }
@@ -146,7 +144,7 @@ public final class TargetStrafe extends Module {
    }
 
    private class_1309 ZAsLivingEntity() {
-      if (this.isInGame() && r6.VAsBoolean() && mc.method_1569() && mc.field_1755 == null && !mc.method_1493()) {
+      if (this.isInGame() && MovementInputHelper.VAsBoolean() && mc.method_1569() && mc.field_1755 == null && !mc.method_1493()) {
          class_746 class_746 = mc.field_1724;
          Fly fly = Fly.bAsFly();
          AirStuck airstuck = AirStuck.zAsAirStuck();
@@ -155,9 +153,9 @@ public final class TargetStrafe extends Module {
             && (airstuck == null || !airstuck.wAsBoolean())
             && (elytramotion == null || !elytramotion.ZAsBoolean())
             && AutoTunnel.SAsVec2f() == null
-            && p5.NAsP5_Type_u() != p5.Type_u.AUTOTRAP
-            && p5.NAsP5_Type_u() != p5.Type_u.AUTOWEB
-            && p5.NAsP5_Type_u() != p5.Type_u.AUTOANCHOR) {
+            && FreecamCamera.NAsP5_Type_u() != FreecamCamera.Type_u.AUTOTRAP
+            && FreecamCamera.NAsP5_Type_u() != FreecamCamera.Type_u.AUTOWEB
+            && FreecamCamera.NAsP5_Type_u() != FreecamCamera.Type_u.AUTOANCHOR) {
             if (class_746.method_5765()
                || class_746.method_7325()
                || class_746.method_31549().field_7479
@@ -213,7 +211,7 @@ public final class TargetStrafe extends Module {
    }
 
    public static boolean HAsBoolean() {
-      if (f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(446) == 1441419734) {
+      if (f != null && f.isEnabled() && true) {
          TargetStrafe targetstrafe = f;
          if (targetstrafe == null) {
             return false;
@@ -231,7 +229,7 @@ public final class TargetStrafe extends Module {
    }
 
    public static class_10185 HAsPlayerInput(class_746 arg0, class_10185 arg1) {
-      if (f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(447) == 1014276327) {
+      if (f != null && f.isEnabled() && true) {
          TargetStrafe targetstrafe = f;
          if (targetstrafe == null) {
             return arg1;
@@ -281,7 +279,7 @@ public final class TargetStrafe extends Module {
    }
 
    public static boolean yAsBoolean() {
-      if (f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(448) == 926122822) {
+      if (f != null && f.isEnabled() && true) {
          TargetStrafe targetstrafe = f;
          return targetstrafe != null
             && targetstrafe.Q != null
@@ -311,7 +309,7 @@ public final class TargetStrafe extends Module {
    }
 
    public static class_243 qAsVec3d(class_746 arg0, class_243 arg1) {
-      if (f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(449) == 1045951548) {
+      if (f != null && f.isEnabled() && true) {
          TargetStrafe targetstrafe = f;
          if (targetstrafe != null && !targetstrafe.x) {
             try {

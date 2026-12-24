@@ -1,17 +1,15 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BlockPlacementController;
 import com.larpclient.ClientLog;
 import com.larpclient.LarpClient;
 import com.larpclient.PlacementPreview;
 import com.larpclient.SharedRenderEffects;
-import com.larpclient.b_;
-import com.larpclient.dq;
-import com.larpclient.my;
-import com.larpclient.nf;
-import com.larpclient.p5;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.AimAngleHelper;
+import com.larpclient.CrystalDamageMath;
+import com.larpclient.FogRenderHelper;
+import com.larpclient.FreecamCamera;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -129,8 +127,8 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.VANILLA_INPUT, com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.VANILLA_INPUT, com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -140,8 +138,8 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(206) != 811178984) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.y = this.E = null;
          this.ZAsVoid("Waiting for a target");
@@ -169,13 +167,13 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
 
    @Override
    public void aimPlacement(float arg1, float arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(207) == 1363755121 && p5.fAsBoolean(p5.Type_u.AUTOANCHOR)) {
-         dq.yAsVoid(dq.Type_s.PLACEMENT, arg1, arg2, 1.0);
-         if (dq.CAsBoolean(dq.Type_s.PLACEMENT)) {
+      if (this.isEnabled() && true && FreecamCamera.fAsBoolean(FreecamCamera.Type_u.AUTOANCHOR)) {
+         AimAngleHelper.yAsVoid(AimAngleHelper.Type_s.PLACEMENT, arg1, arg2, 1.0);
+         if (AimAngleHelper.CAsBoolean(AimAngleHelper.Type_s.PLACEMENT)) {
             this.V = mc.field_1724;
             this.A = mc.field_1687;
             this.a = mc.field_1724.field_6012;
-            p5.jAsVoid(p5.Type_u.AUTOANCHOR);
+            FreecamCamera.jAsVoid(FreecamCamera.Type_u.AUTOANCHOR);
          } else {
             this.dAsVoid();
          }
@@ -184,11 +182,11 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
 
    private void dAsVoid() {
       this.V = this.A = null;
-      p5.GAsVoid(p5.Type_u.AUTOANCHOR);
+      FreecamCamera.GAsVoid(FreecamCamera.Type_u.AUTOANCHOR);
    }
 
    public boolean LAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(208) == 1277937921
+      return this.isEnabled() && true
          ? this.isRuntimeActive()
             && this.O.pAsBoolean("Visible")
             && mc.field_1724 != null
@@ -201,9 +199,9 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
    }
 
    public float IAsFloat(float arg1) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(209) != 1703500569) {
+      if (!this.isEnabled() || false) {
          return arg1;
-      } else if (this.isRuntimeActive() && p5.NAsP5_Type_u() == p5.Type_u.AUTOANCHOR && dq.CAsBoolean(dq.Type_s.PLACEMENT)) {
+      } else if (this.isRuntimeActive() && FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.AUTOANCHOR && AimAngleHelper.CAsBoolean(AimAngleHelper.Type_s.PLACEMENT)) {
          mc.field_1724.method_5847(mc.field_1724.method_36454());
          return mc.field_1724.method_36454();
       } else {
@@ -213,7 +211,7 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(210) == 911113055) {
+      if (true) {
          this.M.mAsVoid(null);
          BlockPlacementController.WAsVoid(this);
          if (!this.isInGame()) {
@@ -232,13 +230,13 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
                this.qAsVoid();
                flag = false;
             } finally {
-               if (flag && RecoveredRuntimeOperations.m4(this.f.equals(this.F), 0, 1797395964) == 0) {
+               if (flag && ((this.f.equals(this.F)) ? 1 : 0) == 0) {
                   this.F = this.f;
                   ClientLog.XAsVoid("AutoAnchor", "Status: {}", this.f);
                }
             }
 
-            if (RecoveredRuntimeOperations.m4(this.f.equals(this.F), 0, 318181432) == 0) {
+            if (((this.f.equals(this.F)) ? 1 : 0) == 0) {
                this.F = this.f;
                ClientLog.XAsVoid("AutoAnchor", "Status: {}", this.f);
             }
@@ -307,7 +305,7 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
    }
 
    private String dAsString() {
-      if (!b_.jAsBoolean() || !mc.method_1569()) {
+      if (!BlockPlaceQueue.jAsBoolean() || !mc.method_1569()) {
          return "Paused: screen, focus or detached camera";
       } else if (this.r.getValue() && mc.field_1724.method_6115()) {
          return "Paused while using an item";
@@ -316,7 +314,7 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
       } else if (this.sAsBoolean(mc.field_1724.method_24515())) {
          return "Anchors set spawn here, so they cannot explode";
       } else {
-         return this.O.pAsBoolean("Visible") && !p5.fAsBoolean(p5.Type_u.AUTOANCHOR) ? "Paused for another camera owner" : null;
+         return this.O.pAsBoolean("Visible") && !FreecamCamera.fAsBoolean(FreecamCamera.Type_u.AUTOANCHOR) ? "Paused for another camera owner" : null;
       }
    }
 
@@ -460,7 +458,7 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
    }
 
    private boolean DAsBoolean(double arg1) {
-      return !this.l.getValue() || nf.uAsBoolean(arg1, this.z.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067());
+      return !this.l.getValue() || FogRenderHelper.uAsBoolean(arg1, this.z.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067());
    }
 
    private AutoAnchor.Type_u IAsAutoAnchor_Type_u(class_2338 arg1, class_2338 arg2, List<class_1309> arg3, double arg4, double arg6) {
@@ -468,7 +466,7 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
       double d0 = 0.0;
 
       for (class_1309 class_1309x : arg3) {
-         double d1 = my.CAsFloat(class_1309x, arg1, arg2);
+         double d1 = CrystalDamageMath.CAsFloat(class_1309x, arg1, arg2);
          if (d1 > d0) {
             d0 = d1;
             class_1309 = class_1309x;
@@ -486,8 +484,8 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
                   || BlockPlacementController.jAsBoolean(arg1.shield()) && (!this.dAsBoolean(arg1.shield()) || !this.LAsBoolean(arg1.anchor(), arg1.shield()))
                ? null
                : arg1.shield();
-            float f = my.LAsFloat(mc.field_1724, arg1.anchor(), class_2338);
-            double d0 = my.pAsFloat(mc.field_1724, arg1.anchor(), f);
+            float f = CrystalDamageMath.LAsFloat(mc.field_1724, arg1.anchor(), class_2338);
+            double d0 = CrystalDamageMath.pAsFloat(mc.field_1724, arg1.anchor(), f);
             if (!this.DAsBoolean(d0)) {
                return null;
             } else {
@@ -536,8 +534,8 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
                         for (class_1309 class_1309x : arg1) {
                            d1 = Math.max(
                               d1,
-                              (double)nf.DAsFloat(
-                                 class_1309x, nf.sAsFloat(class_1309x.method_73189().method_1022(class_243.method_24953(class_2338x)), 1.0, 5.0)
+                              (double)FogRenderHelper.DAsFloat(
+                                 class_1309x, FogRenderHelper.sAsFloat(class_1309x.method_73189().method_1022(class_243.method_24953(class_2338x)), 1.0, 5.0)
                               )
                            );
                         }
@@ -576,12 +574,12 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
                d4 = Math.max(d4, autoanchor$type_u.damage());
                if (!(autoanchor$type_u.damage() < this.i.getValue())
                   && (autoanchor$type_u2 == null || !(autoanchor$type_u.damage() <= autoanchor$type_u2.value()))) {
-                  float f1 = my.LAsFloat(mc.field_1724, class_2338, null);
+                  float f1 = CrystalDamageMath.LAsFloat(mc.field_1724, class_2338, null);
                   ArrayList arraylist1 = new ArrayList();
                   if (this.P.getValue() && f1 > 0.0F && BlockPlacementController.qAsInt(this.MAsItem(), this.G.getValue()) != -1) {
-                     for (class_2338 class_2338x : my.fAsList(class_2338, mc.field_1724.method_33571())) {
+                     for (class_2338 class_2338x : CrystalDamageMath.fAsList(class_2338, mc.field_1724.method_33571())) {
                         if (BlockPlacementController.jAsBoolean(class_2338x)) {
-                           float f = my.LAsFloat(mc.field_1724, class_2338, class_2338x);
+                           float f = CrystalDamageMath.LAsFloat(mc.field_1724, class_2338, class_2338x);
                            if (f < f1) {
                               arraylist1.add(new AutoAnchor.Type_q(class_2338x, f));
                            }
@@ -596,7 +594,7 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
 
                   for (Object _o2 : arraylist1) {
                      AutoAnchor.Type_q autoanchor$type_q = (AutoAnchor.Type_q)_o2;
-                     double d2 = my.pAsFloat(mc.field_1724, class_2338, autoanchor$type_q.exposure());
+                     double d2 = CrystalDamageMath.pAsFloat(mc.field_1724, class_2338, autoanchor$type_q.exposure());
                      AutoAnchor.Type_u autoanchor$type_u1 = autoanchor$type_q.pos() == null
                         ? new AutoAnchor.Type_u(class_2338, null, autoanchor$type_u.target(), autoanchor$type_u.damage(), d2, (double)f1)
                         : this.IAsAutoAnchor_Type_u(class_2338, autoanchor$type_q.pos(), arg1, d2, autoanchor$type_q.exposure());
@@ -663,12 +661,12 @@ public final class AutoAnchor extends Module implements PlacementPreview.Type_e,
       if (!arg2) {
          return BlockPlacementController.HAsBlockHitResult(arg1, class_1802.field_23141, this.w.getValue(), flag, this.G.getValue()) != null;
       } else if (!flag) {
-         return b_.TAsBlockHitResult(arg1, this.BAsDouble()) != null;
+         return BlockPlaceQueue.TAsBlockHitResult(arg1, this.BAsDouble()) != null;
       } else {
          class_243 class_243 = mc.field_1724.method_33571();
 
          for (class_243 class_243x : AutoCrystal.HAsList(arg1, class_243)) {
-            if (b_.eAsBlockHitResult(arg1, this.BAsDouble(), class_243x.method_1020(class_243)) != null) {
+            if (BlockPlaceQueue.eAsBlockHitResult(arg1, this.BAsDouble(), class_243x.method_1020(class_243)) != null) {
                return true;
             }
          }

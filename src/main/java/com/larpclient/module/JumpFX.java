@@ -1,18 +1,16 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.EffectGeometryRenderer;
 import com.larpclient.JumpRingRenderer;
 import com.larpclient.LarpClient;
 import com.larpclient.ParticleEffectPreset;
-import com.larpclient.bd;
-import com.larpclient.bg;
-import com.larpclient.lc;
-import com.larpclient.mb;
-import com.larpclient.md;
-import com.larpclient.x4;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.ColorMath;
+import com.larpclient.LyricLineEntry;
+import com.larpclient.HighResClock;
+import com.larpclient.PlayerModelHelper;
+import com.larpclient.BlendMode;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -76,8 +74,8 @@ public final class JumpFX extends Module {
    private final ParticleEffectPreset.Type_o K = new ParticleEffectPreset.Type_o();
    private final ArrayList<class_703> c = new ArrayList<>();
    private JumpFX.Type_j H;
-   private final md d = new md();
-   private final com.larpclient.l B = new com.larpclient.l();
+   private final PlayerModelHelper d = new PlayerModelHelper();
+   private final com.larpclient.StringFormatHelper B = new com.larpclient.StringFormatHelper();
    private Object W;
    private Object N;
 
@@ -129,8 +127,8 @@ public final class JumpFX extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(258) != 1748449215) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.SAsVoid();
          ClientLog.GAsVoid("JumpFX", "Enabled; mode={}, trigger={}, bounded world effects and native particles", this.Z.getValue(), this.e.getValue());
@@ -166,12 +164,12 @@ public final class JumpFX extends Module {
    }
 
    public void QAsVoid() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(259) == 1706559953) {
+      if (this.isEnabled() && true) {
          this.H = null;
          int i = ParticleEffectPreset.JAsInt(this.Z.getValue());
          if (this.isRuntimeActive() && i >= 0 && !this.K.lAsList().isEmpty()) {
             this.H = new JumpFX.Type_j(
-               i, this.h.getValue(), this.i.getValue(), this.m.getValue(), this.v.getValue(), this.J.getValue().floatValue(), mb.RAsDouble()
+               i, this.h.getValue(), this.i.getValue(), this.m.getValue(), this.v.getValue(), this.J.getValue().floatValue(), HighResClock.RAsDouble()
             );
             JumpRingRenderer.TAsVoid(this.q.getValue());
          }
@@ -195,7 +193,7 @@ public final class JumpFX extends Module {
          && (module1 == null || !module1.isOperational());
    }
 
-   private md.Type_a qAsMd_Type_a() {
+   private PlayerModelHelper.Type_a qAsMd_Type_a() {
       class_746 class_746 = this.getPlayer();
       if (this.W != getMc().field_1687 || this.N != class_746) {
          this.SAsVoid();
@@ -203,20 +201,20 @@ public final class JumpFX extends Module {
          this.N = class_746;
       }
 
-      return new md.Type_a(this.W, class_746, class_746.method_73189(), class_746.method_24828(), this.MAsBoolean());
+      return new PlayerModelHelper.Type_a(this.W, class_746, class_746.method_73189(), class_746.method_24828(), this.MAsBoolean());
    }
 
    public void OAsVoid() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(260) == 973763318 && this.isRuntimeActive() && this.isInGame()) {
+      if (this.isEnabled() && true && this.isRuntimeActive() && this.isInGame()) {
          this.qAsVoid(this.d.IAsMd_Type_u(this.qAsMd_Type_a()));
       }
    }
 
    public void FAsVoid() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(261) == 1844159939) {
+      if (this.isEnabled() && true) {
          if (this.isRuntimeActive() && this.isInGame()) {
-            this.B.gAsVoid(mb.dAsDouble());
-            this.K.nAsVoid(mb.dAsDouble(), this.m.getValue());
+            this.B.gAsVoid(HighResClock.dAsDouble());
+            this.K.nAsVoid(HighResClock.dAsDouble(), this.m.getValue());
             this.c.removeIf(arg0 -> !arg0.method_3086());
             this.qAsVoid(this.d.MAsMd_Type_u(this.qAsMd_Type_a()));
          } else {
@@ -225,13 +223,13 @@ public final class JumpFX extends Module {
       }
    }
 
-   private void qAsVoid(md.Type_u arg1) {
-      if (md.vAsBoolean(this.e.getValue(), arg1.event())) {
+   private void qAsVoid(PlayerModelHelper.Type_u arg1) {
+      if (PlayerModelHelper.vAsBoolean(this.e.getValue(), arg1.event())) {
          if (!this.AAsBoolean()) {
             if (!this.y.getValue() || this.getPlayer().method_5624()) {
                int i = ParticleEffectPreset.JAsInt(this.Z.getValue());
                if (i >= 0) {
-                  this.K.AAsVoid(new ParticleEffectPreset.Type_z(arg1.source(), mb.dAsDouble(), ThreadLocalRandom.current().nextFloat()));
+                  this.K.AAsVoid(new ParticleEffectPreset.Type_z(arg1.source(), HighResClock.dAsDouble(), ThreadLocalRandom.current().nextFloat()));
                } else {
                   class_2394 class_2394 = ParticleEffectPreset.iAsParticleEffect(this.Z.getValue());
                   if (class_2394 == null) {
@@ -253,8 +251,8 @@ public final class JumpFX extends Module {
                }
             }
          } else {
-            com.larpclient.l.Type_t l$type_t = this.XAsL_Type_t(
-               arg1.source(), mb.dAsDouble(), this.Z.pAsBoolean("Terrain") ? this.uAsLc_Type_x(arg1.source().field_1351) : null
+            com.larpclient.StringFormatHelper.Type_t l$type_t = this.XAsL_Type_t(
+               arg1.source(), HighResClock.dAsDouble(), this.Z.pAsBoolean("Terrain") ? this.uAsLc_Type_x(arg1.source().field_1351) : null
             );
             if (l$type_t != null) {
                this.B.NAsVoid(l$type_t);
@@ -263,20 +261,20 @@ public final class JumpFX extends Module {
       }
    }
 
-   public com.larpclient.l.Type_t XAsL_Type_t(class_243 arg1, double arg2, lc.Type_x arg4) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(262) != 1477719906) {
+   public com.larpclient.StringFormatHelper.Type_t XAsL_Type_t(class_243 arg1, double arg2, LyricLineEntry.Type_x arg4) {
+      if (!this.isEnabled() || false) {
          return null;
       } else if (!this.AAsBoolean()) {
          return null;
       } else {
          boolean flag = this.Z.pAsBoolean("Star of David");
-         List list = flag ? com.larpclient.p.d : lc.GAsList(arg1, this.s.getValue(), arg4);
+         List list = flag ? com.larpclient.GuiScrollState.d : LyricLineEntry.GAsList(arg1, this.s.getValue(), arg4);
          if (list.isEmpty()) {
             return null;
          } else {
-            int i = this.L.pAsBoolean("Theme") ? bd.w : (this.L.pAsBoolean("White") ? -1 : this.O.getValue());
-            int j = this.L.pAsBoolean("Theme") ? bd.Q : i;
-            return new com.larpclient.l.Type_t(
+            int i = this.L.pAsBoolean("Theme") ? ShaderOverlayStyle.w : (this.L.pAsBoolean("White") ? -1 : this.O.getValue());
+            int j = this.L.pAsBoolean("Theme") ? ShaderOverlayStyle.Q : i;
+            return new com.larpclient.StringFormatHelper.Type_t(
                arg1,
                arg2,
                this.s.getValue(),
@@ -288,13 +286,13 @@ public final class JumpFX extends Module {
                this.D.getValue(),
                this.J.getValue(),
                list,
-               flag ? com.larpclient.l.Type_g.STAR_OF_DAVID : com.larpclient.l.Type_g.TERRAIN
+               flag ? com.larpclient.StringFormatHelper.Type_g.STAR_OF_DAVID : com.larpclient.StringFormatHelper.Type_g.TERRAIN
             );
          }
       }
    }
 
-   private lc.Type_x uAsLc_Type_x(double arg1) {
+   private LyricLineEntry.Type_x uAsLc_Type_x(double arg1) {
       class_638 class_638 = getMc().field_1687;
       class_3726 class_3726 = net.minecraft.class_3726.method_16195(this.getPlayer());
       return (var4xx, arg5) -> {
@@ -321,13 +319,13 @@ public final class JumpFX extends Module {
    }
 
    public boolean NAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(263) == 878738978
+      return this.isEnabled() && true
          ? this.isRuntimeActive() && (this.H != null && this.H.glow() > 0.0F || this.B.zAsList().stream().anyMatch(arg0 -> arg0.glow() > 0.0))
          : false;
    }
 
    public void EAsVoid(EffectGeometryRenderer arg1, boolean arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(264) == 1982524374 && this.isRuntimeActive()) {
+      if (this.isEnabled() && true && this.isRuntimeActive()) {
          if (this.H != null) {
             JumpFX.Type_j jumpfx$type_j = this.H;
             float f = arg2 ? Math.clamp(jumpfx$type_j.glow() * 0.2F, 0.0F, 1.0F) : 1.0F;
@@ -350,18 +348,18 @@ public final class JumpFX extends Module {
             }
          }
 
-         arg1.blend(x4.Type_g.ADDITIVE);
-         double d8 = mb.RAsDouble();
+         arg1.blend(BlendMode.Type_g.ADDITIVE);
+         double d8 = HighResClock.RAsDouble();
 
-         for (com.larpclient.l.Type_t l$type_t : this.B.zAsList()) {
+         for (com.larpclient.StringFormatHelper.Type_t l$type_t : this.B.zAsList()) {
             if (!arg2 || !(l$type_t.glow() <= 0.0)) {
                double d9 = Math.clamp((d8 - l$type_t.born()) / l$type_t.duration(), 0.0, 1.0);
-               int i = bg.xAsInt(l$type_t.from(), l$type_t.to(), d9);
-               int j = l$type_t.style() == com.larpclient.l.Type_g.STAR_OF_DAVID ? 1 : 0;
-               double d0 = j != 0 ? com.larpclient.l.zAsDouble(l$type_t, d8) : 1.0;
+               int i = ColorMath.xAsInt(l$type_t.from(), l$type_t.to(), d9);
+               int j = l$type_t.style() == com.larpclient.StringFormatHelper.Type_g.STAR_OF_DAVID ? 1 : 0;
+               double d0 = j != 0 ? com.larpclient.StringFormatHelper.zAsDouble(l$type_t, d8) : 1.0;
 
-               for (lc.Type_w lc$type_w : l$type_t.edges()) {
-                  double d1 = (j != 0 ? com.larpclient.l.lAsDouble(l$type_t, d8) : com.larpclient.l.AAsDouble(l$type_t, lc$type_w.distance(), d8))
+               for (LyricLineEntry.Type_w lc$type_w : l$type_t.edges()) {
+                  double d1 = (j != 0 ? com.larpclient.StringFormatHelper.lAsDouble(l$type_t, d8) : com.larpclient.StringFormatHelper.AAsDouble(l$type_t, lc$type_w.distance(), d8))
                      * l$type_t.opacity();
                   if (!(d1 < 0.003)) {
                      class_243 class_243 = lc$type_w.from();
@@ -373,10 +371,10 @@ public final class JumpFX extends Module {
                      double d6 = class_243x.field_1351;
                      double d7 = class_243x.field_1350;
                      if (j != 0) {
-                        d2 = com.larpclient.p.kAsDouble(l$type_t.source().field_1352, d2, d0);
-                        d4 = com.larpclient.p.kAsDouble(l$type_t.source().field_1350, d4, d0);
-                        d5 = com.larpclient.p.kAsDouble(l$type_t.source().field_1352, d5, d0);
-                        d7 = com.larpclient.p.kAsDouble(l$type_t.source().field_1350, d7, d0);
+                        d2 = com.larpclient.GuiScrollState.kAsDouble(l$type_t.source().field_1352, d2, d0);
+                        d4 = com.larpclient.GuiScrollState.kAsDouble(l$type_t.source().field_1350, d4, d0);
+                        d5 = com.larpclient.GuiScrollState.kAsDouble(l$type_t.source().field_1352, d5, d0);
+                        d7 = com.larpclient.GuiScrollState.kAsDouble(l$type_t.source().field_1350, d7, d0);
                         d3 = d6 = l$type_t.source().field_1351 + 0.012;
                      }
 
@@ -386,13 +384,13 @@ public final class JumpFX extends Module {
             }
          }
 
-         arg1.blend(x4.Type_g.ALPHA);
+         arg1.blend(BlendMode.Type_g.ALPHA);
       }
    }
 
    private static void fAsVoid(
       EffectGeometryRenderer arg0,
-      com.larpclient.l.Type_t arg1,
+      com.larpclient.StringFormatHelper.Type_t arg1,
       boolean arg2,
       int arg3,
       double arg4,
@@ -404,16 +402,16 @@ public final class JumpFX extends Module {
       double arg16
    ) {
       if (arg2) {
-         int i = bg.pAsInt(arg3, arg4 * arg1.glow() * 0.2);
+         int i = ColorMath.pAsInt(arg3, arg4 * arg1.glow() * 0.2);
          arg0.ZAsVoid(arg6, arg8, arg10, arg12, arg14, arg16, arg1.thickness() * 2.0, arg1.thickness() * 2.0, i, i);
       } else {
          for (int k = 0; k < 3 && arg1.glow() > 0.0; k++) {
             double d0 = arg1.thickness() * (2.0 + k * 1.5);
-            int j = bg.pAsInt(arg3, arg4 * arg1.glow() * 0.065 / (k + 1));
+            int j = ColorMath.pAsInt(arg3, arg4 * arg1.glow() * 0.065 / (k + 1));
             arg0.ZAsVoid(arg6, arg8, arg10, arg12, arg14, arg16, d0, d0, j, j);
          }
 
-         int l = bg.pAsInt(bg.xAsInt(arg3, arg3 & 0xFF000000 | 16777215, 0.4), arg4);
+         int l = ColorMath.pAsInt(ColorMath.xAsInt(arg3, arg3 & 0xFF000000 | 16777215, 0.4), arg4);
          arg0.ZAsVoid(arg6, arg8, arg10, arg12, arg14, arg16, arg1.thickness(), arg1.thickness(), l, l);
       }
    }

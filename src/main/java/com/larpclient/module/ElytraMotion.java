@@ -1,10 +1,8 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.b_;
-import com.larpclient.r6;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.MovementInputHelper;
 import java.util.Set;
 import net.minecraft.class_1304;
 import net.minecraft.class_1309;
@@ -49,8 +47,8 @@ public final class ElytraMotion extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    private boolean lAsBoolean() {
@@ -59,10 +57,10 @@ public final class ElytraMotion extends Module {
    }
 
    public boolean ZAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(465) == 49677036
+      return this.isEnabled() && true
          ? this.isRuntimeActive()
             && this.OAsBoolean()
-            && r6.VAsBoolean()
+            && MovementInputHelper.VAsBoolean()
             && !mc.field_1724.method_5765()
             && this.lAsBoolean()
             && (this.x >= 0 && this.qAsBoolean() || mc.field_1724.method_6128())
@@ -71,8 +69,8 @@ public final class ElytraMotion extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(466) != 866243697) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.Q = false;
          this.e = false;
@@ -92,7 +90,7 @@ public final class ElytraMotion extends Module {
 
    @Override
    public void onDisable() {
-      b_.KAsVoid(this);
+      BlockPlaceQueue.KAsVoid(this);
       if (this.RAsBoolean() && this.oAsBoolean()) {
          this.mAsVoid();
       } else if (this.x >= 0) {
@@ -108,13 +106,13 @@ public final class ElytraMotion extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(467) == 1610854899) {
+      if (true) {
          if (!this.OAsBoolean()) {
-            b_.KAsVoid(this);
+            BlockPlaceQueue.KAsVoid(this);
             this.Q = false;
             this.e = false;
             this.JAsVoid();
-         } else if (r6.VAsBoolean()) {
+         } else if (MovementInputHelper.VAsBoolean()) {
             if (this.x >= 0 && !this.RAsBoolean()) {
                this.JAsVoid();
                this.Q = false;
@@ -130,10 +128,10 @@ public final class ElytraMotion extends Module {
 
                this.Q = true;
                if (this.u.getValue()
-                  && RecoveredRuntimeOperations.m4(this.x, 0, 1058167740) == 0
+                  && ((this.x) >= 0 ? 1 : 0) == 0
                   && mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)
                   && this.jAsBoolean()) {
-                  b_.UAsVoid(
+                  BlockPlaceQueue.UAsVoid(
                      this,
                      this::sAsVoid,
                      () -> this.ZAsBoolean()
@@ -143,21 +141,21 @@ public final class ElytraMotion extends Module {
                   );
                }
             } else {
-               if (RecoveredRuntimeOperations.m4(this.Q, 0, 352277873) == 0) {
+               if (((this.Q) ? 0 : 1) == 0) {
                   this.Q = false;
                   this.e = this.x >= 0;
                   ClientLog.XAsVoid("ElytraMotion", "Target left hold range; restoring flight");
                }
 
                if (this.x >= 0 && this.jAsBoolean()) {
-                  b_.UAsVoid(this, this::mAsVoid, () -> !this.ZAsBoolean() && this.RAsBoolean() && this.jAsBoolean());
-               } else if (RecoveredRuntimeOperations.m4(this.e, 0, 2062604739) == 0 && RecoveredRuntimeOperations.m4(this.x, 0, 1295390129) == 0) {
+                  BlockPlaceQueue.UAsVoid(this, this::mAsVoid, () -> !this.ZAsBoolean() && this.RAsBoolean() && this.jAsBoolean());
+               } else if (((this.e) ? 0 : 1) == 0 && ((this.x) >= 0 ? 1 : 0) == 0) {
                   if (!this.VAsBoolean()) {
                      this.e = false;
                      return;
                   }
 
-                  b_.UAsVoid(this, () -> {
+                  BlockPlaceQueue.UAsVoid(this, () -> {
                      if (this.VAsBoolean()) {
                         ElytraHelper.mAsVoid();
                         if (this.o.getValue()) {
@@ -177,8 +175,8 @@ public final class ElytraMotion extends Module {
    private boolean VAsBoolean() {
       AirStuck airstuck = AirStuck.zAsAirStuck();
       return this.OAsBoolean()
-         && r6.VAsBoolean()
-         && b_.jAsBoolean()
+         && MovementInputHelper.VAsBoolean()
+         && BlockPlaceQueue.jAsBoolean()
          && !mc.field_1724.method_31549().field_7479
          && !mc.field_1724.method_24828()
          && !mc.field_1724.method_5799()
@@ -190,7 +188,7 @@ public final class ElytraMotion extends Module {
    }
 
    private boolean jAsBoolean() {
-      return this.oAsBoolean() && b_.jAsBoolean();
+      return this.oAsBoolean() && BlockPlaceQueue.jAsBoolean();
    }
 
    private boolean oAsBoolean() {

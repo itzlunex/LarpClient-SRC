@@ -1,8 +1,6 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larpclient.r6;
+import com.larpclient.MovementInputHelper;
 import java.util.Set;
 import net.minecraft.class_1297;
 import net.minecraft.class_1301;
@@ -37,8 +35,8 @@ public class Speed extends Module {
    private int x;
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    public Speed() {
@@ -56,8 +54,8 @@ public class Speed extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(460) != 42103132) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.onDisable();
          this.Y = this.y.getValue();
@@ -89,11 +87,11 @@ public class Speed extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(461) == 564681875) {
+      if (true) {
          this.x = 0;
-         int i = RecoveredRuntimeOperations.m4(this.a, 0, 1026252360) == 0 ? 1 : 0;
+         int i = ((this.a) <= 0 ? 1 : 0) == 0 ? 1 : 0;
          if (i != 0) {
-            this.a = RecoveredRuntimeOperations.m4(this.a, 1, 1999714785);
+            this.a = ((this.a) - (1));
          }
 
          if (this.isInGame()) {
@@ -102,13 +100,13 @@ public class Speed extends Module {
                this.Y = this.y.getValue();
             }
 
-            if (r6.VAsBoolean()
+            if (MovementInputHelper.VAsBoolean()
                && !TargetStrafe.HAsBoolean()
                && mc.field_1755 == null
                && !mc.field_1724.method_5799()
                && !mc.field_1724.method_5771()
                && !mc.field_1724.method_6101()) {
-               class_243 class_243 = r6.JAsVec3d();
+               class_243 class_243 = MovementInputHelper.JAsVec3d();
                boolean flag = mc.field_1724.method_24828();
                if (this.y.pAsBoolean("Entity Collision")) {
                   if (i == 0) {
@@ -130,7 +128,7 @@ public class Speed extends Module {
                      this.l = j != 0;
                      if (this.v.getValue()) {
                         k = this.h;
-                        this.h = RecoveredRuntimeOperations.m4(this.h, 1, 1407476119);
+                        this.h = ((this.h) - (1));
                         if (k > 0) {
                            k = 1;
                            break label124;
@@ -141,7 +139,7 @@ public class Speed extends Module {
                   }
 
                   this.J = k != 0;
-                  if (RecoveredRuntimeOperations.m4(this.h, 0, 1422752049) == 0) {
+                  if (((this.h) >= 0 ? 1 : 0) == 0) {
                      this.h = 0;
                   }
 
@@ -160,7 +158,7 @@ public class Speed extends Module {
                      class_243 class_243xx = class_243.method_1021(this.g);
                      class_243 class_243xxx = new class_243(class_243x.field_1352, 0.0, class_243x.field_1350);
                      double d1 = (this.y.pAsBoolean("Strafe") && !flag ? 0.04 * this.n.getValue() : 0.08) * yAsDouble(this.L.getValue());
-                     class_243xxx = r6.PAsVec3d(class_243xxx, class_243xx, d1);
+                     class_243xxx = MovementInputHelper.PAsVec3d(class_243xxx, class_243xx, d1);
                      mc.field_1724.method_18800(class_243xxx.field_1352, class_243x.field_1351, class_243xxx.field_1350);
                      if (flag && this.f.getValue() && !this.y.pAsBoolean("Vanilla") && class_243x.field_1351 <= 0.0) {
                         if (this.y.pAsBoolean("LowHop")) {

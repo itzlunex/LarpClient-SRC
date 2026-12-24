@@ -33,7 +33,7 @@ public final class RiflePropRenderer {
    }
 
    public static boolean vAsBoolean(class_591 arg0, class_10055 arg1, class_4587 arg2, class_11659 arg3, int arg4) {
-      o6 o6 = (o6)arg1;
+      EmoteRenderAccess o6 = (EmoteRenderAccess)arg1;
       float f = o6.lunex$emoteWeight();
       if (!(f <= 0.0F) && "ak47".equals(o6.lunex$emoteProp())) {
          PlayerModel playermodel = PlayerModel.hAsPlayerModel();
@@ -62,7 +62,7 @@ public final class RiflePropRenderer {
                   RifleMeshConstraints.uAsVoid(arg2, j != 0, qAsDouble(afloat[i + 3], 0.0), qAsDouble(afloat[i + 4], 0.0), qAsDouble(afloat[i + 5], 0.0), d0);
                   float[] afloat1 = y;
                   arg3.method_73483(arg2, class_12249.method_75982(Y), (var2x, var3x) -> DAsVoid(afloat1, var2x, var3x, arg4));
-                  op.YAsVoid("Rifle quads", afloat1.length / 8 / 4);
+                  RenderProfiler.YAsVoid("Rifle quads", afloat1.length / 8 / 4);
                   if (j != 0 && f >= 0.999F) {
                      MAsVoid(arg2, arg3, arg4, o6.lunex$emoteCycle());
                   }

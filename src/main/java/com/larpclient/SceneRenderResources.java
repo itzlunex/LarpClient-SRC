@@ -6,7 +6,7 @@ import com.mojang.blaze3d.textures.GpuTextureView;
 import net.minecraft.class_310;
 
 public final class SceneRenderResources {
-   private static final w6 s = new w6();
+   private static final WorldFogHelper s = new WorldFogHelper();
    private static GpuTexture M;
    private static GpuTexture j;
    private static GpuTextureView D;
@@ -62,7 +62,7 @@ public final class SceneRenderResources {
 
             xAsVoid(gputexture, c);
             W = true;
-            op.FAsVoid("Scene depth copies", 1L);
+            RenderProfiler.FAsVoid("Scene depth copies", 1L);
          } catch (RuntimeException runtimeexception1) {
             V = true;
 
@@ -116,7 +116,7 @@ public final class SceneRenderResources {
                if (!s.vAsBoolean()) {
                   xAsVoid(gputexture, M);
                   s.BAsVoid();
-                  op.FAsVoid("Scene color copies", 1L);
+                  RenderProfiler.FAsVoid("Scene color copies", 1L);
                }
 
                return D;
@@ -161,7 +161,7 @@ public final class SceneRenderResources {
                if (!s.BAsBoolean()) {
                   xAsVoid(gputexture, j);
                   s.RAsVoid();
-                  op.FAsVoid("Scene depth copies", 1L);
+                  RenderProfiler.FAsVoid("Scene depth copies", 1L);
                }
 
                return U;
@@ -225,7 +225,7 @@ public final class SceneRenderResources {
          }
       }
 
-      op.YAsVoid("Scene attachment bytes (estimate)", xAsLong());
+      RenderProfiler.YAsVoid("Scene attachment bytes (estimate)", xAsLong());
    }
 
    private static void HAsVoid() {

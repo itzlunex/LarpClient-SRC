@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.WorldColorPostEffect;
 
@@ -32,8 +30,8 @@ public final class WorldColor extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(32) != 679293802) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.GAsVoid(
             "WorldColor",

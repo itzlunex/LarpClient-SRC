@@ -1,18 +1,16 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larp.obf.q240a4660874b1b31.ClientPlayerEntityAccessor;
+import com.larpclient.mixin.ClientPlayerEntityAccessor;
 import com.larpclient.BlockPlacementController;
 import com.larpclient.ClientLog;
 import com.larpclient.KeybindNames;
 import com.larpclient.LarpClient;
-import com.larpclient.b_;
-import com.larpclient.db;
-import com.larpclient.dq;
-import com.larpclient.p5;
-import com.larpclient.pk;
-import com.larpclient.r6;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.InventorySlotHelper;
+import com.larpclient.AimAngleHelper;
+import com.larpclient.FreecamCamera;
+import com.larpclient.PacketQueueHelper;
+import com.larpclient.MovementInputHelper;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -198,16 +196,16 @@ public final class Aura extends Module {
    private final BooleanSetting N = this.addSetting(new BooleanSetting("Zone Fill", "Faint fill on supported collision surfaces", false));
    private final BooleanSetting G = this.addSetting(new BooleanSetting("Zone Bloom", "Soft glow through the shared visual effects", true));
    private final BooleanSetting C = this.addSetting(new BooleanSetting("Zone Motion", "Traveling highlights along the terrain boundary", true));
-   private final b g = new b();
+   private final TargetSelector g = new TargetSelector();
    private final AttackController ZC = new AttackController(this);
-   private final v D = new v();
-   private final o H = new o();
-   private final r ZU = new r();
-   private final c Zb = new c();
-   private final t d = new t();
-   private final x q = new x();
-   private final p z = new p();
-   private h Z;
+   private final VelocityHelper D = new VelocityHelper();
+   private final TargetTracker H = new TargetTracker();
+   private final RayCastHelper ZU = new RayCastHelper();
+   private final CombatTimingHelper Zb = new CombatTimingHelper();
+   private final TargetFilter d = new TargetFilter();
+   private final CrystalCalcHelper q = new CrystalCalcHelper();
+   private final SmoothAimController z = new SmoothAimController();
+   private HitChanceHelper Z;
    private class_1309 K;
    private class_1309 ZO;
    private float Z6;
@@ -309,8 +307,8 @@ public final class Aura extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.VANILLA_INPUT, com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.VANILLA_INPUT, com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    public List<Setting<?>> cAsList() {
@@ -343,15 +341,15 @@ public final class Aura extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(146) != 1684270672) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.B = 3;
          this.y = -2147483648;
          this.ZC.LAsVoid();
          this.g.CAsVoid();
          this.D.oAsVoid();
-         com.larpclient.module.s.QAsVoid();
+         com.larpclient.module.BoxPointHelper.QAsVoid();
          this.K = this.ZO = null;
          Y = false;
          this.Z6 = this.l = 0.0F;
@@ -391,21 +389,21 @@ public final class Aura extends Module {
       this.ZC.LAsVoid();
       this.g.CAsVoid();
       this.D.oAsVoid();
-      com.larpclient.module.s.QAsVoid();
+      com.larpclient.module.BoxPointHelper.QAsVoid();
       this.b = "Idle";
    }
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(147) == 155298714) {
+      if (true) {
          this.ZC.wAsVoid(mc);
          if (this.isInGame()) {
             class_746 class_746 = mc.field_1724;
             if (!this.mAsBoolean()) {
                this.IAsVoid("Hold released");
-            } else if (b_.tAsBoolean(this) && RecoveredRuntimeOperations.m4(class_746.method_7325(), 0, 1471343394) == 0 && class_746.method_5805()) {
-               if (RecoveredRuntimeOperations.m4(this.p, 0, 311370085) == 0) {
-                  this.p = RecoveredRuntimeOperations.m4(this.p, 1, 980170012);
+            } else if (BlockPlaceQueue.tAsBoolean(this) && ((class_746.method_7325()) ? 1 : 0) == 0 && class_746.method_5805()) {
+               if (((this.p) <= 0 ? 1 : 0) == 0) {
+                  this.p = ((this.p) - (1));
                }
 
                boolean flag = this.k.pAsBoolean("Blatant");
@@ -413,7 +411,7 @@ public final class Aura extends Module {
                int i = !flag1 && this.ZC.PAsBoolean(class_746, this.fAsBoolean(), this.ZD.getValue(), this.f.getValue(), flag) ? 1 : 0;
                float f = this.ZC.wAsFloat(class_746, this.fAsBoolean(), this.ZD.getValue(), this.f.getValue(), flag);
                int j = !this.r.getValue() && !this.Z4.getValue() ? 0 : 1;
-               b.Type_p b$type_p = new b.Type_p(
+               TargetSelector.Type_p b$type_p = new TargetSelector.Type_p(
                   this.n.getValue() + this.w.getValue(),
                   this.x.getValue(),
                   this.O.getValue(),
@@ -432,7 +430,7 @@ public final class Aura extends Module {
                      this.Z.targetChanged(this.K);
                   }
 
-                  com.larpclient.module.s.QAsVoid();
+                  com.larpclient.module.BoxPointHelper.QAsVoid();
                   if (this.K != null) {
                      this.Z5 = System.currentTimeMillis();
                      this.ZC.CAsVoid();
@@ -453,7 +451,7 @@ public final class Aura extends Module {
                   this.VAsVoid();
                   this.b = "No target";
                } else {
-                  h h = this.TAsH();
+                  HitChanceHelper h = this.TAsH();
                   if (h != this.Z) {
                      if (this.Z != null) {
                         this.Z.reset();
@@ -465,15 +463,13 @@ public final class Aura extends Module {
                   class_238 class_238 = this.K.method_5829();
                   double d0 = this.mAsDouble(this.K);
                   double d1;
-                  int k = RecoveredRuntimeOperations.m4(
-                           (d1 = com.larpclient.module.y.sAsDouble(class_746, class_238) - d0) == 0.0 ? 0 : (d1 < 0.0 ? -1 : 1), 0, 1169658379
-                        )
+                  int k = (((d1 = com.larpclient.module.CombatRaycast.sAsDouble(class_746, class_238) - d0) == 0.0 ? 0 : (d1 < 0.0 ? -1 : 1)) > 0 ? 1 : 0)
                         == 0
                      ? 1
                      : 0;
                   float f1 = 1.25F;
                   if (k != 0) {
-                     RotationAngles rotationangles1 = lk.XAsL6(com.larpclient.module.s.kAsVec3d(class_238));
+                     RotationAngles rotationangles1 = RotationMath.XAsL6(com.larpclient.module.BoxPointHelper.kAsVec3d(class_238));
                      f1 = Math.max(f1, this.Z.ticksToReach(rotationangles, rotationangles1) + 0.35F);
                      f1 = Math.max(f1, flag ? 1.0F : 4.5F);
                   }
@@ -482,8 +478,8 @@ public final class Aura extends Module {
                   int l = k != 0 && this.Z5 > 0L && System.currentTimeMillis() - this.Z5 < (flag ? 150L : 500L) ? 1 : 0;
                   int i1 = k != 0 && (flag || j2 != 0 || l != 0) ? 1 : 0;
                   class_243 class_243 = this.QAsVec3d(this.K, i1 != 0);
-                  RotationAngles rotationangles2 = lk.XAsL6(class_243);
-                  boolean flag4 = com.larpclient.module.y.sAsDouble(class_746, class_238) <= d0 && (flag || j2 != 0);
+                  RotationAngles rotationangles2 = RotationMath.XAsL6(class_243);
+                  boolean flag4 = com.larpclient.module.CombatRaycast.sAsDouble(class_746, class_238) <= d0 && (flag || j2 != 0);
                   int j1 = flag4 && (i != 0 || f <= (flag ? 0.5F : 1.15F)) ? 1 : 0;
                   boolean flag2 = this.PAsBoolean(j1 != 0);
                   int k1 = this.Z == this.z ? 1 : 0;
@@ -493,14 +489,14 @@ public final class Aura extends Module {
                      float f2 = class_3532.method_15363((float)l1 / (float)i2, 0.0F, 1.0F);
                      if (f2 < 1.0F) {
                         rotationangles2 = new RotationAngles(
-                           rotationangles.n + lk.WAsFloat(rotationangles.n, rotationangles2.n) * f2,
+                           rotationangles.n + RotationMath.WAsFloat(rotationangles.n, rotationangles2.n) * f2,
                            rotationangles.m + (rotationangles2.m - rotationangles.m) * f2
                         );
                      }
                   }
 
                   RotationAngles rotationangles3 = xAsL6(class_746);
-                  boolean flag3 = com.larpclient.module.y.BAsBoolean(
+                  boolean flag3 = com.larpclient.module.CombatRaycast.BAsBoolean(
                      class_746, class_238.method_1014(this.K.method_5871()), rotationangles3.n, rotationangles3.m, this.n.getValue() + 1.0, j != 0
                   );
                   RotationAngles rotationangles4 = this.Z.rotate(rotationangles, rotationangles2, this.K, flag4, flag3);
@@ -526,12 +522,12 @@ public final class Aura extends Module {
                   if (this.Z == this.z) {
                      rotationangles4 = this.z.vAsL6(rotationangles, rotationangles4);
                   } else {
-                     rotationangles4 = lk.UAsL6(rotationangles, rotationangles4);
+                     rotationangles4 = RotationMath.UAsL6(rotationangles, rotationangles4);
                   }
 
                   this.qAsVoid(rotationangles4);
                   if (!flag2 && !flag1 && (!this.Zu.getValue() || !this.D.UAsBoolean())) {
-                     boolean flag5 = com.larpclient.module.y.BAsBoolean(
+                     boolean flag5 = com.larpclient.module.CombatRaycast.BAsBoolean(
                         class_746, class_238.method_1014(this.K.method_5871()), rotationangles4.n, rotationangles4.m, d0, j != 0
                      );
                      RotationAngles rotationangles5 = !flag && !flag5 ? rotationangles3 : rotationangles4;
@@ -540,12 +536,12 @@ public final class Aura extends Module {
                      double d4 = d0;
                      byte b0 = 1;
                      if (this.Z3.getValue()) {
-                        class_3966 class_3966 = com.larpclient.module.y.hAsEntityHitResult(class_746, rotationangles5.n, rotationangles5.m, d0, j != 0);
+                        class_3966 class_3966 = com.larpclient.module.CombatRaycast.hAsEntityHitResult(class_746, rotationangles5.n, rotationangles5.m, d0, j != 0);
                         b0 = 0;
                         if (class_3966 != null && class_3966.method_17782() instanceof class_1309 class_1309x && this.g.MAsBoolean(class_1309x, b$type_p)) {
                            double d5 = this.mAsDouble(class_1309x);
                            class_238 class_238xx = class_1309x.method_5829();
-                           if (com.larpclient.module.y.sAsDouble(class_746, class_238xx) <= d5) {
+                           if (com.larpclient.module.CombatRaycast.sAsDouble(class_746, class_238xx) <= d5) {
                               class_1309 = class_1309x;
                               class_238x = class_238xx;
                               d4 = d5;
@@ -665,8 +661,8 @@ public final class Aura extends Module {
       int i = this.Z == this.z ? 1 : 0;
       int j = this.Z == this.z && this.s.getValue() && !arg2 ? 1 : 0;
       class_243 class_243 = j != 0
-         ? com.larpclient.module.l.AAsVec3d(arg1, this.JAsDouble())
-         : (this.s.getValue() && !arg2 && i == 0 ? com.larpclient.module.l.AAsVec3d(arg1, this.fAsDouble()) : arg1.method_73189());
+         ? com.larpclient.module.RotationNoiseHelper.AAsVec3d(arg1, this.JAsDouble())
+         : (this.s.getValue() && !arg2 && i == 0 ? com.larpclient.module.RotationNoiseHelper.AAsVec3d(arg1, this.fAsDouble()) : arg1.method_73189());
       class_238 class_238 = arg1.method_5829()
          .method_989(class_243.field_1352 - arg1.method_23317(), class_243.field_1351 - arg1.method_23318(), class_243.field_1350 - arg1.method_23321());
       class_243 class_243x;
@@ -674,7 +670,7 @@ public final class Aura extends Module {
          && !this.Zc.pAsBoolean("Center")
          && (!this.k.pAsBoolean("Normal") || this.Zc.pAsBoolean("Head") || this.Zc.pAsBoolean("Body") || this.Zc.pAsBoolean("Multipoint"))) {
          if (this.Zc.pAsBoolean("Multipoint")) {
-            class_243x = com.larpclient.module.s.dAsVec3d(arg1, class_238, d0);
+            class_243x = com.larpclient.module.BoxPointHelper.dAsVec3d(arg1, class_238, d0);
          } else if (this.Zc.pAsBoolean("Head")) {
             class_243x = new class_243(
                class_238.method_1005().field_1352, class_238.field_1322 + class_238.method_17940() * 0.7799999713897705, class_238.method_1005().field_1350
@@ -684,7 +680,7 @@ public final class Aura extends Module {
                class_238.method_1005().field_1352, class_238.field_1322 + class_238.method_17940() * 0.550000011920929, class_238.method_1005().field_1350
             );
          } else {
-            class_243x = com.larpclient.module.s.kAsVec3d(class_238);
+            class_243x = com.larpclient.module.BoxPointHelper.kAsVec3d(class_238);
          }
       } else {
          class_243x = new class_243(
@@ -709,7 +705,7 @@ public final class Aura extends Module {
       }
 
       if (this.a.getValue() && !this.r.getValue() && !this.Z4.getValue()) {
-         class_243x = com.larpclient.module.s.aAsVec3d(class_238, class_243x, d0);
+         class_243x = com.larpclient.module.BoxPointHelper.aAsVec3d(class_238, class_243x, d0);
       }
 
       return class_243x;
@@ -718,7 +714,7 @@ public final class Aura extends Module {
    private double fAsDouble() {
       double d0 = 1.0;
       if (this.ZD.getValue()) {
-         float f = com.larpclient.module.q.HAsFloat();
+         float f = com.larpclient.module.CombatSwingHelper.HAsFloat();
          if (Float.isFinite(f) && f > 0.0F) {
             d0 = 20.0F / class_3532.method_15363(f, 10.0F, 20.0F);
          }
@@ -784,10 +780,10 @@ public final class Aura extends Module {
       );
    }
 
-   private h TAsH() {
+   private HitChanceHelper TAsH() {
       String sx = this.ZE.getValue();
 
-      return (h)(switch (sx) {
+      return (HitChanceHelper)(switch (sx) {
          case "FunTime" -> this.Zb;
          case "Polar" -> this.d;
          case "Matrix" -> this.q;
@@ -832,7 +828,7 @@ public final class Aura extends Module {
             AutoAnchor autoanchor = AutoAnchor.SAsAutoAnchor();
             if (autoanchor != null && autoanchor.isRuntimeActive() && BlockPlacementController.tAsBoolean(autoanchor)) {
                return true;
-            } else if (this.ZJ.getValue() && com.larpclient.module.y.WAsBoolean()) {
+            } else if (this.ZJ.getValue() && com.larpclient.module.CombatRaycast.WAsBoolean()) {
                return true;
             } else if (this.h.getValue() && this.dAsBoolean()) {
                return true;
@@ -843,7 +839,7 @@ public final class Aura extends Module {
             } else if (this.c.getValue() && mc.field_1724.method_5771()) {
                return true;
             } else {
-               return this.Z9.getValue() && com.larpclient.module.y.lAsBoolean()
+               return this.Z9.getValue() && com.larpclient.module.CombatRaycast.lAsBoolean()
                   ? true
                   : this.Zh.getValue() && (mc.field_1724.method_5799() || mc.field_1724.method_5869());
             }
@@ -957,15 +953,15 @@ public final class Aura extends Module {
    }
 
    private void qAsVoid(RotationAngles arg1) {
-      if (mc.field_1755 == null && !r6.NAsBoolean("Freelook") && !r6.NAsBoolean("Freecam")) {
-         p5.jAsVoid(p5.Type_u.AURA);
+      if (mc.field_1755 == null && !MovementInputHelper.NAsBoolean("Freelook") && !MovementInputHelper.NAsBoolean("Freecam")) {
+         FreecamCamera.jAsVoid(FreecamCamera.Type_u.AURA);
       }
 
-      dq.RAsVoid(this, dq.Type_s.AURA, arg1.n, arg1.m, 1.0);
+      AimAngleHelper.RAsVoid(this, AimAngleHelper.Type_s.AURA, arg1.n, arg1.m, 1.0);
    }
 
    private void VAsVoid() {
-      p5.GAsVoid(p5.Type_u.AURA);
+      FreecamCamera.GAsVoid(FreecamCamera.Type_u.AURA);
    }
 
    private static RotationAngles xAsL6(class_746 arg0) {
@@ -974,17 +970,17 @@ public final class Aura extends Module {
    }
 
    public boolean wAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(148) == 2142320556 ? this.isRuntimeActive() && this.K != null && b_.fAsBoolean(this) : false;
+      return this.isEnabled() && true ? this.isRuntimeActive() && this.K != null && BlockPlaceQueue.fAsBoolean(this) : false;
    }
 
    public boolean DAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(149) == 1866893944
-         ? this.wAsBoolean() && this.X.pAsBoolean("Camera") && this.Zt.pAsBoolean("None") && p5.NAsP5_Type_u() == p5.Type_u.AURA
+      return this.isEnabled() && true
+         ? this.wAsBoolean() && this.X.pAsBoolean("Camera") && this.Zt.pAsBoolean("None") && FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.AURA
          : false;
    }
 
    public static class_10185 qAsPlayerInput(class_746 arg0, class_10185 arg1) {
-      if (A != null && A.isEnabled() && RecoveredRuntimeOperations.m2(150) == 707922144) {
+      if (A != null && A.isEnabled() && true) {
          Aura aura = A;
          if (aura != null && aura.isRuntimeActive() && aura.K != null && arg0 != null) {
             float f = arg1.comp_3159() == arg1.comp_3160() ? 0.0F : (arg1.comp_3159() ? 1.0F : -1.0F);
@@ -1004,7 +1000,7 @@ public final class Aura extends Module {
             class_10185 class_10185 = new class_10185(
                arg1.comp_3159(), arg1.comp_3160(), arg1.comp_3161(), arg1.comp_3162(), arg1.comp_3163(), arg1.comp_3164(), b0 != 0
             );
-            if (p5.NAsP5_Type_u() == p5.Type_u.AURA) {
+            if (FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.AURA) {
                double d0 = aura.K.method_23317() - arg0.method_23317();
                double d1 = aura.K.method_23321() - arg0.method_23321();
                double d2 = class_3532.method_15338(Math.toDegrees(Math.atan2(d1, d0)) - 90.0);
@@ -1023,7 +1019,7 @@ public final class Aura extends Module {
    }
 
    public class_10185 mAsPlayerInput(class_744 arg1, class_10185 arg2, float arg3, float arg4, double arg5) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(151) != 2116302066) {
+      if (!this.isEnabled() || false) {
          return arg2;
       } else if (!this.X.pAsBoolean("Target") && !this.Zt.pAsBoolean("None")) {
          float f = arg2.comp_3159() == arg2.comp_3160() ? 0.0F : (arg2.comp_3159() ? 1.0F : -1.0F);
@@ -1086,7 +1082,7 @@ public final class Aura extends Module {
    }
 
    public static boolean WAsBoolean() {
-      if (A != null && A.isEnabled() && RecoveredRuntimeOperations.m2(152) == 1728394722) {
+      if (A != null && A.isEnabled() && true) {
          Aura aura = A;
          return aura != null && aura.isRuntimeActive() && aura.L.getValue() && rAsClientPlayerEntity() != null && (aura.ZL || aura.p > 0);
       } else {
@@ -1095,7 +1091,7 @@ public final class Aura extends Module {
    }
 
    public float BAsFloat(float arg1, float arg2) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(153) != 2045730281) {
+      if (!this.isEnabled() || false) {
          return arg1;
       } else if (!this.wAsBoolean()) {
          return arg1;
@@ -1140,7 +1136,7 @@ public final class Aura extends Module {
    }
 
    public static boolean rAsBoolean() {
-      if (A != null && A.isEnabled() && RecoveredRuntimeOperations.m2(154) == 1539020880) {
+      if (A != null && A.isEnabled() && true) {
          Aura aura = A;
          return aura != null && aura.isRuntimeActive() && Y;
       } else {
@@ -1151,28 +1147,28 @@ public final class Aura extends Module {
    public static float FAsFloat() {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       return gAsBoolean()
-         ? p5.sAsFloatArray(p5.JAsFloat(), p5.mAsFloat(), class_310.field_1690.method_31044().method_31035())[0]
+         ? FreecamCamera.sAsFloatArray(FreecamCamera.JAsFloat(), FreecamCamera.mAsFloat(), class_310.field_1690.method_31044().method_31035())[0]
          : class_310.field_1724.method_36454();
    }
 
    private static boolean gAsBoolean() {
-      p5.Type_u p5$type_u = p5.NAsP5_Type_u();
-      return p5$type_u == p5.Type_u.AURA || p5$type_u == p5.Type_u.MACE;
+      FreecamCamera.Type_u p5$type_u = FreecamCamera.NAsP5_Type_u();
+      return p5$type_u == FreecamCamera.Type_u.AURA || p5$type_u == FreecamCamera.Type_u.MACE;
    }
 
    public static float KAsFloat() {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       return gAsBoolean()
-         ? p5.sAsFloatArray(p5.JAsFloat(), p5.mAsFloat(), class_310.field_1690.method_31044().method_31035())[1]
+         ? FreecamCamera.sAsFloatArray(FreecamCamera.JAsFloat(), FreecamCamera.mAsFloat(), class_310.field_1690.method_31044().method_31035())[1]
          : class_310.field_1724.method_36455();
    }
 
    public static class_243 YAsVec3d() {
-      return lk.MAsVec3d(FAsFloat(), KAsFloat());
+      return RotationMath.MAsVec3d(FAsFloat(), KAsFloat());
    }
 
    public class_1309 hAsLivingEntity() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(155) == 1246790759) {
+      if (this.isEnabled() && true) {
          return this.isRuntimeActive() ? this.K : null;
       } else {
          return null;
@@ -1184,7 +1180,7 @@ public final class Aura extends Module {
    }
 
    public double uAsDouble() {
-      return b_.MAsDouble(this.vAsDouble());
+      return BlockPlaceQueue.MAsDouble(this.vAsDouble());
    }
 
    private double vAsDouble() {
@@ -1192,7 +1188,7 @@ public final class Aura extends Module {
    }
 
    public boolean XAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(156) == 192618204
+      return this.isEnabled() && true
          ? this.isOperational() && this.isInGame() && mc.field_1755 == null && this.i.getValue() && this.mAsBoolean()
          : false;
    }
@@ -1206,8 +1202,8 @@ public final class Aura extends Module {
    }
 
    public boolean qAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(157) == 908399067
-         ? this.isRuntimeActive() && this.K != null && this.M.getValue() && b_.jAsBoolean() && this.mAsBoolean()
+      return this.isEnabled() && true
+         ? this.isRuntimeActive() && this.K != null && this.M.getValue() && BlockPlaceQueue.jAsBoolean() && this.mAsBoolean()
          : false;
    }
 
@@ -1233,7 +1229,7 @@ public final class Aura extends Module {
 
    public String SAsString() {
       if (this.K != null && mc.field_1724 != null) {
-         String s = b_.MAsString(this.K, this.vAsDouble(), mc.field_1724.method_5720());
+         String s = BlockPlaceQueue.MAsString(this.K, this.vAsDouble(), mc.field_1724.method_5720());
          return "range".equals(s) ? "Outside reach" : (s == null ? "Valid attack ray" : "Inside reach: " + s);
       } else {
          return "No lock";
@@ -1290,7 +1286,7 @@ public final class Aura extends Module {
                   aura.K.method_5628(),
                   arg0.method_24828(),
                   arg0.method_5624(),
-                  db.mAsBoolean(arg0.method_5624()),
+                  InventorySlotHelper.mAsBoolean(arg0.method_5624()),
                   Y,
                   arg0.method_36454(),
                   rotationangles.n,
@@ -1313,6 +1309,6 @@ public final class Aura extends Module {
    }
 
    public static class_10185 DAsPlayerInput(class_10185 arg0) {
-      return pk.cAsPlayerInput(arg0);
+      return PacketQueueHelper.cAsPlayerInput(arg0);
    }
 }

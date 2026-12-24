@@ -39,7 +39,7 @@ public final class WorldColorPostEffect {
    private static boolean K;
 
    public static void CAsVoid(int arg0) {
-      I = mb.RAsDouble();
+      I = HighResClock.RAsDouble();
       q = arg0;
    }
 
@@ -47,7 +47,7 @@ public final class WorldColorPostEffect {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       WorldColor worldcolor = WorldColor.FAsWorldColor();
       if (class_310.field_1687 != null) {
-         double d0 = Math.max(0.0, 1.0 - (mb.RAsDouble() - I) / 0.24);
+         double d0 = Math.max(0.0, 1.0 - (HighResClock.RAsDouble() - I) / 0.24);
          d0 *= d0;
          int i = worldcolor != null && worldcolor.isRuntimeActive() ? 1 : 0;
          if (i != 0 || d0 != 0.0) {
@@ -58,7 +58,7 @@ public final class WorldColorPostEffect {
             }
 
             if (!K) {
-               long j = op.RAsLong();
+               long j = RenderProfiler.RAsLong();
 
                try {
                   if (d == null) {
@@ -131,7 +131,7 @@ public final class WorldColorPostEffect {
                      "WorldColor", "WorldPostRenderer stage=grade framebuffer=scene shader=post/world_color; disabled until reload", runtimeexception
                   );
                } finally {
-                  op.aAsVoid("WorldColor", j);
+                  RenderProfiler.aAsVoid("WorldColor", j);
                }
             }
          }

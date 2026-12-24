@@ -80,10 +80,10 @@ public final class DropletSurfaceRenderer {
             commandencoder.clearColorAndDepthTextures(T.method_30277(), 0, T.method_30278(), 1.0);
             commandencoder.copyTextureToTexture(class_276.method_30278(), T.method_30278(), 0, 0, 0, 0, 0, class_276.field_1482, class_276.field_1481);
             class_12075 class_12075 = class_11658.field_63082;
-            Matrix4f matrix4f = new Matrix4f(w3.VAsMatrix4fc()).invert();
+            Matrix4f matrix4f = new Matrix4f(RenderContext.VAsMatrix4fc()).invert();
             Vector3f vector3f = matrix4f.transformDirection(new Vector3f(1.0F, 0.0F, 0.0F));
             Vector3f vector3f1 = matrix4f.transformDirection(new Vector3f(0.0F, 1.0F, 0.0F));
-            float f = mb.LAsFloat();
+            float f = HighResClock.LAsFloat();
 
             for (short short1 = 0; short1 < VolumetricWaterEngine.jAsInt(); short1 = (short)(short1 + 512)) {
                int i = Math.min(512, VolumetricWaterEngine.jAsInt() - short1);

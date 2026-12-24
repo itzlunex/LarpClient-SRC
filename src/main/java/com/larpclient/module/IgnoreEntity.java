@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import java.util.Set;
 import net.minecraft.class_1297;
@@ -19,7 +17,7 @@ public final class IgnoreEntity extends Module {
    }
 
    public static boolean yAsBoolean(class_1297 arg0) {
-      if (f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(195) == 693067176) {
+      if (f != null && f.isEnabled() && true) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          return f != null
             && f.isRuntimeActive()
@@ -45,8 +43,8 @@ public final class IgnoreEntity extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(196) != 570274064) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.XAsVoid("IgnoreEntity", "Placement entity pick filter active");
       }
@@ -58,7 +56,7 @@ public final class IgnoreEntity extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.VANILLA_INPUT);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.VANILLA_INPUT);
    }
 }

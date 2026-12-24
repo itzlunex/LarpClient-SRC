@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.FlameParticles;
 import java.util.List;
@@ -62,7 +60,7 @@ public final class FlameHands extends Module {
    }
 
    public boolean hAsBoolean(boolean arg1, boolean arg2) {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(332) == 1650590
+      return this.isEnabled() && true
          ? (!this.r.getValue() || arg2) && (!this.u.pAsBoolean("Main Only") || arg1) && (!this.u.pAsBoolean("Off Only") || !arg1)
          : false;
    }
@@ -83,8 +81,8 @@ public final class FlameHands extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(333) != 508505052) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          FlameParticles.UAsVoid();
          ClientLog.XAsVoid("FlameHands", "Activated hand-attached reference particles");
@@ -99,7 +97,7 @@ public final class FlameHands extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(334) == 169031706) {
+      if (true) {
          FlameParticles.bAsVoid();
       }
    }

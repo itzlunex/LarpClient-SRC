@@ -17,7 +17,7 @@ public final class HalloweenShockwaveGeometry {
    public static final double D = 1.904296875;
 
    private static double uAsDouble(double arg0) {
-      return ay.RAsDouble(arg0);
+      return NoiseOscillator.RAsDouble(arg0);
    }
 
    public static double cAsDouble(double arg0) {
@@ -55,8 +55,8 @@ public final class HalloweenShockwaveGeometry {
             double d1 = (arg3 - 0.78) / 0.7;
             double d2 = 0.28 + 2.32 * uAsDouble(d1);
             double d3 = 0.1 + 0.07 * (1.0 - d1);
-            int i = bg.XAsInt(-3046331, 0.95 * Math.pow(1.0 - d1, 1.4) * arg5.n);
-            int j = bg.XAsInt(i, 0.0);
+            int i = ColorMath.XAsInt(-3046331, 0.95 * Math.pow(1.0 - d1, 1.4) * arg5.n);
+            int j = ColorMath.XAsInt(i, 0.0);
             int k = arg5.EAsInt();
 
             for (int l = 0; l < 2; l++) {
@@ -98,8 +98,8 @@ public final class HalloweenShockwaveGeometry {
          .scale(2.2F);
    }
 
-   public static az.Type_x[] wAsAz_xArray(az arg0, double arg1) {
-      az.Type_x[] aaz$type_x = new az.Type_x[6];
+   public static KillEffectStyle.Type_x[] wAsAz_xArray(KillEffectStyle arg0, double arg1) {
+      KillEffectStyle.Type_x[] aaz$type_x = new KillEffectStyle.Type_x[6];
       double d0 = mAsDouble(arg1);
       double d1 = 1.0 + 0.3 * (1.0 - d0);
       double d2 = JAsDouble(arg1);
@@ -107,10 +107,10 @@ public final class HalloweenShockwaveGeometry {
       class_243 class_243 = new class_243(d1, d0, d1);
 
       for (int i = 0; i < aaz$type_x.length; i++) {
-         double d3 = az.mAsDouble(i, arg0.k) / 16.0 * 0.9375;
-         double d4 = (24.0 - az.A[i][1]) / 16.0 * 0.9375;
+         double d3 = KillEffectStyle.mAsDouble(i, arg0.k) / 16.0 * 0.9375;
+         double d4 = (24.0 - KillEffectStyle.A[i][1]) / 16.0 * 0.9375;
          class_243 class_243x = TAsVec3d(new class_243(d3 * d1, 0.035 + d4 * d0, 0.0), arg0.X, arg0.M);
-         aaz$type_x[i] = new az.Type_x(class_243x, 0.0, 0.0, 0.0, 1.0, d2, 0.0, arg1 >= 0.78, quaternionf, class_243);
+         aaz$type_x[i] = new KillEffectStyle.Type_x(class_243x, 0.0, 0.0, 0.0, 1.0, d2, 0.0, arg1 >= 0.78, quaternionf, class_243);
       }
 
       return aaz$type_x;
@@ -120,12 +120,12 @@ public final class HalloweenShockwaveGeometry {
       EffectGeometryRenderer arg0, class_4587 arg1, EffectDrawBuffers arg2, HalloweenShockwaveGeometry.Type_k arg3, class_243 arg4, boolean arg5
    ) {
       PumpkinRenderer.gAsVoid(arg1, arg2, arg3, arg4, arg5);
-      arg0.blend(x4.Type_g.ALPHA);
+      arg0.blend(BlendMode.Type_g.ALPHA);
       double d0 = arg5 ? 0.3 : 1.0;
 
       for (HalloweenShockwaveGeometry.Type_m halloweenshockwavegeometry$type_m : arg3.wave) {
-         int i = bg.pAsInt(halloweenshockwavegeometry$type_m.inner, d0);
-         int j = bg.pAsInt(halloweenshockwavegeometry$type_m.outer, d0);
+         int i = ColorMath.pAsInt(halloweenshockwavegeometry$type_m.inner, d0);
+         int j = ColorMath.pAsInt(halloweenshockwavegeometry$type_m.outer, d0);
          arg0.vertex(
             halloweenshockwavegeometry$type_m.a.field_1352, halloweenshockwavegeometry$type_m.a.field_1351, halloweenshockwavegeometry$type_m.a.field_1350, i
          );
@@ -140,7 +140,7 @@ public final class HalloweenShockwaveGeometry {
          );
       }
 
-      op.FAsVoid("Halloween shockwave vertices", arg3.vertices());
+      RenderProfiler.FAsVoid("Halloween shockwave vertices", arg3.vertices());
    }
 
    private HalloweenShockwaveGeometry() {

@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 
 public class TimeChanger extends Module {
@@ -27,8 +25,8 @@ public class TimeChanger extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(15) != 1909516445) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.GAsVoid("TimeChanger", "Local overworld clock override enabled; time={}; server clock retained", this.rAsLong());
       }

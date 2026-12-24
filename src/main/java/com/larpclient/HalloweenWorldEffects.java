@@ -11,7 +11,7 @@ import net.minecraft.class_2874.class_12326;
 
 public final class HalloweenWorldEffects {
    private final HalloweenCinders H = new HalloweenCinders();
-   private final wg C = new wg();
+   private final WorldGeometryHelper C = new WorldGeometryHelper();
    private Object U;
    private Object x;
    private class_243 F;
@@ -71,7 +71,7 @@ public final class HalloweenWorldEffects {
             }
 
             this.f = i;
-            WeaponTrailRenderer.PAsVoid(mb.dAsDouble(), 0.22);
+            WeaponTrailRenderer.PAsVoid(HighResClock.dAsDouble(), 0.22);
          } else {
             this.C.yAsVoid();
          }

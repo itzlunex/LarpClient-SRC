@@ -10,7 +10,7 @@ import net.minecraft.class_332;
 
 abstract class SettingsPanel extends GuiPanel {
    protected ClickGuiScreen i;
-   protected xm P;
+   protected ModelMatrixHelper P;
    protected final List<GuiWidget> l = new ArrayList<>();
    protected final List<ActionButton> E = new ArrayList<>();
    protected int s;
@@ -32,10 +32,10 @@ abstract class SettingsPanel extends GuiPanel {
    private int c;
    private int B;
    private int x;
-   private final w2 d = new w2(1.0);
-   private final w2 z = new w2(0.0);
-   private final w2 q = new w2(0.0);
-   private final w2 g = new w2(0.0);
+   private final SmoothValue d = new SmoothValue(1.0);
+   private final SmoothValue z = new SmoothValue(0.0);
+   private final SmoothValue q = new SmoothValue(0.0);
+   private final SmoothValue g = new SmoothValue(0.0);
    private boolean D;
    private boolean v;
    private boolean h;
@@ -61,14 +61,14 @@ abstract class SettingsPanel extends GuiPanel {
       this.n.Y = false;
    }
 
-   final void AAsVoid(ClickGuiScreen arg1, xm arg2) {
+   final void AAsVoid(ClickGuiScreen arg1, ModelMatrixHelper arg2) {
       this.i = arg1;
       this.P = arg2;
       this.method_25423(arg1.field_22789, arg1.field_22790);
       this.sAsVoid();
    }
 
-   void hAsVoid(xm arg1) {
+   void hAsVoid(ModelMatrixHelper arg1) {
       if (this.P == null || this.P.width() != arg1.width() || this.P.height() != arg1.height()) {
          this.D = false;
       }
@@ -271,10 +271,10 @@ abstract class SettingsPanel extends GuiPanel {
                }
             }
 
-            j.Type_u j$type_u = j.LAsJ_Type_u(Math.max(1, this.r - this.H - 20), arraylist.stream().map(SettingWidget::GAsInt).toList());
+            InputKeyHelper.Type_u j$type_u = InputKeyHelper.LAsJ_Type_u(Math.max(1, this.r - this.H - 20), arraylist.stream().map(SettingWidget::GAsInt).toList());
 
             for (int j = 0; j < arraylist.size(); j++) {
-               j.Type_m j$type_m = j$type_u.cells().get(j);
+               InputKeyHelper.Type_m j$type_m = j$type_u.cells().get(j);
                arraylist.get(j).bounds(this.H + 8 + j$type_m.x(), this.X + j$type_m.y(), j$type_m.width());
             }
 
@@ -359,8 +359,8 @@ abstract class SettingsPanel extends GuiPanel {
 
             int i = (int)Math.round(this.q.bAsDouble(actionbutton.k, 200));
             int j = (int)Math.round(this.g.bAsDouble(actionbutton.V, 200));
-            int k = bd.hAsBoolean() ? bd.WAsInt(i, bd.m) : bg.XAsInt(bd.u, 0.75);
-            GuiDrawing.HAsVoid(arg1, i + 7, actionbutton.x + actionbutton.F, Math.max(1, j - 14), 2.0F, 1.0F, 4.0F, bg.XAsInt(k, 0.45));
+            int k = ShaderOverlayStyle.hAsBoolean() ? ShaderOverlayStyle.WAsInt(i, ShaderOverlayStyle.m) : ColorMath.XAsInt(ShaderOverlayStyle.u, 0.75);
+            GuiDrawing.HAsVoid(arg1, i + 7, actionbutton.x + actionbutton.F, Math.max(1, j - 14), 2.0F, 1.0F, 4.0F, ColorMath.XAsInt(k, 0.45));
             GuiDrawing.CAsVoid(arg1, i + 7, actionbutton.x + actionbutton.F, Math.max(1, j - 14), 2, 1, k);
          }
       }
@@ -375,7 +375,7 @@ abstract class SettingsPanel extends GuiPanel {
             TextDrawing.zAsString(this.W, Math.max(1, this.r - this.titleX() - 32), TextDrawing.Type_s.TITLE),
             this.titleX(),
             this.titleY(),
-            bd.u,
+            ShaderOverlayStyle.u,
             TextDrawing.Type_s.TITLE
          );
       }
@@ -387,7 +387,7 @@ abstract class SettingsPanel extends GuiPanel {
 
       arg1.method_44379(this.H, this.k, this.r, this.S);
 
-      try (qg qg = com.larpclient.qg.nAsQg(this.revealAmount())) {
+      try (AlphaScope qg = com.larpclient.AlphaScope.nAsQg(this.revealAmount())) {
          for (GuiWidget guiwidget : this.l) {
             if (this.aAsBoolean() && guiwidget.Y && !this.bAsBoolean(guiwidget) && guiwidget.x + guiwidget.F > this.k && guiwidget.x < this.S) {
                guiwidget.render(arg1, arg3 >= this.k && arg3 < this.S ? arg2 : -1, arg3);
@@ -403,9 +403,9 @@ abstract class SettingsPanel extends GuiPanel {
       }
 
       if (this.O) {
-         try (qg qg = com.larpclient.qg.nAsQg(this.revealAmount())) {
+         try (AlphaScope qg = com.larpclient.AlphaScope.nAsQg(this.revealAmount())) {
             if (this.X - 4 > lx) {
-               int i1 = bg.pAsInt(bd.I, 1.2);
+               int i1 = ColorMath.pAsInt(ShaderOverlayStyle.I, 1.2);
                if (this.s > 0) {
                   GuiDrawing.CAsVoid(arg1, this.M + 14, this.k - 1, this.B - 28, 1, 0, i1);
                }
@@ -429,23 +429,23 @@ abstract class SettingsPanel extends GuiPanel {
    private void qAsVoid(class_332 arg1, int arg2, int arg3) {
       double d0 = this.revealAmount();
       GuiDrawing.CAsVoid(
-         arg1, this.P.contentX(), this.P.bodyTop(), this.P.right() - this.P.contentX(), this.P.bottom() - this.P.bodyTop(), bd.l, bg.pAsInt(-1728053248, d0)
+         arg1, this.P.contentX(), this.P.bodyTop(), this.P.right() - this.P.contentX(), this.P.bottom() - this.P.bodyTop(), ShaderOverlayStyle.l, ColorMath.pAsInt(-1728053248, d0)
       );
-      RoundedShapePipeline.CAsVoid(arg1, this.M, this.c + 3, this.B, this.x, bd.l, 16.0F, bg.pAsInt(805306368, d0), bg.pAsInt(1342177280, d0));
-      GuiDrawing.PAsVoid(arg1, this.M, this.c, this.B, this.x, bd.l, bg.pAsInt(bd.V, d0), 0.0);
+      RoundedShapePipeline.CAsVoid(arg1, this.M, this.c + 3, this.B, this.x, ShaderOverlayStyle.l, 16.0F, ColorMath.pAsInt(805306368, d0), ColorMath.pAsInt(1342177280, d0));
+      GuiDrawing.PAsVoid(arg1, this.M, this.c, this.B, this.x, ShaderOverlayStyle.l, ColorMath.pAsInt(ShaderOverlayStyle.V, d0), 0.0);
 
-      try (qg qg = com.larpclient.qg.nAsQg(d0)) {
+      try (AlphaScope qg = com.larpclient.AlphaScope.nAsQg(d0)) {
          int i = this.c + 14;
 
          for (String s : this.J) {
-            TextDrawing.NAsVoid(arg1, s, this.M + 14, i, bd.u, TextDrawing.Type_s.TITLE);
+            TextDrawing.NAsVoid(arg1, s, this.M + 14, i, ShaderOverlayStyle.u, TextDrawing.Type_s.TITLE);
             i += TextDrawing.Type_s.TITLE.zAsInt() + 3;
          }
 
          i++;
 
          for (String s1 : this.a) {
-            TextDrawing.NAsVoid(arg1, s1, this.M + 14, i, bd.e, TextDrawing.Type_s.HELP);
+            TextDrawing.NAsVoid(arg1, s1, this.M + 14, i, ShaderOverlayStyle.e, TextDrawing.Type_s.HELP);
             i += TextDrawing.Type_s.HELP.zAsInt() + 3;
          }
       }
@@ -690,7 +690,7 @@ abstract class SettingsPanel extends GuiPanel {
       @Override
       public void render(class_332 arg1, int arg2, int arg3) {
          for (int i = 0; i < this.c.size(); i++) {
-            TextDrawing.UAsVoid(arg1, this.c.get(i), this.k + 4, this.x + 4 + i * 12, bd.e);
+            TextDrawing.UAsVoid(arg1, this.c.get(i), this.k + 4, this.x + 4 + i * 12, ShaderOverlayStyle.e);
          }
       }
    }
@@ -703,7 +703,7 @@ abstract class SettingsPanel extends GuiPanel {
 
       @Override
       public void render(class_332 arg1, int arg2, int arg3) {
-         GuiDrawing.CAsVoid(arg1, this.k, this.x + 2, Math.max(1, this.V), 1, 0, bg.pAsInt(bd.I, 1.2));
+         GuiDrawing.CAsVoid(arg1, this.k, this.x + 2, Math.max(1, this.V), 1, 0, ColorMath.pAsInt(ShaderOverlayStyle.I, 1.2));
       }
    }
 }

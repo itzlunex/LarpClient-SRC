@@ -1,10 +1,8 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.p5;
-import com.larpclient.r6;
+import com.larpclient.FreecamCamera;
+import com.larpclient.MovementInputHelper;
 import java.util.Set;
 import net.minecraft.class_1309;
 import net.minecraft.class_310;
@@ -25,14 +23,14 @@ public final class NoJumpDelay extends Module {
    }
 
    public static int vAsInt(class_1309 arg0, int arg1) {
-      if (T != null && T.isEnabled() && RecoveredRuntimeOperations.m2(415) == 37158131) {
+      if (T != null && T.isEnabled() && true) {
          NoJumpDelay nojumpdelay = T;
          if (nojumpdelay != null && nojumpdelay.isRuntimeActive()) {
             class_310 class_310 = getMc();
             if (arg0 == class_310.field_1724
                && class_310.field_1724 != null
-               && r6.VAsBoolean()
-               && p5.NAsP5_Type_u() == p5.Type_u.NONE
+               && MovementInputHelper.VAsBoolean()
+               && FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.NONE
                && class_310.field_1755 == null
                && class_310.method_1569()
                && !arg0.method_5765()
@@ -60,14 +58,14 @@ public final class NoJumpDelay extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(416) != 1581788523) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.XAsVoid("NoJumpDelay", "Native grounded jump cooldown: {} ticks", this.q.getValue().intValue());
       }

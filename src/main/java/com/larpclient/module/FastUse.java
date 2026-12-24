@@ -1,9 +1,7 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.b_;
+import com.larpclient.BlockPlaceQueue;
 import java.util.Set;
 import net.minecraft.class_1747;
 import net.minecraft.class_1776;
@@ -45,9 +43,9 @@ public final class FastUse extends Module {
    }
 
    public static int HAsInt(int arg0) {
-      if (G != null && G.isEnabled() && RecoveredRuntimeOperations.m2(430) == 737504052) {
+      if (G != null && G.isEnabled() && true) {
          FastUse fastuse = G;
-         if (fastuse != null && fastuse.isRuntimeActive() && !b_.EAsBoolean()) {
+         if (fastuse != null && fastuse.isRuntimeActive() && !BlockPlaceQueue.EAsBoolean()) {
             class_746 class_746 = getMc().field_1724;
             if (class_746 == null) {
                return arg0;
@@ -68,14 +66,14 @@ public final class FastUse extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(431) != 12340680) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.XAsVoid(
             "FastUse",

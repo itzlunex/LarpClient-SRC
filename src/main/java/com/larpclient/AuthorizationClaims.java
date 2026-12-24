@@ -3,7 +3,6 @@ package com.larpclient;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.larp.obf.RuntimeAdmission;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -24,7 +23,7 @@ public final class AuthorizationClaims {
    }
 
    public static AuthorizationClaims.Type_y FAsOc_Type_y(boolean arg0, String arg1, String arg2, String arg3, DeviceIdentityStore arg4, long arg5) throws IOException {
-      return wAsOc_Type_y(arg0, arg1, arg2, arg3, arg4, arg5, RuntimeAdmission.m2());
+      return wAsOc_Type_y(arg0, arg1, arg2, arg3, arg4, arg5, "0e8633f26d06a469a14f459ebd12f370");
    }
 
    static AuthorizationClaims.Type_y wAsOc_Type_y(boolean arg0, String arg1, String arg2, String arg3, DeviceIdentityStore arg4, long arg5, String arg7) throws IOException {

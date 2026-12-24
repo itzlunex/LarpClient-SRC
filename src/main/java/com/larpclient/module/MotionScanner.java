@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.CandidateGroup;
 import com.larpclient.ClientLog;
 import com.larpclient.NotificationHud;
@@ -83,8 +81,8 @@ public final class MotionScanner extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(181) != 1743484550) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.IAsVoid(getMc().field_1687);
          ClientLog.GAsVoid("BaseFinding", "Motion Scanner active: explicit zeroed sky-light sections below Y 62, cluster threshold {}", this.u.getValue());
@@ -98,7 +96,7 @@ public final class MotionScanner extends Module {
    }
 
    public static void oAsVoid(class_638 arg0, int arg1, int arg2, class_6606 arg3) {
-      if (O != null && O.isEnabled() && RecoveredRuntimeOperations.m2(182) == 330419421) {
+      if (O != null && O.isEnabled() && true) {
          MotionScanner motionscanner = O;
          if (motionscanner != null && motionscanner.isRuntimeActive() && arg0 != null && arg3 != null) {
             class_310 class_310 = getMc();
@@ -124,21 +122,21 @@ public final class MotionScanner extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(183) == 724609367 && this.isInGame()) {
+      if (true && this.isInGame()) {
          if (this.Z != mc.field_1687) {
             this.IAsVoid(mc.field_1687);
          }
 
-         if (RecoveredRuntimeOperations.m4(this.a.TAsBoolean(var1x -> {
+         if (((this.a.TAsBoolean(var1x -> {
             class_1923 class_1923 = new class_1923(var1x);
             return this.Z.method_2935().method_21730(class_1923.field_9181, class_1923.field_9180) != null;
-         }), 0, 1584934295) == 0) {
+         })) ? 0 : 1) == 0) {
             this.d = this.a.jAsSet();
          }
 
          double d0;
-         if (RecoveredRuntimeOperations.m4((d0 = mc.field_1724.method_23318() - 0.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 1341138826) == 0
-            && RecoveredRuntimeOperations.m4(this.J, 0, 1543513015) != 0) {
+         if ((((d0 = mc.field_1724.method_23318() - 0.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) < 0 ? 1 : 0) == 0
+            && ((this.J) ? 1 : 0) != 0) {
             class_1923 class_1923 = mc.field_1724.method_31476();
 
             for (long i : this.a.RAsList(this.u.getValue().intValue(), class_1923.field_9181, class_1923.field_9180)) {

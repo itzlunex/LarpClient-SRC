@@ -1,10 +1,8 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.b9;
-import com.larpclient.bd;
+import com.larpclient.TrailParticleHelper;
+import com.larpclient.ShaderOverlayStyle;
 
 public final class AmbientParticles extends Module {
    private static AmbientParticles Z;
@@ -27,7 +25,7 @@ public final class AmbientParticles extends Module {
    public final ColorSetting X = this.addSetting(new ColorSetting("Tail Color", "Custom comet tails and sparkle fade", -6794006));
    public final NumberSetting J = this.DAsNumberSetting("Opacity", "Ambient effect strength", 0.7, 0.1, 1.0, 0.05);
    public final BooleanSetting d = this.addSetting(new BooleanSetting("Bloom", "Shared world glow", true));
-   private final b9 V = new b9();
+   private final TrailParticleHelper V = new TrailParticleHelper();
 
    private NumberSetting DAsNumberSetting(String arg1, String arg2, double arg3, double arg5, double arg7, double arg9) {
       return this.addSetting(new NumberSetting(arg1, arg2, arg3, arg5, arg7, arg9));
@@ -50,8 +48,8 @@ public final class AmbientParticles extends Module {
       this.g.onChanged(arg1 -> this.pAsVoid());
    }
 
-   public b9.Type_d qAsB9_Type_d() {
-      return new b9.Type_d(
+   public TrailParticleHelper.Type_d qAsB9_Type_d() {
+      return new TrailParticleHelper.Type_d(
          !this.g.pAsBoolean("Comets"),
          !this.g.pAsBoolean("Sparkles"),
          this.H.getValue(),
@@ -63,8 +61,8 @@ public final class AmbientParticles extends Module {
          this.Q.getValue().intValue(),
          this.O.getValue(),
          this.T.getValue(),
-         this.k.getValue() ? bd.w : this.o.getValue(),
-         this.k.getValue() ? bd.Q : this.X.getValue(),
+         this.k.getValue() ? ShaderOverlayStyle.w : this.o.getValue(),
+         this.k.getValue() ? ShaderOverlayStyle.Q : this.X.getValue(),
          this.J.getValue(),
          this.d.getValue(),
          this.E.getValue(),
@@ -78,7 +76,7 @@ public final class AmbientParticles extends Module {
       return Z;
    }
 
-   public b9 OAsB9() {
+   public TrailParticleHelper OAsB9() {
       return this.V;
    }
 
@@ -88,15 +86,15 @@ public final class AmbientParticles extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(340) == 1902970984 && this.isInGame() && RecoveredRuntimeOperations.m4(mc.method_1493(), 0, 957250534) == 0) {
+      if (true && this.isInGame() && ((mc.method_1493()) ? 1 : 0) == 0) {
          this.V.GAsVoid(mc.field_1773.method_19418().method_71156(), this.qAsB9_Type_d());
       }
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(341) != 1620252475) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.pAsVoid();
          ClientLog.GAsVoid(

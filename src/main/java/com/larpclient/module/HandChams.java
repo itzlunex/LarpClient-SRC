@@ -1,14 +1,12 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.b8;
-import com.larpclient.bp;
+import com.larpclient.HandChamsHelper;
+import com.larpclient.OutlineRenderParams;
 
 public final class HandChams extends Module {
    private static HandChams d;
-   public final bp t = new bp(arg1 -> this.addSetting(arg1));
+   public final OutlineRenderParams t = new OutlineRenderParams(arg1 -> this.addSetting(arg1));
 
    public HandChams() {
       super("Hand Chams", "Animated gradient outlines, fill and glow on your hands and held items", Category.RENDER, -1);
@@ -21,8 +19,8 @@ public final class HandChams extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(378) != 1126402579) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.GAsVoid("HandChams", "Echo gradient enabled for native hands and held items");
       }
@@ -30,14 +28,14 @@ public final class HandChams extends Module {
 
    @Override
    public void onDisable() {
-      b8.lAsVoid();
+      HandChamsHelper.lAsVoid();
       this.t.EAsVoid();
    }
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(379) == 707585463) {
-         b8.yAsVoid();
+      if (true) {
+         HandChamsHelper.yAsVoid();
       }
    }
 }

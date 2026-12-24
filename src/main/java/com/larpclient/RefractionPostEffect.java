@@ -63,10 +63,10 @@ public final class RefractionPostEffect {
    }
 
    public static boolean HAsBoolean(String arg0, Runnable arg1, double arg2) {
-      if (!N && d < 2 && x9.kAsBoolean() && !(arg2 <= 0.0) && !F.contains(arg0)) {
+      if (!N && d < 2 && ScreenInputHelper.kAsBoolean() && !(arg2 <= 0.0) && !F.contains(arg0)) {
          GpuTextureView gputextureview = RenderSystem.outputColorTextureOverride;
          GpuTextureView gputextureview1 = RenderSystem.outputDepthTextureOverride;
-         long i = op.RAsLong();
+         long i = RenderProfiler.RAsLong();
 
          boolean flag;
          try {
@@ -146,7 +146,7 @@ public final class RefractionPostEffect {
 
             d++;
             SceneRenderResources.cAsVoid();
-            op.FAsVoid("Localized refraction composites", 1L);
+            RenderProfiler.FAsVoid("Localized refraction composites", 1L);
             flag = true;
          } catch (RuntimeException runtimeexception) {
             F.add(arg0);
@@ -155,7 +155,7 @@ public final class RefractionPostEffect {
          } finally {
             RenderSystem.outputColorTextureOverride = gputextureview;
             RenderSystem.outputDepthTextureOverride = gputextureview1;
-            op.aAsVoid(arg0 + " refraction CPU", i);
+            RenderProfiler.aAsVoid(arg0 + " refraction CPU", i);
          }
 
          return flag;
@@ -169,8 +169,8 @@ public final class RefractionPostEffect {
          EAsVoid();
       }
 
-      op.YAsVoid("Refraction mask bytes (estimate)", O.hAsLong());
-      op.YAsVoid("Refraction quarantined owners", F.size());
+      RenderProfiler.YAsVoid("Refraction mask bytes (estimate)", O.hAsLong());
+      RenderProfiler.YAsVoid("Refraction quarantined owners", F.size());
    }
 
    public static void EAsVoid() {

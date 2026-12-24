@@ -13,7 +13,7 @@ public final class BloomFramebuffers implements AutoCloseable {
    private BloomFramebuffers.Type_k q;
 
    private static class_6367 FAsSimpleFramebuffer(String arg0, int arg1, int arg2, boolean arg3, BloomFramebuffers.Type_d arg4) {
-      return (class_6367)(arg4 == BloomFramebuffers.Type_d.RGBA16_FLOAT ? new qc(arg0, arg1, arg2, arg3) : new class_6367(arg0, arg1, arg2, arg3));
+      return (class_6367)(arg4 == BloomFramebuffers.Type_d.RGBA16_FLOAT ? new ChunkMeshHelper(arg0, arg1, arg2, arg3) : new class_6367(arg0, arg1, arg2, arg3));
    }
 
    public BloomFramebuffers() {
@@ -81,7 +81,7 @@ public final class BloomFramebuffers implements AutoCloseable {
                if (gputexture != null) {
                   i += (long)gputexture.getWidth(0)
                      * gputexture.getHeight(0)
-                     * (class_6367 instanceof qc && gputexture == class_6367.method_30277() ? 8 : gputexture.getFormat().pixelSize());
+                     * (class_6367 instanceof ChunkMeshHelper && gputexture == class_6367.method_30277() ? 8 : gputexture.getFormat().pixelSize());
                }
             }
          }

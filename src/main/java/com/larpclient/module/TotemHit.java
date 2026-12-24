@@ -1,10 +1,8 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.b_;
-import com.larpclient.pg;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.GuiClipHelper;
 import java.util.Set;
 import net.minecraft.class_1297;
 import net.minecraft.class_1802;
@@ -17,7 +15,7 @@ public final class TotemHit extends Module {
    private final NumberSetting r = this.addSetting(
       new NumberSetting("Switch Delay", "Milliseconds before returning to your totem after the sword hit", 30.0, 10.0, 100.0, 1.0)
    );
-   private final pg l = new pg(this);
+   private final GuiClipHelper l = new GuiClipHelper(this);
    private long H;
    private String j = "Ready";
 
@@ -41,9 +39,9 @@ public final class TotemHit extends Module {
    }
 
    public static void fAsVoid(class_746 arg0, class_1297 arg1) {
-      if (G != null && G.isEnabled() && RecoveredRuntimeOperations.m2(197) == 922490914) {
+      if (G != null && G.isEnabled() && true) {
          TotemHit totemhit = G;
-         if (totemhit != null && totemhit.isRuntimeActive() && arg1 != null && !b_.pAsBoolean()) {
+         if (totemhit != null && totemhit.isRuntimeActive() && arg1 != null && !BlockPlaceQueue.pAsBoolean()) {
             class_310 class_310 = getMc();
             if (arg0 == class_310.field_1724 && !totemhit.l.FAsBoolean() && arg0.method_6047().method_31574(class_1802.field_8288)) {
                int i = vAsInt(arg0);
@@ -67,8 +65,8 @@ public final class TotemHit extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.VANILLA_INPUT, k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.VANILLA_INPUT, ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -78,8 +76,8 @@ public final class TotemHit extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(198) != 1977445751) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.j = "Ready";
          ClientLog.GAsVoid("TotemHit", "Enabled; switch delay {} ms", this.r.getValue().intValue());
@@ -95,9 +93,9 @@ public final class TotemHit extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(199) == 79085480
-         && RecoveredRuntimeOperations.m4(this.l.FAsBoolean(), 0, 1607897916) == 0
-         && RecoveredRuntimeOperations.m4(zAsBoolean(this.H, System.nanoTime(), this.r.getValue()), 0, 2131486350) != 0) {
+      if (true
+         && ((this.l.FAsBoolean()) ? 0 : 1) == 0
+         && ((zAsBoolean(this.H, System.nanoTime(), this.r.getValue())) ? 1 : 0) != 0) {
          this.l.vAsVoid(mc, true);
          this.j = "Ready";
       }

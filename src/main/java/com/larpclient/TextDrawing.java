@@ -12,7 +12,7 @@ import net.minecraft.class_11719.class_11721;
 
 public final class TextDrawing {
    private static int r;
-   private static final ap K = new ap();
+   private static final BoundedLruMap K = new BoundedLruMap();
    private static final class_2583[] u = Arrays.stream(TextDrawing.Type_x.values())
       .map(
          arg0 -> arg0 == TextDrawing.Type_x.MINECRAFT
@@ -136,7 +136,7 @@ public final class TextDrawing {
    }
 
    public static void oAsVoid(class_332 arg0, String arg1, int arg2, int arg3, int arg4, TextDrawing.Type_x arg5) {
-      arg4 = qg.iAsInt(arg4);
+      arg4 = AlphaScope.iAsInt(arg4);
       if (arg4 >>> 24 >= 4 && !ClickGuiTextRenderer.kAsBoolean(arg0, arg1, arg2, arg3, arg4, arg5)) {
          arg0.method_51439(class_310.method_1551().field_1772, ZAsText(arg1, arg5), arg2, arg3, arg4, false);
       }

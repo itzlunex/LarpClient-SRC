@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import net.minecraft.class_1293;
 import net.minecraft.class_1294;
 
@@ -17,8 +15,8 @@ public class Fullbright extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(313) != 2106384541) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          a = true;
          this.i = null;
@@ -27,17 +25,17 @@ public class Fullbright extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(314) == 130562454 && this.isInGame()) {
+      if (true && this.isInGame()) {
          String s = this.x.getValue();
-         if (RecoveredRuntimeOperations.m4(s.equals(this.i), 0, 837362948) == 0) {
+         if (((s.equals(this.i)) ? 1 : 0) == 0) {
             this.oAsVoid(this.i);
             this.pAsVoid(s);
             this.i = s;
          }
 
-         if (RecoveredRuntimeOperations.m4("NightVision".equals(this.i), 0, 1898502242) == 0) {
+         if ((("NightVision".equals(this.i)) ? 0 : 1) == 0) {
             mc.field_1724.method_6092(new class_1293(class_1294.field_5925, 400, 0, false, false, false));
-         } else if (RecoveredRuntimeOperations.m4("Gamma".equals(this.i), 0, 191872480) == 0) {
+         } else if ((("Gamma".equals(this.i)) ? 0 : 1) == 0) {
             this.DAsVoid(16.0);
          }
       }
@@ -77,6 +75,6 @@ public class Fullbright extends Module {
    }
 
    public static boolean UAsBoolean() {
-      return RecoveredRuntimeOperations.m2(315) != 1480924700 ? false : a;
+      return false ? false : a;
    }
 }

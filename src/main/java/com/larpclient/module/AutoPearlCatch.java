@@ -1,18 +1,16 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larp.obf.q240a4660874b1b31.ClientPlayerInteractionManagerAccessor;
-import com.larp.obf.q240a4660874b1b31.MinecraftClientAccessor;
+import com.larpclient.mixin.ClientPlayerInteractionManagerAccessor;
+import com.larpclient.mixin.MinecraftClientAccessor;
 import com.larpclient.BlockPlacementController;
 import com.larpclient.ClientLog;
 import com.larpclient.PearlCatchAttempt;
-import com.larpclient.b_;
-import com.larpclient.dq;
-import com.larpclient.oi;
-import com.larpclient.p5;
-import com.larpclient.pg;
-import com.larpclient.qi;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.AimAngleHelper;
+import com.larpclient.Vec3TrackHelper;
+import com.larpclient.FreecamCamera;
+import com.larpclient.GuiClipHelper;
+import com.larpclient.ItemRenderHelper;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -68,7 +66,7 @@ public final class AutoPearlCatch extends Module {
       new NumberSetting("Turn Speed", "Maximum player turn in degrees per tick; your camera stays on your look. 180 turns at once", 90.0, 10.0, 180.0, 5.0)
    );
    private final BooleanSetting D = this.addSetting(new BooleanSetting("Swap Back", "Return to your previous hotbar slot after each throw", true));
-   private final pg Z = new pg(this);
+   private final GuiClipHelper Z = new GuiClipHelper(this);
    private final PearlCatchAttempt s = new PearlCatchAttempt();
    private final Set<Integer> a = new HashSet<>();
    private final List<AutoPearlCatch.Type_g> O = new ArrayList<>();
@@ -80,7 +78,7 @@ public final class AutoPearlCatch extends Module {
    private float[] X;
    private float S;
    private float r;
-   private List<oi.Type_d> T;
+   private List<Vec3TrackHelper.Type_d> T;
    private class_243 p;
    private class_243 g = class_243.field_1353;
    private class_243 N;
@@ -91,8 +89,8 @@ public final class AutoPearlCatch extends Module {
    private float E;
    private float c;
    private class_1684 L;
-   private oi.Type_v l;
-   private oi.Type_v Q;
+   private Vec3TrackHelper.Type_v l;
+   private Vec3TrackHelper.Type_v Q;
    private String b = "Set a Catch Bind";
 
    public AutoPearlCatch() {
@@ -122,8 +120,8 @@ public final class AutoPearlCatch extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.VANILLA_INPUT, k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.VANILLA_INPUT, ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -132,13 +130,13 @@ public final class AutoPearlCatch extends Module {
    }
 
    public boolean NAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(503) == 1563399256
+      return this.isEnabled() && true
          ? this.isRuntimeActive() && this.H != null && this.H == mc.field_1724 && this.t == mc.field_1687 && (this.s.kAsBoolean() || this.j == this.i)
          : false;
    }
 
    public static void JAsVoid(int arg0) {
-      if (V != null && V.isEnabled() && RecoveredRuntimeOperations.m2(504) == 1171846402) {
+      if (V != null && V.isEnabled() && true) {
          AutoPearlCatch autopearlcatch = V;
          if (autopearlcatch != null && autopearlcatch.isRuntimeActive() && arg0 > 0 && arg0 == autopearlcatch.x.getValue() && !autopearlcatch.s.xAsBoolean()) {
             autopearlcatch.DAsVoid("Cancelled with Catch Bind");
@@ -148,13 +146,13 @@ public final class AutoPearlCatch extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(505) == 1897348101) {
+      if (true) {
          if (!this.isInGame()) {
             this.DAsVoid("Waiting for a world");
             this.O.clear();
          } else {
             if (this.H != mc.field_1724 || this.t != mc.field_1687) {
-               float[] afloat = RecoveredRuntimeOperations.m4(this.s.kAsBoolean(), 0, 32473471) == 0 && this.j != this.i ? null : this.X;
+               float[] afloat = ((this.s.kAsBoolean()) ? 1 : 0) == 0 && this.j != this.i ? null : this.X;
                this.DAsVoid("World changed");
                this.O.clear();
                this.H = mc.field_1724;
@@ -172,14 +170,14 @@ public final class AutoPearlCatch extends Module {
             }
 
             this.j++;
-            if (p5.NAsP5_Type_u() == p5.Type_u.PEARLCATCH) {
-               this.X = p5.sAsFloatArray(p5.JAsFloat(), p5.mAsFloat(), mc.field_1690.method_31044().method_31035());
+            if (FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.PEARLCATCH) {
+               this.X = FreecamCamera.sAsFloatArray(FreecamCamera.JAsFloat(), FreecamCamera.mAsFloat(), mc.field_1690.method_31044().method_31035());
             }
 
             class_243 class_243 = this.H.method_73189();
             double d0;
             this.g = this.p != null
-                  && RecoveredRuntimeOperations.m4((d0 = class_243.method_1025(this.p) - 16.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 608025146) != 0
+                  && (((d0 = class_243.method_1025(this.p) - 16.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) <= 0 ? 1 : 0) != 0
                ? class_243.method_1020(this.p)
                : class_243.field_1353;
             this.p = class_243;
@@ -187,7 +185,7 @@ public final class AutoPearlCatch extends Module {
             byte b0 = (byte)(this.s.HAsBoolean() ? 1 : 0);
             PearlCatchAttempt.Type_w pearlcatchattempt$type_w = this.s.jAsWc_Type_w();
             if (pearlcatchattempt$type_w == PearlCatchAttempt.Type_w.IDLE) {
-               if (RecoveredRuntimeOperations.m4(b0, 0, 914681826) == 0 && RecoveredRuntimeOperations.m4(this.s.lAsBoolean(), 0, 1202152944) == 0) {
+               if (b0 != 0 && !this.s.lAsBoolean()) {
                   this.S = this.r = 0.0F;
                   this.s.vAsVoid(this.j);
                }
@@ -287,9 +285,9 @@ public final class AutoPearlCatch extends Module {
          float f1 = afloat[1];
          float f2 = this.MAsBoolean() ? -90.0F : f1;
          class_243 class_243 = this.H.method_33571();
-         oi.Type_v oi$type_v;
+         Vec3TrackHelper.Type_v oi$type_v;
          if (this.qAsBoolean()) {
-            oi.Type_y oi$type_y = oi.iAsOi_Type_y(class_243, f, f2, this.UAsVec3d(), this.zAsOi_Type_q(), 0.6);
+            Vec3TrackHelper.Type_y oi$type_y = Vec3TrackHelper.iAsOi_Type_y(class_243, f, f2, this.UAsVec3d(), this.zAsOi_Type_q(), 0.6);
             if (oi$type_y == null) {
                this.dAsVoid(this.MAsBoolean() ? "No instant catch: clear the space above you" : "No instant catch along this look; clear the space ahead");
                return;
@@ -298,9 +296,9 @@ public final class AutoPearlCatch extends Module {
             f2 = oi$type_y.pitch();
             oi$type_v = oi$type_y.plan();
          } else {
-            class_243 class_243x = oi.uAsVec3d(f, f2);
+            class_243 class_243x = Vec3TrackHelper.uAsVec3d(f, f2);
             oi$type_v = this.zAsBoolean()
-               ? oi.uAsOi_Type_v(
+               ? Vec3TrackHelper.uAsOi_Type_v(
                   this.VAsList(class_243, class_243x, this.UAsVec3d(), this.u.getValue().intValue()),
                   class_243,
                   this.UAsVec3d(),
@@ -343,11 +341,11 @@ public final class AutoPearlCatch extends Module {
       }
    }
 
-   private oi.Type_v FAsOi_Type_v(class_243 arg1, class_243 arg2, class_243 arg3) {
-      oi.Type_v oi$type_v = null;
+   private Vec3TrackHelper.Type_v FAsOi_Type_v(class_243 arg1, class_243 arg2, class_243 arg3) {
+      Vec3TrackHelper.Type_v oi$type_v = null;
 
       for (int i = 1; i <= 20; i++) {
-         oi.Type_v oi$type_vx = oi.SAsOi_Type_v(this.VAsList(arg1, arg2, arg3, i), arg1, arg3, this.zAsOi_Type_q());
+         Vec3TrackHelper.Type_v oi$type_vx = Vec3TrackHelper.SAsOi_Type_v(this.VAsList(arg1, arg2, arg3, i), arg1, arg3, this.zAsOi_Type_q());
          if (oi$type_vx != null && oi$type_vx.reliability() >= 0.6) {
             return oi$type_vx;
          }
@@ -360,11 +358,11 @@ public final class AutoPearlCatch extends Module {
       return oi$type_v;
    }
 
-   private List<oi.Type_d> VAsList(class_243 arg1, class_243 arg2, class_243 arg3, int arg4) {
-      return oi.NAsList(arg1, arg2, arg3, arg4, this.zAsOi_Type_q());
+   private List<Vec3TrackHelper.Type_d> VAsList(class_243 arg1, class_243 arg2, class_243 arg3, int arg4) {
+      return Vec3TrackHelper.NAsList(arg1, arg2, arg3, arg4, this.zAsOi_Type_q());
    }
 
-   private String rAsString(oi.Type_v arg1) {
+   private String rAsString(Vec3TrackHelper.Type_v arg1) {
       if (this.zAsBoolean() && !this.MAsBoolean()) {
          return "Fixed Delay only catches near straight up; use Instant or Solved for Look";
       } else if (arg1 == null) {
@@ -383,11 +381,11 @@ public final class AutoPearlCatch extends Module {
    }
 
    private void zAsVoid() {
-      if (b_.nAsBoolean(this)) {
+      if (BlockPlaceQueue.nAsBoolean(this)) {
          this.SAsVoid(this.E, this.c);
       }
 
-      b_.UAsVoid(this, this.qAsBoolean() ? this::DAsVoid : this::hAsVoid, this::HAsBoolean);
+      BlockPlaceQueue.UAsVoid(this, this.qAsBoolean() ? this::DAsVoid : this::hAsVoid, this::HAsBoolean);
    }
 
    private boolean HAsBoolean() {
@@ -406,9 +404,9 @@ public final class AutoPearlCatch extends Module {
          return false;
       } else {
          class_243 class_243 = this.H.method_33571();
-         class_243 class_243x = oi.uAsVec3d(this.H.method_36454(), this.H.method_36455());
-         oi.Type_v oi$type_v = oi.uAsOi_Type_v(
-            oi.jAsList(class_243, class_243x, this.UAsVec3d(), this.zAsOi_Type_q()), class_243, this.UAsVec3d(), class_243x, this.zAsOi_Type_q()
+         class_243 class_243x = Vec3TrackHelper.uAsVec3d(this.H.method_36454(), this.H.method_36455());
+         Vec3TrackHelper.Type_v oi$type_v = Vec3TrackHelper.uAsOi_Type_v(
+            Vec3TrackHelper.jAsList(class_243, class_243x, this.UAsVec3d(), this.zAsOi_Type_q()), class_243, this.UAsVec3d(), class_243x, this.zAsOi_Type_q()
          );
          if (oi$type_v != null && !(oi$type_v.reliability() < 0.6)) {
             this.Q = oi$type_v;
@@ -420,7 +418,7 @@ public final class AutoPearlCatch extends Module {
    }
 
    private void DAsVoid() {
-      oi.Type_v oi$type_v = this.Q;
+      Vec3TrackHelper.Type_v oi$type_v = this.Q;
       this.B = this.H.method_73189();
       boolean flag = false;
       byte b0 = 0;
@@ -469,7 +467,7 @@ public final class AutoPearlCatch extends Module {
          this.E = this.H.method_36454();
          this.c = this.H.method_36455();
          this.C = class_243;
-         this.G = oi.uAsVec3d(this.E, this.c);
+         this.G = Vec3TrackHelper.uAsVec3d(this.E, this.c);
          this.e = class_243x;
          this.s.jAsVoid(this.j, this.zAsBoolean() ? this.u.getValue().intValue() + 1 : 21);
          this.b = this.zAsBoolean() ? "Pearl thrown; wind charge in " + this.u.getValue().intValue() + " ticks" : "Pearl thrown; aiming the wind charge";
@@ -482,30 +480,30 @@ public final class AutoPearlCatch extends Module {
       if (this.L != null && this.L.method_31481()) {
          this.DAsVoid("The pearl came down before the wind charge");
       } else if (this.zAsBoolean()) {
-         if (b_.nAsBoolean(this)) {
+         if (BlockPlaceQueue.nAsBoolean(this)) {
             this.SAsVoid(this.E, this.c);
          }
 
          if (this.s.XAsLong(this.j) >= this.u.getValue().intValue()) {
-            b_.UAsVoid(this, this::xAsVoid, this::TAsBoolean);
+            BlockPlaceQueue.UAsVoid(this, this::xAsVoid, this::TAsBoolean);
          }
       } else {
          List list = this.WAsList();
          if (this.N == null) {
-            this.N = ((oi.Type_d)list.get(0)).BAsVec3d();
+            this.N = ((Vec3TrackHelper.Type_d)list.get(0)).BAsVec3d();
          }
 
-         oi.Type_v oi$type_v = oi.SAsOi_Type_v(list, this.H.method_33571(), this.UAsVec3d(), this.zAsOi_Type_q());
+         Vec3TrackHelper.Type_v oi$type_v = Vec3TrackHelper.SAsOi_Type_v(list, this.H.method_33571(), this.UAsVec3d(), this.zAsOi_Type_q());
          if (oi$type_v != null && !(oi$type_v.reliability() < 0.6)) {
             this.l = oi$type_v;
-            float[] afloat = dq.QAsFloatArray(class_243.field_1353, oi$type_v.direction());
+            float[] afloat = AimAngleHelper.QAsFloatArray(class_243.field_1353, oi$type_v.direction());
             this.E = afloat[0];
             this.c = class_3532.method_15363(afloat[1], -90.0F, 90.0F);
-            if (b_.nAsBoolean(this)) {
+            if (BlockPlaceQueue.nAsBoolean(this)) {
                this.SAsVoid(this.E, this.c);
             }
 
-            b_.UAsVoid(this, this::xAsVoid, this::TAsBoolean);
+            BlockPlaceQueue.UAsVoid(this, this::xAsVoid, this::TAsBoolean);
             this.b = "Aiming wind charge";
          } else {
             this.b = "Waiting for a reliable catch line";
@@ -520,8 +518,8 @@ public final class AutoPearlCatch extends Module {
          && this.xAsBoolean(class_1802.field_49098)
          && this.eAsBoolean(class_1802.field_49098)
          && !Aura.WAsBoolean()) {
-         class_243 class_243 = oi.uAsVec3d(this.H.method_36454(), this.H.method_36455());
-         oi.Type_v oi$type_v = oi.uAsOi_Type_v(this.WAsList(), this.H.method_33571(), this.UAsVec3d(), class_243, this.zAsOi_Type_q());
+         class_243 class_243 = Vec3TrackHelper.uAsVec3d(this.H.method_36454(), this.H.method_36455());
+         Vec3TrackHelper.Type_v oi$type_v = Vec3TrackHelper.uAsOi_Type_v(this.WAsList(), this.H.method_33571(), this.UAsVec3d(), class_243, this.zAsOi_Type_q());
          if (this.zAsBoolean()) {
             this.Q = oi$type_v;
             return this.s.XAsLong(this.j) == this.u.getValue().intValue() && this.rAsBoolean(this.E, this.c);
@@ -537,7 +535,7 @@ public final class AutoPearlCatch extends Module {
    }
 
    private void xAsVoid() {
-      oi.Type_v oi$type_v = this.Q;
+      Vec3TrackHelper.Type_v oi$type_v = this.Q;
       long i = this.s.XAsLong(this.j);
       if (!this.fAsBoolean(class_1802.field_49098)) {
          this.DAsVoid("The wind charge throw was rejected");
@@ -566,7 +564,7 @@ public final class AutoPearlCatch extends Module {
       }
    }
 
-   private void kAsVoid(oi.Type_v arg1) {
+   private void kAsVoid(Vec3TrackHelper.Type_v arg1) {
       if (this.O.size() >= 4) {
          this.O.remove(0);
       }
@@ -597,8 +595,8 @@ public final class AutoPearlCatch extends Module {
          }
 
          if (autopearlcatch$type_g.w == null && !autopearlcatch$type_g.s && autopearlcatch$type_g.L < 0L && class_1684 != null) {
-            autopearlcatch$type_g.w = oi.FAsOi_Type_d(
-                  new oi.Type_x(class_1684.method_73189(), class_1684.method_18798(), 1 + class_1684.field_6012), this.zAsOi_Type_q()
+            autopearlcatch$type_g.w = Vec3TrackHelper.FAsOi_Type_d(
+                  new Vec3TrackHelper.Type_x(class_1684.method_73189(), class_1684.method_18798(), 1 + class_1684.field_6012), this.zAsOi_Type_q()
                )
                .BAsVec3d();
             autopearlcatch$type_g.s = true;
@@ -671,7 +669,7 @@ public final class AutoPearlCatch extends Module {
       }
    }
 
-   private List<oi.Type_d> WAsList() {
+   private List<Vec3TrackHelper.Type_d> WAsList() {
       if (this.z != this.j || this.T == null) {
          this.T = this.VAsList(this.C, this.G, this.e, (int)Math.max(1L, this.s.XAsLong(this.j)));
          this.z = this.j;
@@ -696,11 +694,11 @@ public final class AutoPearlCatch extends Module {
    }
 
    private String hAsString() {
-      if (!b_.jAsBoolean() || mc.field_1755 != null) {
+      if (!BlockPlaceQueue.jAsBoolean() || mc.field_1755 != null) {
          return "Paused: a screen is open";
       } else if (!mc.method_1569()) {
          return "Paused: the window lost focus";
-      } else if (p5.NAsP5_Type_u() != p5.Type_u.PEARLCATCH && !p5.fAsBoolean(p5.Type_u.PEARLCATCH)) {
+      } else if (FreecamCamera.NAsP5_Type_u() != FreecamCamera.Type_u.PEARLCATCH && !FreecamCamera.fAsBoolean(FreecamCamera.Type_u.PEARLCATCH)) {
          return "Paused: Freecam or Freelook holds the view";
       } else if (this.H.method_5765()) {
          return "Not while riding";
@@ -735,7 +733,7 @@ public final class AutoPearlCatch extends Module {
 
    private boolean eAsBoolean(class_1792 arg1) {
       int i = BlockPlacementController.qAsInt(arg1, true);
-      return i == -2 || i == this.H.method_31548().method_67532() || i >= 0 && pg.yAsBoolean(this);
+      return i == -2 || i == this.H.method_31548().method_67532() || i >= 0 && GuiClipHelper.yAsBoolean(this);
    }
 
    private boolean fAsBoolean(class_1792 arg1) {
@@ -780,16 +778,16 @@ public final class AutoPearlCatch extends Module {
    }
 
    private float[] BAsFloatArray() {
-      return !p5.TAsBoolean()
+      return !FreecamCamera.TAsBoolean()
          ? new float[]{this.H.method_36454(), this.H.method_36455()}
-         : p5.sAsFloatArray(p5.JAsFloat(), p5.mAsFloat(), mc.field_1690.method_31044().method_31035());
+         : FreecamCamera.sAsFloatArray(FreecamCamera.JAsFloat(), FreecamCamera.mAsFloat(), mc.field_1690.method_31044().method_31035());
    }
 
    private void SAsVoid(float arg1, float arg2) {
-      p5.jAsVoid(p5.Type_u.PEARLCATCH);
-      if (p5.NAsP5_Type_u() == p5.Type_u.PEARLCATCH) {
-         float[] afloat = com.larpclient.t.JAsFloatArray(this.H.method_36454(), this.H.method_36455(), arg1, arg2, this.W.getValue());
-         dq.RAsVoid(this, dq.Type_s.PEARLCATCH, afloat[0], afloat[1], 1.0);
+      FreecamCamera.jAsVoid(FreecamCamera.Type_u.PEARLCATCH);
+      if (FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.PEARLCATCH) {
+         float[] afloat = com.larpclient.TimerUtil.JAsFloatArray(this.H.method_36454(), this.H.method_36455(), arg1, arg2, this.W.getValue());
+         AimAngleHelper.RAsVoid(this, AimAngleHelper.Type_s.PEARLCATCH, afloat[0], afloat[1], 1.0);
       }
    }
 
@@ -807,8 +805,8 @@ public final class AutoPearlCatch extends Module {
       return class_640 == null ? 0 : Math.max(0, Math.round(class_640.method_2959() / 50.0F));
    }
 
-   private oi.Type_q zAsOi_Type_q() {
-      return new qi(this.t, this.H);
+   private Vec3TrackHelper.Type_q zAsOi_Type_q() {
+      return new ItemRenderHelper(this.t, this.H);
    }
 
    private boolean MAsBoolean() {
@@ -838,7 +836,7 @@ public final class AutoPearlCatch extends Module {
 
    private void DAsVoid(String arg1) {
       boolean flag = this.s.kAsBoolean();
-      b_.KAsVoid(this);
+      BlockPlaceQueue.KAsVoid(this);
       this.tAsVoid();
       this.GAsVoid();
       if (flag) {
@@ -849,7 +847,7 @@ public final class AutoPearlCatch extends Module {
 
    private void GAsVoid() {
       this.s.TAsVoid();
-      p5.GAsVoid(p5.Type_u.PEARLCATCH);
+      FreecamCamera.GAsVoid(FreecamCamera.Type_u.PEARLCATCH);
       this.a.clear();
       this.L = null;
       this.l = this.Q = null;
@@ -860,8 +858,8 @@ public final class AutoPearlCatch extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(506) != 773711477) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.H = null;
          this.t = null;
@@ -893,7 +891,7 @@ public final class AutoPearlCatch extends Module {
    private static final class Type_g {
       final Set<Integer> R;
       final class_243 a;
-      final oi.Type_v m;
+      final Vec3TrackHelper.Type_v m;
       final long W;
       final long A;
       class_1684 F;
@@ -901,7 +899,7 @@ public final class AutoPearlCatch extends Module {
       boolean s;
       long L = -1L;
 
-      Type_g(Set<Integer> arg1, class_243 arg2, oi.Type_v arg3, class_243 arg4, long arg5, long arg7) {
+      Type_g(Set<Integer> arg1, class_243 arg2, Vec3TrackHelper.Type_v arg3, class_243 arg4, long arg5, long arg7) {
          this.R = arg1;
          this.a = arg2;
          this.m = arg3;

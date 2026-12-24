@@ -119,14 +119,14 @@ public final class BitcoinPetMesh {
    public static void rAsVoid(EffectGeometryRenderer arg0, BitcoinPetMesh.Type_w arg1, Matrix4f arg2) {
       if (NAsBoolean()) {
          arg0.SAsVoid(arg1.type(), arg2, V.vertices(), V.colors());
-         op.FAsVoid(arg1.profile(), V.triangles());
+         RenderProfiler.FAsVoid(arg1.profile(), V.triangles());
       }
    }
 
    public static void uAsVoid(EffectGeometryRenderer arg0, BitcoinPetMesh.Type_w arg1, class_243 arg2, Quaternionfc arg3, float arg4) {
       if (NAsBoolean()) {
          arg0.oAsVoid(arg1.type(), arg2, arg3, arg4, V.vertices(), V.colors());
-         op.FAsVoid(arg1.profile(), V.triangles());
+         RenderProfiler.FAsVoid(arg1.profile(), V.triangles());
       }
    }
 

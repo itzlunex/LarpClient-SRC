@@ -1,14 +1,12 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.CosmeticSubmissionHandler;
 import com.larpclient.EntityHaloEffect;
 import com.larpclient.EntityMaterialRenderer;
 import com.larpclient.SharedRenderEffects;
-import com.larpclient.ai;
-import com.larpclient.bd;
+import com.larpclient.CometSkyEffect;
+import com.larpclient.ShaderOverlayStyle;
 import java.util.List;
 import net.minecraft.class_10042;
 import net.minecraft.class_10055;
@@ -54,8 +52,8 @@ public final class SelfVisuals extends Module {
    public final NumberSetting A = this.addSetting(new NumberSetting("Glow Intensity", "Halo and trail brightness", 1.0, 0.2, 2.0, 0.05));
    public final BooleanSetting S = this.addSetting(new BooleanSetting("Comet Bloom", "Submit comets to the shared bloom pass", true));
    public final BooleanSetting N = this.addSetting(new BooleanSetting("Theme Colors", "Use current theme accents for comets", true));
-   public final ColorSetting D = this.addSetting(new ColorSetting("Comet Color", "Core and trail head", bd.w));
-   public final ColorSetting H = this.addSetting(new ColorSetting("Tail Color", "Faded trail end", bd.Q));
+   public final ColorSetting D = this.addSetting(new ColorSetting("Comet Color", "Core and trail head", ShaderOverlayStyle.w));
+   public final ColorSetting H = this.addSetting(new ColorSetting("Tail Color", "Faded trail end", ShaderOverlayStyle.Q));
    public final NumberSetting a = this.addSetting(new NumberSetting("Glass Opacity", "Liquid surface opacity", 0.62, 0.1, 1.0, 0.02));
    public final NumberSetting W = this.addSetting(new NumberSetting("Refraction Strength", "Screen displacement in pixels", 3.5, 0.0, 12.0, 0.25));
    public final NumberSetting G = this.addSetting(new NumberSetting("Surface Flow", "Fluid surface motion speed", 0.65, 0.0, 2.0, 0.05));
@@ -88,15 +86,15 @@ public final class SelfVisuals extends Module {
    }
 
    public int pAsInt() {
-      return this.s.getValue() ? bd.w : this.m.getValue();
+      return this.s.getValue() ? ShaderOverlayStyle.w : this.m.getValue();
    }
 
    public int gAsInt() {
-      return this.s.getValue() ? bd.Q : this.e.getValue();
+      return this.s.getValue() ? ShaderOverlayStyle.Q : this.e.getValue();
    }
 
    public CosmeticSubmissionHandler.Type_n rAsO0_Type_n() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(17) == 2045754153) {
+      if (this.isEnabled() && true) {
          String sx = this.z.getValue();
 
          return switch (sx) {
@@ -130,7 +128,7 @@ public final class SelfVisuals extends Module {
    }
 
    public boolean KAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(18) == 680558509 ? this.z.pAsBoolean("Rainbow Outline") && this.c.getValue() : false;
+      return this.isEnabled() && true ? this.z.pAsBoolean("Rainbow Outline") && this.c.getValue() : false;
    }
 
    public SelfVisuals() {
@@ -176,7 +174,7 @@ public final class SelfVisuals extends Module {
       this.D.visibleWhen(() -> this.z.pAsBoolean("Comets") && !this.N.getValue());
       this.H.visibleWhen(() -> this.z.pAsBoolean("Comets") && !this.N.getValue());
       this.z.onChanged(arg0 -> {
-         ai.uAsVoid();
+         CometSkyEffect.uAsVoid();
          ClientLog.GAsVoid("SelfVisuals", "Style: {}", arg0);
       });
    }
@@ -227,7 +225,7 @@ public final class SelfVisuals extends Module {
    }
 
    public boolean tAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(19) == 2100028800
+      return this.isEnabled() && true
          ? SharedRenderEffects.RAsBoolean()
             && SharedRenderEffects.ZAsBoolean("SelfVisuals")
             && this.isOperational()
@@ -239,7 +237,7 @@ public final class SelfVisuals extends Module {
    }
 
    public static boolean HAsBoolean(class_10042 arg0) {
-      if (j != null && j.isEnabled() && RecoveredRuntimeOperations.m2(20) == 462131849) {
+      if (j != null && j.isEnabled() && true) {
          SelfVisuals selfvisuals = j;
          return selfvisuals != null
             && selfvisuals.tAsBoolean()
@@ -255,17 +253,17 @@ public final class SelfVisuals extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(21) != 1967970918) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
-         ai.uAsVoid();
+         CometSkyEffect.uAsVoid();
          ClientLog.GAsVoid("SelfVisuals", "Style: {}; third-person: {}; first-person arms: {}", this.z.getValue(), this.Z.getValue(), this.F.getValue());
       }
    }
 
    @Override
    public void onDisable() {
-      ai.uAsVoid();
+      CometSkyEffect.uAsVoid();
       CosmeticSubmissionHandler.XAsVoid();
       EntityHaloEffect.aAsVoid();
    }

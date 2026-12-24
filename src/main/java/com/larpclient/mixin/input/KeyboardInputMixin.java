@@ -1,0 +1,26 @@
+package com.larpclient.mixin.input;
+
+import com.larpclient.AutoTunnel;
+import com.larpclient.GuiEventHelper;
+import net.minecraft.class_10185;
+import net.minecraft.class_743;
+import net.minecraft.class_744;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin({class_743.class})
+public abstract class KeyboardInputMixin extends class_744 {
+   @Inject(
+      method = {"method_3129()V"},
+      at = {@At("TAIL")}
+   )
+   private void H(CallbackInfo arg1) {
+      class_10185 class_10185 = AutoTunnel.LAsPlayerInput();
+      if (class_10185 != null) {
+         this.field_54155 = class_10185;
+         this.field_55868 = GuiEventHelper.sAsVec2f(class_10185);
+      }
+   }
+}

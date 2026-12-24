@@ -1,7 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.BooleanSetting;
 import com.larpclient.module.Category;
 import com.larpclient.module.Module;
@@ -39,8 +37,8 @@ public final class RealisticWater extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(532) != 916371732) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          WetReflectionEffect.TAsVoid();
       }
@@ -54,7 +52,7 @@ public final class RealisticWater extends Module {
    }
 
    public static boolean wAsBoolean() {
-      if (k != null && k.isEnabled() && RecoveredRuntimeOperations.m2(533) == 12818657) {
+      if (k != null && k.isEnabled() && true) {
          RealisticWater realisticwater = k;
          return realisticwater != null && realisticwater.isRuntimeActive() && realisticwater.P.getValue() && WetReflectionEffect.gAsBoolean();
       } else {

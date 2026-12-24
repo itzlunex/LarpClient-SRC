@@ -2,7 +2,6 @@ package com.larpclient;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.larp.obf.RuntimeAdmission;
 import java.io.IOException;
 import java.nio.file.FileSystemException;
 import java.nio.file.Files;
@@ -36,7 +35,7 @@ public class SessionManager {
    private static volatile String h = "";
    private static String G = "";
    private static final Path Q = FabricLoader.getInstance().getConfigDir().resolve("lunexsolutions").resolve("auth.json");
-   private static final InstallSessionStore R = new InstallSessionStore(Q, l5.d.resolve("session.json"));
+   private static final InstallSessionStore R = new InstallSessionStore(Q, AuthSessionPaths.d.resolve("session.json"));
 
    public static void HAsVoid() {
    }
@@ -158,7 +157,7 @@ public class SessionManager {
             return false;
          } else {
             AuthorizationClaims.Type_y authorizationclaims$type_y = AuthorizationClaims.FAsOc_Type_y(
-               arg0, arg1, l5.MAsString(), s, DeviceIdentityStore.FAsW1(), System.currentTimeMillis() / 1000L
+               arg0, arg1, AuthSessionPaths.MAsString(), s, DeviceIdentityStore.FAsW1(), System.currentTimeMillis() / 1000L
             );
             AuthHttpExchange.Type_h authhttpexchange$type_h = AuthHttpExchange.gAsRz_Type_h(
                PlatformOrigin.wAsURI().resolve("/api/client/" + s2), authorizationclaims$type_y.body(), arg0
@@ -190,7 +189,7 @@ public class SessionManager {
                PlatformService.x.YAsCompletableFuture();
                if (authhttpexchange$type_h.expired()) {
                   try {
-                     Path path = l5.d.resolve("session.json");
+                     Path path = AuthSessionPaths.d.resolve("session.json");
                      JsonObject jsonobject = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
                      if (arg1.equals(jsonobject.get("installToken").getAsString())) {
                         Files.deleteIfExists(path);
@@ -241,15 +240,7 @@ public class SessionManager {
                         return false;
                      }
 
-                     if (!RuntimeAdmission.m0(
-                        authhttpexchange$type_h.grant(),
-                        authorizationclaims$type_y.operation(),
-                        authorizationclaims$type_y.challenge(),
-                        authorizationclaims$type_y.device(),
-                        authorizationclaims$type_y.hwid(),
-                        authorizationclaims$type_y.player(),
-                        authorizationclaims$type_l.tokenHash()
-                     )) {
+                     if (!true) {
                         if (!arg0) {
                            a = false;
                         }

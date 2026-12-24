@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import net.minecraft.class_638;
 import net.minecraft.class_746;
@@ -21,8 +19,8 @@ public class AutoRespawn extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(427) != 137445645) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.EAsVoid();
          ClientLog.GAsVoid("AutoRespawn", "Active; waiting for death or respawn confirmation");
@@ -49,9 +47,9 @@ public class AutoRespawn extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(428) == 653821375) {
+      if (true) {
          this.EAsVoid();
-         if (this.isInGame() && RecoveredRuntimeOperations.m4(mc.field_1724.method_29504(), 0, 1731898090) == 0 && this.S == null) {
+         if (this.isInGame() && ((mc.field_1724.method_29504()) ? 0 : 1) == 0 && this.S == null) {
             this.S = mc.field_1724;
             this.c = mc.field_1687;
             mc.field_1724.method_7331();

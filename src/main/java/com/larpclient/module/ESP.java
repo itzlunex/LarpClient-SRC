@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.GuiTextureDrawing;
 import com.larpclient.NotificationHud;
@@ -9,10 +7,10 @@ import com.larpclient.NotificationSound;
 import com.larpclient.ScoreboardHealthResolver;
 import com.larpclient.TextDrawing;
 import com.larpclient.ThemeSettings;
-import com.larpclient.bg;
-import com.larpclient.d5;
-import com.larpclient.op;
-import com.larpclient.w3;
+import com.larpclient.ColorMath;
+import com.larpclient.ScreenProjection;
+import com.larpclient.RenderProfiler;
+import com.larpclient.RenderContext;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -70,8 +68,8 @@ public class ESP extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(254) != 1957092766) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.o.clear();
          this.w.clear();
@@ -115,9 +113,9 @@ public class ESP extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(255) == 709881209 && this.isInGame()) {
+      if (true && this.isInGame()) {
          this.o.clear();
-         if (RecoveredRuntimeOperations.m4(this.E.pAsBoolean("Outline"), 0, 94867614) == 0) {
+         if (((this.E.pAsBoolean("Outline")) ? 0 : 1) == 0) {
             for (class_1297 class_1297 : ThemeSettings.jAsList(
                mc.field_1687.method_18112(), mc.field_1724, this.L.getValue(), this.X.getValue().intValue(), this::kAsBoolean
             )) {
@@ -125,7 +123,7 @@ public class ESP extends Module {
             }
          }
 
-         if (RecoveredRuntimeOperations.m4(this.q.getValue(), 0, 1430573832) != 0) {
+         if (((this.q.getValue()) ? 1 : 0) != 0) {
             HashSet hashset = new HashSet();
 
             for (class_1297 class_1297 : mc.field_1687.method_18112()) {
@@ -165,7 +163,7 @@ public class ESP extends Module {
    }
 
    public static int HAsInt(class_1309 arg0) {
-      if (c == null || !c.isEnabled() || RecoveredRuntimeOperations.m2(256) != 1437723679) {
+      if (c == null || !c.isEnabled() || false) {
          return 0;
       } else if (c != null
          && c.isOperational()
@@ -188,9 +186,9 @@ public class ESP extends Module {
    }
 
    private void zAsVoid(WorldRenderContext arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(257) == 1265341436 && this.isOperational() && this.isInGame() && this.E.pAsBoolean("3D Box")) {
+      if (this.isEnabled() && true && this.isOperational() && this.isInGame() && this.E.pAsBoolean("3D Box")) {
          float f = mc.method_61966().method_60637(false);
-         long i = op.RAsLong();
+         long i = RenderProfiler.RAsLong();
 
          try {
             for (class_1297 class_1297 : ThemeSettings.jAsList(
@@ -203,7 +201,7 @@ public class ESP extends Module {
          } catch (RuntimeException runtimeexception) {
             ClientLog.hAsVoid("ESP", "Entity overlay failed", runtimeexception);
          } finally {
-            op.aAsVoid("ESP", i);
+            RenderProfiler.aAsVoid("ESP", i);
          }
       }
    }
@@ -211,7 +209,7 @@ public class ESP extends Module {
    private void FAsVoid(class_332 arg1, class_9779 arg2) {
       if (this.isOperational() && this.isInGame() && !mc.field_1690.field_1842) {
          class_4184 class_4184 = mc.field_1773.method_19418();
-         Matrix4f matrix4f = w3.pAsMatrix4f(new Matrix4f());
+         Matrix4f matrix4f = RenderContext.pAsMatrix4f(new Matrix4f());
          int i = mc.method_22683().method_4486();
          int j = mc.method_22683().method_4502();
          float f = arg2.method_60637(false);
@@ -221,7 +219,7 @@ public class ESP extends Module {
             mc.field_1687.method_18112(), mc.field_1724, this.L.getValue(), this.X.getValue().intValue(), this::kAsBoolean
          )) {
             if (this.u.jAsBoolean() || mc.field_1724.method_6057(class_1297)) {
-               d5.Type_s d5$type_s = d5.dAsD5_Type_s(ThemeSettings.GAsBox(class_1297, f), class_4184.method_71156(), matrix4f, i, j, b0 != 0);
+               ScreenProjection.Type_s d5$type_s = ScreenProjection.dAsD5_Type_s(ThemeSettings.GAsBox(class_1297, f), class_4184.method_71156(), matrix4f, i, j, b0 != 0);
                if (d5$type_s != null) {
                   int k = d5$type_s.left();
                   int l = d5$type_s.top();
@@ -232,7 +230,7 @@ public class ESP extends Module {
                   if (k1 >>> 24 != 0) {
                      if (this.E.pAsBoolean("Box") || this.E.pAsBoolean("Corners") || this.E.pAsBoolean("Filled")) {
                         if (this.E.pAsBoolean("Filled")) {
-                           GuiTextureDrawing.CAsVoid(arg1, k, l, i1, j1, bg.pAsInt(k1, this.u.uAsDouble()));
+                           GuiTextureDrawing.CAsVoid(arg1, k, l, i1, j1, ColorMath.pAsInt(k1, this.u.uAsDouble()));
                         }
 
                         int l1 = Math.max(1, Math.round(this.u.iAsFloat()));
@@ -283,7 +281,7 @@ public class ESP extends Module {
                         int k4 = (int)Math.round(j1 * d0);
                         GuiTextureDrawing.CAsVoid(arg1, j4 - 1, l - 1, i4 + 2, j1 + 2, -267382506);
                         GuiTextureDrawing.CAsVoid(arg1, j4, l, i4, j1, -13420994);
-                        int l4 = d0 < 0.5 ? bg.xAsInt(-44442, -10660, d0 * 2.0) : bg.xAsInt(-10660, -10951269, (d0 - 0.5) * 2.0);
+                        int l4 = d0 < 0.5 ? ColorMath.xAsInt(-44442, -10660, d0 * 2.0) : ColorMath.xAsInt(-10660, -10951269, (d0 - 0.5) * 2.0);
                         GuiTextureDrawing.CAsVoid(arg1, j4, l + j1 - k4, i4, k4, l4);
                         if (class_1309.method_6067() > 0.0F) {
                            int i3 = Math.round(j1 * Math.min(1.0F, class_1309.method_6067() / Math.max(1.0F, class_1309.method_6063())));
@@ -334,27 +332,27 @@ public class ESP extends Module {
          {class_243xxxxxxxxx, NAsVec3d(class_243xxxxxxxxx, class_243x, d0 * 0.375, d5)}
       };
       class_243 class_243xxxxxxxxxx = arg4.method_71156();
-      ArrayList<com.larpclient.d5.Type_w> arraylist = new ArrayList<>(aclass_243.length);
+      ArrayList<com.larpclient.ScreenProjection.Type_w> arraylist = new ArrayList<>(aclass_243.length);
 
       for (class_243[] aclass_2431 : aclass_243) {
-         com.larpclient.d5.Type_w d5$type_w = com.larpclient.d5.CAsD5_Type_w(aclass_2431[0], aclass_2431[1], class_243xxxxxxxxxx, arg5, arg6, arg7, arg8);
+         com.larpclient.ScreenProjection.Type_w d5$type_w = com.larpclient.ScreenProjection.CAsD5_Type_w(aclass_2431[0], aclass_2431[1], class_243xxxxxxxxxx, arg5, arg6, arg7, arg8);
          if (d5$type_w != null) {
             arraylist.add(d5$type_w);
          }
       }
 
-      com.larpclient.d5.Type_e d5$type_e = com.larpclient.d5.vAsD5_Type_e(
+      com.larpclient.ScreenProjection.Type_e d5$type_e = com.larpclient.ScreenProjection.vAsD5_Type_e(
          class_243.method_1031(0.0, d0 * 0.875, 0.0), class_243xxxxxxxxxx, arg5, new Vector3f(arg4.method_19336()), arg6, arg7, arg8
       );
       int j = d5$type_e == null ? 0 : Math.max(1, Math.round(d5$type_e.scale() * (float)d0 * 0.125F));
       int k = Math.max(1, Math.round(this.u.iAsFloat()));
-      int l = bg.pAsInt(-401600234, (arg9 >>> 24) / 255.0);
+      int l = ColorMath.pAsInt(-401600234, (arg9 >>> 24) / 255.0);
 
       for (int i1 = 0; i1 < 2; i1++) {
          int i = i1 == 0 ? l : arg9;
          float f = i1 == 0 ? k + 2 : k;
 
-         for (com.larpclient.d5.Type_w d5$type_w : arraylist) {
+         for (com.larpclient.ScreenProjection.Type_w d5$type_w : arraylist) {
             GuiTextureDrawing.dAsVoid(arg1, d5$type_w.x1(), d5$type_w.y1(), d5$type_w.x2(), d5$type_w.y2(), f, i);
          }
 

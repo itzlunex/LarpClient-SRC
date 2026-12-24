@@ -32,8 +32,8 @@ public final class ClickGuiScreen extends GuiPanel {
    private final InterfaceSettingsPanel r = new InterfaceSettingsPanel();
    private ProfileSettingsPanel R;
    private SettingsPanel B;
-   private xm F;
-   private y h;
+   private ModelMatrixHelper F;
+   private MathClampHelper h;
    private GuiCategory V;
    private Module z;
    private String E = "Modules";
@@ -52,8 +52,8 @@ public final class ClickGuiScreen extends GuiPanel {
    private boolean T;
    private boolean J;
    private boolean e;
-   private final w2 C = new w2(0.0);
-   private final w2 N = new w2(1.0);
+   private final SmoothValue C = new SmoothValue(0.0);
+   private final SmoothValue N = new SmoothValue(1.0);
    private TextInputWidget l;
    private ActionButton A;
    private ActionButton I;
@@ -61,12 +61,12 @@ public final class ClickGuiScreen extends GuiPanel {
    private ActionButton S;
    private final AccountSkinPreview i = new AccountSkinPreview();
    private static final DiscordAvatarRenderer j = new DiscordAvatarRenderer();
-   private final w2 g = new w2(0.0);
-   private final w2 y = new w2(0.0);
-   private final w2 Z = new w2(0.0);
-   private final w2 G = new w2(0.0);
+   private final SmoothValue g = new SmoothValue(0.0);
+   private final SmoothValue y = new SmoothValue(0.0);
+   private final SmoothValue Z = new SmoothValue(0.0);
+   private final SmoothValue G = new SmoothValue(0.0);
    private boolean M;
-   private wz s;
+   private WorldZoneHelper s;
    private final Matrix3x2f o = new Matrix3x2f();
 
    public ClickGuiScreen() {
@@ -80,7 +80,7 @@ public final class ClickGuiScreen extends GuiPanel {
    }
 
    public void IAsVoid() {
-      this.s = new wz();
+      this.s = new WorldZoneHelper();
    }
 
    public static ClickGuiScreen cAsPn(class_437 arg0, String arg1, boolean arg2) {
@@ -159,11 +159,11 @@ public final class ClickGuiScreen extends GuiPanel {
          ArrayList arraylist = new ArrayList();
          float f = this.o.m00();
          Vector2f vector2f = this.o.transformPosition(this.F.left(), this.F.top(), new Vector2f());
-         arraylist.add(new ColoredGeometryPipeline.Type_i(vector2f.x, vector2f.y, this.F.width() * f, this.F.height() * f, bd.q * f));
+         arraylist.add(new ColoredGeometryPipeline.Type_i(vector2f.x, vector2f.y, this.F.width() * f, this.F.height() * f, ShaderOverlayStyle.q * f));
          if (this.z != null && this.B == null && this.F.detachedInspector() && this.jAsDouble() > 0.5) {
-            xm xm = this.F.moduleInspector(this.K);
+            ModelMatrixHelper xm = this.F.moduleInspector(this.K);
             Vector2f vector2f1 = this.o.transformPosition(xm.inspectorX(), xm.top(), new Vector2f());
-            arraylist.add(new ColoredGeometryPipeline.Type_i(vector2f1.x, vector2f1.y, (xm.right() - xm.inspectorX()) * f, xm.height() * f, bd.q * f));
+            arraylist.add(new ColoredGeometryPipeline.Type_i(vector2f1.x, vector2f1.y, (xm.right() - xm.inspectorX()) * f, xm.height() * f, ShaderOverlayStyle.q * f));
          }
 
          return ColoredGeometryPipeline.YAsQ1(s, arraylist, this.UAsInt());
@@ -193,7 +193,7 @@ public final class ClickGuiScreen extends GuiPanel {
                if (coloredgeometrypipeline != null) {
                   ClientPreferences clientpreferences = LarpClient.CAsLarpClient().fAsBo().yAsN7();
 
-                  try (bd.Type_e bd$type_e = bd.VAsBd_Type_e(clientpreferences.M, clientpreferences.G, clientpreferences.b)) {
+                  try (ShaderOverlayStyle.Type_e bd$type_e = ShaderOverlayStyle.VAsBd_Type_e(clientpreferences.M, clientpreferences.G, clientpreferences.b)) {
                      TAsVoid(arg0, arg0.method_51421(), arg0.method_51443(), 1.0 - coloredgeometrypipeline.BAsDouble(), clientpreferences);
                   }
 
@@ -226,8 +226,8 @@ public final class ClickGuiScreen extends GuiPanel {
       Y = null;
    }
 
-   private static y uAsY(class_310 arg0) {
-      return com.larpclient.y.paired(arg0.method_22683(), LarpClient.CAsLarpClient().fAsBo().yAsN7().JD);
+   private static MathClampHelper uAsY(class_310 arg0) {
+      return com.larpclient.MathClampHelper.paired(arg0.method_22683(), LarpClient.CAsLarpClient().fAsBo().yAsN7().JD);
    }
 
    public void method_25426() {
@@ -240,7 +240,7 @@ public final class ClickGuiScreen extends GuiPanel {
          this.d = guiworkspace$type_e.query();
          this.U = guiworkspace$type_e.moduleScroll();
          this.z = LarpClient.CAsLarpClient().mAsF().TAsModule(guiworkspace$type_e.module());
-         this.z = nk.YAsModule(this.z, LarpClient.CAsLarpClient().mAsF().NAsList(), LarpClient.CAsLarpClient().fAsBo().yAsN7());
+         this.z = WorldRenderHelper.YAsModule(this.z, LarpClient.CAsLarpClient().mAsF().NAsList(), LarpClient.CAsLarpClient().fAsBo().yAsN7());
          if (this.z == null && !guiworkspace$type_e.module().isEmpty()) {
             ClientLog.GAsVoid("GUI", "Restored unavailable module {} with no selection", guiworkspace$type_e.module());
          }
@@ -253,8 +253,8 @@ public final class ClickGuiScreen extends GuiPanel {
       }
 
       this.F = this.E.equals("Modules")
-         ? xm.calculateModules(this.h.width(), this.h.height(), this.z == null ? 0.0 : 1.0)
-         : xm.calculate(this.h.width(), this.h.height());
+         ? ModelMatrixHelper.calculateModules(this.h.width(), this.h.height(), this.z == null ? 0.0 : 1.0)
+         : ModelMatrixHelper.calculate(this.h.width(), this.h.height());
       this.J = false;
       this.g.aAsVoid(this.s == null ? 0.0 : 1.0);
       this.g.bAsDouble(1.0, this.UAsInt());
@@ -453,7 +453,7 @@ public final class ClickGuiScreen extends GuiPanel {
          this.PAsVoid();
       }, 256);
       this.l
-         .AAsQq(arg0 -> SkyShaderSettings.EAsList(nk.sAsList(LarpClient.CAsLarpClient().mAsF().NAsList(), LarpClient.CAsLarpClient().fAsBo().yAsN7()), arg0));
+         .AAsQq(arg0 -> SkyShaderSettings.EAsList(WorldRenderHelper.sAsList(LarpClient.CAsLarpClient().mAsF().NAsList(), LarpClient.CAsLarpClient().fAsBo().yAsN7()), arg0));
       this.l.W = this.d;
       this.l.b = "search";
       this.Q.add(this.l);
@@ -628,7 +628,7 @@ public final class ClickGuiScreen extends GuiPanel {
    private void qAsVoid() {
       ClientPreferences clientpreferences = LarpClient.CAsLarpClient().fAsBo().yAsN7();
       if (!this.w) {
-         y y = uAsY(this.field_22787);
+         MathClampHelper y = uAsY(this.field_22787);
          if (!y.equals(this.h)) {
             this.h = y;
             ClientLog.XAsVoid(
@@ -644,7 +644,7 @@ public final class ClickGuiScreen extends GuiPanel {
 
       double d0 = this.g.bAsDouble(this.J ? 0.0 : 1.0, clientpreferences.n);
       this.K = this.y.bAsDouble(this.E.equals("Modules") && this.z != null && !this.e ? 1.0 : 0.0, 270);
-      this.F = (this.E.equals("Modules") ? xm.calculateModules(this.h.width(), this.h.height(), this.K) : xm.calculate(this.h.width(), this.h.height()))
+      this.F = (this.E.equals("Modules") ? ModelMatrixHelper.calculateModules(this.h.width(), this.h.height(), this.K) : ModelMatrixHelper.calculate(this.h.width(), this.h.height()))
          .offset(0, clientpreferences.A.equals("Slide") ? (int)Math.round((1.0 - d0) * 8.0) : 0);
       int i = this.F.navigationPitch(this.D.size());
       this.x = Math.clamp((long)this.x, 0, this.F.navigationScrollLimit(this.D.size()));
@@ -688,19 +688,19 @@ public final class ClickGuiScreen extends GuiPanel {
       }
 
       this.A.Y = this.E.equals("Modules") && this.z != null;
-      xm xm = this.F.moduleInspector(this.K);
+      ModelMatrixHelper xm = this.F.moduleInspector(this.K);
       this.A.bounds(xm.right() - 30, xm.bodyTop() + 1, 22);
       this.A.F = 22;
       if (this.B != null) {
          this.B.hAsVoid(this.F);
       } else if (this.z != null) {
-         xm xmx = this.F.moduleInspector(this.K);
+         ModelMatrixHelper xmx = this.F.moduleInspector(this.K);
          this.P.uAsVoid(xmx, this.F.moduleInspectorClipLeft(this.K), xmx.right());
       }
    }
 
    public void method_25394(class_332 arg1, int arg2, int arg3, float arg4) {
-      long i = op.RAsLong();
+      long i = RenderProfiler.RAsLong();
       this.NAsVoid();
       this.qAsVoid();
       double d0 = this.g.yAsDouble();
@@ -715,15 +715,15 @@ public final class ClickGuiScreen extends GuiPanel {
          TAsVoid(arg1, this.field_22789, this.field_22790, d0, clientpreferences);
       }
 
-      this.o.set(this.h.transform()).mul(xb.mAsMatrix3x2f(clientpreferences.A, d0, this.F.left() + this.F.width() / 2.0, this.F.top() + this.F.height() / 2.0));
+      this.o.set(this.h.transform()).mul(BoxOutlineHelper.mAsMatrix3x2f(clientpreferences.A, d0, this.F.left() + this.F.width() / 2.0, this.F.top() + this.F.height() / 2.0));
       if (this.s != null) {
-         aq.Type_x aq$type_x = this.J
+         MenuPopupLayout.Type_x aq$type_x = this.J
             ? this.s.AAsAq_Type_x()
-            : this.s.XAsAq_Type_x(System.nanoTime(), this.field_22787.method_18506() == null && this.field_22787.method_1569(), com.larpclient.f.CAsBoolean());
+            : this.s.XAsAq_Type_x(System.nanoTime(), this.field_22787.method_18506() == null && this.field_22787.method_1569(), com.larpclient.MenuPopupHost.CAsBoolean());
          this.o
             .set(this.h.transform())
             .mul(aq$type_x.matrix(this.h.width() / 2.0, this.h.height() / 2.0))
-            .mul(xb.mAsMatrix3x2f(clientpreferences.A, d0, this.F.left() + this.F.width() / 2.0, this.F.top() + this.F.height() / 2.0));
+            .mul(BoxOutlineHelper.mAsMatrix3x2f(clientpreferences.A, d0, this.F.left() + this.F.width() / 2.0, this.F.top() + this.F.height() / 2.0));
       }
 
       Vector2f vector2f = this.XAsVector2f(arg2, arg3);
@@ -733,11 +733,11 @@ public final class ClickGuiScreen extends GuiPanel {
       arg1.method_51448().mul(this.o);
 
       try (
-         bd.Type_e bd$type_e = bd.jAsBd_Type_e(clientpreferences.M, flag ? 1.0 : clientpreferences.G, clientpreferences.b, clientpreferences.pAsBd_Type_p());
+         ShaderOverlayStyle.Type_e bd$type_e = ShaderOverlayStyle.jAsBd_Type_e(clientpreferences.M, flag ? 1.0 : clientpreferences.G, clientpreferences.b, clientpreferences.pAsBd_Type_p());
          TextDrawing.Type_l textdrawing$type_l = TextDrawing.XAsV_Type_l();
-         qg qg = com.larpclient.qg.nAsQg(xb.NAsDouble(clientpreferences.A, d0));
+         AlphaScope qg = com.larpclient.AlphaScope.nAsQg(BoxOutlineHelper.NAsDouble(clientpreferences.A, d0));
       ) {
-         if (!flag && bd.yAsBd_Type_p().accentGlow()) {
+         if (!flag && ShaderOverlayStyle.yAsBd_Type_p().accentGlow()) {
             GuiDrawing.fAsVoid(arg1, this.F.left(), this.F.top(), this.F.width(), this.F.height());
          }
 
@@ -753,7 +753,7 @@ public final class ClickGuiScreen extends GuiPanel {
             this.l.render(arg1, arg2, arg3);
             arg1.method_44379(this.F.contentX(), this.F.bodyTop(), this.tAsInt(), this.F.bottom());
 
-            try (qg qgx = qg.nAsQg(0.35 + 0.65 * this.v)) {
+            try (AlphaScope qgx = AlphaScope.nAsQg(0.35 + 0.65 * this.v)) {
                for (ActionButton actionbutton : this.k) {
                   Module module = this.X.get(actionbutton);
                   actionbutton.i = module == this.z;
@@ -769,7 +769,7 @@ public final class ClickGuiScreen extends GuiPanel {
                if (this.k.isEmpty() && !this.lAsBoolean()) {
                   String s = this.V == GuiCategory.FAVORITES && this.d.isBlank() ? "Star a module to add it here." : "No matches";
                   TextDrawing.UAsVoid(
-                     arg1, TextDrawing.HAsString(s, this.tAsInt() - this.F.contentX() - 16), this.F.moduleListLeft(this.v) + 8, this.F.bodyTop() + 12, bd.e
+                     arg1, TextDrawing.HAsString(s, this.tAsInt() - this.F.contentX() - 16), this.F.moduleListLeft(this.v) + 8, this.F.bodyTop() + 12, ShaderOverlayStyle.e
                   );
                }
             } finally {
@@ -788,18 +788,18 @@ public final class ClickGuiScreen extends GuiPanel {
             }
 
             if (this.z != null) {
-               xm xm = this.F.moduleInspector(this.K);
+               ModelMatrixHelper xm = this.F.moduleInspector(this.K);
                int k = this.F.columns() ? xm.inspectorX() : xm.contentX();
                double d2 = this.jAsDouble();
                if (this.F.detachedInspector()) {
-                  try (qg qgx = qg.nAsQg(d2)) {
+                  try (AlphaScope qgx = AlphaScope.nAsQg(d2)) {
                      GuiDrawing.gAsVoid(arg1, k, xm.top(), xm.right() - k, xm.height());
                   }
                }
 
                arg1.method_44379(this.F.moduleInspectorClipLeft(this.K), this.ZAsInt(), xm.right(), this.kAsInt());
 
-               try (qg qgx = qg.nAsQg(d2)) {
+               try (AlphaScope qgx = AlphaScope.nAsQg(d2)) {
                   if (!this.F.detachedInspector()) {
                      GuiDrawing.iAsVoid(arg1, k, this.F.bodyTop(), xm.right() - k, this.F.bottom() - this.F.bodyTop());
                   }
@@ -812,7 +812,7 @@ public final class ClickGuiScreen extends GuiPanel {
 
                arg1.method_44379(this.F.moduleInspectorClipLeft(this.K), xm.top() + 12, xm.right(), this.kAsInt());
 
-               try (qg qgx = qg.nAsQg(d2)) {
+               try (AlphaScope qgx = AlphaScope.nAsQg(d2)) {
                   this.P.MAsVoid(arg1, arg2, arg3);
                } finally {
                   arg1.method_44380();
@@ -859,19 +859,19 @@ public final class ClickGuiScreen extends GuiPanel {
          int l = this.F.profileLeft();
          String s3 = "Profile: " + LarpClient.CAsLarpClient().fAsBo().ZAsString();
          TextDrawing.NAsVoid(
-            arg1, TextDrawing.zAsString(s3, this.F.profileWidth(), TextDrawing.Type_s.HELP), l, this.F.profileY(), bd.e, TextDrawing.Type_s.HELP
+            arg1, TextDrawing.zAsString(s3, this.F.profileWidth(), TextDrawing.Type_s.HELP), l, this.F.profileY(), ShaderOverlayStyle.e, TextDrawing.Type_s.HELP
          );
          TextDrawing.NAsVoid(
             arg1,
             TextDrawing.zAsString(s1, this.F.helpWidth(), TextDrawing.Type_s.HELP),
             this.F.helpLeft(),
             this.F.helpY(),
-            this.f.isBlank() ? bd.e : -24915,
+            this.f.isBlank() ? ShaderOverlayStyle.e : -24915,
             TextDrawing.Type_s.HELP
          );
-         double d1 = xb.cAsDouble(clientpreferences.A, d0);
+         double d1 = BoxOutlineHelper.cAsDouble(clientpreferences.A, d0);
          if (d1 > 0.01) {
-            RoundedShapePipeline.nAsVoid(arg1, this.F.left(), this.F.top(), this.F.width(), this.F.height(), bd.q, bg.XAsInt(-1, d1));
+            RoundedShapePipeline.nAsVoid(arg1, this.F.left(), this.F.top(), this.F.width(), this.F.height(), ShaderOverlayStyle.q, ColorMath.XAsInt(-1, d1));
          }
 
          if (flag) {
@@ -882,7 +882,7 @@ public final class ClickGuiScreen extends GuiPanel {
       }
 
       HudRenderer.drawBuildWatermark(arg1);
-      op.aAsVoid("ClickGUI", i);
+      RenderProfiler.aAsVoid("ClickGUI", i);
    }
 
    public double[] TAsDoubleArray2() {
@@ -907,7 +907,7 @@ public final class ClickGuiScreen extends GuiPanel {
          return true;
       } else {
          if (this.z != null && this.F.detachedInspector() && this.jAsDouble() > 0.2) {
-            xm xm = this.F.moduleInspector(this.K);
+            ModelMatrixHelper xm = this.F.moduleInspector(this.K);
             if (vector2f.x >= xm.inspectorX() && vector2f.x < xm.right() && vector2f.y >= xm.top() && vector2f.y < xm.top() + xm.height()) {
                return true;
             }
@@ -954,26 +954,26 @@ public final class ClickGuiScreen extends GuiPanel {
    }
 
    private static void TAsVoid(class_332 arg0, int arg1, int arg2, double arg3, ClientPreferences arg5) {
-      int i = bg.XAsInt(-16777216, arg5.JE);
+      int i = ColorMath.XAsInt(-16777216, arg5.JE);
       String sx = arg5.D;
       switch (sx) {
          case "None":
             break;
          case "Gradient":
-            int j = bg.pAsInt(i, arg3);
-            int k = bg.pAsInt(bg.xAsInt(i, bg.XAsInt(bd.w, 0.5), 0.35), arg3);
+            int j = ColorMath.pAsInt(i, arg3);
+            int k = ColorMath.pAsInt(ColorMath.xAsInt(i, ColorMath.XAsInt(ShaderOverlayStyle.w, 0.5), 0.35), arg3);
             GuiTextureDrawing.mAsVoid(arg0, 0, 0, arg1, arg2, j, k);
             break;
          case "Aurora":
          case "Nebula":
          case "Waves":
             GuiAuroraRenderer.Type_d guiaurorarenderer$type_d = GuiAuroraRenderer.Type_d.valueOf(arg5.D.toUpperCase(Locale.ROOT));
-            if (!GuiAuroraRenderer.AAsBoolean(arg0, arg1, arg2, arg3, bd.w, bd.Q, arg5.M, arg5.Z, guiaurorarenderer$type_d, arg5.JE)) {
-               GuiTextureDrawing.CAsVoid(arg0, 0, 0, arg1, arg2, bg.pAsInt(i, arg3));
+            if (!GuiAuroraRenderer.AAsBoolean(arg0, arg1, arg2, arg3, ShaderOverlayStyle.w, ShaderOverlayStyle.Q, arg5.M, arg5.Z, guiaurorarenderer$type_d, arg5.JE)) {
+               GuiTextureDrawing.CAsVoid(arg0, 0, 0, arg1, arg2, ColorMath.pAsInt(i, arg3));
             }
             break;
          default:
-            GuiTextureDrawing.CAsVoid(arg0, 0, 0, arg1, arg2, bg.pAsInt(i, arg3));
+            GuiTextureDrawing.CAsVoid(arg0, 0, 0, arg1, arg2, ColorMath.pAsInt(i, arg3));
       }
    }
 
@@ -987,22 +987,22 @@ public final class ClickGuiScreen extends GuiPanel {
 
       try {
          arg1.method_25293(
-            class_10799.field_56883, MenuLogoAssets.oAsIdentifier(), this.F.left() + 7, this.F.top() + 10, 0.0F, 0.0F, 22, 22, 64, 64, 64, 64, qg.iAsInt(-1)
+            class_10799.field_56883, MenuLogoAssets.oAsIdentifier(), this.F.left() + 7, this.F.top() + 10, 0.0F, 0.0F, 22, 22, 64, 64, 64, 64, AlphaScope.iAsInt(-1)
          );
 
-         try (qg qg = com.larpclient.qg.nAsQg(1.0)) {
+         try (AlphaScope qg = com.larpclient.AlphaScope.nAsQg(1.0)) {
             int j = this.F.left() + 35;
             int k = i - 39;
-            TextDrawing.NAsVoid(arg1, TextDrawing.zAsString("LarpClient", k, TextDrawing.Type_s.BRAND), j, this.F.top() + 10, bd.u, TextDrawing.Type_s.BRAND);
+            TextDrawing.NAsVoid(arg1, TextDrawing.zAsString("LarpClient", k, TextDrawing.Type_s.BRAND), j, this.F.top() + 10, ShaderOverlayStyle.u, TextDrawing.Type_s.BRAND);
             String s = "Version ";
             int l = j + TextDrawing.jAsInt(s, TextDrawing.Type_s.HELP);
-            TextDrawing.NAsVoid(arg1, s, j, this.F.top() + 24, bd.W, TextDrawing.Type_s.HELP);
+            TextDrawing.NAsVoid(arg1, s, j, this.F.top() + 24, ShaderOverlayStyle.W, TextDrawing.Type_s.HELP);
             TextDrawing.NAsVoid(
                arg1,
                TextDrawing.zAsString(LarpClient.C, Math.max(1, j + k - l), TextDrawing.Type_s.HELP),
                l,
                this.F.top() + 24,
-               bd.WAsInt(l, bd.m),
+               ShaderOverlayStyle.WAsInt(l, ShaderOverlayStyle.m),
                TextDrawing.Type_s.HELP
             );
             WAsVoid(arg1, "FEATURES", this.F.left() + 12, this.F.navigationTop() - 12, this.F.navigationRight());
@@ -1014,7 +1014,7 @@ public final class ClickGuiScreen extends GuiPanel {
       arg1.method_44379(this.F.left(), this.F.navigationTop(), this.F.contentX() - 10, this.F.navigationBottom());
 
       try {
-         try (qg qg = com.larpclient.qg.nAsQg(1.0)) {
+         try (AlphaScope qg = com.larpclient.AlphaScope.nAsQg(1.0)) {
             WAsVoid(arg1, "OTHERS", this.F.left() + 12, this.D.get(GuiCategory.values().length).x - 12, this.F.navigationRight());
          }
 
@@ -1043,7 +1043,7 @@ public final class ClickGuiScreen extends GuiPanel {
       try {
          double d0 = this.S.bAsDouble(arg2, arg3);
          if (d0 > 0.001) {
-            GuiTextureDrawing.AAsVoid(arg1, this.S.k, this.S.x, this.S.V, this.S.F, bd.l, bg.XAsInt(bd.u, d0 * 0.045));
+            GuiTextureDrawing.AAsVoid(arg1, this.S.k, this.S.x, this.S.V, this.S.F, ShaderOverlayStyle.l, ColorMath.XAsInt(ShaderOverlayStyle.u, d0 * 0.045));
          }
 
          DiscordPresenceStatus discordpresencestatus = DiscordPresenceStatus.current();
@@ -1051,27 +1051,27 @@ public final class ClickGuiScreen extends GuiPanel {
             this.i.fAsVoid(arg1, this.F.left() + 8, this.S.x + 5, 20);
          }
 
-         GuiTextureDrawing.RAsVoid(arg1, this.F.left() + 25, this.S.x + 24, 4, bd.m);
+         GuiTextureDrawing.RAsVoid(arg1, this.F.left() + 25, this.S.x + 24, 4, ShaderOverlayStyle.m);
          GuiTextureDrawing.RAsVoid(arg1, this.F.left() + 25, this.S.x + 24, 3, discordpresencestatus.state().WAsInt());
 
-         try (qg qg = com.larpclient.qg.nAsQg(1.0)) {
+         try (AlphaScope qg = com.larpclient.AlphaScope.nAsQg(1.0)) {
             int i1 = Math.max(1, i - 40);
             String s1 = discordpresencestatus.account() != null ? discordpresencestatus.account().name() : this.field_22787.method_1548().method_1676();
             TextDrawing.TAsVoid(
-               arg1, TextDrawing.mAsString(s1, i1, TextDrawing.Type_x.MEDIUM), this.F.left() + 34, this.S.x + 6, bd.u, TextDrawing.Type_x.MEDIUM
+               arg1, TextDrawing.mAsString(s1, i1, TextDrawing.Type_x.MEDIUM), this.F.left() + 34, this.S.x + 6, ShaderOverlayStyle.u, TextDrawing.Type_x.MEDIUM
             );
             TextDrawing.NAsVoid(
                arg1,
                TextDrawing.zAsString(discordpresencestatus.state().TAsString(), i1, TextDrawing.Type_s.HELP),
                this.F.left() + 34,
                this.S.x + 18,
-               bd.e,
+               ShaderOverlayStyle.e,
                TextDrawing.Type_s.HELP
             );
          }
 
          if (this.S.y && this.S.Q) {
-            GuiDrawing.dAsVoid(arg1, this.S.k, this.S.x, this.S.V, this.S.F, bd.l);
+            GuiDrawing.dAsVoid(arg1, this.S.k, this.S.x, this.S.V, this.S.F, ShaderOverlayStyle.l);
          }
       } finally {
          arg1.method_44380();
@@ -1079,7 +1079,7 @@ public final class ClickGuiScreen extends GuiPanel {
    }
 
    private static void WAsVoid(class_332 arg0, String arg1, int arg2, int arg3, int arg4) {
-      TextDrawing.NAsVoid(arg0, arg1, arg2, arg3, bg.XAsInt(bd.e, 0.8), TextDrawing.Type_s.EYEBROW);
+      TextDrawing.NAsVoid(arg0, arg1, arg2, arg3, ColorMath.XAsInt(ShaderOverlayStyle.e, 0.8), TextDrawing.Type_s.EYEBROW);
    }
 
    private void JAsVoid(class_332 arg1) {
@@ -1106,11 +1106,11 @@ public final class ClickGuiScreen extends GuiPanel {
       if (this.M && !(d0 < 0.01)) {
          ActionButton actionbutton2 = this.D.getFirst();
          float f = this.F.navigationTop() - this.x + (float)this.Z.yAsDouble();
-         int j = bd.WAsInt(actionbutton2.k, bd.m);
-         int k = bd.l;
-         GuiDrawing.HAsVoid(arg1, actionbutton2.k, f, actionbutton2.V, actionbutton2.F, k, 9.0F, bg.XAsInt(j, 0.22 * d0));
-         RoundedShapePipeline.gAsVoid(arg1, actionbutton2.k, f, actionbutton2.V, actionbutton2.F, k, bg.XAsInt(j, 0.26 * d0), bg.XAsInt(bd.Q, 0.08 * d0));
-         RoundedShapePipeline.SAsVoid(arg1, actionbutton2.k, f, actionbutton2.V, actionbutton2.F, k, bg.XAsInt(j, 0.35 * d0), bg.XAsInt(j, 0.35 * d0));
+         int j = ShaderOverlayStyle.WAsInt(actionbutton2.k, ShaderOverlayStyle.m);
+         int k = ShaderOverlayStyle.l;
+         GuiDrawing.HAsVoid(arg1, actionbutton2.k, f, actionbutton2.V, actionbutton2.F, k, 9.0F, ColorMath.XAsInt(j, 0.22 * d0));
+         RoundedShapePipeline.gAsVoid(arg1, actionbutton2.k, f, actionbutton2.V, actionbutton2.F, k, ColorMath.XAsInt(j, 0.26 * d0), ColorMath.XAsInt(ShaderOverlayStyle.Q, 0.08 * d0));
+         RoundedShapePipeline.SAsVoid(arg1, actionbutton2.k, f, actionbutton2.V, actionbutton2.F, k, ColorMath.XAsInt(j, 0.35 * d0), ColorMath.XAsInt(j, 0.35 * d0));
       }
    }
 

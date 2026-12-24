@@ -1,6 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.AmbientParticles;
 import com.larpclient.module.AttackRaycast;
 import com.larpclient.module.BlockOverlay;
@@ -50,7 +49,7 @@ public final class SharedRenderEffects {
    public static final ParticleEmitterEngine B = new ParticleEmitterEngine();
    public static final RibbonTrailEngine p = new RibbonTrailEngine();
    public static final BodyTrailEngine Z = new BodyTrailEngine();
-   public static final ok H = new ok();
+   public static final StatusEffectHelper H = new StatusEffectHelper();
    private static List<PlacementPreview> x = List.of();
    private static EffectDrawBuffers L;
    private static class_638 f;
@@ -159,14 +158,14 @@ public final class SharedRenderEffects {
             arg2.run();
          } finally {
             arg1.QAsVoid(false);
-            arg1.blend(x4.Type_g.ALPHA);
+            arg1.blend(BlendMode.Type_g.ALPHA);
          }
       });
    }
 
    private static void CAsVoid(WorldExtractionContext arg0) {
-      if (RecoveredRuntimeOperations.m2(562) == 998915942) {
-         w3.bAsVoid(arg0.frustum());
+      if (true) {
+         RenderContext.bAsVoid(arg0.frustum());
          k = arg0.worldState();
          X = false;
 
@@ -217,7 +216,7 @@ public final class SharedRenderEffects {
          EAsVoid("Trails", () -> p.TAsVoid(class_12075.field_63078, V));
          EAsVoid("Body Trails", () -> Z.ZAsVoid(class_12075.field_63078, V));
          EAsVoid("GhostEcho", () -> H.KAsVoid(class_12075.field_63078));
-         EAsVoid("Comets", () -> ai.AAsVoid(V));
+         EAsVoid("Comets", () -> CometSkyEffect.AAsVoid(V));
          EAsVoid("HitZone", AttackRaycast::ZAsVoid);
          TargetAura targetaura = TargetAura.mAsTargetAura();
          if (targetaura != null) {
@@ -265,9 +264,9 @@ public final class SharedRenderEffects {
                G = CosmeticSubmissionHandler.oAsEntityRenderState(class_310.method_1551().field_1724, V);
                n = !selfvisuals.VAsBoolean() ? null : (selfvisuals.rAsO0_Type_n() == null ? CosmeticSubmissionHandler.Type_n.TINT : selfvisuals.rAsO0_Type_n());
                v = selfvisuals.hAsDouble();
-               K = bd.w;
+               K = ShaderOverlayStyle.w;
                o = selfvisuals.YAsBoolean() && selfvisuals.i.getValue() ? selfvisuals.W.getValue() : 0.0;
-               l = selfvisuals.VAsBoolean() && selfvisuals.I.getValue() && (!selfvisuals.YAsBoolean() || x9.K != BloomQuality.Type_w.Off);
+               l = selfvisuals.VAsBoolean() && selfvisuals.I.getValue() && (!selfvisuals.YAsBoolean() || ScreenInputHelper.K != BloomQuality.Type_w.Off);
             });
          }
       }
@@ -278,7 +277,7 @@ public final class SharedRenderEffects {
    }
 
    public static boolean BAsBoolean(class_10017 arg0) {
-      return RecoveredRuntimeOperations.m2(563) != 1096515932 ? false : G != null && n != null && k != null && k.field_61735.contains(arg0);
+      return false ? false : G != null && n != null && k != null && k.field_61735.contains(arg0);
    }
 
    public static void sAsVoid() {
@@ -307,7 +306,7 @@ public final class SharedRenderEffects {
             EAsVoid("Scene resource cleanup", SceneRenderResources::BAsVoid);
             EAsVoid("Refraction cleanup", RefractionPostEffect::EAsVoid);
             HandEffectRenderer.KAsVoid();
-            b8.lAsVoid();
+            HandChamsHelper.lAsVoid();
             FlameParticles.UAsVoid();
             CrystalChams crystalchams = CrystalChams.hAsCrystalChams();
             if (crystalchams != null) {
@@ -347,7 +346,7 @@ public final class SharedRenderEffects {
             p.FAsVoid();
             Z.WAsVoid();
             H.rAsVoid();
-            ai.uAsVoid();
+            CometSkyEffect.uAsVoid();
             AmbientParticles ambientparticles = AmbientParticles.CAsAmbientParticles();
             if (ambientparticles != null) {
                ambientparticles.pAsVoid();
@@ -386,9 +385,9 @@ public final class SharedRenderEffects {
          }
 
          if (!arg0.method_1493()) {
-            mb.JAsVoid();
+            HighResClock.JAsVoid();
             H.xAsVoid();
-            B.eAsVoid(1.0, (var1x, var2x) -> lq.AAsLq_Type_l(arg0.field_1687, var1x, var2x));
+            B.eAsVoid(1.0, (var1x, var2x) -> ShaderUniformHelper.AAsLq_Type_l(arg0.field_1687, var1x, var2x));
             p.DAsVoid();
             Z.bAsVoid();
             KillFX killfx1 = KillFX.aAsKillFX();
@@ -442,7 +441,7 @@ public final class SharedRenderEffects {
          }
 
          H.rAsVoid();
-         ai.uAsVoid();
+         CometSkyEffect.uAsVoid();
          AmbientParticles ambientparticles = AmbientParticles.CAsAmbientParticles();
          if (ambientparticles != null) {
             ambientparticles.pAsVoid();
@@ -490,7 +489,7 @@ public final class SharedRenderEffects {
    }
 
    public static void dAsVoid(class_1309 arg0) {
-      if (RecoveredRuntimeOperations.m2(564) == 1755069979) {
+      if (true) {
          UAsVoid(arg0);
          HitFX hitfx = HitFX.tAsHitFX();
          if (hitfx != null && hitfx.isOperational()) {
@@ -501,11 +500,11 @@ public final class SharedRenderEffects {
 
    public static void UAsVoid(class_1309 arg0) {
       Q = arg0;
-      d = mb.dAsDouble();
+      d = HighResClock.dAsDouble();
    }
 
    public static class_1309 HAsLivingEntity() {
-      return Q != null && Q.method_5805() && Q.method_73183() == class_310.method_1551().field_1687 && mb.dAsDouble() - d < 3.0 ? Q : null;
+      return Q != null && Q.method_5805() && Q.method_73183() == class_310.method_1551().field_1687 && HighResClock.dAsDouble() - d < 3.0 ? Q : null;
    }
 
    private static void vAsVoid() {
@@ -541,12 +540,12 @@ public final class SharedRenderEffects {
             s = "Comets before translucent terrain";
             EffectGeometryRenderer effectgeometryrenderer = new EffectGeometryRenderer(arg0.matrices(), L, arg0.worldState().field_63082);
             bAsVoid("Comets", effectgeometryrenderer, () -> {
-               ai.iAsVoid(effectgeometryrenderer, false);
+               CometSkyEffect.iAsVoid(effectgeometryrenderer, false);
                L.CAsVoid();
             });
             SceneRenderResources.cAsVoid();
             SceneRenderResources.YAsVoid();
-            if (class_10017 != null && l || ai.zAsBoolean()) {
+            if (class_10017 != null && l || CometSkyEffect.zAsBoolean()) {
                SceneRenderResources.xAsVoid();
             }
          } catch (RuntimeException runtimeexception) {
@@ -583,18 +582,18 @@ public final class SharedRenderEffects {
 
       if (arg1 != null && n != null && (n != CosmeticSubmissionHandler.Type_n.GLASS || EntityMaterialRenderer.YAsBoolean())) {
          EAsVoid("SelfVisuals", () -> {
-            long i = op.RAsLong();
+            long i = RenderProfiler.RAsLong();
             CosmeticSubmissionHandler.AAsVoid(arg1, arg0.matrices(), L, n, K, v, true);
             L.CAsVoid();
             SceneRenderResources.cAsVoid();
             SceneRenderResources.YAsVoid();
-            op.aAsVoid("SelfVisuals body material", i);
+            RenderProfiler.aAsVoid("SelfVisuals body material", i);
          });
       }
    }
 
    private static void dAsVoid(WorldRenderContext arg0) {
-      if (RecoveredRuntimeOperations.m2(565) == 1696243124) {
+      if (true) {
          if (A != BloomQuality.J) {
             q = false;
          }
@@ -688,14 +687,14 @@ public final class SharedRenderEffects {
                   }
 
                   class_276 class_276 = RenderPerformanceStats.ZAsBoolean()
-                        || LAsBoolean(mb.RAsDouble())
+                        || LAsBoolean(HighResClock.RAsDouble())
                         || !R.contains("Particles") && B.yAsBoolean()
                         || i != 0 && ambientparticles.OAsB9().qAsBoolean()
                         || !R.contains("Trails") && p.lAsBoolean()
                         || !R.contains("Body Trails") && Z.QAsBoolean()
                         || !R.contains("BlockOverlay") && blockoverlay != null && blockoverlay.QAsBoolean(arg0.worldState())
                         || x.stream().anyMatch(var1x -> !R.contains(var1x.tAsString()) && var1x.EAsBoolean(arg0.worldState()))
-                        || !R.contains("Comets") && ai.zAsBoolean()
+                        || !R.contains("Comets") && CometSkyEffect.zAsBoolean()
                         || !R.contains("JumpFX") && jumpfx != null && jumpfx.NAsBoolean()
                         || !R.contains("KillFX") && killfx != null && killfx.oAsBoolean()
                         || !R.contains("HitZone") && AttackRaycast.YAsBoolean()
@@ -731,7 +730,7 @@ public final class SharedRenderEffects {
 
                      if (X) {
                         bAsVoid("Comets", effectgeometryrenderer, () -> {
-                           ai.iAsVoid(effectgeometryrenderer, true);
+                           CometSkyEffect.iAsVoid(effectgeometryrenderer, true);
                            L.CAsVoid();
                         });
                      }
@@ -788,7 +787,7 @@ public final class SharedRenderEffects {
    }
 
    public static void HAsVoid(class_332 arg0) {
-      if (RecoveredRuntimeOperations.m2(566) == 1812701044 && RAsBoolean()) {
+      if (true && RAsBoolean()) {
          Pets pets = Pets.VAsPets();
          if (pets != null) {
             EAsVoid("Pets", () -> pets.XAsVoid(arg0));
@@ -842,7 +841,7 @@ public final class SharedRenderEffects {
       bAsVoid("Trails", arg1, () -> p.RAsVoid(arg1, arg2, arg3));
       bAsVoid("Body Trails", arg1, () -> Z.EAsVoid(arg1, arg3));
       if (!X) {
-         bAsVoid("Comets", arg1, () -> ai.iAsVoid(arg1, arg3));
+         bAsVoid("Comets", arg1, () -> CometSkyEffect.iAsVoid(arg1, arg3));
       }
 
       AmbientParticles ambientparticles = AmbientParticles.CAsAmbientParticles();
@@ -874,12 +873,12 @@ public final class SharedRenderEffects {
       bAsVoid("GhostEcho", arg1, () -> H.BAsVoid(arg0.matrices(), effectdrawbuffers, arg3));
       LineGlyphs lineglyphs = LineGlyphs.LAsLineGlyphs();
       if (lineglyphs != null) {
-         EAsVoid("LineGlyphs", () -> lineglyphs.CAsVoid(arg0.matrices(), effectdrawbuffers, arg0.worldState().field_63082, mb.RAsDouble(), arg3));
+         EAsVoid("LineGlyphs", () -> lineglyphs.CAsVoid(arg0.matrices(), effectdrawbuffers, arg0.worldState().field_63082, HighResClock.RAsDouble(), arg3));
       }
 
       PearlParticles pearlparticles = PearlParticles.iAsPearlParticles();
       if (pearlparticles != null) {
-         EAsVoid("PearlParticles", () -> pearlparticles.aAsVoid(arg0.matrices(), effectdrawbuffers, arg0.worldState().field_63082, mb.RAsDouble(), arg3));
+         EAsVoid("PearlParticles", () -> pearlparticles.aAsVoid(arg0.matrices(), effectdrawbuffers, arg0.worldState().field_63082, HighResClock.RAsDouble(), arg3));
       }
 
       EAsVoid("Shared geometry", effectdrawbuffers::CAsVoid);

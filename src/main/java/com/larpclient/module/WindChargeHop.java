@@ -1,16 +1,14 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larp.obf.q240a4660874b1b31.ClientPlayerInteractionManagerAccessor;
-import com.larp.obf.q240a4660874b1b31.MinecraftClientAccessor;
+import com.larpclient.mixin.ClientPlayerInteractionManagerAccessor;
+import com.larpclient.mixin.MinecraftClientAccessor;
 import com.larpclient.BlockPlacementController;
 import com.larpclient.ClientLog;
-import com.larpclient.b6;
-import com.larpclient.b_;
-import com.larpclient.dq;
-import com.larpclient.p5;
-import com.larpclient.pg;
+import com.larpclient.Vec3Interpolation;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.AimAngleHelper;
+import com.larpclient.FreecamCamera;
+import com.larpclient.GuiClipHelper;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -54,13 +52,13 @@ public final class WindChargeHop extends Module {
       )
    );
    private final BooleanSetting G = this.addSetting(new BooleanSetting("Swap Back", "Return to your previous hotbar slot after the throw", true));
-   private final pg i = new pg(this);
+   private final GuiClipHelper i = new GuiClipHelper(this);
    private static final Map<String, Integer> n = new HashMap<>();
    private WindChargeHop.Type_y g = WindChargeHop.Type_y.IDLE;
    private boolean q;
    private class_746 J;
    private class_638 d;
-   private b6.Type_y k;
+   private Vec3Interpolation.Type_y k;
    private long w;
    private long R = -9223372036854775808L;
    private int X;
@@ -89,8 +87,8 @@ public final class WindChargeHop extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.VANILLA_INPUT, com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.VANILLA_INPUT, com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -99,7 +97,7 @@ public final class WindChargeHop extends Module {
    }
 
    public boolean UAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(440) == 606310748
+      return this.isEnabled() && true
          ? this.isRuntimeActive()
             && this.J != null
             && this.J == mc.field_1724
@@ -109,7 +107,7 @@ public final class WindChargeHop extends Module {
    }
 
    public static void qAsVoid(int arg0) {
-      if (u != null && u.isEnabled() && RecoveredRuntimeOperations.m2(441) == 292329675) {
+      if (u != null && u.isEnabled() && true) {
          WindChargeHop windchargehop = u;
          if (windchargehop != null && windchargehop.isRuntimeActive() && arg0 > 0 && arg0 == windchargehop.o.getValue()) {
             windchargehop.q = true;
@@ -119,7 +117,7 @@ public final class WindChargeHop extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(442) == 184305461) {
+      if (true) {
          if (!this.isInGame()) {
             this.jAsVoid("Waiting for a world");
          } else {
@@ -131,7 +129,7 @@ public final class WindChargeHop extends Module {
             }
 
             this.w++;
-            if (RecoveredRuntimeOperations.m4(this.B, 0, 2062981592) == 0) {
+            if (((this.B) <= 0 ? 1 : 0) == 0) {
                this.zAsVoid();
             }
 
@@ -140,7 +138,7 @@ public final class WindChargeHop extends Module {
             if (this.g == WindChargeHop.Type_y.IDLE) {
                if (flag) {
                   this.vAsVoid();
-               } else if (RecoveredRuntimeOperations.m4(this.o.getValue(), 0, 1493552046) == 0) {
+               } else if (((this.o.getValue()) >= 0 ? 1 : 0) == 0) {
                   this.Y = "Set a Hop Bind";
                }
             } else if (this.g == WindChargeHop.Type_y.JUMP) {
@@ -151,8 +149,8 @@ public final class WindChargeHop extends Module {
                   this.jAsVoid(s);
                } else {
                   this.AAsVoid();
-                  b_.UAsVoid(this, this::jAsVoid, () -> this.g == WindChargeHop.Type_y.THROW && this.UAsString() == null && this.DAsBoolean());
-                  if (RecoveredRuntimeOperations.m4(this.E = RecoveredRuntimeOperations.m4(this.E, 1, 982564315), 10, 146429131) == 0) {
+                  BlockPlaceQueue.UAsVoid(this, this::jAsVoid, () -> this.g == WindChargeHop.Type_y.THROW && this.UAsString() == null && this.DAsBoolean());
+                  if (((this.E = ((this.E) + (1))) <= (10) ? 1 : 0) == 0) {
                      this.jAsVoid("The throw could not go out");
                   }
                }
@@ -175,7 +173,7 @@ public final class WindChargeHop extends Module {
          float f = this.FAsFloatArray()[0];
          int i = !this.p.pAsBoolean("Off") && class_746.method_24828() ? 1 : 0;
          int j = this.p.pAsBoolean("With Throw") && i != 0 ? 1 : 0;
-         this.k = b6.rAsB6_Type_y(
+         this.k = Vec3Interpolation.rAsB6_Type_y(
             class_746.method_73189(),
             class_746.method_5751(),
             class_746.method_18798(),
@@ -205,23 +203,23 @@ public final class WindChargeHop extends Module {
                i != 0 ? this.p.getValue() : "none"
             );
             this.AAsVoid();
-            b_.UAsVoid(this, this::jAsVoid, () -> this.g == WindChargeHop.Type_y.THROW && this.UAsString() == null && this.DAsBoolean());
+            BlockPlaceQueue.UAsVoid(this, this::jAsVoid, () -> this.g == WindChargeHop.Type_y.THROW && this.UAsString() == null && this.DAsBoolean());
          }
       }
    }
 
-   private b6.Type_k lAsB6_Type_k(class_243 arg1, class_243 arg2) {
+   private Vec3Interpolation.Type_k lAsB6_Type_k(class_243 arg1, class_243 arg2) {
       class_3965 class_3965 = this.d.method_17742(new class_3959(arg1, arg2, class_3960.field_17558, class_242.field_1348, this.J));
       return class_3965.method_17783() == class_240.field_1333
          ? null
-         : new b6.Type_k(class_3965.method_17784(), class_243.method_24954(class_3965.method_17780().method_62675()));
+         : new Vec3Interpolation.Type_k(class_3965.method_17784(), class_243.method_24954(class_3965.method_17780().method_62675()));
    }
 
    private void AAsVoid() {
-      if (b_.nAsBoolean(this)) {
-         p5.jAsVoid(p5.Type_u.WINDHOP);
-         if (p5.NAsP5_Type_u() == p5.Type_u.WINDHOP) {
-            dq.RAsVoid(this, dq.Type_s.WINDHOP, this.k.yaw(), this.k.pitch(), 1.0);
+      if (BlockPlaceQueue.nAsBoolean(this)) {
+         FreecamCamera.jAsVoid(FreecamCamera.Type_u.WINDHOP);
+         if (FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.WINDHOP) {
+            AimAngleHelper.RAsVoid(this, AimAngleHelper.Type_s.WINDHOP, this.k.yaw(), this.k.pitch(), 1.0);
          }
       }
    }
@@ -253,7 +251,7 @@ public final class WindChargeHop extends Module {
             this.B = 40;
             String s = this.HAsString();
             int j = n.getOrDefault(s, 0);
-            this.X = b6.DAsInt(this.k.ticks(), this.aAsInt(), j);
+            this.X = Vec3Interpolation.DAsInt(this.k.ticks(), this.aAsInt(), j);
             if (this.p.pAsBoolean("Timed") && i != 0 && this.X > 0) {
                this.g = WindChargeHop.Type_y.JUMP;
                this.Y = "Wind charge thrown; jump in " + this.X + " ticks";
@@ -313,11 +311,11 @@ public final class WindChargeHop extends Module {
    }
 
    private String UAsString() {
-      if (!b_.jAsBoolean() || mc.field_1755 != null) {
+      if (!BlockPlaceQueue.jAsBoolean() || mc.field_1755 != null) {
          return "Paused: a screen is open";
       } else if (!mc.method_1569()) {
          return "Paused: the window lost focus";
-      } else if (p5.NAsP5_Type_u() != p5.Type_u.WINDHOP && !p5.fAsBoolean(p5.Type_u.WINDHOP)) {
+      } else if (FreecamCamera.NAsP5_Type_u() != FreecamCamera.Type_u.WINDHOP && !FreecamCamera.fAsBoolean(FreecamCamera.Type_u.WINDHOP)) {
          return "Paused: Freecam, Freelook or a pearl catch holds the view";
       } else if (this.J.method_5765()) {
          return "Not while riding";
@@ -347,7 +345,7 @@ public final class WindChargeHop extends Module {
                   class_10130 class_10130 = (class_10130)class_1799.method_58694(class_9334.field_53966);
                   return String.format(Locale.ROOT, "Wind charge cooling down (%.2f s)", f * (class_10130 == null ? 10 : class_10130.method_62860()) / 20.0);
                } else {
-                  return i >= 0 && i != this.J.method_31548().method_67532() && !pg.yAsBoolean(this) ? "Hotbar busy" : null;
+                  return i >= 0 && i != this.J.method_31548().method_67532() && !GuiClipHelper.yAsBoolean(this) ? "Hotbar busy" : null;
                }
             }
          }
@@ -363,7 +361,7 @@ public final class WindChargeHop extends Module {
       return i != -1
          && !this.J.method_7357().method_7904(this.KAsItemStack(i))
          && !Aura.WAsBoolean()
-         && (i == -2 || i == this.J.method_31548().method_67532() || pg.yAsBoolean(this));
+         && (i == -2 || i == this.J.method_31548().method_67532() || GuiClipHelper.yAsBoolean(this));
    }
 
    private boolean IAsBoolean() {
@@ -397,9 +395,9 @@ public final class WindChargeHop extends Module {
    }
 
    private float[] FAsFloatArray() {
-      return !p5.TAsBoolean()
+      return !FreecamCamera.TAsBoolean()
          ? new float[]{this.J.method_36454(), this.J.method_36455()}
-         : p5.sAsFloatArray(p5.JAsFloat(), p5.mAsFloat(), mc.field_1690.method_31044().method_31035());
+         : FreecamCamera.sAsFloatArray(FreecamCamera.JAsFloat(), FreecamCamera.mAsFloat(), mc.field_1690.method_31044().method_31035());
    }
 
    private int aAsInt() {
@@ -415,10 +413,10 @@ public final class WindChargeHop extends Module {
 
    private void jAsVoid(String arg1) {
       int i = this.g != WindChargeHop.Type_y.IDLE ? 1 : 0;
-      b_.KAsVoid(this);
+      BlockPlaceQueue.KAsVoid(this);
       this.BAsVoid();
       this.g = WindChargeHop.Type_y.IDLE;
-      p5.GAsVoid(p5.Type_u.WINDHOP);
+      FreecamCamera.GAsVoid(FreecamCamera.Type_u.WINDHOP);
       if (i != 0) {
          this.Y = arg1;
          ClientLog.GAsVoid("WindHop", "Hop cancelled: {}", arg1);
@@ -435,8 +433,8 @@ public final class WindChargeHop extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(443) != 35407699) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.J = null;
          this.d = null;

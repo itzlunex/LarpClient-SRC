@@ -1,8 +1,6 @@
 package com.larpclient.module;
 
 import com.google.gson.JsonObject;
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ChinaHatFireRenderer;
 import com.larpclient.ClientLog;
 import com.larpclient.CosmeticSubmissionHandler;
@@ -10,10 +8,10 @@ import com.larpclient.EffectDrawBuffers;
 import com.larpclient.EffectGeometryRenderer;
 import com.larpclient.HatMeshLoader;
 import com.larpclient.HornsMeshRenderer;
-import com.larpclient.bd;
-import com.larpclient.bg;
-import com.larpclient.mb;
-import com.larpclient.x4;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.ColorMath;
+import com.larpclient.HighResClock;
+import com.larpclient.BlendMode;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -114,11 +112,11 @@ public final class ChinaHat extends Module {
    }
 
    private ChinaHat.Type_y FAsChinaHat_Type_y() {
-      int i = this.t.getValue() ? bd.w : this.w.getValue();
+      int i = this.t.getValue() ? ShaderOverlayStyle.w : this.w.getValue();
       return new ChinaHat.Type_y(
-         this.U.getValue() ? bd.Q : this.u.getValue(),
+         this.U.getValue() ? ShaderOverlayStyle.Q : this.u.getValue(),
          i,
-         this.t.getValue() ? HornsMeshRenderer.lAsInt(bd.w) : this.X.getValue(),
+         this.t.getValue() ? HornsMeshRenderer.lAsInt(ShaderOverlayStyle.w) : this.X.getValue(),
          this.p.getValue(),
          this.L.getValue()
       );
@@ -138,8 +136,8 @@ public final class ChinaHat extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(281) != 817437973) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.GAsVoid(
             "ChinaHat", "Cosmetic enabled; mode={}, cached geometry, depth tested; Kippah, Crown, Halo and Horns follow vanilla head pose", this.g.getValue()
@@ -151,8 +149,8 @@ public final class ChinaHat extends Module {
       JsonObject jsonobject = new JsonObject();
       jsonobject.addProperty("version", 1);
       jsonobject.addProperty("enabled", this.isOperational() && this.g.pAsBoolean("Cone"));
-      jsonobject.addProperty("top", this.x.getValue() ? bd.w : this.I.getValue());
-      jsonobject.addProperty("rim", this.x.getValue() ? bd.Q : this.P.getValue());
+      jsonobject.addProperty("top", this.x.getValue() ? ShaderOverlayStyle.w : this.I.getValue());
+      jsonobject.addProperty("rim", this.x.getValue() ? ShaderOverlayStyle.Q : this.P.getValue());
       jsonobject.addProperty("radius", this.Q.getValue());
       jsonobject.addProperty("height", this.o.getValue());
       jsonobject.addProperty("offset", this.R.getValue());
@@ -162,7 +160,7 @@ public final class ChinaHat extends Module {
    }
 
    public ChinaHat.Type_a VAsChinaHat_Type_a() {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(282) != 87034598) {
+      if (!this.isEnabled() || false) {
          return null;
       } else if (!this.isOperational() || !this.z.getValue()) {
          return null;
@@ -178,7 +176,7 @@ public final class ChinaHat extends Module {
                this.e.getValue(),
                HatMeshLoader.LAsDouble(hatmeshloader$type_l, this.e.getValue()),
                0.0,
-               bg.XAsInt(16777215, this.C.getValue()),
+               ColorMath.XAsInt(16777215, this.C.getValue()),
                0,
                false,
                hatmeshloader$type_l
@@ -191,8 +189,8 @@ public final class ChinaHat extends Module {
                   this.T.getValue(),
                   this.j.getValue(),
                   this.E.getValue(),
-                  bg.XAsInt(this.Y.getValue(), d0),
-                  bg.XAsInt(this.D.getValue(), d0),
+                  ColorMath.XAsInt(this.Y.getValue(), d0),
+                  ColorMath.XAsInt(this.D.getValue(), d0),
                   this.G.getValue()
                )
                : new ChinaHat.Type_a(
@@ -200,8 +198,8 @@ public final class ChinaHat extends Module {
                   this.Q.getValue(),
                   this.o.getValue(),
                   this.R.getValue(),
-                  bg.XAsInt(this.x.getValue() ? bd.w : this.I.getValue(), d0),
-                  bg.XAsInt(this.x.getValue() ? bd.Q : this.P.getValue(), d0),
+                  ColorMath.XAsInt(this.x.getValue() ? ShaderOverlayStyle.w : this.I.getValue(), d0),
+                  ColorMath.XAsInt(this.x.getValue() ? ShaderOverlayStyle.Q : this.P.getValue(), d0),
                   this.G.getValue()
                );
          }
@@ -229,7 +227,7 @@ public final class ChinaHat extends Module {
    }
 
    public void OAsVoid(float arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(283) == 1793692195) {
+      if (this.isEnabled() && true) {
          if (this.y != null && this.y != mc.field_1687) {
             this.K.clear();
          }
@@ -256,8 +254,8 @@ public final class ChinaHat extends Module {
                         : this.isOperational() && this.l.getValue()
                   )
                   && jsonobject.get("enabled").getAsBoolean()) {
-                  int j = bg.XAsInt(jsonobject.get("top").getAsInt(), jsonobject.get("opacity").getAsDouble());
-                  int k = bg.XAsInt(jsonobject.get("rim").getAsInt(), jsonobject.get("opacity").getAsDouble());
+                  int j = ColorMath.XAsInt(jsonobject.get("top").getAsInt(), jsonobject.get("opacity").getAsDouble());
+                  int k = ColorMath.XAsInt(jsonobject.get("rim").getAsInt(), jsonobject.get("opacity").getAsDouble());
                   if (class_742.method_5805()
                      && !class_742.method_5767()
                      && !class_742.method_7325()
@@ -297,7 +295,7 @@ public final class ChinaHat extends Module {
                                  this.e.getValue(),
                                  0.0,
                                  0.0,
-                                 bg.XAsInt(16777215, this.C.getValue()),
+                                 ColorMath.XAsInt(16777215, this.C.getValue()),
                                  0,
                                  false,
                                  hatmeshloader$type_l,
@@ -317,8 +315,8 @@ public final class ChinaHat extends Module {
                                  this.T.getValue(),
                                  this.j.getValue(),
                                  this.E.getValue(),
-                                 bg.XAsInt(this.Y.getValue(), d0),
-                                 bg.XAsInt(this.D.getValue(), d0),
+                                 ColorMath.XAsInt(this.Y.getValue(), d0),
+                                 ColorMath.XAsInt(this.D.getValue(), d0),
                                  this.G.getValue()
                               )
                            );
@@ -352,11 +350,11 @@ public final class ChinaHat extends Module {
    }
 
    public void LAsVoid(EffectGeometryRenderer arg1, float arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(284) == 1404292797) {
+      if (this.isEnabled() && true) {
          this.A++;
          if (this.y == mc.field_1687) {
-            arg1.blend(x4.Type_g.ALPHA);
-            double d0 = mb.RAsDouble();
+            arg1.blend(BlendMode.Type_g.ALPHA);
+            double d0 = HighResClock.RAsDouble();
             byte b0 = 0;
 
             for (ChinaHat.Type_k chinahat$type_k : this.f) {
@@ -421,11 +419,11 @@ public final class ChinaHat extends Module {
    }
 
    public boolean jAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(285) == 128554034 ? this.isOperational() && this.y == mc.field_1687 && this.c == this.A : false;
+      return this.isEnabled() && true ? this.isOperational() && this.y == mc.field_1687 && this.c == this.A : false;
    }
 
    public void QAsVoid(EffectGeometryRenderer arg1, EffectDrawBuffers arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(286) == 496106894 && this.jAsBoolean()) {
+      if (this.isEnabled() && true && this.jAsBoolean()) {
          for (ChinaHat.Type_k chinahat$type_k : this.f) {
             if (chinahat$type_k.fire != null && chinahat$type_k.fire.q == this.A) {
                arg1.ZAsVoid(chinahat$type_k.fire.M, chinahat$type_k.radius);

@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import java.util.Set;
 import net.minecraft.class_10255;
@@ -40,7 +38,7 @@ public final class AntiTrap extends Module {
    }
 
    public static boolean TAsBoolean(class_1297 arg0) {
-      if (x != null && x.isEnabled() && RecoveredRuntimeOperations.m2(240) == 1330186442) {
+      if (x != null && x.isEnabled() && true) {
          AntiTrap antitrap = x;
          return antitrap != null
             && antitrap.isRuntimeActive()
@@ -61,7 +59,7 @@ public final class AntiTrap extends Module {
    }
 
    public static boolean YAsBoolean(class_2680 arg0) {
-      if (x != null && x.isEnabled() && RecoveredRuntimeOperations.m2(241) == 247659559) {
+      if (x != null && x.isEnabled() && true) {
          AntiTrap antitrap = x;
          return antitrap != null
             && antitrap.isRuntimeActive()
@@ -74,8 +72,8 @@ public final class AntiTrap extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(242) != 442068588) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.XAsVoid("AntiTrap", "Interaction trap filters active");
       }
@@ -87,7 +85,7 @@ public final class AntiTrap extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.VANILLA_INPUT);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.VANILLA_INPUT);
    }
 }

@@ -1,16 +1,14 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BloomQuality;
 import com.larpclient.ClientLog;
 import com.larpclient.EffectGeometryRenderer;
 import com.larpclient.WeaponTrailRenderer;
-import com.larpclient.bd;
-import com.larpclient.dc;
-import com.larpclient.mb;
-import com.larpclient.qn;
-import com.larpclient.x9;
+import com.larpclient.ShaderOverlayStyle;
+import com.larpclient.NetworkPacketHelper;
+import com.larpclient.HighResClock;
+import com.larpclient.NameProtectHelper;
+import com.larpclient.ScreenInputHelper;
 import java.util.List;
 import net.minecraft.class_12075;
 import net.minecraft.class_1268;
@@ -18,7 +16,7 @@ import net.minecraft.class_1799;
 import net.minecraft.class_243;
 import net.minecraft.class_310;
 
-public final class AstralWeaponTrails extends Module implements qn {
+public final class AstralWeaponTrails extends Module implements NameProtectHelper {
    private static AstralWeaponTrails O;
    private final ModeSetting Q = this.addSetting(new ModeSetting("Style", "Energy ribbon appearance", "Astral", "Astral", "Prismatic", "Void"));
    private final NumberSetting B = this.addSetting(new NumberSetting("Trail Duration", "Seconds of recent blade motion", 0.28, 0.1, 0.7, 0.02));
@@ -67,26 +65,26 @@ public final class AstralWeaponTrails extends Module implements qn {
    }
 
    public int lAsInt() {
-      return Math.max(16, x9.jAsInt(64));
+      return Math.max(16, ScreenInputHelper.jAsInt(64));
    }
 
-   public dc.Type_c vAsDc_Type_c() {
-      return new dc.Type_c(
+   public NetworkPacketHelper.Type_c vAsDc_Type_c() {
+      return new NetworkPacketHelper.Type_c(
          this.Q.getValue(),
          this.B.getValue(),
          this.c.getValue(),
          this.R.getValue(),
-         this.n.getValue() ? bd.w : this.N.getValue(),
-         this.n.getValue() ? bd.Q : this.w.getValue(),
-         this.U.getValue() && x9.K != BloomQuality.Type_w.Off,
+         this.n.getValue() ? ShaderOverlayStyle.w : this.N.getValue(),
+         this.n.getValue() ? ShaderOverlayStyle.Q : this.w.getValue(),
+         this.U.getValue() && ScreenInputHelper.K != BloomQuality.Type_w.Off,
          this.K.getValue(),
          this.k.getValue(),
-         x9.kAsBoolean() ? 3 : 2
+         ScreenInputHelper.kAsBoolean() ? 3 : 2
       );
    }
 
    public boolean JAsBoolean(class_1799 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(296) == 179834750) {
+      if (this.isEnabled() && true) {
          class_310 class_310 = getMc();
          return this.isRuntimeActive()
             && this.z.getValue()
@@ -108,8 +106,8 @@ public final class AstralWeaponTrails extends Module implements qn {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(297) != 1959260483) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.clear();
          ClientLog.GAsVoid(
@@ -125,7 +123,7 @@ public final class AstralWeaponTrails extends Module implements qn {
 
    @Override
    public void tick(class_310 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(298) == 1563112088 && !Halloween.bAsBoolean()) {
+      if (this.isEnabled() && true && !Halloween.bAsBoolean()) {
          if (!this.isRuntimeActive()) {
             this.clear();
          } else {
@@ -160,7 +158,7 @@ public final class AstralWeaponTrails extends Module implements qn {
                   WeaponTrailRenderer.TAsVoid(class_1268.field_5810);
                }
 
-               WeaponTrailRenderer.PAsVoid(mb.dAsDouble(), this.B.getValue());
+               WeaponTrailRenderer.PAsVoid(HighResClock.dAsDouble(), this.B.getValue());
             } else {
                WeaponTrailRenderer.LAsVoid();
             }
@@ -170,19 +168,19 @@ public final class AstralWeaponTrails extends Module implements qn {
 
    @Override
    public void prepare(float arg1, class_12075 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(299) != 619471805) {
+      if (this.isEnabled() && false) {
       }
    }
 
    @Override
    public void render(EffectGeometryRenderer arg1, boolean arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(300) != 996097572) {
+      if (this.isEnabled() && false) {
       }
    }
 
    @Override
    public boolean glowing() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(301) == 1333293093 ? false : false;
+      return this.isEnabled() && true ? false : false;
    }
 
    @Override

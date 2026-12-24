@@ -3,8 +3,8 @@ package com.larpclient.module;
 import com.larpclient.ClientLog;
 import com.larpclient.GrowthClueSummary;
 import com.larpclient.ThemeSettings;
-import com.larpclient.ae;
-import com.larpclient.wl;
+import com.larpclient.PlacementSearchMode;
+import com.larpclient.WorldColorHelper;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.class_1297;
@@ -20,7 +20,7 @@ import net.minecraft.class_2818;
 import net.minecraft.class_8961;
 import net.minecraft.class_8963;
 
-public final class SpawnerFinder extends sf {
+public final class SpawnerFinder extends ScaffoldHelper {
    public static final int F = 64;
    public static final int T = 256;
    public static final int s = 24;
@@ -30,7 +30,7 @@ public final class SpawnerFinder extends sf {
    private final BooleanSetting e = this.addSetting(new BooleanSetting("Spawner Labels", "Received mob type, coordinates and distance", true));
    private final BooleanSetting V = this.addSetting(new BooleanSetting("Range Rings", "16-block reference ring; server activation ranges can differ", true));
    private final BooleanSetting J = this.addSetting(new BooleanSetting("Spawner Tracers", "Lines from the camera to exact spawner positions", false));
-   private final List<wl.Type_g> Z = new ArrayList<>();
+   private final List<WorldColorHelper.Type_g> Z = new ArrayList<>();
    private int m;
    private int L;
    private int W;
@@ -104,26 +104,26 @@ public final class SpawnerFinder extends sf {
                ClientLog.hAsVoid("BaseFinding", "Spawner mob label unavailable; retaining generic name and exact position", runtimeexception);
             }
 
-            this.Z.add(new wl.Type_g(arg3, arg4, arg5, flag, s));
+            this.Z.add(new WorldColorHelper.Type_g(arg3, arg4, arg5, flag, s));
          }
       }
    }
 
    @Override
-   protected wl.Type_v evidence() {
-      wl.Type_v wl$type_v = super.evidence();
-      return new wl.Type_v(0, 0, wl$type_v.spawners(), wl$type_v.sampleY(), ae.EMPTY, GrowthClueSummary.EMPTY, this.Z);
+   protected WorldColorHelper.Type_v evidence() {
+      WorldColorHelper.Type_v wl$type_v = super.evidence();
+      return new WorldColorHelper.Type_v(0, 0, wl$type_v.spawners(), wl$type_v.sampleY(), PlacementSearchMode.EMPTY, GrowthClueSummary.EMPTY, this.Z);
    }
 
    @Override
-   protected boolean qualifies(wl.Type_v arg1) {
+   protected boolean qualifies(WorldColorHelper.Type_v arg1) {
       return arg1.spawners() > 0;
    }
 
    @Override
-   protected String describe(wl.Type_v arg1) {
+   protected String describe(WorldColorHelper.Type_v arg1) {
       if (!arg1.hits().isEmpty()) {
-         wl.Type_g wl$type_g = arg1.hits().getFirst();
+         WorldColorHelper.Type_g wl$type_g = arg1.hits().getFirst();
          return wl$type_g.name() + " · " + arg1.spawners() + " blocks · Y:" + wl$type_g.y();
       } else {
          return arg1.spawners() + " spawner blocks; first at Y:" + arg1.sampleY();
@@ -136,8 +136,8 @@ public final class SpawnerFinder extends sf {
    }
 
    @Override
-   protected void drawEvidence(class_1923 arg1, wl.Type_v arg2, ThemeSettings arg3, int arg4) {
-      for (wl.Type_g wl$type_g : arg2.hits()) {
+   protected void drawEvidence(class_1923 arg1, WorldColorHelper.Type_v arg2, ThemeSettings arg3, int arg4) {
+      for (WorldColorHelper.Type_g wl$type_g : arg2.hits()) {
          if (this.m >= 256) {
             break;
          }

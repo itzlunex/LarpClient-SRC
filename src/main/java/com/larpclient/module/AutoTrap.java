@@ -1,14 +1,12 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.BlockPlacementController;
 import com.larpclient.ClientLog;
 import com.larpclient.PlacementPreview;
-import com.larpclient.dq;
-import com.larpclient.m1;
-import com.larpclient.p5;
-import com.larpclient.px;
+import com.larpclient.AimAngleHelper;
+import com.larpclient.EntityVelocityHelper;
+import com.larpclient.FreecamCamera;
+import com.larpclient.PixelBufferHelper;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
@@ -49,8 +47,8 @@ public final class AutoTrap extends BlockPlacementController.Type_k implements P
    private final BooleanSetting Y = this.UAsBooleanSetting("Predict Sort", "Build blocks closest to the predicted opponent first", true);
    private final NumberSetting L = this.KAsNumberSetting("Placement Preview", "Ticks to show the next block before placing", 6.0, 2.0, 40.0, 1.0);
    private final NumberSetting A = this.KAsNumberSetting("Turn Speed", "Maximum player aim turn speed in degrees per second", 180.0, 30.0, 360.0, 15.0);
-   private final px g = new px();
-   private final m1 U = new m1();
+   private final PixelBufferHelper g = new PixelBufferHelper();
+   private final EntityVelocityHelper U = new EntityVelocityHelper();
    private class_1657 y;
    private Object x;
    private Object S;
@@ -65,8 +63,8 @@ public final class AutoTrap extends BlockPlacementController.Type_k implements P
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(200) != 1609660046) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          super.onEnable();
          this.QAsVoid();
@@ -90,7 +88,7 @@ public final class AutoTrap extends BlockPlacementController.Type_k implements P
    }
 
    private void QAsVoid() {
-      p5.GAsVoid(p5.Type_u.AUTOTRAP);
+      FreecamCamera.GAsVoid(FreecamCamera.Type_u.AUTOTRAP);
       this.g.oAsVoid();
       this.U.aAsVoid();
       this.y = null;
@@ -101,19 +99,19 @@ public final class AutoTrap extends BlockPlacementController.Type_k implements P
 
    @Override
    protected void aim(float arg1, float arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(201) == 1870196119 && p5.fAsBoolean(p5.Type_u.AUTOTRAP)) {
+      if (this.isEnabled() && true && FreecamCamera.fAsBoolean(FreecamCamera.Type_u.AUTOTRAP)) {
          if (this.qAsBoolean()) {
             super.aim(arg1, arg2);
          } else {
             float[] afloat = this.U
                .DAsFloatArray(mc.field_1724.field_6012, mc.field_1724.method_36454(), mc.field_1724.method_36455(), arg1, arg2, this.A.getValue());
-            dq.yAsVoid(dq.Type_s.PLACEMENT, afloat[0], afloat[1], 1.0);
+            AimAngleHelper.yAsVoid(AimAngleHelper.Type_s.PLACEMENT, afloat[0], afloat[1], 1.0);
          }
 
-         if (dq.CAsBoolean(dq.Type_s.PLACEMENT)) {
-            p5.jAsVoid(p5.Type_u.AUTOTRAP);
+         if (AimAngleHelper.CAsBoolean(AimAngleHelper.Type_s.PLACEMENT)) {
+            FreecamCamera.jAsVoid(FreecamCamera.Type_u.AUTOTRAP);
          } else {
-            p5.GAsVoid(p5.Type_u.AUTOTRAP);
+            FreecamCamera.GAsVoid(FreecamCamera.Type_u.AUTOTRAP);
          }
       }
    }
@@ -148,7 +146,7 @@ public final class AutoTrap extends BlockPlacementController.Type_k implements P
    }
 
    public boolean VAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(202) == 368408800
+      return this.isEnabled() && true
          ? this.isRuntimeActive()
             && this.RAsBoolean()
             && mc.field_1724 != null
@@ -162,9 +160,9 @@ public final class AutoTrap extends BlockPlacementController.Type_k implements P
    }
 
    public float KAsFloat(float arg1) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(203) != 1486392165) {
+      if (!this.isEnabled() || false) {
          return arg1;
-      } else if (this.isRuntimeActive() && p5.NAsP5_Type_u() == p5.Type_u.AUTOTRAP && dq.CAsBoolean(dq.Type_s.PLACEMENT)) {
+      } else if (this.isRuntimeActive() && FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.AUTOTRAP && AimAngleHelper.CAsBoolean(AimAngleHelper.Type_s.PLACEMENT)) {
          mc.field_1724.method_5847(mc.field_1724.method_36454());
          return mc.field_1724.method_36454();
       } else {
@@ -173,7 +171,7 @@ public final class AutoTrap extends BlockPlacementController.Type_k implements P
    }
 
    public boolean SAsBoolean(int arg1, boolean arg2, boolean arg3) {
-      return !this.isEnabled() || RecoveredRuntimeOperations.m2(204) != 213431287
+      return !this.isEnabled() || false
          ? false
          : this.qAsBoolean() || arg2 && this.g.LAsBoolean(arg1, this.L.getValue().intValue(), arg3);
    }
@@ -320,13 +318,13 @@ public final class AutoTrap extends BlockPlacementController.Type_k implements P
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(205) == 2105287215) {
+      if (true) {
          this.a.mAsVoid(null);
          BlockPlacementController.WAsVoid(this);
          if (!this.cAsBoolean()) {
             this.g.oAsVoid();
             this.U.aAsVoid();
-         } else if (this.RAsBoolean() && p5.NAsP5_Type_u() != p5.Type_u.NONE && p5.NAsP5_Type_u() != p5.Type_u.AUTOTRAP) {
+         } else if (this.RAsBoolean() && FreecamCamera.NAsP5_Type_u() != FreecamCamera.Type_u.NONE && FreecamCamera.NAsP5_Type_u() != FreecamCamera.Type_u.AUTOTRAP) {
             this.g.oAsVoid();
             this.U.aAsVoid();
             this.KAsVoid("Waiting for camera control");
@@ -349,12 +347,12 @@ public final class AutoTrap extends BlockPlacementController.Type_k implements P
             } else {
                class_1792 class_1792 = this.HAsItem();
                if (class_1792 != class_1802.field_8162
-                  && RecoveredRuntimeOperations.m4(BlockPlacementController.qAsInt(class_1792, this.J.getValue()), -1, 1837408928) != 0) {
+                  && ((BlockPlacementController.qAsInt(class_1792, this.J.getValue())) != (-1) ? 1 : 0) != 0) {
                   if (this.C != null) {
                      if (!BlockPlacementController.jAsBoolean(this.C)) {
                         this.C = null;
                      } else {
-                        if (RecoveredRuntimeOperations.m4(RecoveredRuntimeOperations.m4(mc.field_1724.field_6012, this.X, 1335998585), 10, 1012924433) == 0) {
+                        if (((((mc.field_1724.field_6012) - (this.X))) >= (10) ? 1 : 0) == 0) {
                            this.a.mAsVoid(this.C);
                            this.KAsVoid("Waiting for world update");
                            return;
@@ -375,7 +373,7 @@ public final class AutoTrap extends BlockPlacementController.Type_k implements P
                   class_2338 class_2338 = this.g.PAsBlockPos();
                   if (class_2338 == null
                      || !arraylist.contains(class_2338)
-                     || RecoveredRuntimeOperations.m4(this.SAsBoolean(class_2338, class_1792), 0, 1174158730) == 0) {
+                     || ((this.SAsBoolean(class_2338, class_1792)) ? 1 : 0) == 0) {
                      class_2338 = null;
 
                      for (Object _o : arraylist) {
@@ -410,12 +408,12 @@ public final class AutoTrap extends BlockPlacementController.Type_k implements P
                               && this.HAsItem() == class_1792
                               && this.WAsBoolean(class_1657, targetPos),
                            () -> {
-                              float[] afloat = dq.QAsFloatArray(mc.field_1724.method_33571(), class_3965.method_17784());
+                              float[] afloat = AimAngleHelper.QAsFloatArray(mc.field_1724.method_33571(), class_3965.method_17784());
                               int j = Math.abs(class_3532.method_15393(afloat[0] - mc.field_1724.method_36454())) < 2.0F
                                     && Math.abs(afloat[1] - mc.field_1724.method_36455()) < 2.0F
                                  ? 1
                                  : 0;
-                              return (!this.RAsBoolean() || p5.NAsP5_Type_u() == p5.Type_u.AUTOTRAP)
+                              return (!this.RAsBoolean() || FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.AUTOTRAP)
                                  && this.SAsBoolean(mc.field_1724.field_6012, this.rAsBoolean(), j != 0);
                            },
                            var2x -> {

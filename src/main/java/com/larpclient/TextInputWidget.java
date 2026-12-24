@@ -13,8 +13,8 @@ public final class TextInputWidget extends GuiWidget {
    private final String D;
    private final int f;
    private boolean X;
-   private final w2 o = new w2(0.0);
-   private final dn n = new dn();
+   private final SmoothValue o = new SmoothValue(0.0);
+   private final WorldBlockHelper n = new WorldBlockHelper();
    private final Consumer<String> w;
    private Runnable I;
    private Function<String, List<String>> d;
@@ -130,19 +130,19 @@ public final class TextInputWidget extends GuiWidget {
       int i = this.x + (this.F - 9) / 2;
       int j = this.b.isEmpty() ? 6 : 26;
       if (!this.b.isEmpty()) {
-         GuiIcons.aAsVoid(arg1, GuiIcons.PAsIdentifier(this.b), this.k + 9, this.x + (this.F - 12) / 2, 12, bg.xAsInt(bd.W, bd.u, d0 * 0.6));
+         GuiIcons.aAsVoid(arg1, GuiIcons.PAsIdentifier(this.b), this.k + 9, this.x + (this.F - 12) / 2, 12, ColorMath.xAsInt(ShaderOverlayStyle.W, ShaderOverlayStyle.u, d0 * 0.6));
       }
 
       arg1.method_44379(this.k + j, this.x + 2, this.k + this.V - 6, this.x + this.F - 2);
 
       try {
          if (this.W.isEmpty()) {
-            TextDrawing.UAsVoid(arg1, TextDrawing.HAsString(this.D, this.V - j - 6), this.k + j, i, bd.W);
+            TextDrawing.UAsVoid(arg1, TextDrawing.HAsString(this.D, this.V - j - 6), this.k + j, i, ShaderOverlayStyle.W);
          } else {
             int k = TextDrawing.UAsInt(s);
             int l = this.k + j - Math.max(0, k + (this.y ? TextDrawing.UAsInt("_") : 0) - (this.V - j - 6));
             if (!this.n.BAsBoolean()) {
-               TextDrawing.UAsVoid(arg1, s, l, i, bd.u);
+               TextDrawing.UAsVoid(arg1, s, l, i, ShaderOverlayStyle.u);
             } else {
                int i1 = 0;
 
@@ -155,7 +155,7 @@ public final class TextInputWidget extends GuiWidget {
                      arg1.method_51448().translate(0.0F, (float)this.n.WAsDouble(i1));
 
                      try {
-                        TextDrawing.UAsVoid(arg1, s1, k1, i, this.n.gAsInt(bd.u, i1));
+                        TextDrawing.UAsVoid(arg1, s1, k1, i, this.n.gAsInt(ShaderOverlayStyle.u, i1));
                      } finally {
                         arg1.method_51448().popMatrix();
                      }
@@ -169,17 +169,17 @@ public final class TextInputWidget extends GuiWidget {
                String s2 = this.dAsString();
                if (!s2.isEmpty()) {
                   if (s2.regionMatches(true, 0, this.W, 0, this.W.length())) {
-                     TextDrawing.UAsVoid(arg1, s2.substring(this.W.length()), l + k, i, bg.pAsInt(bd.e, 0.65));
+                     TextDrawing.UAsVoid(arg1, s2.substring(this.W.length()), l + k, i, ColorMath.pAsInt(ShaderOverlayStyle.e, 0.65));
                   } else {
                      String s3 = "Tab: " + s2;
                      int l1 = TextDrawing.jAsInt(s3, TextDrawing.Type_s.HELP);
                      if (k + l1 + 18 <= this.V) {
-                        TextDrawing.NAsVoid(arg1, s3, this.k + this.V - l1 - 6, i, bd.e, TextDrawing.Type_s.HELP);
+                        TextDrawing.NAsVoid(arg1, s3, this.k + this.V - l1 - 6, i, ShaderOverlayStyle.e, TextDrawing.Type_s.HELP);
                      }
                   }
                }
 
-               GuiTextureDrawing.CAsVoid(arg1, l + k, i, 1, 9, bd.u);
+               GuiTextureDrawing.CAsVoid(arg1, l + k, i, 1, 9, ShaderOverlayStyle.u);
             }
          }
       } finally {

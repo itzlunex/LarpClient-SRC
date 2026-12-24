@@ -62,7 +62,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
       this.build();
    }
 
-   void uAsVoid(xm arg1, int arg2, int arg3) {
+   void uAsVoid(ModelMatrixHelper arg1, int arg2, int arg3) {
       this.o = arg2;
       this.Y = arg3;
       this.hAsVoid(arg1);
@@ -100,7 +100,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
       this.f = null;
       if (this.p != null) {
          Module module = this.p;
-         this.L = module instanceof nk nk ? nk.wAsModeSetting().getValue() : null;
+         this.L = module instanceof WorldRenderHelper nk ? nk.wAsModeSetting().getValue() : null;
          this.W = module.getDisplayName();
          this.f = new ModuleToggleWidget("", module);
          this.Q.add(this.f);
@@ -174,7 +174,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
                      this.AAsVoid(this.U);
                   }
 
-                  if (!(module instanceof nk)) {
+                  if (!(module instanceof WorldRenderHelper)) {
                      this.AAsVoid(new SectionHeaderWidget("Keybind"));
                      KeybindSetting keybindsetting = new KeybindSetting(
                         module instanceof HUD ? "Toggle HUD" : "Keybind",
@@ -301,7 +301,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
          this.f.render(arg1, arg2, arg3);
       }
 
-      GuiTextureDrawing.oAsVoid(arg1, this.H + 12, this.k - 5, this.r - this.H - 24, false, bd.I);
+      GuiTextureDrawing.oAsVoid(arg1, this.H + 12, this.k - 5, this.r - this.H - 24, false, ShaderOverlayStyle.I);
    }
 
    @Override
@@ -339,7 +339,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
    }
 
    public void method_25393() {
-      if (this.p instanceof nk nk && !Objects.equals(this.L, nk.wAsModeSetting().getValue())) {
+      if (this.p instanceof WorldRenderHelper nk && !Objects.equals(this.L, nk.wAsModeSetting().getValue())) {
          int i = this.b != null && this.b.Q ? 1 : 0;
          this.RAsVoid();
          if (i != 0) {

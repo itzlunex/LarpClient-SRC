@@ -125,24 +125,24 @@ public final class IslandLyricsPreview {
       int j = arg3 + (20 - arg6) / 2;
       int k = arg6 / 2;
 
-      try (qg qg = com.larpclient.qg.nAsQg(Math.clamp(arg7, 0.0F, 1.0F))) {
+      try (AlphaScope qg = com.larpclient.AlphaScope.nAsQg(Math.clamp(arg7, 0.0F, 1.0F))) {
          RoundedShapePipeline.CAsVoid(arg1, i, j, arg5, arg6, k, 3.0F, 805306368, 805306368);
          RoundedShapePipeline.nAsVoid(arg1, i, j, arg5, arg6, k, MenuLogoLayout.zAsInt());
          arg1.method_44379(i + 2, j, i + arg5 - 2, j + arg6);
 
          try {
             if (arg8 < 1.0F && this.E.kind != IslandLyricsPreview.Type_m.IDLE) {
-               try (qg qgx = qg.nAsQg((1.0F - arg8) * 0.5)) {
+               try (AlphaScope qgx = AlphaScope.nAsQg((1.0F - arg8) * 0.5)) {
                   int l = Math.round(arg8 * 3.0F);
                   this.kAsVoid(arg1, this.E, i - l, j, arg5, arg6, arg11, 0.0F, 1.0F);
                   this.kAsVoid(arg1, this.E, i + l, j, arg5, arg6, arg11, 0.0F, 1.0F);
                }
             }
 
-            try (qg qgx = qg.nAsQg(arg8)) {
+            try (AlphaScope qgx = AlphaScope.nAsQg(arg8)) {
                if (this.L.kind == IslandLyricsPreview.Type_m.IDLE) {
                   double d0 = 0.5 + 0.5 * Math.sin(arg11 / 9.0E8);
-                  PAsVoid(arg1, i + arg5 / 2.0F, j + arg6 / 2.0F, 2.2F, bg.pAsInt(bd.w, 0.55 + 0.35 * d0));
+                  PAsVoid(arg1, i + arg5 / 2.0F, j + arg6 / 2.0F, 2.2F, ColorMath.pAsInt(ShaderOverlayStyle.w, 0.55 + 0.35 * d0));
                } else {
                   this.kAsVoid(arg1, this.L, i, j, arg5, arg6, arg11, arg10, arg9);
                }
@@ -167,13 +167,13 @@ public final class IslandLyricsPreview {
             if (arg10 < 1.0F) {
                EAsVoid(arg1, arg2.text, i - arg9, d0, arg10);
             } else {
-               ww.fAsVoid(arg1, arg2.text, i - arg9, d0, 10.0, -1250068);
+               FontTextRenderer.fAsVoid(arg1, arg2.text, i - arg9, d0, 10.0, -1250068);
             }
          } finally {
             arg1.method_44380();
          }
       } else {
-         ww.fAsVoid(arg1, HudSdfAtlas.bAsString(arg2.text, j, 10.0), i, d0, 10.0, -4671294);
+         FontTextRenderer.fAsVoid(arg1, HudSdfAtlas.bAsString(arg2.text, j, 10.0), i, d0, 10.0, -4671294);
       }
    }
 
@@ -188,8 +188,8 @@ public final class IslandLyricsPreview {
          float f2 = HudSdfAtlas.jAsFloat(s, 10.0);
          float f3 = Math.clamp((arg6 - (f1 + f2 / 2.0F) / f * 0.5F) / 0.5F, 0.0F, 1.0F);
          if (f3 > 0.0F && !Character.isWhitespace(j)) {
-            try (qg qg = com.larpclient.qg.nAsQg(f3)) {
-               ww.fAsVoid(arg0, s, arg2 + f1, arg4 + 4.0F * (1.0F - GAsFloat(f3)), 10.0, -1250068);
+            try (AlphaScope qg = com.larpclient.AlphaScope.nAsQg(f3)) {
+               FontTextRenderer.fAsVoid(arg0, s, arg2 + f1, arg4 + 4.0F * (1.0F - GAsFloat(f3)), 10.0, -1250068);
             }
          }
 
@@ -220,7 +220,7 @@ public final class IslandLyricsPreview {
 
          try {
             arg0.method_51448().translate(arg1 + i * 3.5F, arg2 - f / 2.0F);
-            RoundedShapePipeline.nAsVoid(arg0, 0.0F, 0.0F, 2.0F, Math.max(2, Math.round(f)), 1.0F, bg.pAsInt(bd.w, 0.95));
+            RoundedShapePipeline.nAsVoid(arg0, 0.0F, 0.0F, 2.0F, Math.max(2, Math.round(f)), 1.0F, ColorMath.pAsInt(ShaderOverlayStyle.w, 0.95));
          } finally {
             arg0.method_51448().popMatrix();
          }

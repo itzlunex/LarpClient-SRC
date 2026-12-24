@@ -1,6 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.BooleanSetting;
 import com.larpclient.module.NumberSetting;
 import net.minecraft.class_2302;
@@ -8,7 +7,7 @@ import net.minecraft.class_2338;
 import net.minecraft.class_243;
 import net.minecraft.class_2680;
 
-public final class AutoFarm extends nd {
+public final class AutoFarm extends WorldModule {
    private final BooleanSetting Q = this.QAsBooleanSetting("Legit", "Look at reachable crops and harvest through the real crosshair", false);
    private final NumberSetting k = this.HAsNumberSetting("Range", "Harvest radius measured from your eyes", 4.0, 1.0, 6.0, 1.0);
 
@@ -27,8 +26,8 @@ public final class AutoFarm extends nd {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(511) == 665181192) {
-         if (RecoveredRuntimeOperations.m4(this.fAsBoolean(), 0, 625116879) == 0) {
+      if (true) {
+         if (((this.fAsBoolean()) ? 1 : 0) == 0) {
             MiningProgress.cAsVoid(this);
          } else {
             double d0 = Math.min(this.k.getValue(), mc.field_1724.method_55754());
@@ -39,9 +38,9 @@ public final class AutoFarm extends nd {
 
             for (class_2338 class_2338xx : class_2338.method_10097(
                class_2338.method_10069(
-                  RecoveredRuntimeOperations.m4(i, 0, 897900024),
-                  RecoveredRuntimeOperations.m4(i, 0, 1713696101),
-                  RecoveredRuntimeOperations.m4(i, 0, 82923636)
+                  (-(i)),
+                  (-(i)),
+                  (-(i))
                ),
                class_2338.method_10069(i, i, i)
             )) {

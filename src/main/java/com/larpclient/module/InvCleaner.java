@@ -1,6 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.RecoveredRuntimeOperations;
 import net.minecraft.class_1713;
 import net.minecraft.class_1792;
 import net.minecraft.class_1799;
@@ -20,9 +19,9 @@ public class InvCleaner extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(471) == 1513503925 && this.isInGame() && mc.field_1755 == null) {
-         if (RecoveredRuntimeOperations.m4(this.C, 0, 1425237774) == 0) {
-            this.C = RecoveredRuntimeOperations.m4(this.C, 1, 1061294274);
+      if (true && this.isInGame() && mc.field_1755 == null) {
+         if (((this.C) <= 0 ? 1 : 0) == 0) {
+            this.C = ((this.C) - (1));
          } else {
             for (int i = 0; i < 36; i++) {
                class_1799 class_1799 = mc.field_1724.method_31548().method_5438(i);

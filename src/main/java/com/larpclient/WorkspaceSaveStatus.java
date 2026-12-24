@@ -174,8 +174,8 @@ public final class WorkspaceSaveStatus {
       if (hudrenderer$type_m != null && !this.p.test(hudrenderer$type_m)) {
          this.WAsVoid(
             () -> hudrenderer$type_m.SAsVoid(
-               d7.LAsInt(hudrenderer$type_m.PAsInt(arg3) + arg1, hudrenderer$type_m.vAsInt(), arg3),
-               d7.LAsInt(hudrenderer$type_m.ZAsInt(arg4) + arg2, hudrenderer$type_m.TAsInt(), arg4),
+               HudBounds.LAsInt(hudrenderer$type_m.PAsInt(arg3) + arg1, hudrenderer$type_m.vAsInt(), arg3),
+               HudBounds.LAsInt(hudrenderer$type_m.ZAsInt(arg4) + arg2, hudrenderer$type_m.TAsInt(), arg4),
                arg3,
                arg4
             )
@@ -233,8 +233,8 @@ public final class WorkspaceSaveStatus {
       OPTIONS;
    }
 
-   public record Type_f(d7.Type_p dock, d7.Type_p panel, d7.Type_p body, d7.Type_p retry, List<d7.Type_p> tools, int width, int height) {
-      public Type_f(d7.Type_p dock, d7.Type_p panel, d7.Type_p body, d7.Type_p retry, List<d7.Type_p> tools, int width, int height) {
+   public record Type_f(HudBounds.Type_p dock, HudBounds.Type_p panel, HudBounds.Type_p body, HudBounds.Type_p retry, List<HudBounds.Type_p> tools, int width, int height) {
+      public Type_f(HudBounds.Type_p dock, HudBounds.Type_p panel, HudBounds.Type_p body, HudBounds.Type_p retry, List<HudBounds.Type_p> tools, int width, int height) {
          tools = List.copyOf(tools);
          this.dock = dock;
          this.panel = panel;
@@ -253,7 +253,7 @@ public final class WorkspaceSaveStatus {
          } else {
             int i = Math.min(12, Math.max(0, arg0 / 4));
             int j = Math.max(1, Math.min(340, arg0 - i * 2));
-            d7.Type_p d7$type_p = new d7.Type_p((arg0 - j) / 2, Math.max(0, arg1 - i - 42), j, Math.min(42, arg1));
+            HudBounds.Type_p d7$type_p = new HudBounds.Type_p((arg0 - j) / 2, Math.max(0, arg1 - i - 42), j, Math.min(42, arg1));
             ArrayList arraylist = new ArrayList();
             int k = Math.max(2, j - 172);
             int[] aint = new int[]{k / 2 + 4, 28, 28, 28, k - k / 2 - 4, 56};
@@ -262,11 +262,11 @@ public final class WorkspaceSaveStatus {
 
             for (int i1 : aint) {
                int j1 = Math.max(1, (int)Math.floor(i1 * d0));
-               arraylist.add(new d7.Type_p(l, d7$type_p.y() + 6, j1, Math.min(30, d7$type_p.height())));
+               arraylist.add(new HudBounds.Type_p(l, d7$type_p.y() + 6, j1, Math.min(30, d7$type_p.height())));
                l += j1 + 4;
             }
 
-            d7.Type_p d7$type_px = arg7 ? new d7.Type_p((arg0 - Math.min(208, j)) / 2, Math.max(0, d7$type_p.y() - 29), Math.min(208, j), 22) : null;
+            HudBounds.Type_p d7$type_px = arg7 ? new HudBounds.Type_p((arg0 - Math.min(208, j)) / 2, Math.max(0, d7$type_p.y() - 29), Math.min(208, j), 22) : null;
             if (arg2 == WorkspaceSaveStatus.Type_d.NONE) {
                return new WorkspaceSaveStatus.Type_f(d7$type_p, null, null, d7$type_px, arraylist, arg0, arg1);
             } else {
@@ -276,8 +276,8 @@ public final class WorkspaceSaveStatus {
                int l2 = Math.min(j2 + Math.min(Math.max(0, arg3), 280) + 10, k2);
                int k1 = Math.clamp(arg4 < 0 ? d7$type_p.x() : arg4, i, Math.max(i, arg0 - i - i2));
                int l1 = Math.clamp(arg5 < 0 ? d7$type_p.y() - l2 - 12 : arg5, i, Math.max(i, d7$type_p.y() - (arg7 ? 40 : 12) - l2));
-               d7.Type_p d7$type_pxx = new d7.Type_p(k1, l1, i2, l2);
-               d7.Type_p d7$type_pxxx = new d7.Type_p(k1 + 10, l1 + Math.min(j2, l2), Math.max(1, i2 - 20), Math.max(0, l2 - j2 - 10));
+               HudBounds.Type_p d7$type_pxx = new HudBounds.Type_p(k1, l1, i2, l2);
+               HudBounds.Type_p d7$type_pxxx = new HudBounds.Type_p(k1 + 10, l1 + Math.min(j2, l2), Math.max(1, i2 - 20), Math.max(0, l2 - j2 - 10));
                return new WorkspaceSaveStatus.Type_f(d7$type_p, d7$type_pxx, d7$type_pxxx, d7$type_px, arraylist, arg0, arg1);
             }
          }
@@ -303,7 +303,7 @@ public final class WorkspaceSaveStatus {
             && (this.retry == null || !this.retry.contains(arg1, arg3, 0));
       }
 
-      public boolean controlContains(d7.Type_p arg1, double arg2, double arg4) {
+      public boolean controlContains(HudBounds.Type_p arg1, double arg2, double arg4) {
          return this.body != null && this.body.contains(arg2, arg4, 0) && arg1.contains(arg2, arg4, 0);
       }
    }

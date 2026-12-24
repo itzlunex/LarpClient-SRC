@@ -1,10 +1,8 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.da;
-import com.larpclient.r6;
+import com.larpclient.ItemStackHelper;
+import com.larpclient.MovementInputHelper;
 import java.util.Set;
 import net.minecraft.class_10255;
 import net.minecraft.class_243;
@@ -30,7 +28,7 @@ public final class BoatFly extends Module {
       new BooleanSetting("Anti Kick", "Dip slightly every 2 seconds in open air so a vanilla server does not kick you for floating", true)
    );
    private class_10255 J;
-   private da t;
+   private ItemStackHelper t;
    private double N;
    private long a;
    private int O;
@@ -47,8 +45,8 @@ public final class BoatFly extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -58,8 +56,8 @@ public final class BoatFly extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(468) != 1149875280) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.LAsVoid(null);
          ClientLog.XAsVoid(
@@ -76,7 +74,7 @@ public final class BoatFly extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(469) == 493885296
+      if (true
          && this.J != null
          && (!this.isInGame() || mc.field_1724.method_5854() != this.J || this.J.method_5642() != mc.field_1724)) {
          this.LAsVoid("Left the boat");
@@ -89,7 +87,7 @@ public final class BoatFly extends Module {
    }
 
    public static boolean SAsBoolean(class_10255 arg0) {
-      if (E != null && E.isEnabled() && RecoveredRuntimeOperations.m2(470) == 1722622923) {
+      if (E != null && E.isEnabled() && true) {
          BoatFly boatfly = E;
          if (boatfly != null && boatfly.isRuntimeActive() && arg0 != null) {
             try {
@@ -133,7 +131,7 @@ public final class BoatFly extends Module {
       if (arg1 != this.J) {
          this.LAsVoid(this.J == null ? null : "Changed boats");
          this.J = arg1;
-         this.t = new da();
+         this.t = new ItemStackHelper();
          this.N = arg1.method_23318();
          ClientLog.XAsVoid("BoatFly", "Flying {} at {}", arg1.method_5477().getString(), arg1.method_24515().method_23854());
       }
@@ -142,9 +140,9 @@ public final class BoatFly extends Module {
       this.t.kAsVoid(arg1.method_23318() - this.N, arg1.field_36331 || !this.vAsBoolean(arg1));
       this.N = arg1.method_23318();
       class_315 class_315 = mc.field_1690;
-      int i = mc.field_1755 == null && r6.VAsBoolean() ? 1 : 0;
-      class_243 class_243 = i != 0 ? r6.JAsVec3d() : net.minecraft.class_243.field_1353;
-      int j = i == 0 ? 0 : (class_315.field_1903.method_1434() ? 1 : 0) - (r6.pAsBoolean(class_315.field_1867) ? 1 : 0);
+      int i = mc.field_1755 == null && MovementInputHelper.VAsBoolean() ? 1 : 0;
+      class_243 class_243 = i != 0 ? MovementInputHelper.JAsVec3d() : net.minecraft.class_243.field_1353;
+      int j = i == 0 ? 0 : (class_315.field_1903.method_1434() ? 1 : 0) - (MovementInputHelper.pAsBoolean(class_315.field_1867) ? 1 : 0);
       int k = this.t.JAsInt();
       class_243 class_243x = this.t
          .TAsVec3d(class_243, this.L.getValue() / 20.0, this.r.getValue().intValue(), j, this.T.getValue() / 20.0, this.j.getValue() / 20.0, this.A.getValue());

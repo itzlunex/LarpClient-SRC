@@ -62,7 +62,7 @@ public record ImmediateMaterialState(
       return immediatematerialstate;
    }
 
-   public void drawFromBuffer(bk.Type_c arg1) {
+   public void drawFromBuffer(VertexBufferHelper.Type_c arg1) {
       class_276 class_276 = this.outputTarget.method_75921();
       GpuTextureView gputextureview = RenderSystem.outputColorTextureOverride != null ? RenderSystem.outputColorTextureOverride : class_276.method_71639();
       GpuTextureView gputextureview1 = !class_276.field_1478

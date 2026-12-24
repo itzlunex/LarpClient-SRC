@@ -1,7 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.BooleanSetting;
 import com.larpclient.module.Category;
 import com.larpclient.module.Module;
@@ -40,8 +38,8 @@ public final class WavingFoliage extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(534) != 1144565397) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.xAsVoid();
       }

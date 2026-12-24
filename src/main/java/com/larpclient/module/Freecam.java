@@ -1,14 +1,12 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larp.obf.q240a4660874b1b31.ClientPlayNetworkHandlerAccessor;
-import com.larp.obf.q240a4660874b1b31.WorldRendererAccessor;
+import com.larpclient.mixin.ClientPlayNetworkHandlerAccessor;
+import com.larpclient.mixin.WorldRendererAccessor;
 import com.larpclient.ClientLog;
 import com.larpclient.KeybindNames;
 import com.larpclient.SessionManager;
-import com.larpclient.ot;
-import com.larpclient.p5;
+import com.larpclient.ArmorHudHelper;
+import com.larpclient.FreecamCamera;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.class_10185;
@@ -41,11 +39,11 @@ public class Freecam extends Module {
    private final ModeSetting H = this.addSetting(
       new ModeSetting("Activation", "Toggle the module key or keep it held to use Freecam", "Toggle", "Toggle", "Hold")
    );
-   private final ot M = new ot();
+   private final ArmorHudHelper M = new ArmorHudHelper();
    private static Freecam E;
    private class_746 B;
    private class_638 A;
-   private ot.Type_s K;
+   private ArmorHudHelper.Type_s K;
    private boolean g;
    private boolean Q;
    private boolean P;
@@ -56,8 +54,8 @@ public class Freecam extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.VANILLA_INPUT);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.VANILLA_INPUT);
    }
 
    public Freecam() {
@@ -86,7 +84,7 @@ public class Freecam extends Module {
    }
 
    public boolean IAsBoolean() {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(476) != 97848165) {
+      if (!this.isEnabled() || false) {
          return false;
       } else if (this.eAsBoolean() && this.OAsBoolean()) {
          this.P = true;
@@ -149,14 +147,14 @@ public class Freecam extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(477) != 625798345) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          class_310 class_310 = getMc();
          this.B = class_310.field_1724;
          this.A = class_310.field_1687;
-         p5.jAsVoid(p5.Type_u.FREECAM);
-         this.M.OAsVoid(ot.tAsPlayerInput(xAsPlayerInput(), this.B.field_3913.field_54155), this.B.method_5715(), this.i.getValue());
+         FreecamCamera.jAsVoid(FreecamCamera.Type_u.FREECAM);
+         this.M.OAsVoid(ArmorHudHelper.tAsPlayerInput(xAsPlayerInput(), this.B.field_3913.field_54155), this.B.method_5715(), this.i.getValue());
          this.SAsVoid(true);
          this.VAsVoid();
          this.mAsVoid();
@@ -198,7 +196,7 @@ public class Freecam extends Module {
          this.A = null;
          this.K = null;
          this.M.DAsVoid();
-         p5.GAsVoid(p5.Type_u.FREECAM);
+         FreecamCamera.GAsVoid(FreecamCamera.Type_u.FREECAM);
          if (class_310.field_1687 != null) {
             ((WorldRendererAccessor)class_310.field_1769).lunexOcclusionGraph().method_52817();
          }
@@ -209,32 +207,32 @@ public class Freecam extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(478) == 1521808251) {
+      if (true) {
          XAsVoid();
          if (this.isRuntimeActive()) {
-            p5.jAsVoid(p5.Type_u.FREECAM);
+            FreecamCamera.jAsVoid(FreecamCamera.Type_u.FREECAM);
             this.SAsVoid(false);
             this.VAsVoid();
-            p5.DAsVoid(this.M.bAsDouble(this.C.getValue(), this.t.getValue()), this.d.getValue(), this.F.getValue());
+            FreecamCamera.DAsVoid(this.M.bAsDouble(this.C.getValue(), this.t.getValue()), this.d.getValue(), this.F.getValue());
             this.mAsVoid();
          }
       }
    }
 
    public static boolean yAsBoolean() {
-      return E != null && E.isEnabled() && RecoveredRuntimeOperations.m2(479) == 15618984 ? p5.oAsBoolean() : false;
+      return E != null && E.isEnabled() && true ? FreecamCamera.oAsBoolean() : false;
    }
 
    public static boolean bAsBoolean() {
-      return E != null && E.isEnabled() && RecoveredRuntimeOperations.m2(480) == 1148369412 ? E != null && E.q.getValue() : false;
+      return E != null && E.isEnabled() && true ? E != null && E.q.getValue() : false;
    }
 
    public static boolean oAsBoolean() {
-      return E != null && E.isEnabled() && RecoveredRuntimeOperations.m2(481) == 985539093 ? E != null && E.V.getValue() : false;
+      return E != null && E.isEnabled() && true ? E != null && E.V.getValue() : false;
    }
 
    public static class_10185 yAsPlayerInput(class_10185 arg0) {
-      if (E != null && E.isEnabled() && RecoveredRuntimeOperations.m2(482) == 1373777572) {
+      if (E != null && E.isEnabled() && true) {
          Freecam freecam = E;
          class_310 class_310 = net.minecraft.class_310.method_1551();
          return freecam != null && class_310.field_1755 == null && class_310.method_1569()
@@ -262,7 +260,7 @@ public class Freecam extends Module {
       if (this.B != null) {
          this.M
             .jAsVoid(
-               ot.tAsPlayerInput(xAsPlayerInput(), this.B.field_3913.field_54155),
+               ArmorHudHelper.tAsPlayerInput(xAsPlayerInput(), this.B.field_3913.field_54155),
                this.i.getValue(),
                this.T.getValue(),
                this.B.method_5715(),
@@ -294,7 +292,7 @@ public class Freecam extends Module {
    private void mAsVoid() {
       if (this.A != null && this.B != null) {
          class_1923 class_1923 = this.B.method_31476();
-         ot.Type_s ot$type_s = ot.yAsOt_Type_s(p5.dAsVec3d(1.0F), class_1923.field_9181, class_1923.field_9180, this.Y.getValue().intValue(), this.GAsInt());
+         ArmorHudHelper.Type_s ot$type_s = ArmorHudHelper.yAsOt_Type_s(FreecamCamera.dAsVec3d(1.0F), class_1923.field_9181, class_1923.field_9180, this.Y.getValue().intValue(), this.GAsInt());
          class_631 class_631 = this.A.method_2935();
          class_631.method_20317(ot$type_s.x(), ot$type_s.z());
          class_631.method_20180(ot$type_s.radius());
@@ -310,11 +308,11 @@ public class Freecam extends Module {
    }
 
    public static boolean QAsBoolean(double arg0) {
-      if (E != null && E.isEnabled() && RecoveredRuntimeOperations.m2(483) == 2126193865) {
+      if (E != null && E.isEnabled() && true) {
          Freecam freecam = E;
          class_310 class_310 = net.minecraft.class_310.method_1551();
          if (freecam != null
-            && p5.oAsBoolean()
+            && FreecamCamera.oAsBoolean()
             && freecam.x.getValue()
             && class_310.field_1755 == null
             && class_310.method_18506() == null

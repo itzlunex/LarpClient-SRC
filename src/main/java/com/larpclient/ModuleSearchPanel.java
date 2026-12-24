@@ -42,9 +42,9 @@ public final class ModuleSearchPanel extends GuiPanel {
    private static final int z = -16119286;
    private final class_437 I;
    private final List<ModuleSearchPanel.Type_z> o = new ArrayList<>();
-   private final w2 q = new w2(0.0);
+   private final SmoothValue q = new SmoothValue(0.0);
    private final Matrix3x2f r = new Matrix3x2f();
-   private y S;
+   private MathClampHelper S;
    private TextInputWidget A;
    private ModuleSearchPanel.Type_w U;
    private ModuleSearchPanel.Type_w k;
@@ -126,8 +126,8 @@ public final class ModuleSearchPanel extends GuiPanel {
       ClientLog.XAsVoid("GUI", "Legacy ClickGUI opened, {} panels, workspace {}x{}", this.o.size(), this.S.width(), this.S.height());
    }
 
-   private y NAsY() {
-      return com.larpclient.y.from(this.field_22787.method_22683(), LarpClient.CAsLarpClient().fAsBo().yAsN7().JD);
+   private MathClampHelper NAsY() {
+      return com.larpclient.MathClampHelper.from(this.field_22787.method_22683(), LarpClient.CAsLarpClient().fAsBo().yAsN7().JD);
    }
 
    private int YAsInt() {
@@ -252,7 +252,7 @@ public final class ModuleSearchPanel extends GuiPanel {
    }
 
    private void WAsVoid() {
-      y y = this.NAsY();
+      MathClampHelper y = this.NAsY();
       if (!y.equals(this.S) && this.O == null && this.t == null) {
          this.S = y;
       }
@@ -309,11 +309,11 @@ public final class ModuleSearchPanel extends GuiPanel {
    }
 
    public void method_25394(class_332 arg1, int arg2, int arg3, float arg4) {
-      long i = op.RAsLong();
+      long i = RenderProfiler.RAsLong();
       this.WAsVoid();
       ClientPreferences clientpreferences = LarpClient.CAsLarpClient().fAsBo().yAsN7();
       double d0 = this.q.bAsDouble(this.L ? 0.0 : 1.0, clientpreferences.n);
-      this.r.set(this.S.transform()).mul(xb.mAsMatrix3x2f(clientpreferences.A, d0, this.S.width() / 2.0, this.S.height() / 2.0));
+      this.r.set(this.S.transform()).mul(BoxOutlineHelper.mAsMatrix3x2f(clientpreferences.A, d0, this.S.width() / 2.0, this.S.height() / 2.0));
       if (clientpreferences.A.equals("Slide")) {
          this.r.translate(0.0F, (float)((1.0 - d0) * 8.0));
       }
@@ -324,7 +324,7 @@ public final class ModuleSearchPanel extends GuiPanel {
       arg1.method_51448().pushMatrix();
       arg1.method_51448().mul(this.r);
 
-      try (qg qg = com.larpclient.qg.nAsQg(d0)) {
+      try (AlphaScope qg = com.larpclient.AlphaScope.nAsQg(d0)) {
          int j = ZAsD2().b;
          this.A.render(arg1, arg2, arg3);
          this.U.render(arg1, arg2, arg3);
@@ -350,7 +350,7 @@ public final class ModuleSearchPanel extends GuiPanel {
          arg1.method_51448().popMatrix();
       }
 
-      op.aAsVoid("Legacy ClickGUI", i);
+      RenderProfiler.aAsVoid("Legacy ClickGUI", i);
    }
 
    private int VAsInt() {
@@ -362,13 +362,13 @@ public final class ModuleSearchPanel extends GuiPanel {
       s = TextDrawing.HAsString(s, this.S.width() - 40);
       int i = TextDrawing.UAsInt(s);
       int j = this.VAsInt();
-      TextDrawing.UAsVoid(arg1, s, (this.S.width() - i) / 2, j - 13, bd.e);
+      TextDrawing.UAsVoid(arg1, s, (this.S.width() - i) / 2, j - 13, ShaderOverlayStyle.e);
       TextDrawing.Type_x textdrawing$type_x = TextDrawing.Type_x.SEMIBOLD;
       int k = this.N;
       int l = this.a;
       GuiTextureDrawing.AAsVoid(arg1, k - 1, j - 1, l + 2, 20.0F, 10.0F, arg3 | 0xFF000000);
       GuiTextureDrawing.AAsVoid(arg1, k, j, l, 18.0F, 9.0F, -268106488);
-      TextDrawing.TAsVoid(arg1, this.K, k + 11, j + 5, mi.readableAccent(arg3, -16448248), textdrawing$type_x);
+      TextDrawing.TAsVoid(arg1, this.K, k + 11, j + 5, TickSchedulerHelper.readableAccent(arg3, -16448248), textdrawing$type_x);
       TextDrawing.TAsVoid(arg1, " = menu", k + 11 + TextDrawing.mAsInt(this.K, textdrawing$type_x), j + 5, -1, textdrawing$type_x);
    }
 
@@ -598,7 +598,7 @@ public final class ModuleSearchPanel extends GuiPanel {
       }
 
       void EAsVoid() {
-         if (this.M && this.C instanceof nk nk && !Objects.equals(this.A, nk.wAsModeSetting().getValue())) {
+         if (this.M && this.C instanceof WorldRenderHelper nk && !Objects.equals(this.A, nk.wAsModeSetting().getValue())) {
             this.rAsVoid();
          }
       }
@@ -610,7 +610,7 @@ public final class ModuleSearchPanel extends GuiPanel {
 
          this.y.clear();
          this.Y.clear();
-         this.A = this.C instanceof nk nk ? nk.wAsModeSetting().getValue() : null;
+         this.A = this.C instanceof WorldRenderHelper nk ? nk.wAsModeSetting().getValue() : null;
          List list = ControlSettings.FAsList(this.C);
          Iterator iterator = list.iterator();
 
@@ -619,7 +619,7 @@ public final class ModuleSearchPanel extends GuiPanel {
             BooleanSupplier booleansupplier;
             do {
                if (!iterator.hasNext()) {
-                  if (!(this.C instanceof nk)) {
+                  if (!(this.C instanceof WorldRenderHelper)) {
                      KeybindSetting keybindsetting = new KeybindSetting(
                         this.C instanceof HUD ? "Toggle HUD" : "Bind",
                         "Press a key, or a middle or side mouse button. Escape/Delete clears the binding",
@@ -710,7 +710,7 @@ public final class ModuleSearchPanel extends GuiPanel {
                TextDrawing.zAsString(this.t.toUpperCase(Locale.ROOT), this.V - 4, TextDrawing.Type_s.EYEBROW),
                this.k + 2,
                this.x + 2,
-               bd.W,
+               ShaderOverlayStyle.W,
                TextDrawing.Type_s.EYEBROW
             );
          }
@@ -742,11 +742,11 @@ public final class ModuleSearchPanel extends GuiPanel {
             }
 
             if (i != 0) {
-               GuiTextureDrawing.pAsVoid(arg1, this.k, this.x, this.V, this.F, bd.u);
+               GuiTextureDrawing.pAsVoid(arg1, this.k, this.x, this.V, this.F, ShaderOverlayStyle.u);
             }
 
             String s = TextDrawing.HAsString(this.W.get(), this.V - 8);
-            TextDrawing.UAsVoid(arg1, s, this.k + (this.V - TextDrawing.UAsInt(s)) / 2, this.x + (this.F - 8) / 2, !flag && !this.a ? bd.e : -1);
+            TextDrawing.UAsVoid(arg1, s, this.k + (this.V - TextDrawing.UAsInt(s)) / 2, this.x + (this.F - 8) / 2, !flag && !this.a ? ShaderOverlayStyle.e : -1);
          }
       }
 
@@ -777,7 +777,7 @@ public final class ModuleSearchPanel extends GuiPanel {
       private static final int s = 18;
       private static final int q = 10;
       private final Runnable G;
-      private final w2 p = new w2(1.0);
+      private final SmoothValue p = new SmoothValue(1.0);
 
       Type_x(Runnable arg1) {
          this.G = arg1;
@@ -795,14 +795,14 @@ public final class ModuleSearchPanel extends GuiPanel {
          GuiTextureDrawing.AAsVoid(arg1, this.k - 1, this.x - 1, this.V + 2, this.F + 2, this.F / 2 + 1, flag ? -12961216 : -14803422);
          GuiTextureDrawing.AAsVoid(arg1, this.k, this.x, this.V, this.F, this.F / 2, -268106488);
          if (this.y && this.Q) {
-            GuiTextureDrawing.pAsVoid(arg1, this.k, this.x, this.V, this.F, bd.u);
+            GuiTextureDrawing.pAsVoid(arg1, this.k, this.x, this.V, this.F, ShaderOverlayStyle.u);
          }
 
-         TextDrawing.TAsVoid(arg1, "Legacy", this.k + 11, this.x + 5, flag ? -1 : bd.e, TextDrawing.Type_x.SEMIBOLD);
+         TextDrawing.TAsVoid(arg1, "Legacy", this.k + 11, this.x + 5, flag ? -1 : ShaderOverlayStyle.e, TextDrawing.Type_x.SEMIBOLD);
          int i = this.k + this.V - 8 - 18;
          int j = this.x + (this.F - 10) / 2;
          int k = ModuleSearchPanel.ZAsD2().b | 0xFF000000;
-         GuiTextureDrawing.AAsVoid(arg1, i, j, 18.0F, 10.0F, 5.0F, bg.xAsInt(-13420994, k, d0));
+         GuiTextureDrawing.AAsVoid(arg1, i, j, 18.0F, 10.0F, 5.0F, ColorMath.xAsInt(-13420994, k, d0));
          int l = i + 5 + (int)Math.round(8.0 * d0);
          GuiTextureDrawing.RAsVoid(arg1, l, j + 5, 3, -1);
       }
@@ -831,9 +831,9 @@ public final class ModuleSearchPanel extends GuiPanel {
       final GuiCategory e;
       final Map<Module, ModuleSearchPanel.Type_j> n = new IdentityHashMap<>();
       final List<ModuleSearchPanel.Type_j> Q = new ArrayList<>();
-      final w2 z = new w2(-1.0);
-      final w2 F = new w2(0.0);
-      final w2 f = new w2(0.0);
+      final SmoothValue z = new SmoothValue(-1.0);
+      final SmoothValue F = new SmoothValue(0.0);
+      final SmoothValue f = new SmoothValue(0.0);
       final int I;
       int a;
       int X;
@@ -968,18 +968,18 @@ public final class ModuleSearchPanel extends GuiPanel {
                }
 
                if (d0 > 0.01) {
-                  GuiTextureDrawing.CAsVoid(arg1, this.a, j1 + (int)Math.round(this.F.yAsDouble()), this.y, 14, bg.pAsInt(419430399, d0));
+                  GuiTextureDrawing.CAsVoid(arg1, this.a, j1 + (int)Math.round(this.F.yAsDouble()), this.y, 14, ColorMath.pAsInt(419430399, d0));
                }
 
                for (ModuleSearchPanel.Type_j modulesearchpanel$type_j3 : this.Q) {
                   int j2 = modulesearchpanel$type_j3.r + 14 + (modulesearchpanel$type_j3.M ? modulesearchpanel$type_j3.rAsInt() : 0);
                   if (j2 >= this.MAsInt() && modulesearchpanel$type_j3.r <= this.S) {
                      boolean flag = modulesearchpanel$type_j3.C.isEnabled();
-                     int l = flag ? mi.controlInk(arg4 | 0xFF000000) : -1;
+                     int l = flag ? TickSchedulerHelper.controlInk(arg4 | 0xFF000000) : -1;
                      String s1 = TextDrawing.HAsString(modulesearchpanel$type_j3.C.getDisplayName(), this.y - 14);
                      TextDrawing.UAsVoid(arg1, s1, this.a + (this.y - TextDrawing.UAsInt(s1)) / 2, modulesearchpanel$type_j3.r + 3, l);
                      if (clientpreferences.yAsBoolean(modulesearchpanel$type_j3.C.getName()) && this.e != GuiCategory.FAVORITES) {
-                        GuiTextureDrawing.CAsVoid(arg1, this.a + 3, modulesearchpanel$type_j3.r + 5, 3, 3, flag ? l : bg.XAsInt(arg4, 0.9));
+                        GuiTextureDrawing.CAsVoid(arg1, this.a + 3, modulesearchpanel$type_j3.r + 5, 3, 3, flag ? l : ColorMath.XAsInt(arg4, 0.9));
                      }
 
                      if (modulesearchpanel$type_j3.M) {
@@ -1004,7 +1004,7 @@ public final class ModuleSearchPanel extends GuiPanel {
                int l1 = Math.max(12, k1 * k1 / this.Y);
                int i2 = k1 - l1;
                int k2 = this.MAsInt() + (int)Math.round(i2 * ((double)this.w / (this.Y - k1)));
-               GuiTextureDrawing.CAsVoid(arg1, this.a + this.y - 2, k2, 2, l1, bg.XAsInt(arg4, 0.8));
+               GuiTextureDrawing.CAsVoid(arg1, this.a + this.y - 2, k2, 2, l1, ColorMath.XAsInt(arg4, 0.8));
             }
          }
       }

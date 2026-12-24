@@ -197,7 +197,7 @@ public final class WetReflectionEffect {
       if (U != class_310.field_1687) {
          QAsVoid();
          U = class_310.field_1687;
-         O = mb.RAsDouble();
+         O = HighResClock.RAsDouble();
          o = 0.0;
          TerrainMaterialClassifier.hAsVoid();
       }
@@ -212,8 +212,8 @@ public final class WetReflectionEffect {
          TAsVoid();
       }
 
-      if (bAsBoolean() && VAsBoolean() && arg0.field_63082.field_63078 != null && w3.QAsBoolean()) {
-         long i = op.RAsLong();
+      if (bAsBoolean() && VAsBoolean() && arg0.field_63082.field_63078 != null && RenderContext.QAsBoolean()) {
+         long i = RenderProfiler.RAsLong();
 
          try {
             if (J == null) {
@@ -243,7 +243,7 @@ public final class WetReflectionEffect {
          } catch (RuntimeException runtimeexception) {
             RAsVoid(y ? "sodium-prepare" : "prepare", runtimeexception);
          } finally {
-            op.aAsVoid("TerrainMaterials", i);
+            RenderProfiler.aAsVoid("TerrainMaterials", i);
          }
       }
    }
@@ -314,7 +314,7 @@ public final class WetReflectionEffect {
       boolean flag1 = WAsBoolean(wavingfoliage);
       boolean flag2 = WAsBoolean(realisticwater);
       boolean flag3 = WAsBoolean(wetground);
-      double d0 = mb.RAsDouble();
+      double d0 = HighResClock.RAsDouble();
       o = o + Math.clamp(d0 - O, 0.0, 0.1) * (flag1 ? wavingfoliage.m.getValue() : 1.0);
       O = d0;
       float f = Math.clamp(arg0.field_63085.field_63103, 0.0F, 1.0F);
@@ -328,7 +328,7 @@ public final class WetReflectionEffect {
       }
 
       class_12075 class_12075 = arg0.field_63082;
-      Matrix4f matrix4f = new Matrix4f(w3.CAsMatrix4fc()).mul(w3.VAsMatrix4fc());
+      Matrix4f matrix4f = new Matrix4f(RenderContext.CAsMatrix4fc()).mul(RenderContext.VAsMatrix4fc());
       Matrix4f matrix4f1 = new Matrix4f(matrix4f).invert();
       float f4 = arg0.field_63087.field_63091;
       float f5 = -((float)Math.sin(f4));
@@ -366,7 +366,7 @@ public final class WetReflectionEffect {
             flag3 ? 1.0F : 0.0F,
             flag3 && wetground.m.getValue() ? 1.0F : 0.0F,
             n ? 1.0F : 0.0F,
-            w3.bAsCameraSubmersionType() == class_5636.field_27886 ? 1.0F : 0.0F
+            RenderContext.bAsCameraSubmersionType() == class_5636.field_27886 ? 1.0F : 0.0F
          );
          yAsVoid(bytebuffer, f5, f6, 0.0F, f7);
          yAsVoid(bytebuffer, (i >> 16 & 0xFF) / 255.0F, (i >> 8 & 0xFF) / 255.0F, (i & 0xFF) / 255.0F, f);
@@ -447,7 +447,7 @@ public final class WetReflectionEffect {
 
    private static void tAsVoid() {
       RealisticWater realisticwater = RealisticWater.tAsRealisticWater();
-      if (gAsBoolean() && WAsBoolean(realisticwater) && realisticwater.P.getValue() && w3.bAsCameraSubmersionType() == class_5636.field_27886) {
+      if (gAsBoolean() && WAsBoolean(realisticwater) && realisticwater.P.getValue() && RenderContext.bAsCameraSubmersionType() == class_5636.field_27886) {
          try {
             class_276 class_276 = class_310.method_1551().method_1522();
             w.OAsVoid(class_276);
@@ -557,7 +557,7 @@ public final class WetReflectionEffect {
       Z = null;
       U = null;
       o = 0.0;
-      O = mb.RAsDouble();
+      O = HighResClock.RAsDouble();
    }
 
    private WetReflectionEffect() {

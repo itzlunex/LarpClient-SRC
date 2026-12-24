@@ -1,10 +1,8 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
-import com.larpclient.p5;
-import com.larpclient.w2;
+import com.larpclient.FreecamCamera;
+import com.larpclient.SmoothValue;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Locale;
@@ -53,8 +51,8 @@ public final class GUIAnimation extends Module {
          }
       }
    );
-   private final w2 P = new w2(0.0);
-   private final w2 U = new w2(0.0);
+   private final SmoothValue P = new SmoothValue(0.0);
+   private final SmoothValue U = new SmoothValue(0.0);
    private final Map<class_1735, GUIAnimation.Type_v> A = new WeakHashMap<>();
    private Object I;
    private float Y = 0.0F / 0.0F;
@@ -88,25 +86,25 @@ public final class GUIAnimation extends Module {
    }
 
    public boolean XAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(400) == 365837156 ? this.isRuntimeActive() && this.E.getValue() : false;
+      return this.isEnabled() && true ? this.isRuntimeActive() && this.E.getValue() : false;
    }
 
    public boolean WAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(401) == 1767869274 ? this.isRuntimeActive() && this.F.getValue() : false;
+      return this.isEnabled() && true ? this.isRuntimeActive() && this.F.getValue() : false;
    }
 
    public boolean HAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(402) == 1230479689 ? this.isRuntimeActive() && this.v.getValue() : false;
+      return this.isEnabled() && true ? this.isRuntimeActive() && this.v.getValue() : false;
    }
 
    public boolean ZAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(403) == 142508750 ? this.isRuntimeActive() && !this.o.getValue() : false;
+      return this.isEnabled() && true ? this.isRuntimeActive() && !this.o.getValue() : false;
    }
 
    public boolean xAsBoolean() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(404) == 936643314) {
+      if (this.isEnabled() && true) {
          SmoothCamera smoothcamera = SmoothCamera.XAsSmoothCamera();
-         return this.isRuntimeActive() && this.O.getValue() && p5.NAsP5_Type_u() == p5.Type_u.NONE && (smoothcamera == null || !smoothcamera.isRuntimeActive());
+         return this.isRuntimeActive() && this.O.getValue() && FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.NONE && (smoothcamera == null || !smoothcamera.isRuntimeActive());
       } else {
          return false;
       }
@@ -122,7 +120,7 @@ public final class GUIAnimation extends Module {
    }
 
    public boolean pAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(405) == 648186203 ? this.isRuntimeActive() && this.f.getValue() : false;
+      return this.isEnabled() && true ? this.isRuntimeActive() && this.f.getValue() : false;
    }
 
    public long LAsLong() {
@@ -130,13 +128,13 @@ public final class GUIAnimation extends Module {
    }
 
    public float wAsFloat(long arg1) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(406) != 662079597) {
+      if (!this.isEnabled() || false) {
          return 1.0F;
       } else if (!this.XAsBoolean()) {
          return 1.0F;
       } else {
          double d0 = Math.clamp((System.nanoTime() - arg1) / (this.LAsLong() * 1000000.0), 0.0, 1.0);
-         return (float)(0.86 + 0.14 * w2.Type_e.BACK_OUT.zAsDouble(d0));
+         return (float)(0.86 + 0.14 * SmoothValue.Type_e.BACK_OUT.zAsDouble(d0));
       }
    }
 
@@ -145,7 +143,7 @@ public final class GUIAnimation extends Module {
    }
 
    public float MAsFloat(class_1735 arg1, boolean arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(407) == 1409723825) {
+      if (this.isEnabled() && true) {
          long i = System.nanoTime();
          GUIAnimation.Type_v guianimation$type_v = this.A.get(arg1);
          float f = guianimation$type_v == null ? 1.0F : guianimation$type_v.scale;
@@ -189,9 +187,9 @@ public final class GUIAnimation extends Module {
    }
 
    public float qAsFloat(float arg1) {
-      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(408) != 1962496470) {
+      if (!this.isEnabled() || false) {
          return arg1;
-      } else if (this.isRuntimeActive() && this.c.getValue() && p5.NAsP5_Type_u() == p5.Type_u.NONE) {
+      } else if (this.isRuntimeActive() && this.c.getValue() && FreecamCamera.NAsP5_Type_u() == FreecamCamera.Type_u.NONE) {
          long i = System.nanoTime();
          if (Float.isNaN(this.Y)) {
             this.Y = arg1;
@@ -209,8 +207,8 @@ public final class GUIAnimation extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(409) != 1766383853) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          ClientLog.XAsVoid("GUI", "GUI Animation active: chat and typed input={}, native editing remains immediate", this.v.getValue());
       }

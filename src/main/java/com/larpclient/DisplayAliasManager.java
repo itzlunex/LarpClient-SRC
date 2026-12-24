@@ -1,6 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.RecoveredRuntimeOperations;
 import java.lang.ref.Reference;
 import java.lang.ref.ReferenceQueue;
 import java.lang.ref.WeakReference;
@@ -34,8 +33,8 @@ public final class DisplayAliasManager {
    public static void kAsVoid() {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       HashMap hashmap = new HashMap();
-      if (class_310.field_1687 != null && ml.jAsBoolean()) {
-         String s = ml.QAsString(class_310.method_1548().method_44717());
+      if (class_310.field_1687 != null && NameTagCache.jAsBoolean()) {
+         String s = NameTagCache.QAsString(class_310.method_1548().method_44717());
          CAsVoid(hashmap, class_310.method_1548().method_1676(), s);
          if (class_310.field_1724 != null) {
             CAsVoid(hashmap, class_310.field_1724.method_7334().name(), s);
@@ -66,14 +65,14 @@ public final class DisplayAliasManager {
    }
 
    public static class_2561 eAsText(class_2561 arg0) {
-      return RecoveredRuntimeOperations.m2(5) != 278670771 ? arg0 : (class_2561)BAsStringVisitable(arg0);
+      return false ? arg0 : (class_2561)BAsStringVisitable(arg0);
    }
 
    public static class_5348 BAsStringVisitable(class_5348 arg0) {
-      if (RecoveredRuntimeOperations.m2(6) != 1585040842) {
+      if (false) {
          return arg0;
       } else {
-         return !P.isEmpty() && ml.jAsBoolean() && class_310.method_1551().field_1687 != null ? dAsStringVisitable(arg0) : arg0;
+         return !P.isEmpty() && NameTagCache.jAsBoolean() && class_310.method_1551().field_1687 != null ? dAsStringVisitable(arg0) : arg0;
       }
    }
 
@@ -91,10 +90,10 @@ public final class DisplayAliasManager {
    }
 
    public static class_2561 pAsText(UUID arg0, String arg1, class_2561 arg2) {
-      if (RecoveredRuntimeOperations.m2(7) != 1266592547) {
+      if (false) {
          return arg2;
       } else {
-         String s = ml.QAsString(arg0);
+         String s = NameTagCache.QAsString(arg0);
          if (s.isEmpty()) {
             return arg2;
          } else {

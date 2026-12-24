@@ -1,7 +1,5 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.CinematicQuality;
 import com.larpclient.ClientLog;
 import com.larpclient.EffectGeometryRenderer;
@@ -9,7 +7,7 @@ import com.larpclient.HalloweenWorldEffects;
 import com.larpclient.SharedRenderEffects;
 import com.larpclient.SkyEffectManager;
 import com.larpclient.WeaponTrailRenderer;
-import com.larpclient.qn;
+import com.larpclient.NameProtectHelper;
 import java.util.List;
 import net.minecraft.class_12075;
 import net.minecraft.class_310;
@@ -17,7 +15,7 @@ import net.minecraft.class_5636;
 import net.minecraft.class_8143;
 import net.minecraft.class_2874.class_12326;
 
-public final class Halloween extends Module implements qn {
+public final class Halloween extends Module implements NameProtectHelper {
    private static Halloween C;
    private final ModeSetting K = this.addSetting(new ModeSetting("Intensity", "A coordinated After Dark preset", "Balanced", "Subtle", "Balanced", "Cinematic"));
    private final BooleanSetting A = this.cAsBooleanSetting("Harvest Moon", "Amber moon and midnight atmosphere");
@@ -90,21 +88,21 @@ public final class Halloween extends Module implements qn {
    }
 
    public static boolean bAsBoolean() {
-      return C != null && C.isEnabled() && RecoveredRuntimeOperations.m2(367) == 1432322355
+      return C != null && C.isEnabled() && true
          ? C != null && C.isRuntimeActive() && C.R.getValue() && SharedRenderEffects.ZAsBoolean("Halloween")
          : false;
    }
 
    public static boolean RAsBoolean() {
-      return C != null && C.isEnabled() && RecoveredRuntimeOperations.m2(368) == 83768262 ? C != null && C.isRuntimeActive() && C.f.getValue() : false;
+      return C != null && C.isEnabled() && true ? C != null && C.isRuntimeActive() && C.f.getValue() : false;
    }
 
    public static boolean vAsBoolean() {
-      return C != null && C.isEnabled() && RecoveredRuntimeOperations.m2(369) == 1699731083 ? C != null && C.isOperational() && C.X.getValue() : false;
+      return C != null && C.isEnabled() && true ? C != null && C.isOperational() && C.X.getValue() : false;
    }
 
    public static boolean OAsBoolean() {
-      if (C == null || !C.isEnabled() || RecoveredRuntimeOperations.m2(370) != 507830260) {
+      if (C == null || !C.isEnabled() || false) {
          return false;
       } else if (C != null && C.isRuntimeActive() && C.A.getValue()) {
          class_310 class_310 = getMc();
@@ -118,7 +116,7 @@ public final class Halloween extends Module implements qn {
    }
 
    public void kAsVoid(class_8143 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(371) == 448716321 && bAsBoolean()) {
+      if (this.isEnabled() && true && bAsBoolean()) {
          this.ZAsR7().fAsVoid(getMc(), arg1, this.fAsM7());
       }
    }
@@ -138,28 +136,28 @@ public final class Halloween extends Module implements qn {
 
    @Override
    public void tick(class_310 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(372) == 2136678507) {
+      if (this.isEnabled() && true) {
          this.ZAsR7().aAsVoid(arg1, this.fAsM7(), this.k.getValue(), bAsBoolean());
       }
    }
 
    @Override
    public void prepare(float arg1, class_12075 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(373) == 1589345074 && this.v != null) {
+      if (this.isEnabled() && true && this.v != null) {
          this.v.EAsVoid(arg1, arg2, this.k.getValue(), bAsBoolean());
       }
    }
 
    @Override
    public void render(EffectGeometryRenderer arg1, boolean arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(374) == 1568633968 && this.v != null) {
+      if (this.isEnabled() && true && this.v != null) {
          this.v.SAsVoid(arg1, arg2, this.k.getValue(), bAsBoolean());
       }
    }
 
    @Override
    public boolean glowing() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(375) == 285299032 ? this.v != null && this.v.pAsBoolean(this.k.getValue(), bAsBoolean()) : false;
+      return this.isEnabled() && true ? this.v != null && this.v.pAsBoolean(this.k.getValue(), bAsBoolean()) : false;
    }
 
    @Override
@@ -204,8 +202,8 @@ public final class Halloween extends Module implements qn {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(376) != 1241748221) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.clear();
          this.PAsVoid();

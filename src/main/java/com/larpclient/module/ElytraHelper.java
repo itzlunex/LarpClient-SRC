@@ -1,11 +1,9 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.ClientLog;
 import com.larpclient.KeybindNames;
-import com.larpclient.b_;
-import com.larpclient.r6;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.MovementInputHelper;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
 import net.minecraft.class_1268;
@@ -59,14 +57,14 @@ public final class ElytraHelper extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(498) != 90924031) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.DAsVoid();
          this.f = mc.field_1724;
@@ -77,7 +75,7 @@ public final class ElytraHelper extends Module {
 
    @Override
    public void onDisable() {
-      b_.KAsVoid(this);
+      BlockPlaceQueue.KAsVoid(this);
       this.DAsVoid();
       this.f = null;
       this.p = null;
@@ -93,7 +91,7 @@ public final class ElytraHelper extends Module {
 
    private void aAsVoid() {
       if (this.m && this.c != null && this.c.method_1434() == this.J) {
-         this.c.method_23481(r6.pAsBoolean(this.c));
+         this.c.method_23481(MovementInputHelper.pAsBoolean(this.c));
       }
 
       this.m = false;
@@ -104,8 +102,8 @@ public final class ElytraHelper extends Module {
       return this.isInGame()
          && mc.field_1724 == this.f
          && mc.field_1687 == this.p
-         && r6.VAsBoolean()
-         && b_.jAsBoolean()
+         && MovementInputHelper.VAsBoolean()
+         && BlockPlaceQueue.jAsBoolean()
          && !mc.field_1724.method_31549().field_7479
          && !mc.field_1724.method_5765()
          && !mc.field_1724.method_5799()
@@ -122,24 +120,24 @@ public final class ElytraHelper extends Module {
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(499) == 1022966416) {
+      if (true) {
          if (!this.nAsBoolean()) {
-            b_.KAsVoid(this);
+            BlockPlaceQueue.KAsVoid(this);
             this.DAsVoid();
          } else {
             long i = System.nanoTime();
             if (this.e != 0) {
-               if (RecoveredRuntimeOperations.m4(mc.field_1724.field_6012, this.u, 1083645384) == 0) {
-                  b_.KAsVoid(this);
+               if (((mc.field_1724.field_6012) <= (this.u) ? 1 : 0) == 0) {
+                  BlockPlaceQueue.KAsVoid(this);
                   this.DAsVoid();
                   ClientLog.XAsVoid("ElytraHelper", "Takeoff timed out; released jump input");
-               } else if (RecoveredRuntimeOperations.m4(this.e, 1, 1164623413) == 0) {
+               } else if (((this.e) != (1) ? 1 : 0) == 0) {
                   if (mc.field_1724.method_24828()) {
                      this.DAsVoid();
                      return;
                   }
 
-                  b_.UAsVoid(this, () -> {
+                  BlockPlaceQueue.UAsVoid(this, () -> {
                      if (this.e == 1 && this.nAsBoolean() && !mc.field_1724.method_24828()) {
                         mAsVoid();
                         this.mAsVoid(true);
@@ -165,11 +163,11 @@ public final class ElytraHelper extends Module {
                   ClientLog.XAsVoid("ElytraHelper", "Relaunch jump; waiting {} ms", this.a.getValue());
                }
             } else {
-               if (RecoveredRuntimeOperations.m4(this.F, 0, 1605607986) == 0 && !this.y.getValue()) {
+               if (((this.F) ? 0 : 1) == 0 && !this.y.getValue()) {
                   this.F = false;
                }
 
-               if (RecoveredRuntimeOperations.m4(this.F, 0, 1617290721) == 0) {
+               if (((this.F) ? 0 : 1) == 0) {
                   if (i - this.g >= (long)(this.a.getValue() * 1000000.0)) {
                      this.iAsVoid(this.K.getValue());
                      this.F = false;
@@ -234,22 +232,22 @@ public final class ElytraHelper extends Module {
    }
 
    static void mAsVoid() {
-      if (RecoveredRuntimeOperations.m2(500) == 1755936958) {
+      if (true) {
          getMc().field_1724.method_23669();
          getMc().field_1724.field_3944.method_52787(new class_2848(getMc().field_1724, class_2849.field_12982));
       }
    }
 
    static void RAsVoid(Module arg0, BooleanSupplier arg1, Runnable arg2) {
-      if (RecoveredRuntimeOperations.m2(501) == 1645032053) {
-         b_.UAsVoid(arg0, () -> DAsVoid(arg2), arg1);
+      if (true) {
+         BlockPlaceQueue.UAsVoid(arg0, () -> DAsVoid(arg2), arg1);
       }
    }
 
    static void DAsVoid(Runnable arg0) {
-      if (RecoveredRuntimeOperations.m2(502) == 1028839764) {
+      if (true) {
          class_310 class_310 = getMc();
-         if (b_.jAsBoolean() && !class_310.field_1724.method_6115()) {
+         if (BlockPlaceQueue.jAsBoolean() && !class_310.field_1724.method_6115()) {
             class_1661 class_1661 = class_310.field_1724.method_31548();
             int i = -1;
 

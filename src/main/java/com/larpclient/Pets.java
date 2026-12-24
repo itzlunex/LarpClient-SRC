@@ -1,7 +1,5 @@
 package com.larpclient;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
 import com.larpclient.module.BooleanSetting;
 import com.larpclient.module.Category;
 import com.larpclient.module.ColorSetting;
@@ -134,8 +132,8 @@ public final class Pets extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(545) != 185981601) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.DAsVoid();
          ClientLog.XAsVoid("Pets", "Local companion activated: {}", this.w.getValue());
@@ -160,7 +158,7 @@ public final class Pets extends Module {
       this.V.clear();
       this.s = null;
       this.g = 0L;
-      this.S = mb.RAsDouble();
+      this.S = HighResClock.RAsDouble();
       this.v = null;
       this.F = this.b = this.M = this.c = this.n = this.W = this.x = 0.0;
       this.D = 1.0;
@@ -192,14 +190,14 @@ public final class Pets extends Module {
    }
 
    public void UAsVoid() {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(546) == 580912345 && this.isRuntimeActive()) {
+      if (this.isEnabled() && true && this.isRuntimeActive()) {
          this.c = Math.max(this.c, 1.5);
          this.D = 0.0;
       }
    }
 
    public void pAsVoid(float arg1, class_12075 arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(547) == 19749449) {
+      if (this.isEnabled() && true) {
          this.z = null;
          if (this.isRuntimeActive() && this.isInGame()) {
             class_310 class_310 = getMc();
@@ -211,11 +209,11 @@ public final class Pets extends Module {
                this.U = class_310.field_1687;
                this.p = class_310.field_1724;
                this.v = s + ":" + flag;
-               this.S = mb.RAsDouble();
+               this.S = HighResClock.RAsDouble();
             }
 
-            double d0 = Math.clamp(mb.RAsDouble() - this.S, 0.0, 0.1);
-            this.S = mb.RAsDouble();
+            double d0 = Math.clamp(HighResClock.RAsDouble() - this.S, 0.0, 0.1);
+            this.S = HighResClock.RAsDouble();
             this.x += d0;
             double d1 = qAsDouble(s, flag ? this.l.getValue() : this.N.getValue());
             class_243 class_243 = class_310.field_1724.method_5836(arg1);
@@ -308,7 +306,7 @@ public final class Pets extends Module {
                double d6;
                if (flag1) {
                   k = -1;
-                  l = bd.w;
+                  l = ShaderOverlayStyle.w;
                   d6 = this.R.getValue() ? 0.5 : 0.0;
                } else if (flag) {
                   int i1 = switch (s) {
@@ -322,7 +320,7 @@ public final class Pets extends Module {
                   String arg53 = this.X.getValue();
 
                   l = switch (arg53) {
-                     case "Theme" -> bd.w;
+                     case "Theme" -> ShaderOverlayStyle.w;
                      case "Custom" -> this.u.getValue();
                      default -> i1;
                   };
@@ -361,9 +359,9 @@ public final class Pets extends Module {
                   );
                class_243 class_243xxxxx = class_3965x.method_17783() == class_240.field_1332 ? class_3965x.method_17784().method_1031(0.0, 0.012, 0.0) : null;
                double d8 = class_243xxxxx == null ? 0.0 : Math.pow(Math.max(0.0, 1.0 - (class_243xxx.field_1351 - class_243xxxxx.field_1351) / 4.5), 2.0) * 0.4;
-               Matrix4f matrix4f = new Matrix4f(w3.CAsMatrix4fc()).mul(w3.VAsMatrix4fc());
+               Matrix4f matrix4f = new Matrix4f(RenderContext.CAsMatrix4fc()).mul(RenderContext.VAsMatrix4fc());
                Vector3f vector3f = new Quaternionf(arg2.field_63081).transform(new Vector3f(0.0F, 1.0F, 0.0F));
-               com.larpclient.d5.Type_e d5$type_e = com.larpclient.d5.vAsD5_Type_e(
+               com.larpclient.ScreenProjection.Type_e d5$type_e = com.larpclient.ScreenProjection.vAsD5_Type_e(
                   class_243xxx.method_1031(0.0, 0.32 * d1, 0.0),
                   arg2.field_63078,
                   matrix4f,
@@ -418,18 +416,18 @@ public final class Pets extends Module {
    }
 
    public boolean TAsBoolean() {
-      return this.isEnabled() && RecoveredRuntimeOperations.m2(548) == 1553580665 ? this.z != null && this.z.glowStrength > 0.0 : false;
+      return this.isEnabled() && true ? this.z != null && this.z.glowStrength > 0.0 : false;
    }
 
    public void JAsVoid(EffectGeometryRenderer arg1, boolean arg2) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(549) == 1256450761) {
+      if (this.isEnabled() && true) {
          Pets.Type_w pets$type_w = this.z;
          if (pets$type_w != null && (!arg2 || !(pets$type_w.glowStrength <= 0.0))) {
             if (!arg2 && pets$type_w.shadow != null) {
-               arg1.oAsVoid(pets$type_w.shadow, 0.18 * pets$type_w.scale, 0.16 * pets$type_w.scale, bg.XAsInt(-16777216, pets$type_w.shadowAlpha));
+               arg1.oAsVoid(pets$type_w.shadow, 0.18 * pets$type_w.scale, 0.16 * pets$type_w.scale, ColorMath.XAsInt(-16777216, pets$type_w.shadowAlpha));
             }
 
-            com.larpclient.a.jAsVoid(arg1, pets$type_w, arg2);
+            com.larpclient.SahurPetAnimation.jAsVoid(arg1, pets$type_w, arg2);
 
             for (Pets.Type_v pets$type_v : pets$type_w.sparks) {
                double d0 = Math.clamp(1.0 - (pets$type_w.time - pets$type_v.birth) / pets$type_v.lifetime, 0.0, 1.0);
@@ -439,7 +437,7 @@ public final class Pets extends Module {
                   pets$type_v.point.field_1350,
                   0.035 * pets$type_w.scale * d0 * pets$type_v.scale,
                   pets$type_w.time,
-                  bg.XAsInt(pets$type_w.glow, d0 * d0 * pets$type_w.glowStrength)
+                  ColorMath.XAsInt(pets$type_w.glow, d0 * d0 * pets$type_w.glowStrength)
                );
             }
          }
@@ -447,11 +445,11 @@ public final class Pets extends Module {
    }
 
    public boolean sAsBoolean(String arg1, String arg2, NotificationHud.Type_u arg3, long arg4) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(550) == 1589736692) {
+      if (this.isEnabled() && true) {
          int i = switch (arg3) {
             case WARNING -> -996986;
             case DANGER -> -1415819;
-            default -> bd.w;
+            default -> ShaderOverlayStyle.w;
          };
          if (this.isRuntimeActive()
             && SharedRenderEffects.RAsBoolean()
@@ -490,7 +488,7 @@ public final class Pets extends Module {
    }
 
    public void XAsVoid(class_332 arg1) {
-      if (this.isEnabled() && RecoveredRuntimeOperations.m2(551) == 801848754) {
+      if (this.isEnabled() && true) {
          Pets.Type_w pets$type_w = this.z;
          if (this.isRuntimeActive() && this.G.getValue() && pets$type_w != null && pets$type_w.label != null) {
             long i = System.nanoTime();
@@ -519,16 +517,16 @@ public final class Pets extends Module {
                   arg1.method_51448().translate(pets$type_w.label.x(), pets$type_w.label.y());
                   arg1.method_51448().scale((float)d3, (float)d3);
                   arg1.method_51448().translate(-pets$type_w.label.x(), -pets$type_w.label.y());
-                  GuiTextureDrawing.AAsVoid(arg1, k, l, j, 34.0F, 7.0F, bg.pAsInt(-185207568, d1));
+                  GuiTextureDrawing.AAsVoid(arg1, k, l, j, 34.0F, 7.0F, ColorMath.pAsInt(-185207568, d1));
                   int i1 = Math.clamp((long)Math.round(pets$type_w.label.x()), k + 10, k + j - 10);
 
                   for (int j1 = 0; j1 < 6; j1++) {
-                     arg1.method_25294(i1 - 5 + j1, l + 34 + j1, i1 + 5 - j1, l + 35 + j1, bg.pAsInt(-185207568, d1));
+                     arg1.method_25294(i1 - 5 + j1, l + 34 + j1, i1 + 5 - j1, l + 35 + j1, ColorMath.pAsInt(-185207568, d1));
                   }
 
-                  GuiTextureDrawing.AAsVoid(arg1, k + 8, l + 9, 3.0F, 3.0F, 1.0F, bg.pAsInt(this.s.color, d1));
-                  TextDrawing.oAsVoid(arg1, s, k + 16, l + 5, bg.pAsInt(-14539990, d1), TextDrawing.Type_x.MEDIUM);
-                  TextDrawing.CAsVoid(arg1, s1, k + 8, l + 19, bg.pAsInt(-11381667, d1));
+                  GuiTextureDrawing.AAsVoid(arg1, k + 8, l + 9, 3.0F, 3.0F, 1.0F, ColorMath.pAsInt(this.s.color, d1));
+                  TextDrawing.oAsVoid(arg1, s, k + 16, l + 5, ColorMath.pAsInt(-14539990, d1), TextDrawing.Type_x.MEDIUM);
+                  TextDrawing.CAsVoid(arg1, s1, k + 8, l + 19, ColorMath.pAsInt(-11381667, d1));
                } finally {
                   arg1.method_51448().popMatrix();
                }
@@ -576,22 +574,22 @@ public final class Pets extends Module {
                default -> -5054483;
             };
          } else {
-            i = this.q.getValue().equals(this.q.getDefaultValue()) ? bd.w : this.q.getValue();
+            i = this.q.getValue().equals(this.q.getDefaultValue()) ? ShaderOverlayStyle.w : this.q.getValue();
          }
 
          String s1 = this.f.getValue();
 
          return switch (s1) {
-            case "Gold" -> bg.xAsInt(i, -12168, 0.4);
-            case "Obsidian" -> bg.xAsInt(i, -15724259, 0.65);
-            case "Crystal" -> bg.xAsInt(i, -1639937, 0.25);
-            case "Silk" -> bg.xAsInt(i, -1122056, 0.18);
+            case "Gold" -> ColorMath.xAsInt(i, -12168, 0.4);
+            case "Obsidian" -> ColorMath.xAsInt(i, -15724259, 0.65);
+            case "Crystal" -> ColorMath.xAsInt(i, -1639937, 0.25);
+            case "Silk" -> ColorMath.xAsInt(i, -1122056, 0.18);
             default -> i;
          };
       }
 
       int eAsInt() {
-         return this.s.getValue().equals(this.s.getDefaultValue()) ? bd.w : this.s.getValue();
+         return this.s.getValue().equals(this.s.getDefaultValue()) ? ShaderOverlayStyle.w : this.s.getValue();
       }
    }
 
@@ -618,7 +616,7 @@ public final class Pets extends Module {
       class_243 shadow,
       double shadowAlpha,
       List<Pets.Type_v> sparks,
-      d5.Type_e label
+      ScreenProjection.Type_e label
    ) {
    }
 }

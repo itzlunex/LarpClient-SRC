@@ -68,7 +68,7 @@ public final class AppearanceAssets {
 
    public static void hAsVoid() {
       Z.incrementAndGet();
-      nq.DAsVoid();
+      TextureOverrideHelper.DAsVoid();
       ClientLog.XAsVoid("Appearance", "Local appearance disabled; original textures restored");
    }
 
@@ -276,10 +276,10 @@ public final class AppearanceAssets {
                   class_1011.close();
                }
             } else {
-               nq.DAsVoid();
+               TextureOverrideHelper.DAsVoid();
                Lunex lunex = Lunex.BAsLARP();
                if (lunex != null && lunex.isOperational()) {
-                  nq.J = nq.aAsNq_Type_i("own", arg0, class_1011, class_1011);
+                  TextureOverrideHelper.J = TextureOverrideHelper.aAsNq_Type_i("own", arg0, class_1011, class_1011);
                } else {
                   if (class_1011 != null) {
                      class_1011.close();

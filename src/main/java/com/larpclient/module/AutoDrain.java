@@ -1,15 +1,13 @@
 package com.larpclient.module;
 
-import com.larp.obf.AuthorizationChangedException;
-import com.larp.obf.RecoveredRuntimeOperations;
-import com.larp.obf.q240a4660874b1b31.ClientPlayerInteractionManagerAccessor;
-import com.larp.obf.q240a4660874b1b31.MinecraftClientAccessor;
+import com.larpclient.mixin.ClientPlayerInteractionManagerAccessor;
+import com.larpclient.mixin.MinecraftClientAccessor;
 import com.larpclient.BlockPlacementController;
 import com.larpclient.ClientLog;
-import com.larpclient.b_;
-import com.larpclient.dq;
-import com.larpclient.p5;
-import com.larpclient.pg;
+import com.larpclient.BlockPlaceQueue;
+import com.larpclient.AimAngleHelper;
+import com.larpclient.FreecamCamera;
+import com.larpclient.GuiClipHelper;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -47,7 +45,7 @@ public final class AutoDrain extends Module {
       new BooleanSetting("Waterlogged", "Also drain water inside stairs, slabs and other waterlogged blocks", false)
    );
    private final BooleanSetting e = this.addSetting(new BooleanSetting("Ignore My Water", "Leave water you emptied yourself in the last two minutes", true));
-   private final pg f = new pg(this);
+   private final GuiClipHelper f = new GuiClipHelper(this);
    private final Map<class_2338, int[]> Z = new HashMap<>();
    private final Map<class_2338, Long> r = new HashMap<>();
    private class_746 l;
@@ -79,7 +77,7 @@ public final class AutoDrain extends Module {
    }
 
    public static void QAsVoid(class_1657 arg0, class_1268 arg1) {
-      if (RecoveredRuntimeOperations.m2(484) == 855440126) {
+      if (true) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          if (arg0 == class_310.field_1724 && class_310.field_1687 != null && arg0.method_5998(arg1).method_31574(class_1802.field_8705)) {
             class_243 class_243 = arg0.method_33571();
@@ -105,8 +103,8 @@ public final class AutoDrain extends Module {
    }
 
    @Override
-   public Set<k> getNetworkImpacts() {
-      return Set.of(com.larpclient.module.k.VANILLA_INPUT, com.larpclient.module.k.SERVER_STATE_MODIFYING);
+   public Set<ReachHelper> getNetworkImpacts() {
+      return Set.of(com.larpclient.module.ReachHelper.VANILLA_INPUT, com.larpclient.module.ReachHelper.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -116,8 +114,8 @@ public final class AutoDrain extends Module {
 
    @Override
    public void onEnable() {
-      if (RecoveredRuntimeOperations.m2(485) != 28907894) {
-         throw new AuthorizationChangedException();
+      if (false) {
+         throw new IllegalStateException();
       } else {
          this.mAsVoid();
          this.l = mc.field_1724;
@@ -148,7 +146,7 @@ public final class AutoDrain extends Module {
    }
 
    private void mAsVoid() {
-      b_.KAsVoid(this);
+      BlockPlaceQueue.KAsVoid(this);
       this.t = false;
       this.Y = null;
       this.I = null;
@@ -159,13 +157,13 @@ public final class AutoDrain extends Module {
    }
 
    private boolean uAsBoolean() {
-      p5.Type_u p5$type_u = p5.NAsP5_Type_u();
-      return !b_.jAsBoolean() || mc.field_1755 != null || p5$type_u != p5.Type_u.NONE;
+      FreecamCamera.Type_u p5$type_u = FreecamCamera.NAsP5_Type_u();
+      return !BlockPlaceQueue.jAsBoolean() || mc.field_1755 != null || p5$type_u != FreecamCamera.Type_u.NONE;
    }
 
    @Override
    public void onTick() {
-      if (RecoveredRuntimeOperations.m2(486) == 2002227799) {
+      if (true) {
          if (this.l != mc.field_1724 || this.D != mc.field_1687) {
             this.f.vAsVoid(getMc(), false);
             this.mAsVoid();
@@ -182,16 +180,16 @@ public final class AutoDrain extends Module {
             } else {
                this.BAsVoid(System.currentTimeMillis());
                if (this.F > 0) {
-                  this.F = RecoveredRuntimeOperations.m4(this.F, 1, 1070890658);
+                  this.F = ((this.F) - (1));
                } else {
                   int i = BlockPlacementController.qAsInt(class_1802.field_8550, true);
-                  if (RecoveredRuntimeOperations.m4(i, -1, 506250388) == 0) {
+                  if (((i) != (-1) ? 1 : 0) == 0) {
                      this.DAsVoid("No empty buckets");
                   } else {
-                     class_1799 class_1799 = RecoveredRuntimeOperations.m4(i, -2, 1080851676) == 0
+                     class_1799 class_1799 = ((i) != (-2) ? 1 : 0) == 0
                         ? this.l.method_6079()
                         : this.l.method_31548().method_5438(i);
-                     if (!CAsBoolean(class_1799.method_7947(), RecoveredRuntimeOperations.m4(this.l.method_31548().method_7376(), -1, 41182845) == 0)) {
+                     if (!CAsBoolean(class_1799.method_7947(), ((this.l.method_31548().method_7376()) == (-1) ? 1 : 0) == 0)) {
                         this.DAsVoid("Inventory full");
                      } else if (!this.bAsBoolean()) {
                         this.DAsVoid(this.S > 0 ? "Drained " + this.S : "No water in reach");
@@ -205,9 +203,9 @@ public final class AutoDrain extends Module {
                         }
 
                         this.b = "Draining";
-                        float[] afloat = dq.QAsFloatArray(this.l.method_33571(), this.I);
-                        dq.RAsVoid(this, dq.Type_s.AUTODRAIN, afloat[0], afloat[1], 1.0);
-                        b_.UAsVoid(this, this::bAsVoid, this::WAsBoolean);
+                        float[] afloat = AimAngleHelper.QAsFloatArray(this.l.method_33571(), this.I);
+                        AimAngleHelper.RAsVoid(this, AimAngleHelper.Type_s.AUTODRAIN, afloat[0], afloat[1], 1.0);
+                        BlockPlaceQueue.UAsVoid(this, this::bAsVoid, this::WAsBoolean);
                      }
                   }
                }
@@ -291,7 +289,7 @@ public final class AutoDrain extends Module {
 
    private boolean RAsBoolean() {
       int i = BlockPlacementController.qAsInt(class_1802.field_8550, true);
-      return i == -2 || i >= 0 && (i == this.l.method_31548().method_67532() || pg.yAsBoolean(this));
+      return i == -2 || i >= 0 && (i == this.l.method_31548().method_67532() || GuiClipHelper.yAsBoolean(this));
    }
 
    private class_1268 oAsHand() {
@@ -342,7 +340,7 @@ public final class AutoDrain extends Module {
             ((ClientPlayerInteractionManagerAccessor)mc.field_1761).lunexSyncCarriedItem();
          }
 
-         dq.RAsVoid(this, dq.Type_s.AUTODRAIN, this.L, this.k, 1.0);
+         AimAngleHelper.RAsVoid(this, AimAngleHelper.Type_s.AUTODRAIN, this.L, this.k, 1.0);
          ClientLog.XAsVoid("AutoDrain", "Run ended after {} scoops: {}", this.S, arg1);
          this.t = false;
          this.Y = null;

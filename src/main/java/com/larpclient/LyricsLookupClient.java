@@ -58,11 +58,11 @@ public final class LyricsLookupClient implements AutoCloseable {
       return URLEncoder.encode(arg0, StandardCharsets.UTF_8);
    }
 
-   public CompletableFuture<mr> qAsCompletableFuture(MediaSessionMetadata arg1) {
+   public CompletableFuture<ParticleColorHelper> qAsCompletableFuture(MediaSessionMetadata arg1) {
       return this.CAsCompletableFuture(URI.create(this.N.toString() + "?" + jAsURI(arg1).getRawQuery()))
          .thenCompose(
             arg2 -> {
-               mr mr = WAsMr((HttpResponse<byte[]>)arg2);
+               ParticleColorHelper mr = WAsMr((HttpResponse<byte[]>)arg2);
                if (arg2.statusCode() != 404 && (arg2.statusCode() != 200 || mr.timed() != null || mr.status().equals("Instrumental track"))) {
                   return CompletableFuture.completedFuture(mr);
                } else {
@@ -70,21 +70,21 @@ public final class LyricsLookupClient implements AutoCloseable {
                   return CompletableFuture.<URI>supplyAsync(() -> uri, CompletableFuture.delayedExecutor(300L, TimeUnit.MILLISECONDS))
                      .thenCompose(this::CAsCompletableFuture)
                      .thenApply(var1xxx -> var1xxx.statusCode() == 200 ? YAsMr(var1xxx.body(), arg1) : WAsMr((HttpResponse<byte[]>)var1xxx))
-                     .exceptionally(arg0 -> mr.unavailable("Lyrics lookup failed; retrying shortly", 30L))
+                     .exceptionally(arg0 -> ParticleColorHelper.unavailable("Lyrics lookup failed; retrying shortly", 30L))
                      .thenApply(var1xx -> {
                         if (var1xx.timed() == null && !mr.plain().isEmpty()) {
                            int i = !var1xx.status().equals("Lyrics lookup rate limited") && !var1xx.status().equals("Lyrics provider busy; retrying shortly")
                               ? 0
                               : 1;
-                           return new mr(null, mr.plain(), i != 0 ? var1xx.status() + "; showing untimed lyrics" : mr.status(), var1xx.retryAfterSeconds());
+                           return new ParticleColorHelper(null, mr.plain(), i != 0 ? var1xx.status() + "; showing untimed lyrics" : mr.status(), var1xx.retryAfterSeconds());
                         } else {
-                           return (mr)var1xx;
+                           return (ParticleColorHelper)var1xx;
                         }
                      });
                }
             }
          )
-         .exceptionally(arg0 -> mr.unavailable("Lyrics lookup failed; retrying shortly", 30L));
+         .exceptionally(arg0 -> ParticleColorHelper.unavailable("Lyrics lookup failed; retrying shortly", 30L));
    }
 
    private CompletableFuture<HttpResponse<byte[]>> CAsCompletableFuture(URI arg1) {
@@ -96,26 +96,26 @@ public final class LyricsLookupClient implements AutoCloseable {
       return this.m.<byte[]>sendAsync(httprequest, arg0 -> new LyricsLookupClient.Type_b()).orTimeout(12L, TimeUnit.SECONDS);
    }
 
-   private static mr WAsMr(HttpResponse<byte[]> arg0) {
+   private static ParticleColorHelper WAsMr(HttpResponse<byte[]> arg0) {
       if (arg0.statusCode() == 429) {
-         return mr.unavailable("Lyrics lookup rate limited", sAsLong(arg0.headers().firstValue("Retry-After").orElse("60")));
+         return ParticleColorHelper.unavailable("Lyrics lookup rate limited", sAsLong(arg0.headers().firstValue("Retry-After").orElse("60")));
       } else if (arg0.statusCode() == 404) {
-         return mr.unavailable("No lyrics found for this song", 600L);
+         return ParticleColorHelper.unavailable("No lyrics found for this song", 600L);
       } else if (arg0.statusCode() == 503) {
-         return mr.unavailable("Lyrics provider busy; retrying shortly", sAsLong(arg0.headers().firstValue("Retry-After").orElse("2")));
+         return ParticleColorHelper.unavailable("Lyrics provider busy; retrying shortly", sAsLong(arg0.headers().firstValue("Retry-After").orElse("2")));
       } else {
          return arg0.statusCode() != 200
-            ? mr.unavailable("Lyrics provider unavailable (HTTP " + arg0.statusCode() + ")", 30L)
+            ? ParticleColorHelper.unavailable("Lyrics provider unavailable (HTTP " + arg0.statusCode() + ")", 30L)
             : yAsMr(new String(arg0.body(), StandardCharsets.UTF_8));
       }
    }
 
-   public static mr YAsMr(byte[] arg0, MediaSessionMetadata arg1) {
+   public static ParticleColorHelper YAsMr(byte[] arg0, MediaSessionMetadata arg1) {
       JsonArray jsonarray = JsonParser.parseString(new String(arg0, StandardCharsets.UTF_8)).getAsJsonArray();
       if (jsonarray.size() > 100) {
-         return mr.unavailable("Lyrics provider returned too many matches", 30L);
+         return ParticleColorHelper.unavailable("Lyrics provider returned too many matches", 30L);
       } else {
-         mr mr = null;
+         ParticleColorHelper mr = null;
          double d0 = 1.7976931348623157E308;
 
          for (JsonElement jsonelement : jsonarray) {
@@ -129,7 +129,7 @@ public final class LyricsLookupClient implements AutoCloseable {
                         int i = !arg1.album().isBlank() && NAsBoolean(jsonobject, "albumName", arg1.album()) ? 1 : 0;
                         double d2 = arg1.duration() > 0.0 ? Math.abs(d1 - arg1.duration()) : 0.0;
                         if (arg1.duration() > 0.0 ? !(d2 > 2.0) : i != 0) {
-                           mr mrx = yAsMr(jsonobject.toString());
+                           ParticleColorHelper mrx = yAsMr(jsonobject.toString());
                            if (mrx.timed() != null || !mrx.plain().isEmpty()) {
                               double d3 = d2 + (i != 0 ? 0 : 10) + (mrx.timed() == null ? 100 : 0);
                               if (d3 < d0) {
@@ -145,7 +145,7 @@ public final class LyricsLookupClient implements AutoCloseable {
             }
          }
 
-         return mr == null ? mr.unavailable("No lyrics found for this song", 600L) : mr;
+         return mr == null ? ParticleColorHelper.unavailable("No lyrics found for this song", 600L) : mr;
       }
    }
 
@@ -164,15 +164,15 @@ public final class LyricsLookupClient implements AutoCloseable {
          .strip();
    }
 
-   public static mr yAsMr(String arg0) {
+   public static ParticleColorHelper yAsMr(String arg0) {
       JsonObject jsonobject = JsonParser.parseString(arg0).getAsJsonObject();
       if (jsonobject.has("instrumental") && jsonobject.get("instrumental").getAsBoolean()) {
-         return mr.unavailable("Instrumental track", 600L);
+         return ParticleColorHelper.unavailable("Instrumental track", 600L);
       } else {
          if (jsonobject.has("syncedLyrics") && !jsonobject.get("syncedLyrics").isJsonNull()) {
             TimedLyricsParser timedlyricsparser = TimedLyricsParser.pAsX2(jsonobject.get("syncedLyrics").getAsString());
             if (!timedlyricsparser.wAsList().isEmpty()) {
-               return new mr(timedlyricsparser, List.of(), "Synced lyrics", 0L);
+               return new ParticleColorHelper(timedlyricsparser, List.of(), "Synced lyrics", 0L);
             }
          }
 
@@ -187,11 +187,11 @@ public final class LyricsLookupClient implements AutoCloseable {
                .map(var0x -> var0x.codePointCount(0, var0x.length()) > 96 ? var0x.substring(0, var0x.offsetByCodePoints(0, 96)) : var0x)
                .toList();
             if (!list.isEmpty()) {
-               return new mr(null, list, "Lyrics available without timing", 0L);
+               return new ParticleColorHelper(null, list, "Lyrics available without timing", 0L);
             }
          }
 
-         return mr.unavailable("No lyrics found for this song", 600L);
+         return ParticleColorHelper.unavailable("No lyrics found for this song", 600L);
       }
    }
 
