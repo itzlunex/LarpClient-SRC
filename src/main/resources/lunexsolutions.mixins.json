@@ -1,8 +1,8 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "plugin": "lol.lunexsolutions.obf.ReleaseMixinPlugin",
-  "package": "lol.lunexsolutions.obf.q240a4660874b1b31",
+  "plugin": "com.larp.obf.ReleaseMixinPlugin",
+  "package": "com.larp.obf.q240a4660874b1b31",
   "compatibilityLevel": "JAVA_21",
   "client": [
     "WorldRendererUpdateChunksMixin",

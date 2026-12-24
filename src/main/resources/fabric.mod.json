@@ -15,7 +15,7 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "lol.lunexsolutions.LunexSolutions"
+      "com.larpclient.LarpClient"
     ]
   },
   "mixins": [

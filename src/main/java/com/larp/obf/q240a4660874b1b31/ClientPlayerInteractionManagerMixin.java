@@ -1,0 +1,24 @@
+package com.larp.obf.q240a4660874b1b31;
+
+import com.larpclient.module.Backtrack;
+import net.minecraft.class_1297;
+import net.minecraft.class_1657;
+import net.minecraft.class_310;
+import net.minecraft.class_636;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin({class_636.class})
+public abstract class ClientPlayerInteractionManagerMixin {
+   @Inject(
+      method = {"method_2918(Lnet/minecraft/class_1657;Lnet/minecraft/class_1297;)V"},
+      at = {@At("TAIL")}
+   )
+   private void T(class_1657 arg1, class_1297 arg2, CallbackInfo arg3) {
+      if (arg1 == class_310.method_1551().field_1724) {
+         Backtrack.EAsVoid(arg2);
+      }
+   }
+}

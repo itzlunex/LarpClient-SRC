@@ -1,9 +1,9 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "lol.lunexsolutions.obf.q240a4660874b1b31.q10394e4a3e75be25",
+  "package": "com.larp.obf.q240a4660874b1b31.q10394e4a3e75be25",
   "compatibilityLevel": "JAVA_21",
-  "plugin": "lol.lunexsolutions.obf.q240a4660874b1b31.q10394e4a3e75be25.CompatibilityMixinPlugin",
+  "plugin": "com.larp.obf.q240a4660874b1b31.q10394e4a3e75be25.CompatibilityMixinPlugin",
   "client": [
     "ClientPlayerInteractionManagerMixin",
     "ClientWorldMixin",
