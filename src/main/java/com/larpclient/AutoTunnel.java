@@ -281,7 +281,7 @@ public final class AutoTunnel extends WorldModule {
          this.Z = class_243.field_1353;
          if (this.fAsBoolean() && !this.wAsBoolean()) {
             byte b0 = (byte)(this.KAsBoolean() ? 1 : 0);
-            if (((b0) == (this.h) ? 1 : 0) == 0) {
+            if ((b0 != 0) != this.h) {
                this.h = b0 != 0;
                ClientLog.GAsVoid(
                   this.getName(),
