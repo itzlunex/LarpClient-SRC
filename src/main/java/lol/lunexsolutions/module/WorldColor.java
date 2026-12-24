@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.WorldColorPostEffect;
 
@@ -30,10 +32,10 @@ public final class WorldColor extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(32) != 679293802) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "WorldColor",
             "Native lighting tint enabled; color={}; strength={}; grading controls retained",
             Integer.toHexString(this.p.getValue()),
@@ -44,6 +46,6 @@ public final class WorldColor extends Module {
 
    @Override
    public void onDisable() {
-      WorldColorPostEffect.Obf_5819aee9();
+      WorldColorPostEffect.YAsVoid();
    }
 }

@@ -10,7 +10,7 @@ import lol.lunexsolutions.module.HitFX;
 import lol.lunexsolutions.module.HitSounds;
 import lol.lunexsolutions.module.KeybindSetting;
 import lol.lunexsolutions.module.KillFX;
-import lol.lunexsolutions.module.lunex;
+import lol.lunexsolutions.module.Lunex;
 import lol.lunexsolutions.module.Module;
 import lol.lunexsolutions.module.NumberSetting;
 import lol.lunexsolutions.module.Setting;
@@ -62,7 +62,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
       this.build();
    }
 
-   void uAsVoid(Xm arg1, int arg2, int arg3) {
+   void uAsVoid(xm arg1, int arg2, int arg3) {
       this.o = arg2;
       this.Y = arg3;
       this.hAsVoid(arg1);
@@ -93,14 +93,14 @@ final class ModuleSettingsPanel extends SettingsPanel {
 
    @Override
    protected void build() {
-      this.JDoubleOps();
+      this.JAsVoid();
       this.e.clear();
       this.Z.clear();
       this.U = null;
       this.f = null;
       if (this.p != null) {
          Module module = this.p;
-         this.L = module instanceof ModuleNk ModuleNk ? ModuleNk.wAsModeSetting().getValue() : null;
+         this.L = module instanceof nk nk ? nk.wAsModeSetting().getValue() : null;
          this.W = module.getDisplayName();
          this.f = new ModuleToggleWidget("", module);
          this.Q.add(this.f);
@@ -114,7 +114,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
 
          if (module instanceof CustomCrosshair customcrosshair) {
             this.AAsVoid(new ModuleSettingsPanel.Type_v(customcrosshair));
-            ActionButton actionbutton = this.MAsQo("Clear drawing", customcrosshair::Obf_863015af);
+            ActionButton actionbutton = this.MAsQo("Clear drawing", customcrosshair::TAsVoid);
             actionbutton.u = true;
             this.Z.put(actionbutton, customcrosshair::YAsBoolean);
          }
@@ -125,7 +125,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
             this.MAsQo("Choose excluded items", () -> autosell.uAsVoid(this.i, true));
             this.MAsQo("Add held item to selection", () -> {
                try {
-                  autosell.QuaternionDoubleMath(false);
+                  autosell.BAsVoid(false);
                   this.G = "Held item added.";
                } catch (IllegalArgumentException illegalargumentexception) {
                   this.G = illegalargumentexception.getMessage();
@@ -145,13 +145,13 @@ final class ModuleSettingsPanel extends SettingsPanel {
                   }
 
                   if (module instanceof SkinChanger skinchanger) {
-                     this.MAsQo("Apply skin", skinchanger::RenderKStage);
+                     this.MAsQo("Apply skin", skinchanger::KAsVoid);
                      this.MAsQo("Refresh skins", () -> {
                         skinchanger.fAsVoid();
                         this.build();
                         this.layout();
                      });
-                     this.MAsQo("Open skins folder", skinchanger::Obf_5819aee9);
+                     this.MAsQo("Open skins folder", skinchanger::YAsVoid);
                      this.QAsVoid(() -> "Add a 64x64 or 64x32 PNG to the skins folder, then refresh.");
                   }
 
@@ -159,7 +159,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
                      this.MAsQo("Preview sound", hitsounds::IAsVoid);
                   }
 
-                  if (module instanceof AppearanceSync lunex) {
+                  if (module instanceof Lunex lunex) {
                      TextInputWidget textinputwidget = new TextInputWidget("Minecraft username", var1x -> this.w = var1x, 16);
                      textinputwidget.W = this.w;
                      this.AAsVoid(textinputwidget);
@@ -174,7 +174,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
                      this.AAsVoid(this.U);
                   }
 
-                  if (!(module instanceof ModuleNk)) {
+                  if (!(module instanceof nk)) {
                      this.AAsVoid(new SectionHeaderWidget("Keybind"));
                      KeybindSetting keybindsetting = new KeybindSetting(
                         module instanceof HUD ? "Toggle HUD" : "Keybind",
@@ -194,7 +194,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
                      }
 
                      if (module instanceof FakeSpawner fakespawner) {
-                        fakespawner.Obf_5819aee9();
+                        fakespawner.YAsVoid();
                      }
 
                      if (module instanceof FakePay fakepay1) {
@@ -224,7 +224,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
                   this.build();
                   this.layout();
                   if (flag) {
-                     this.ItemStackHelper(this.e.get(section.title()));
+                     this.FAsVoid(this.e.get(section.title()));
                   }
                });
                this.e.put(section.title(), actionbutton1);
@@ -301,7 +301,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
          this.f.render(arg1, arg2, arg3);
       }
 
-      GuiTextureDrawing.oAsVoid(arg1, this.H + 12, this.k - 5, this.r - this.H - 24, false, AutoCloseableResource.I);
+      GuiTextureDrawing.oAsVoid(arg1, this.H + 12, this.k - 5, this.r - this.H - 24, false, bd.I);
    }
 
    @Override
@@ -339,11 +339,11 @@ final class ModuleSettingsPanel extends SettingsPanel {
    }
 
    public void method_25393() {
-      if (this.p instanceof ModuleNk ModuleNk && !Objects.equals(this.L, ModuleNk.wAsModeSetting().getValue())) {
+      if (this.p instanceof nk nk && !Objects.equals(this.L, nk.wAsModeSetting().getValue())) {
          int i = this.b != null && this.b.Q ? 1 : 0;
          this.RAsVoid();
          if (i != 0) {
-            this.l.stream().filter(arg0 -> arg0 instanceof SettingWidget).findFirst().ifPresent(this::ItemStackHelper);
+            this.l.stream().filter(arg0 -> arg0 instanceof SettingWidget).findFirst().ifPresent(this::FAsVoid);
          }
       }
 
@@ -406,7 +406,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
          return (int)Math.floor((arg1 - this.MAsInt()) / this.qAsInt());
       }
 
-      private int IntegerHelper(double arg1) {
+      private int HAsInt(double arg1) {
          return (int)Math.floor((arg1 - this.KAsInt()) / this.qAsInt());
       }
 
@@ -426,25 +426,25 @@ final class ModuleSettingsPanel extends SettingsPanel {
             int k = this.MAsInt();
             int l = this.KAsInt();
             int i1 = j >= 5 ? 1 : 0;
-            GuiDrawing.EmptyActionMarker(arg1, this.k, this.x, i3, this.F, 5, -14999514);
+            GuiDrawing.CAsVoid(arg1, this.k, this.x, i3, this.F, 5, -14999514);
             CrosshairDrawingCodec crosshairdrawingcodec = this.L.mAsXp();
             int j1 = this.L.yAsInt();
-            byte AuraEffectDispatcher = 7;
+            byte b0 = 7;
 
             for (int k1 = 0; k1 < 15; k1++) {
                for (int l1 = 0; l1 < 15; l1++) {
                   int i2 = k + l1 * j;
                   int j2 = l + k1 * j;
                   if (crosshairdrawingcodec.jAsBoolean(l1, k1)) {
-                     GuiTextureDrawing.EmptyActionMarker(arg1, i2, j2, j, j, j1);
+                     GuiTextureDrawing.CAsVoid(arg1, i2, j2, j, j, j1);
                   } else {
-                     GuiTextureDrawing.EmptyActionMarker(arg1, i2, j2, j - i1, j - i1, l1 == AuraEffectDispatcher && k1 == AuraEffectDispatcher ? -12958899 : (l1 != AuraEffectDispatcher && k1 != AuraEffectDispatcher ? -14275533 : -13880517));
+                     GuiTextureDrawing.CAsVoid(arg1, i2, j2, j - i1, j - i1, l1 == b0 && k1 == b0 ? -12958899 : (l1 != b0 && k1 != b0 ? -14275533 : -13880517));
                   }
                }
             }
 
             int j3 = this.KAsInt(arg2);
-            int k3 = this.IntegerHelper(arg3);
+            int k3 = this.HAsInt(arg3);
             if (arg2 >= 0 && UAsBoolean(j3, k3)) {
                GuiTextureDrawing.pAsVoid(arg1, k + j3 * j - 1, l + k3 * j - 1, j + 1, j + 1, -1056964609);
             }
@@ -461,14 +461,14 @@ final class ModuleSettingsPanel extends SettingsPanel {
 
       private void fAsVoid(class_332 arg1, int arg2, int arg3, int arg4, int arg5, boolean arg6) {
          double d0 = Math.min((arg4 - 8) / 2.0, arg5 / 2.0 - 15.0);
-         double PDoubleOps = Math.min(1.0, Math.max(1.0, d0) / CustomCrosshair.JAsInt());
-         GuiDrawing.EmptyActionMarker(arg1, arg2, arg3, arg4, arg5, 5, arg6 ? -14999514 : -2762790);
+         double d1 = Math.min(1.0, Math.max(1.0, d0) / CustomCrosshair.JAsInt());
+         GuiDrawing.CAsVoid(arg1, arg2, arg3, arg4, arg5, 5, arg6 ? -14999514 : -2762790);
          TextDrawing.UAsVoid(arg1, arg6 ? "Dark" : "Light", arg2 + 7, arg3 + 6, arg6 ? -4472376 : -12433328);
          arg1.method_51448().pushMatrix();
 
          try {
             arg1.method_51448().translate(arg2 + arg4 / 2.0F, arg3 + arg5 / 2.0F + 7.0F);
-            arg1.method_51448().scale((float)PDoubleOps, (float)PDoubleOps);
+            arg1.method_51448().scale((float)d1, (float)d1);
             CustomCrosshair.yAsVoid(arg1, 0, 0);
          } finally {
             arg1.method_51448().popMatrix();
@@ -479,7 +479,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
       public boolean click(double arg1, double arg3, int arg5) {
          if (this.L.YAsBoolean() && arg5 <= 1) {
             int i = this.KAsInt(arg1);
-            int j = this.IntegerHelper(arg3);
+            int j = this.HAsInt(arg3);
             if (!UAsBoolean(i, j)) {
                return false;
             } else {
@@ -499,7 +499,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
       public void drag(double arg1, double arg3) {
          if (this.q && this.L.YAsBoolean()) {
             int i = this.KAsInt(arg1);
-            int j = this.IntegerHelper(arg3);
+            int j = this.HAsInt(arg3);
             int k = i - this.D;
             int l = j - this.Z;
             int i1 = Math.max(Math.abs(k), Math.abs(l));
@@ -521,7 +521,7 @@ final class ModuleSettingsPanel extends SettingsPanel {
       public void release() {
          if (this.q) {
             this.q = false;
-            ClientLog.GenericVoidOps("Crosshair", "Drawing edited: {} cells filled", this.L.mAsXp().jAsInt());
+            ClientLog.GAsVoid("Crosshair", "Drawing edited: {} cells filled", this.L.mAsXp().jAsInt());
          }
       }
    }

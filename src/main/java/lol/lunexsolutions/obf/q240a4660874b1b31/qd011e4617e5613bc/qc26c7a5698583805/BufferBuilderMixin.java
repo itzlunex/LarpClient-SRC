@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class BufferBuilderMixin {
    @ModifyVariable(
       method = {"method_23919(FFFIFFIIFFF)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       argsOnly = true,
       ordinal = 0
    )

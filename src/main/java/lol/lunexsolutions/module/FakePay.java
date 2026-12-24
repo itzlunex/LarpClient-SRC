@@ -1,9 +1,11 @@
 package lol.lunexsolutions.module;
 
 import com.google.gson.JsonObject;
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
-import lol.lunexsolutions.TextStyleHelper;
-import lol.lunexsolutions.L8;
+import lol.lunexsolutions.ab;
+import lol.lunexsolutions.l8;
 import java.math.BigDecimal;
 import java.util.List;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
@@ -27,7 +29,7 @@ import net.minecraft.class_9025;
 public final class FakePay extends Module {
    private static volatile FakePay j;
    private volatile boolean g;
-   private final TextStyleHelper c = new TextStyleHelper();
+   private final ab c = new ab();
    private Object z;
    private boolean L;
    private boolean A;
@@ -69,7 +71,7 @@ public final class FakePay extends Module {
    }
 
    private boolean PAsBoolean(String arg1) {
-      return lol.lunexsolutions.PetOrbitPath.ZAsBoolean(this.g, arg1, this::mAsVoid, FakePay::VAsVoid);
+      return lol.lunexsolutions.g.ZAsBoolean(this.g, arg1, this::mAsVoid, FakePay::VAsVoid);
    }
 
    @Override
@@ -90,7 +92,7 @@ public final class FakePay extends Module {
       ClientLog.lAsVoid("FakePay", "Local simulation failed; payment remains blocked", arg0);
    }
 
-   private void mAsVoid(lol.lunexsolutions.PetOrbitPath.Type_t arg1) {
+   private void mAsVoid(lol.lunexsolutions.g.Type_t arg1) {
       class_310 class_310 = getMc();
       if (class_310 != null && class_310.field_1687 != null && class_310.field_1724 != null) {
          if (!arg1.valid()) {
@@ -99,21 +101,21 @@ public final class FakePay extends Module {
                class_310.method_44714().method_44736(class_2561, false);
             }
 
-            ClientLog.XVoidOps("FakePay", "Invalid payment attempt consumed locally");
+            ClientLog.XAsVoid("FakePay", "Invalid payment attempt consumed locally");
          } else {
             if (this.J.getValue() && this.o.getValue()) {
                this.jAsVoid(class_310.field_1687);
                if (!this.c.MAsBoolean(arg1.amount())) {
-                  class_2561 class_2561 = this.CAsText("Not enough fake money. Balance: $ " + lol.lunexsolutions.PetOrbitPath.gAsString(this.c.gAsBigDecimal()));
+                  class_2561 class_2561 = this.CAsText("Not enough fake money. Balance: $ " + lol.lunexsolutions.g.gAsString(this.c.gAsBigDecimal()));
                   if (class_2561 != null) {
                      class_310.method_44714().method_44736(class_2561, false);
                   }
 
-                  ClientLog.XVoidOps("FakePay", "Payment rejected locally: insufficient fake balance");
+                  ClientLog.XAsVoid("FakePay", "Payment rejected locally: insufficient fake balance");
                   return;
                }
 
-               ClientLog.XVoidOps("FakePay", "Local fake balance after payment: {}", this.c.gAsBigDecimal());
+               ClientLog.XAsVoid("FakePay", "Local fake balance after payment: {}", this.c.gAsBigDecimal());
             }
 
             class_2561 class_2561 = JAsText(arg1);
@@ -126,19 +128,19 @@ public final class FakePay extends Module {
                class_310.field_1724.method_5783(class_3417.field_15224, 1.0F, 1.0F);
             }
 
-            ClientLog.XVoidOps("FakePay", "Simulated payment shown locally; nothing sent");
+            ClientLog.XAsVoid("FakePay", "Simulated payment shown locally; nothing sent");
          }
       }
    }
 
-   public static class_2561 JAsText(lol.lunexsolutions.PetOrbitPath.Type_t arg0) {
+   public static class_2561 JAsText(lol.lunexsolutions.g.Type_t arg0) {
       if (!arg0.valid()) {
          throw new IllegalArgumentException("Invalid simulated payment");
       } else {
          return class_2561.method_43470("You paid " + arg0.player() + " ")
             .method_27694(var0x -> var0x.method_36139(16777215))
             .method_10852(class_2561.method_43470("$").method_27694(var0x -> var0x.method_36139(64512)))
-            .method_10852(class_2561.method_43470(" " + lol.lunexsolutions.PetOrbitPath.gAsString(arg0.amount())).method_27694(var0x -> var0x.method_36139(16777215)));
+            .method_10852(class_2561.method_43470(" " + lol.lunexsolutions.g.gAsString(arg0.amount())).method_27694(var0x -> var0x.method_36139(16777215)));
       }
    }
 
@@ -150,12 +152,12 @@ public final class FakePay extends Module {
       this.t = false;
       this.T = 0L;
       this.k = false;
-      this.c.TextStyleHelper(this.tAsBigDecimal());
+      this.c.SAsVoid(this.tAsBigDecimal());
    }
 
    private void jAsVoid(Object arg1) {
       if (this.z != arg1) {
-         this.c.TextStyleHelper(this.tAsBigDecimal());
+         this.c.SAsVoid(this.tAsBigDecimal());
          this.z = arg1;
          this.L = false;
          this.A = false;
@@ -171,7 +173,7 @@ public final class FakePay extends Module {
    }
 
    private BigDecimal tAsBigDecimal() {
-      return BigDecimal.valueOf(this.R.getValue()).scaleByPowerOfTen(9).add(BigDecimal.valueOf(this.w.getValue())).min(TextStyleHelper.j);
+      return BigDecimal.valueOf(this.R.getValue()).scaleByPowerOfTen(9).add(BigDecimal.valueOf(this.w.getValue())).min(ab.j);
    }
 
    public String TAsString() {
@@ -186,7 +188,7 @@ public final class FakePay extends Module {
 
    public String qAsString(String arg1) {
       try {
-         BigDecimal bigdecimal = TextStyleHelper.jAsBigDecimal(arg1);
+         BigDecimal bigdecimal = ab.jAsBigDecimal(arg1);
          BigDecimal bigdecimal1 = BigDecimal.valueOf(1000000000L);
          this.w.setClampedValue(bigdecimal.remainder(bigdecimal1).doubleValue());
          this.R.setClampedValue(bigdecimal.divideToIntegralValue(bigdecimal1).doubleValue());
@@ -202,29 +204,29 @@ public final class FakePay extends Module {
          this.jAsVoid(class_310.field_1687);
       }
 
-      return "Balance: $ " + lol.lunexsolutions.PetOrbitPath.gAsString(this.z == null ? this.tAsBigDecimal() : this.c.gAsBigDecimal());
+      return "Balance: $ " + lol.lunexsolutions.g.gAsString(this.z == null ? this.tAsBigDecimal() : this.c.gAsBigDecimal());
    }
 
    public class_2561 CAsText(String arg1) {
-      return this.e.getValue() ? null : class_2561.method_43470("[lunex/FakePay] " + arg1).method_27694(arg0 -> arg0.method_36139(15834027));
+      return this.e.getValue() ? null : class_2561.method_43470("[Larp/FakePay] " + arg1).method_27694(arg0 -> arg0.method_36139(15834027));
    }
 
    public static class_5250 NAsMutableText(class_5250 arg0, class_2561 arg1) {
-      return j != null && PetMaterialCache.isEnabled() && true ? VAsMutableText(arg0, arg1, "", "") : arg0;
+      return j != null && j.isEnabled() && RecoveredRuntimeOperations.m2(452) == 156406471 ? VAsMutableText(arg0, arg1, "", "") : arg0;
    }
 
    public static class_5250 VAsMutableText(class_5250 arg0, class_2561 arg1, String arg2, String arg3) {
-      if (j != null && PetMaterialCache.isEnabled() && true) {
+      if (j != null && j.isEnabled() && RecoveredRuntimeOperations.m2(453) == 2083052442) {
          FakePay fakepay = j;
          class_310 class_310 = getMc();
          if (fakepay != null && fakepay.g && fakepay.J.getValue() && class_310 != null && class_310.field_1687 != null) {
             fakepay.jAsVoid(class_310.field_1687);
             class_5250 class_5250 = arg1 == null
-               ? TextStyleHelper.vAsMutableText(arg0, fakepay.c.gAsBigDecimal(), arg2, arg3)
-               : (TextStyleHelper.sAsBoolean(arg1, arg2, arg3) ? TextStyleHelper.KAsMutableText(arg0, fakepay.c.gAsBigDecimal()) : arg0);
+               ? ab.vAsMutableText(arg0, fakepay.c.gAsBigDecimal(), arg2, arg3)
+               : (ab.sAsBoolean(arg1, arg2, arg3) ? ab.KAsMutableText(arg0, fakepay.c.gAsBigDecimal()) : arg0);
             if (class_5250 != arg0 && !fakepay.L) {
                fakepay.L = true;
-               ClientLog.GenericVoidOps("FakePay", "Money sidebar row matched; local display override active");
+               ClientLog.GAsVoid("FakePay", "Money sidebar row matched; local display override active");
             }
 
             return class_5250;
@@ -237,15 +239,15 @@ public final class FakePay extends Module {
    }
 
    public static class_2561 wAsText(class_2561 arg0) {
-      if (j != null && PetMaterialCache.isEnabled() && true) {
+      if (j != null && j.isEnabled() && RecoveredRuntimeOperations.m2(454) == 1069701700) {
          FakePay fakepay = j;
          class_310 class_310 = getMc();
          if (arg0 != null && fakepay != null && fakepay.g && fakepay.J.getValue() && class_310 != null && class_310.field_1687 != null) {
             fakepay.jAsVoid(class_310.field_1687);
-            class_2561 class_2561 = TextStyleHelper.QAsText(arg0, fakepay.c.gAsBigDecimal());
+            class_2561 class_2561 = ab.QAsText(arg0, fakepay.c.gAsBigDecimal());
             if (class_2561 != arg0 && !fakepay.A) {
                fakepay.A = true;
-               ClientLog.GenericVoidOps("FakePay", "Tab footer money matched; shared local balance override active");
+               ClientLog.GAsVoid("FakePay", "Tab footer money matched; shared local balance override active");
             }
 
             return class_2561;
@@ -258,12 +260,12 @@ public final class FakePay extends Module {
    }
 
    public static class_2561 hAsText(class_2561 arg0, boolean arg1) {
-      if (j != null && PetMaterialCache.isEnabled() && true) {
+      if (j != null && j.isEnabled() && RecoveredRuntimeOperations.m2(455) == 493602341) {
          FakePay fakepay = j;
          class_310 class_310 = getMc();
          if (arg0 != null && fakepay != null && fakepay.g && fakepay.J.getValue() && class_310 != null && class_310.field_1687 != null) {
             fakepay.jAsVoid(class_310.field_1687);
-            class_2561 class_2561 = TextStyleHelper.JAsText(arg0, fakepay.c.gAsBigDecimal());
+            class_2561 class_2561 = ab.JAsText(arg0, fakepay.c.gAsBigDecimal());
             if (class_2561 != arg0 && (arg1 ? !fakepay.t : !fakepay.U)) {
                if (arg1) {
                   fakepay.t = true;
@@ -271,7 +273,7 @@ public final class FakePay extends Module {
                   fakepay.U = true;
                }
 
-               ClientLog.GenericVoidOps("FakePay", "Balance response matched in {}; shared local balance override active", arg1 ? "action bar" : "chat");
+               ClientLog.GAsVoid("FakePay", "Balance response matched in {}; shared local balance override active", arg1 ? "action bar" : "chat");
             }
 
             return class_2561;
@@ -304,7 +306,7 @@ public final class FakePay extends Module {
                      class_268 class_268 = class_269.method_1164(class_9011.comp_2127());
                      class_5250 class_5250 = class_268.method_1142(class_268, class_9011.method_55387());
                      class_5250 class_5250x = class_9011.method_55386(arg0.method_55380(class_9025.field_47567));
-                     ClientLog.GenericVoidOps(
+                     ClientLog.GAsVoid(
                         "FakePay",
                         "Sidebar owner={} team={} label={} value={}",
                         eAsString(class_9011.comp_2127()),
@@ -334,8 +336,8 @@ public final class FakePay extends Module {
    public static boolean tAsBoolean(class_2596<?> arg0) {
       FakePay fakepay = j;
       if (fakepay != null && fakepay.g) {
-         String s = L8.iAsString(arg0);
-         return s == null ? false : lol.lunexsolutions.PetOrbitPath.ZAsBoolean(true, s, var1xx -> {
+         String s = l8.iAsString(arg0);
+         return s == null ? false : lol.lunexsolutions.g.ZAsBoolean(true, s, var1xx -> {
             class_310 class_310 = getMc();
             if (class_310 != null) {
                class_638 class_638 = class_310.field_1687;
@@ -349,7 +351,7 @@ public final class FakePay extends Module {
                      }
                   }
                });
-               ClientLog.XVoidOps("FakePay", "Final outgoing payment packet blocked");
+               ClientLog.XAsVoid("FakePay", "Final outgoing payment packet blocked");
             }
          }, FakePay::VAsVoid);
       } else {
@@ -359,11 +361,11 @@ public final class FakePay extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(456) != 795578727) {
+         throw new AuthorizationChangedException();
       } else {
          this.DAsVoid();
-         ClientLog.GenericVoidOps("FakePay", "Local /pay simulation active; valid and invalid payment attempts are blocked");
+         ClientLog.GAsVoid("FakePay", "Local /pay simulation active; valid and invalid payment attempts are blocked");
       }
    }
 
@@ -374,6 +376,6 @@ public final class FakePay extends Module {
          this.g = false;
       }
 
-      ClientLog.XVoidOps("FakePay", "Runtime released; command guard follows enabled preference");
+      ClientLog.XAsVoid("FakePay", "Runtime released; command guard follows enabled preference");
    }
 }

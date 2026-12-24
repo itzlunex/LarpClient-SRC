@@ -115,7 +115,7 @@ public final class SodiumTerrainMaterialBridge {
 
                   object = OAsObject(arg0, arg1);
                   map.put(arg1, object);
-                  ClientLog.GenericVoidOps("TerrainMaterials", "Wet Ground and Snow Ground draw Sodium {} pass {} through their variant program", uAsString(), arg1);
+                  ClientLog.GAsVoid("TerrainMaterials", "Wet Ground and Snow Ground draw Sodium {} pass {} through their variant program", uAsString(), arg1);
                }
 
                GL31C.glBindBufferBase(35345, 30, WetReflectionEffect.gAsInt());
@@ -126,7 +126,7 @@ public final class SodiumTerrainMaterialBridge {
             ClientLog.lAsVoid(
                "TerrainMaterials", "stage=sodium-variant; Wet Ground and Snow Ground keep Sodium output until resource reload", reflectiveoperationexception
             );
-            WetReflectionEffect.Obf_863015af();
+            WetReflectionEffect.TAsVoid();
             return null;
          }
       } else {
@@ -151,7 +151,7 @@ public final class SodiumTerrainMaterialBridge {
             }
 
             if (!A) {
-               ChunkRegionHelper();
+               MAsVoid();
             }
          } catch (RuntimeException | LinkageError | ReflectiveOperationException reflectiveoperationexception) {
             sAsVoid(reflectiveoperationexception);
@@ -159,10 +159,10 @@ public final class SodiumTerrainMaterialBridge {
       }
    }
 
-   private static synchronized void ChunkRegionHelper() {
+   private static synchronized void MAsVoid() {
       if (!A) {
          A = true;
-         ClientLog.GenericVoidOps("TerrainMaterials", "Snow Ground tags Sodium {} chunk meshes; relief follows block corners without subdivision", uAsString());
+         ClientLog.GAsVoid("TerrainMaterials", "Snow Ground tags Sodium {} chunk meshes; relief follows block corners without subdivision", uAsString());
       }
    }
 
@@ -172,7 +172,7 @@ public final class SodiumTerrainMaterialBridge {
          ClientLog.lAsVoid("TerrainMaterials", "stage=sodium-snow-mesh; Snow Ground keeps Sodium output until resource reload", arg0);
          class_310 class_310 = net.minecraft.class_310.method_1551();
          if (class_310 != null) {
-            class_310.execute(WetReflectionEffect::Obf_863015af);
+            class_310.execute(WetReflectionEffect::TAsVoid);
          }
       }
    }
@@ -222,7 +222,7 @@ public final class SodiumTerrainMaterialBridge {
          if (matcher1.find()) {
             throw new IllegalStateException("Sodium " + arg2.getName() + " chunk shader has more than one main()");
          } else {
-            String s1 = arg0.substring(0, j) + arg1 + "\nvoid lunex_sodium_main()" + arg0.substring(i);
+            String s1 = arg0.substring(0, j) + arg1 + "\nvoid larp_sodium_main()" + arg0.substring(i);
             if (arg2 == ShaderType.VERTEX) {
                return s1;
             } else {
@@ -235,7 +235,7 @@ public final class SodiumTerrainMaterialBridge {
                   if (matcher.find()) {
                      throw new IllegalStateException("Sodium fragment chunk shader fogs color more than once");
                   } else {
-                     return s1.substring(0, j) + "fragColor = _linearFog(lunex_terrain(color)," + s1.substring(i);
+                     return s1.substring(0, j) + "fragColor = _linearFog(larp_terrain(color)," + s1.substring(i);
                   }
                }
             }
@@ -244,17 +244,17 @@ public final class SodiumTerrainMaterialBridge {
    }
 
    public static String dAsString(String arg0, Function<String, String> arg1) {
-      Matcher matcher = StartupPresentation.matcher(arg0);
+      Matcher matcher = W.matcher(arg0);
       StringBuilder stringbuilder = new StringBuilder();
 
       while (matcher.find()) {
          String s = arg1.apply(matcher.group(1));
          if (s == null) {
-            throw new IllegalStateException("Missing lunex shader include " + matcher.group(1));
+            throw new IllegalStateException("Missing Larp shader include " + matcher.group(1));
          }
 
-         if (StartupPresentation.matcher(s).find()) {
-            throw new IllegalStateException("Nested lunex shader include in " + matcher.group(1));
+         if (W.matcher(s).find()) {
+            throw new IllegalStateException("Nested Larp shader include in " + matcher.group(1));
          }
 
          matcher.appendReplacement(stringbuilder, Matcher.quoteReplacement(s));
@@ -284,10 +284,10 @@ public final class SodiumTerrainMaterialBridge {
          c = false;
       }
 
-      Object object1 = object.getClass().getMethod("bindUniformBlockOptional", String.class, int.class).invoke(object, "LunexMaterial", 30);
+      Object object1 = object.getClass().getMethod("bindUniformBlockOptional", String.class, int.class).invoke(object, "LarpMaterial", 30);
       if (object1 == null) {
          UAsVoid(object);
-         throw new IllegalStateException("Sodium terrain material variant lost its LunexMaterial block");
+         throw new IllegalStateException("Sodium terrain material variant lost its LarpMaterial block");
       } else {
          return object;
       }
@@ -298,12 +298,12 @@ public final class SodiumTerrainMaterialBridge {
          D = arg0.getClass().getMethod("pass");
       }
 
-      Object object = PetParticleEmitter.invoke(arg0);
+      Object object = D.invoke(arg0);
       if (w == null) {
          w = object.getClass().getMethod("isTranslucent");
       }
 
-      return (Boolean)StartupPresentation.invoke(object);
+      return (Boolean)w.invoke(object);
    }
 
    private static void EAsVoid(Map<Object, Object> arg0) {
@@ -381,12 +381,12 @@ public final class SodiumTerrainMaterialBridge {
             Class oclass = Class.forName("net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer", false, classloader);
             Class oclass1 = Class.forName("net.caffeinemc.mods.sodium.client.render.chunk.vertex.format.ChunkVertexEncoder$Vertex", false, classloader);
             N = oclass.getDeclaredField("vertices");
-            if (Aura.getType() != oclass1.arrayType()) {
+            if (N.getType() != oclass1.arrayType()) {
                throw new NoSuchFieldException(
                   "net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer.vertices is no longer a vertex array"
                );
             } else {
-               Aura.setAccessible(true);
+               N.setAccessible(true);
                Z = QAsField(oclass1, "x", float.class);
                C = QAsField(oclass1, "y", float.class);
                Q = QAsField(oclass1, "z", float.class);

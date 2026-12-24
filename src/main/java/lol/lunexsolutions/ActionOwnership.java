@@ -40,7 +40,7 @@ public final class ActionOwnership {
       return arg0 || !(arg1 < arg2 * 1.15F);
    }
 
-   public static double ODoubleOps(double arg0) {
+   public static double OAsDouble(double arg0) {
       if (arg0 <= 3.0) {
          return 4.0 * arg0;
       } else {
@@ -58,7 +58,7 @@ public final class ActionOwnership {
    ) {
       float f = (float)(1.0 + arg0) * (0.2F + 0.8F * arg2 * arg2);
       if (arg5 && arg6) {
-         f += (float)(ODoubleOps(arg3) + 0.5 * arg7 * arg3);
+         f += (float)(OAsDouble(arg3) + 0.5 * arg7 * arg3);
       }
 
       if (arg8) {
@@ -137,7 +137,7 @@ public final class ActionOwnership {
       return arg0 < -0.3 && arg2 > -0.1 || arg5 > arg4;
    }
 
-   public static int Obf_fb0f88b2(int arg0) {
+   public static int XAsInt(int arg0) {
       return Math.max(0, arg0) + 3;
    }
 

@@ -76,14 +76,14 @@ public final class ChinaHatFireRenderer {
 
    public static double NAsDouble(double arg0, double arg2) {
       double d0 = 0.7224999999999999;
-      double PDoubleOps = 1.15;
-      return (PDoubleOps * d0 + 0.95 * d0 * d0) * arg2 * arg0 + 0.1368 * arg0;
+      double d1 = 1.15;
+      return (d1 * d0 + 0.95 * d0 * d0) * arg2 * arg0 + 0.1368 * arg0;
    }
 
    public void IAsVoid(double arg1, double arg3, double arg5, double arg7, double arg9, double arg11, double arg13, double arg15, double arg17) {
       double d0 = arg1 - this.E;
-      double PDoubleOps = (arg3 - this.i) * (arg3 - this.i) + (arg5 - this.K) * (arg5 - this.K) + (arg7 - this.o) * (arg7 - this.o);
-      if (!(d0 >= 0.0) || d0 > 0.25 || PDoubleOps > 4.0) {
+      double d1 = (arg3 - this.i) * (arg3 - this.i) + (arg5 - this.K) * (arg5 - this.K) + (arg7 - this.o) * (arg7 - this.o);
+      if (!(d0 >= 0.0) || d0 > 0.25 || d1 > 4.0) {
          this.gAsVoid();
          this.E = arg1;
          this.i = arg3;
@@ -103,11 +103,11 @@ public final class ChinaHatFireRenderer {
             if (this.Y[i] >= this.B[i]) {
                this.kAsVoid(i);
             } else {
-               double VoidPredicate3 = (this.Z[i] ? 2.5 : 1.9) * arg17 * arg15 * d0;
-               double Obf_37bd83b7 = this.c[i] * arg9 + this.D[i] * arg11 + this.z[i] * arg13 + VoidPredicate3;
-               this.c[i] = (this.c[i] - arg9 * (Obf_37bd83b7 - VoidPredicate3)) * d3 + arg9 * Obf_37bd83b7;
-               this.D[i] = (this.D[i] - arg11 * (Obf_37bd83b7 - VoidPredicate3)) * d3 + arg11 * Obf_37bd83b7;
-               this.z[i] = (this.z[i] - arg13 * (Obf_37bd83b7 - VoidPredicate3)) * d3 + arg13 * Obf_37bd83b7;
+               double d4 = (this.Z[i] ? 2.5 : 1.9) * arg17 * arg15 * d0;
+               double d5 = this.c[i] * arg9 + this.D[i] * arg11 + this.z[i] * arg13 + d4;
+               this.c[i] = (this.c[i] - arg9 * (d5 - d4)) * d3 + arg9 * d5;
+               this.D[i] = (this.D[i] - arg11 * (d5 - d4)) * d3 + arg11 * d5;
+               this.z[i] = (this.z[i] - arg13 * (d5 - d4)) * d3 + arg13 * d5;
                this.X[i] = this.X[i] + this.c[i] * d0;
                this.e[i] = this.e[i] + this.D[i] * d0;
                this.V[i] = this.V[i] + this.z[i] * d0;
@@ -119,15 +119,15 @@ public final class ChinaHatFireRenderer {
          double d20 = Math.abs(arg11) < 0.9 ? 0.0 : 1.0;
          double d21 = Math.abs(arg11) < 0.9 ? 1.0 : 0.0;
          double d6 = d21 * arg13 - 0.0 * arg11;
-         double Obf_e9a65e8b = 0.0 * arg9 - d20 * arg13;
+         double d7 = 0.0 * arg9 - d20 * arg13;
          double d8 = d20 * arg11 - d21 * arg9;
-         double d9 = Math.sqrt(d6 * d6 + Obf_e9a65e8b * Obf_e9a65e8b + d8 * d8);
+         double d9 = Math.sqrt(d6 * d6 + d7 * d7 + d8 * d8);
          d6 /= d9;
-         Obf_e9a65e8b /= d9;
+         d7 /= d9;
          d8 /= d9;
-         double d10 = arg11 * d8 - arg13 * Obf_e9a65e8b;
+         double d10 = arg11 * d8 - arg13 * d7;
          double d11 = arg13 * d6 - arg9 * d8;
-         double d12 = arg9 * Obf_e9a65e8b - arg11 * d6;
+         double d12 = arg9 * d7 - arg11 * d6;
          this.O += 120.0 * d0;
          this.A += 90.0 * d0;
 
@@ -150,10 +150,10 @@ public final class ChinaHatFireRenderer {
                int k = this.J++;
                this.Z[k] = j != 0;
                this.X[k] = this.i + (arg3 - this.i) * d13 + (d6 * d16 + d10 * d17) * d14;
-               this.e[k] = this.K + (arg5 - this.K) * d13 + (Obf_e9a65e8b * d16 + d11 * d17) * d14;
+               this.e[k] = this.K + (arg5 - this.K) * d13 + (d7 * d16 + d11 * d17) * d14;
                this.V[k] = this.o + (arg7 - this.o) * d13 + (d8 * d16 + d12 * d17) * d14;
                this.c[k] = arg9 * d18 + (d6 * d16 + d10 * d17) * d19 + this.b * 0.5;
-               this.D[k] = arg11 * d18 + (Obf_e9a65e8b * d16 + d11 * d17) * d19 + this.p * 0.5;
+               this.D[k] = arg11 * d18 + (d7 * d16 + d11 * d17) * d19 + this.p * 0.5;
                this.z[k] = arg13 * d18 + (d8 * d16 + d12 * d17) * d19 + this.u * 0.5;
                this.B[k] = (float)(j != 0 ? 0.36 + this.v.nextDouble() * 0.16 : 0.6 + this.v.nextDouble() * 0.25);
                this.Y[k] = (float)((1.0 - d13) * d0);
@@ -189,29 +189,29 @@ public final class ChinaHatFireRenderer {
    }
 
    public void RAsVoid(ChinaHatFireRenderer.Type_v arg1, int arg2, int arg3, double arg4) {
-      int i = Obf_fb0f88b2.xAsInt(arg2, -13631488, 0.3);
-      int j = Obf_fb0f88b2.xAsInt(arg3, -1, 0.35);
+      int i = bg.xAsInt(arg2, -13631488, 0.3);
+      int j = bg.xAsInt(arg3, -1, 0.35);
 
       for (int k = 0; k < 2; k++) {
          for (int l = 0; l < this.J; l++) {
             if (this.Z[l] == (k == 1)) {
                double d0 = Math.clamp(this.Y[l] / this.B[l], 0.0F, 1.0F);
-               double PDoubleOps;
+               double d1;
                double d2;
                int i1;
                if (this.Z[l]) {
-                  PDoubleOps = 1.0 - 0.55 * d0;
+                  d1 = 1.0 - 0.55 * d0;
                   d2 = FAsDouble(d0, 0.18) * (1.0 - d0) * 0.9;
-                  i1 = Obf_fb0f88b2.xAsInt(j, arg3, d0);
+                  i1 = bg.xAsInt(j, arg3, d0);
                } else {
-                  PDoubleOps = d0 < 0.15 ? 0.55 + 0.45 * d0 / 0.15 : 1.0 - 0.6 * (d0 - 0.15) / 0.85;
+                  d1 = d0 < 0.15 ? 0.55 + 0.45 * d0 / 0.15 : 1.0 - 0.6 * (d0 - 0.15) / 0.85;
                   d2 = FAsDouble(d0, 0.22) * (1.0 - d0) * 0.62;
-                  i1 = d0 < 0.4 ? Obf_fb0f88b2.xAsInt(arg3, arg2, d0 / 0.4) : Obf_fb0f88b2.xAsInt(arg2, i, (d0 - 0.4) / 0.6);
+                  i1 = d0 < 0.4 ? bg.xAsInt(arg3, arg2, d0 / 0.4) : bg.xAsInt(arg2, i, (d0 - 0.4) / 0.6);
                }
 
                int j1 = (int)Math.round(Math.clamp(d2 * arg4, 0.0, 1.0) * 255.0);
                if (j1 != 0) {
-                  arg1.GenericVoidOps(this.X[l], this.e[l], this.V[l], this.N[l] * PDoubleOps, this.Z[l] ? 1.4 : 1.8, this.h[l], j1 << 24 | i1 & 16777215);
+                  arg1.GAsVoid(this.X[l], this.e[l], this.V[l], this.N[l] * d1, this.Z[l] ? 1.4 : 1.8, this.h[l], j1 << 24 | i1 & 16777215);
                }
             }
          }
@@ -242,7 +242,7 @@ public final class ChinaHatFireRenderer {
          .withCull(false)
          .build();
       static final class_1921 Q = class_1921.method_75940(
-         "lunex_china_hat_fire",
+         "larp_china_hat_fire",
          class_12247.method_75927(V).method_75934("Sampler0", class_2960.method_60655("lunexsolutions", "textures/particles/flame.png")).method_75938()
       );
       private static long z = -1L;
@@ -250,6 +250,6 @@ public final class ChinaHatFireRenderer {
 
    @FunctionalInterface
    public interface Type_v {
-      void GenericVoidOps(double arg1, double arg3, double arg5, double arg7, double arg9, double arg11, int arg13);
+      void GAsVoid(double arg1, double arg3, double arg5, double arg7, double arg9, double arg11, int arg13);
    }
 }

@@ -21,7 +21,7 @@ public abstract class HeldItemRendererMixin {
 
    @Inject(
       method = {"method_3215(Lnet/minecraft/class_1268;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void J(class_1268 arg1, CallbackInfo arg2) {
@@ -39,7 +39,7 @@ public abstract class HeldItemRendererMixin {
 
    @Inject(
       method = {"method_3220()V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void w(CallbackInfo arg1) {
       FakeSpawnerController fakespawnercontroller = FakeSpawnerController.ZAsMa();

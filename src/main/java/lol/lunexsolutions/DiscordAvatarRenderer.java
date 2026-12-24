@@ -24,7 +24,7 @@ public final class DiscordAvatarRenderer {
    private static final int X = 512;
    private static final long P = TimeUnit.MINUTES.toNanos(1L);
    private static final AtomicInteger L = new AtomicInteger();
-   private final class_2960 g = class_2960.method_60655("lunexsolutions", "discord/avatar-" + JumpFX.getAndIncrement());
+   private final class_2960 g = class_2960.method_60655("lunexsolutions", "discord/avatar-" + L.getAndIncrement());
    private volatile String H = "";
    private volatile CrosshairSettings.Type_q G;
    private volatile boolean p;
@@ -38,7 +38,7 @@ public final class DiscordAvatarRenderer {
       if (discordavatarclient != null && arg4 > 0) {
          String s = discordavatarclient.id() + "/" + discordavatarclient.avatar();
          if (!s.equals(this.H)) {
-            this.EmptyActionMarker();
+            this.CAsVoid();
             this.H = s;
          }
 
@@ -55,17 +55,17 @@ public final class DiscordAvatarRenderer {
             if (!this.HAsBoolean(crosshairsettings$type_q, j)) {
                return false;
             } else {
-               arg1.method_25293(class_10799.field_56883, this.g, arg2, arg3, 0.0F, 0.0F, arg4, arg4, this.y, this.y, this.y, this.y, AutoCloseableQg.iAsInt(-1));
+               arg1.method_25293(class_10799.field_56883, this.g, arg2, arg3, 0.0F, 0.0F, arg4, arg4, this.y, this.y, this.y, this.y, qg.iAsInt(-1));
                return true;
             }
          }
       } else {
-         this.EmptyActionMarker();
+         this.CAsVoid();
          return false;
       }
    }
 
-   public void EmptyActionMarker() {
+   public void CAsVoid() {
       if (this.Q != null || !this.H.isEmpty()) {
          if (this.Q != null) {
             class_310.method_1551().method_1531().method_4615(this.g);
@@ -106,7 +106,7 @@ public final class DiscordAvatarRenderer {
 
          this.Q = discordavatarrenderer$type_d;
          this.y = arg2;
-         ClientLog.XVoidOps("Discord", "Prepared the linked avatar AtEStateHelper {} pixels", arg2);
+         ClientLog.XAsVoid("Discord", "Prepared the linked avatar at {} pixels", arg2);
          return true;
       }
    }
@@ -114,7 +114,7 @@ public final class DiscordAvatarRenderer {
    private void gAsVoid(DiscordAvatarClient arg1, String arg2) {
       this.p = true;
       String s = arg1.avatarUrl(128);
-      Thread.ofPlatform().daemon().name("lunex-Discord-Avatar").start(() -> {
+      Thread.ofPlatform().daemon().name("Larp-Discord-Avatar").start(() -> {
          try {
             byte[] abyte = HttpsJsonClient.gAsByteArray(s, 262144, "image/png");
             dAsVoid(abyte);
@@ -140,7 +140,7 @@ public final class DiscordAvatarRenderer {
             int i = bytebuffer.getInt();
             int j = bytebuffer.getInt();
             if (i < 1 || j < 1 || i > 512 || j > 512) {
-               throw new IOException("Avatar is " + i + "x" + j + "; AtEStateHelper most 512 per side");
+               throw new IOException("Avatar is " + i + "x" + j + "; at most 512 per side");
             }
          } else {
             throw new IOException("Avatar response is not a PNG");
@@ -204,9 +204,9 @@ public final class DiscordAvatarRenderer {
 
             for (int i = 0; i < this.I; i++) {
                for (int j = 0; j < this.I; j++) {
-                  double PDoubleOps = d0 - Math.hypot(j + 0.5 - d0, i + 0.5 - d0);
+                  double d1 = d0 - Math.hypot(j + 0.5 - d0, i + 0.5 - d0);
                   int k = aint[i * this.I + j];
-                  int l = (int)Math.round((k >>> 24) * Math.clamp(PDoubleOps + 0.5, 0.0, 1.0));
+                  int l = (int)Math.round((k >>> 24) * Math.clamp(d1 + 0.5, 0.0, 1.0));
                   class_1011.method_61941(j, i, l << 24 | k & 16777215);
                }
             }

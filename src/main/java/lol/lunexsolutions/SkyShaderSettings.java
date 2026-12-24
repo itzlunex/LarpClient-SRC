@@ -17,17 +17,17 @@ public final class SkyShaderSettings {
 
    private static String EAsString(String arg0) {
       StringBuilder stringbuilder = new StringBuilder();
-      byte AuraEffectDispatcher = 1;
+      byte b0 = 1;
 
       for (int i : arg0.codePoints().toArray()) {
          if (!Character.isLetterOrDigit(i)) {
-            AuraEffectDispatcher = 1;
+            b0 = 1;
          } else {
-            if (AuraEffectDispatcher != 0 || Character.isUpperCase(i)) {
+            if (b0 != 0 || Character.isUpperCase(i)) {
                stringbuilder.appendCodePoint(Character.toLowerCase(i));
             }
 
-            AuraEffectDispatcher = 0;
+            b0 = 0;
          }
       }
 
@@ -35,7 +35,7 @@ public final class SkyShaderSettings {
    }
 
    public static int GAsInt(Module arg0, String arg1) {
-      if (arg0 instanceof ModuleNk) {
+      if (arg0 instanceof nk) {
          return Math.min(IAsInt("Sky Shader", arg1), Math.min(IAsInt("CustomSky", arg1), IAsInt("Sky", arg1)));
       } else {
          int i = Math.min(IAsInt(arg0.getDisplayName(), arg1), IAsInt(arg0.getName(), arg1));

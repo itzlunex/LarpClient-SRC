@@ -11,7 +11,7 @@ public final class ReleaseMixinPlugin implements IMixinConfigPlugin {
    private boolean f0;
 
    private static String m0() {
-      return "MCowBQYDK2VwAyEArWjHusXwRacOd8MTDBrSZ7jyqPezfhCqgR/BlockPosFactory+YbGH0=";
+      return "MCowBQYDK2VwAyEArWjHusXwRacOd8MTDBrSZ7jyqPezfhCqgR/px+YbGH0=";
    }
 
    public void onLoad(String arg1) {
@@ -19,11 +19,18 @@ public final class ReleaseMixinPlugin implements IMixinConfigPlugin {
    }
 
    public void acceptTargets(Set<String> arg1, Set<String> arg2) {
+      if (this.f0) {
+         try {
+            ReleaseArchiveVerifier.m2(arg2);
+         } catch (IllegalStateException illegalstateexception) {
+            throw m1("Mixin target admission", illegalstateexception);
+         }
+      }
    }
 
-   private static LinkageError FloatArrayMath(String arg0, Exception arg1) {
-      String s = "[lunex/Auth] Protected release rejected during " + arg0 + "; remove modifying mods, restore the intact release archive and restart";
-      System.getLogger("lunex/Auth").log(Level.ERROR, s, arg1);
+   private static LinkageError m1(String arg0, Exception arg1) {
+      String s = "[Larp/Auth] Protected release rejected during " + arg0 + "; remove modifying mods, restore the intact release archive and restart";
+      System.getLogger("Larp/Auth").log(Level.ERROR, s, arg1);
       return new LinkageError(s, arg1);
    }
 

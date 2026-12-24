@@ -7,5 +7,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin({class_304.class})
 public interface KeyBindingAccessor {
    @Accessor("field_1661")
-   int clickCount();
+   int lunexClickCount();
 }

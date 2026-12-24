@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class HeldItemFeatureRendererRenderMixin {
    @Inject(
       method = {"method_17162(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;ILnet/minecraft/class_10426;FF)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void I(class_4587 arg1, class_11659 arg2, int arg3, class_10426 arg4, float arg5, float arg6, CallbackInfo arg7) {

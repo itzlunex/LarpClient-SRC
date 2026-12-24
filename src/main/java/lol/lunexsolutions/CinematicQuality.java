@@ -23,16 +23,16 @@ public enum CinematicQuality {
       this.l = arg13;
    }
 
-   public int IntegerHelper() {
-      return Math.min(this.t, BooleanIntCounter.jAsInt(this.t));
+   public int HAsInt() {
+      return Math.min(this.t, x9.jAsInt(this.t));
    }
 
    public int EAsInt() {
-      return Math.max(8, BooleanIntCounter.jAsInt(this.j));
+      return Math.max(8, x9.jAsInt(this.j));
    }
 
    public boolean dAsBoolean() {
-      return BooleanIntCounter.K != BloomQuality.Type_w.Off;
+      return x9.K != BloomQuality.Type_w.Off;
    }
 
    public static CinematicQuality xAsM7(String arg0) {

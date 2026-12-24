@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import net.minecraft.class_1297;
 import net.minecraft.class_1511;
@@ -19,7 +21,7 @@ public final class CrystalOptimizer extends Module {
    private boolean s;
 
    public CrystalOptimizer() {
-      super("Crystal Optimizer", "Crystals you break disappear AtEStateHelper once client-side for faster placement", Category.COMBAT, -1);
+      super("Crystal Optimizer", "Crystals you break disappear at once client-side for faster placement", Category.COMBAT, -1);
       v = this;
    }
 
@@ -27,8 +29,8 @@ public final class CrystalOptimizer extends Module {
       return arg0 > 0.0 || arg2 > 0;
    }
 
-   public static void PlayerActionHandler(class_1657 arg0, class_1297 arg1) {
-      if (v != null && FontPreset.isEnabled() && true) {
+   public static void OAsVoid(class_1657 arg0, class_1297 arg1) {
+      if (v != null && v.isEnabled() && RecoveredRuntimeOperations.m2(119) == 344366716) {
          CrystalOptimizer crystaloptimizer = v;
          if (crystaloptimizer != null && crystaloptimizer.isRuntimeActive() && arg1 instanceof class_1511 class_1511) {
             class_310 class_310 = getMc();
@@ -52,7 +54,7 @@ public final class CrystalOptimizer extends Module {
                   class_310.field_1687.method_2945(class_1511.method_5628(), class_5529.field_26998);
                   crystaloptimizer.x = "Ready";
                   if (!crystaloptimizer.s) {
-                     ClientLog.XVoidOps("CrystalOptimizer", "First crystal {} removed locally after the attack packet", class_1511.method_5628());
+                     ClientLog.XAsVoid("CrystalOptimizer", "First crystal {} removed locally after the attack packet", class_1511.method_5628());
                      crystaloptimizer.s = true;
                   }
                }
@@ -68,12 +70,12 @@ public final class CrystalOptimizer extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(120) != 946076437) {
+         throw new AuthorizationChangedException();
       } else {
          this.x = "Ready";
          this.s = false;
-         ClientLog.GenericVoidOps("CrystalOptimizer", "Enabled; crystals you break are removed client-side after the native attack");
+         ClientLog.GAsVoid("CrystalOptimizer", "Enabled; crystals you break are removed client-side after the native attack");
       }
    }
 }

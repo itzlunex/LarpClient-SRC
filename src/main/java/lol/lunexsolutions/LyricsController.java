@@ -18,7 +18,7 @@ public final class LyricsController implements AutoCloseable {
    private final LinkedHashMap<String, LyricsController.Type_j> v = new LinkedHashMap<>(16, 0.75F, true);
    private volatile LyricsController.Type_r p = new LyricsController.Type_r(null, null, "Looking for Spotify desktop…");
    private volatile boolean a;
-   private volatile CompletableFuture<Mr> T;
+   private volatile CompletableFuture<mr> T;
    private String f;
    private long c;
    private static LyricsController w;
@@ -32,11 +32,11 @@ public final class LyricsController implements AutoCloseable {
       this.u = arg1;
       this.A = arg2;
       this.S = Executors.newSingleThreadScheduledExecutor(arg0 -> {
-         Thread thread = new Thread(arg0, "lunex Spotify lyrics");
+         Thread thread = new Thread(arg0, "Larp Spotify lyrics");
          thread.setDaemon(true);
          return thread;
       });
-      this.S.scheduleWithFixedDelay(this::Obf_5819aee9, 0L, arg3, TimeUnit.MILLISECONDS);
+      this.S.scheduleWithFixedDelay(this::YAsVoid, 0L, arg3, TimeUnit.MILLISECONDS);
    }
 
    public LyricsController.Type_r kAsWk_Type_r() {
@@ -48,33 +48,33 @@ public final class LyricsController implements AutoCloseable {
          w = new LyricsController();
       }
 
-      JumpFX.add(arg0);
+      L.add(arg0);
       return w;
    }
 
    public static synchronized void eAsVoid(Object arg0) {
-      if (JumpFX.remove(arg0) && JumpFX.isEmpty() && w != null) {
-         StartupPresentation.close();
+      if (L.remove(arg0) && L.isEmpty() && w != null) {
+         w.close();
          w = null;
       }
    }
 
-   private void Obf_5819aee9() {
+   private void YAsVoid() {
       if (!this.a) {
          try {
             long i = System.nanoTime();
             if (this.T != null && this.T.isDone()) {
-               Mr Mr = this.T.join();
-               long j = Math.min(Mr.retryAfterSeconds(), 31536000L);
+               mr mr = this.T.join();
+               long j = Math.min(mr.retryAfterSeconds(), 31536000L);
                long k = TimeUnit.SECONDS.toNanos(j);
                long l = j > 0L ? ThreadLocalRandom.current().nextLong(k / 4L + 1L) : 0L;
                long i1 = j > 0L ? i + k + l : 9223372036854775807L;
-               this.v.put(this.f, new LyricsController.Type_j(Mr, i1));
+               this.v.put(this.f, new LyricsController.Type_j(mr, i1));
                if (this.v.size() > 16) {
                   this.v.remove(this.v.keySet().iterator().next());
                }
 
-               if (Mr.status().startsWith("Lyrics lookup rate limited") || Mr.status().startsWith("Lyrics provider busy; retrying shortly")) {
+               if (mr.status().startsWith("Lyrics lookup rate limited") || mr.status().startsWith("Lyrics provider busy; retrying shortly")) {
                   this.c = i1;
                }
 
@@ -104,7 +104,7 @@ public final class LyricsController implements AutoCloseable {
                this.c = i + TimeUnit.SECONDS.toNanos(1L);
             }
 
-            Mr mrx = lyricscontroller$type_j == null ? null : lyricscontroller$type_j.value;
+            mr mrx = lyricscontroller$type_j == null ? null : lyricscontroller$type_j.value;
             String s = lyricscontroller$type_j == null ? "Looking up lyrics…" : mrx.status();
             if (!mediasessionmetadata.playing()) {
                s = "Spotify paused: " + s;
@@ -124,7 +124,7 @@ public final class LyricsController implements AutoCloseable {
    private void tAsVoid(LyricsController.Type_r arg1) {
       if (!this.a) {
          if (!this.p.status.equals(arg1.status)) {
-            ClientLog.GenericVoidOps("WorldLyrics", "{}", arg1.status);
+            ClientLog.GAsVoid("WorldLyrics", "{}", arg1.status);
          }
 
          this.p = arg1;
@@ -145,9 +145,9 @@ public final class LyricsController implements AutoCloseable {
       this.p = new LyricsController.Type_r(null, null, "Spotify lyrics stopped");
    }
 
-   private record Type_j(Mr value, long expires) {
+   private record Type_j(mr value, long expires) {
    }
 
-   public record Type_r(MediaSessionMetadata playback, Mr lyrics, String status) {
+   public record Type_r(MediaSessionMetadata playback, mr lyrics, String status) {
    }
 }

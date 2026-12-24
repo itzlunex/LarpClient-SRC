@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class BlockMixin {
    @Inject(
       method = {"method_9607(Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;Lnet/minecraft/class_2350;)Z"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private static void S(class_2680 arg0, class_2680 arg1, class_2350 arg2, CallbackInfoReturnable<Boolean> arg3) {

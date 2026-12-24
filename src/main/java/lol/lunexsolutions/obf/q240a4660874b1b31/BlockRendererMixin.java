@@ -23,7 +23,7 @@ public abstract class BlockRendererMixin {
 
    @Inject(
       method = {"renderModel"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       require = 0,
       remap = false
    )
@@ -35,7 +35,7 @@ public abstract class BlockRendererMixin {
       method = {"renderModel"},
       require = 0,
       remap = false,
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/BlockRenderer;prepareAoInfo(Z)V"
       )}
@@ -49,7 +49,7 @@ public abstract class BlockRendererMixin {
       index = 2,
       require = 0,
       remap = false,
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/BlockRenderer;shadeQuad(Lnet/caffeinemc/mods/sodium/client/render/model/MutableQuadViewImpl;Lnet/caffeinemc/mods/sodium/client/model/light/LightMode;ZLnet/caffeinemc/mods/sodium/client/render/model/SodiumShadeMode;)V"
       )}

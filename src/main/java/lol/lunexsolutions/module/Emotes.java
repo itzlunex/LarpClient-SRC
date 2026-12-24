@@ -1,13 +1,15 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.EmoteCatalog;
 import lol.lunexsolutions.EmoteWheelScreen;
 import lol.lunexsolutions.EmotecraftJsonReader;
 import lol.lunexsolutions.KeybindNames;
-import lol.lunexsolutions.Clas_101Du;
-import lol.lunexsolutions.LunexemoteSample;
-import lol.lunexsolutions.AuraCombatState;
+import lol.lunexsolutions.du;
+import lol.lunexsolutions.o6;
+import lol.lunexsolutions.p5;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
@@ -34,7 +36,7 @@ public final class Emotes extends Module {
       this.addSetting(new ModeSetting("Slot 3", "Bottom emote on the wheel", "Maybach Bounce", EmoteCatalog.wAsStringArray())),
       this.addSetting(new ModeSetting("Slot 4", "Left emote on the wheel", "Money Spread", EmoteCatalog.wAsStringArray()))
    };
-   public final BooleanSetting k = this.addSetting(new BooleanSetting("Third Person", "AuraEffectDispatcher to third person while an emote plays, then switch back", true));
+   public final BooleanSetting k = this.addSetting(new BooleanSetting("Third Person", "Switch to third person while an emote plays, then switch back", true));
    public final NumberSetting x = this.addSetting(
       new NumberSetting(
          "Music Volume",
@@ -75,7 +77,7 @@ public final class Emotes extends Module {
    private int O;
    private Object z;
    private Object v;
-   private Clas_101Du m;
+   private du m;
    public static boolean B;
    private static final String[] a = new String[]{"none", "none", "Emotes", "Playing {} from slot {} (camera switch={}, prop={})"};
 
@@ -91,7 +93,7 @@ public final class Emotes extends Module {
 
    @Override
    public Set<k> getNetworkImpacts() {
-      return Set.of(lol.lunexsolutions.module.ModuleKeystrokesHud.RENDER_ONLY);
+      return Set.of(lol.lunexsolutions.module.k.RENDER_ONLY);
    }
 
    public List<String> TAsList() {
@@ -103,7 +105,7 @@ public final class Emotes extends Module {
    }
 
    public boolean qAsBoolean() {
-      return this.isEnabled() && true ? this.I != null && !this.s : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(381) == 2007819457 ? this.I != null && !this.s : false;
    }
 
    public String TAsString() {
@@ -112,11 +114,11 @@ public final class Emotes extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(382) != 1983844277) {
+         throw new AuthorizationChangedException();
       } else {
          this.n = this.QAsBoolean();
-         ClientLog.XVoidOps("Emotes", "Ready; wheel key={}, slots={}", this.F.getValue(), this.TAsList());
+         ClientLog.XAsVoid("Emotes", "Ready; wheel key={}, slots={}", this.F.getValue(), this.TAsList());
       }
    }
 
@@ -131,21 +133,21 @@ public final class Emotes extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(383) == 850123582) {
          class_310 class_310 = getMc();
-         byte AuraEffectDispatcher = (byte)(this.QAsBoolean() ? 1 : 0);
-         if (((AuraEffectDispatcher) == 0 ? 1 : 0) == 0
-            && ((this.n) ? 1 : 0) == 0
+         byte b0 = (byte)(this.QAsBoolean() ? 1 : 0);
+         if (RecoveredRuntimeOperations.m4(b0, 0, 1328784306) == 0
+            && RecoveredRuntimeOperations.m4(this.n, 0, 2076083800) == 0
             && class_310.field_1755 == null
             && class_310.method_18506() == null
-            && ((class_310.method_1569()) == 0 ? 1 : 0) == 0
+            && RecoveredRuntimeOperations.m4(class_310.method_1569(), 0, 801885840) == 0
             && class_310.field_1724 != null
-            && ((class_310.field_1724.method_5805()) == 0 ? 1 : 0) == 0) {
+            && RecoveredRuntimeOperations.m4(class_310.field_1724.method_5805(), 0, 1538979889) == 0) {
             class_310.method_1507(new EmoteWheelScreen(this));
-            ClientLog.XVoidOps("Emotes", "Wheel opened");
+            ClientLog.XAsVoid("Emotes", "Wheel opened");
          }
 
-         this.n = AuraEffectDispatcher != 0;
+         this.n = b0 != 0;
          this.RAsVoid();
       }
    }
@@ -156,7 +158,7 @@ public final class Emotes extends Module {
    }
 
    public void IAsVoid(int arg1) {
-      if (this.isEnabled() && true && arg1 >= 0 && arg1 < this.g.length && this.isRuntimeActive() && this.isInGame()
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(384) == 627304158 && arg1 >= 0 && arg1 < this.g.length && this.isRuntimeActive() && this.isInGame()
          )
        {
          EmoteCatalog.Type_a emotecatalog$type_a = EmoteCatalog.LAsA2_Type_a(this.g[arg1].getValue());
@@ -190,7 +192,7 @@ public final class Emotes extends Module {
 
                aobject[2] = object;
                aobject[3] = emotecatalog$type_a.prop() == null ? a[1] : emotecatalog$type_a.prop();
-               ClientLog.GenericVoidOps(s, s1, aobject);
+               ClientLog.GAsVoid(s, s1, aobject);
             }
          }
       }
@@ -202,7 +204,7 @@ public final class Emotes extends Module {
       class_5498 class_5498x = arg1.prop() != null ? class_5498.field_26666 : class_5498.field_26665;
       int i = this.f && class_5498 == this.L ? 1 : 0;
       int j = class_5498.method_31034() || i != 0 || arg1.prop() != null && class_5498 == class_5498.field_26665 ? 1 : 0;
-      if (this.k.getValue() && AuraCombatState.AuraCombatState() == AuraCombatState.Type_u.NONE && j != 0 && class_5498 != class_5498x) {
+      if (this.k.getValue() && p5.NAsP5_Type_u() == p5.Type_u.NONE && j != 0 && class_5498 != class_5498x) {
          if (i == 0) {
             this.N = class_5498;
          }
@@ -222,13 +224,13 @@ public final class Emotes extends Module {
          }
 
          this.NAsVoid();
-         ClientLog.GenericVoidOps("Emotes", "Stopped {} after {} ticks: {}", this.K, this.Q, arg1);
+         ClientLog.GAsVoid("Emotes", "Stopped {} after {} ticks: {}", this.K, this.Q, arg1);
       }
    }
 
    private void mAsVoid(String arg1) {
       if (this.I != null && !this.s) {
-         ClientLog.GenericVoidOps("Emotes", "Stopped {} after {} ticks: {}", this.K, this.Q, arg1);
+         ClientLog.GAsVoid("Emotes", "Stopped {} after {} ticks: {}", this.K, this.Q, arg1);
       }
 
       this.NAsVoid();
@@ -244,14 +246,14 @@ public final class Emotes extends Module {
       this.iAsVoid();
       if (!(this.x.getValue() <= 0.0)) {
          if (getMc().method_1483().method_4869(arg1.music()) == null) {
-            ClientLog.XVoidOps("Emotes", "No music for {}: add {} with the emote music resource pack", arg1.label(), arg1.music());
+            ClientLog.XAsVoid("Emotes", "No music for {}: add {} with the emote music resource pack", arg1.label(), arg1.music());
          } else {
-            Clas_101Du Clas_101Du = new Clas_101Du(arg1, this.x::getValue, 4);
+            du du = new du(arg1, this.x::getValue, 4);
 
             try {
-               class_11518 class_11518 = getMc().method_1483().method_4873(Clas_101Du);
-               this.m = Clas_101Du;
-               ClientLog.XVoidOps("Emotes", "Music {} started AtEStateHelper {}% volume: {}", arg1.music(), Math.round(this.x.getValue() * 100.0), class_11518);
+               class_11518 class_11518 = getMc().method_1483().method_4873(du);
+               this.m = du;
+               ClientLog.XAsVoid("Emotes", "Music {} started at {}% volume: {}", arg1.music(), Math.round(this.x.getValue() * 100.0), class_11518);
             } catch (RuntimeException runtimeexception) {
                ClientLog.hAsVoid("Emotes", "Emote music failed to start; the dance plays silently, reload resources to retry", runtimeexception);
             }
@@ -261,11 +263,11 @@ public final class Emotes extends Module {
 
    private void iAsVoid() {
       if (this.m != null) {
-         Clas_101Du Clas_101Du = this.m;
+         du du = this.m;
          this.m = null;
 
          try {
-            getMc().method_1483().method_4870(Clas_101Du);
+            getMc().method_1483().method_4870(du);
          } catch (RuntimeException runtimeexception) {
             ClientLog.hAsVoid("Emotes", "Emote music stop failed; it ends with the sound engine", runtimeexception);
          }
@@ -328,17 +330,17 @@ public final class Emotes extends Module {
    }
 
    public static void gAsVoid(class_11890 arg0, class_10055 arg1, float arg2) {
-      if (T != null && T.isEnabled() && true) {
-         LunexemoteSample LunexemoteSample = (LunexemoteSample)arg1;
+      if (T != null && T.isEnabled() && RecoveredRuntimeOperations.m2(385) == 596767639) {
+         o6 o6 = (o6)arg1;
          Emotes emotes = T;
          if (emotes != null && emotes.I != null && emotes.isRuntimeActive() && arg0 == getMc().field_1724) {
             float f = emotes.ZAsFloat(arg2);
-            LunexemoteSample.lunex$setEmoteWeight(f);
+            o6.lunex$setEmoteWeight(f);
             if (!(f <= 0.0F)) {
                int i = emotes.Q;
                float f1 = emotes.s ? 0.0F : arg2;
-               emotes.I.aAsVoid(i, f1, LunexemoteSample.lunex$emoteSample());
-               LunexemoteSample.lunex$setEmoteProp(emotes.q.prop(), emotes.I.bAsFloat(i, f1));
+               emotes.I.aAsVoid(i, f1, o6.lunex$emoteSample());
+               o6.lunex$setEmoteProp(emotes.q.prop(), emotes.I.bAsFloat(i, f1));
                class_437 class_437 = getMc().field_1755;
                if (class_437 == null || class_437 instanceof class_408 || class_437 instanceof EmoteWheelScreen) {
                   arg1.field_53446 = emotes.y;
@@ -347,8 +349,8 @@ public final class Emotes extends Module {
                }
             }
          } else {
-            LunexemoteSample.lunex$setEmoteWeight(0.0F);
-            LunexemoteSample.lunex$setEmoteProp(null, 0.0F);
+            o6.lunex$setEmoteWeight(0.0F);
+            o6.lunex$setEmoteProp(null, 0.0F);
          }
       }
    }
@@ -396,7 +398,7 @@ public final class Emotes extends Module {
    }
 
    public static boolean LAsBoolean(class_10055 arg0) {
-      return T != null && T.isEnabled() && true ? arg0 instanceof LunexemoteSample LunexemoteSample && LunexemoteSample.lunex$emoteWeight() > 0.0F : false;
+      return T != null && T.isEnabled() && RecoveredRuntimeOperations.m2(386) == 948492166 ? arg0 instanceof o6 o6 && o6.lunex$emoteWeight() > 0.0F : false;
    }
 
    @Override

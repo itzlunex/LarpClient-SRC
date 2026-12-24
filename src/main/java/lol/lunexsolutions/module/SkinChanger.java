@@ -3,6 +3,8 @@ package lol.lunexsolutions.module;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.obf.q240a4660874b1b31.PlayerSkinTextureDownloaderInvoker;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.HttpsJsonClient;
@@ -34,7 +36,7 @@ import net.minecraft.class_12079.class_12081;
 public final class SkinChanger extends Module {
    private static SkinChanger y;
    private static final ExecutorService C = Executors.newSingleThreadExecutor(arg0 -> {
-      Thread thread = new Thread(arg0, "lunex-SkinChanger");
+      Thread thread = new Thread(arg0, "Larp-SkinChanger");
       thread.setDaemon(true);
       return thread;
    });
@@ -83,7 +85,7 @@ public final class SkinChanger extends Module {
       this.p.onChanged(arg1 -> {
          this.h = 0L;
          if (this.OAsBoolean()) {
-            this.RenderKStage();
+            this.KAsVoid();
          }
       });
       this.U.onChanged(arg1 -> {
@@ -100,7 +102,7 @@ public final class SkinChanger extends Module {
    }
 
    private Path vAsPath() {
-      return Lunexheadles.field_1697.toPath().resolve("config/lunexsolutions/skins");
+      return mc.field_1697.toPath().resolve("config/lunexsolutions/skins");
    }
 
    @Override
@@ -108,12 +110,12 @@ public final class SkinChanger extends Module {
       return this.F;
    }
 
-   public void Obf_5819aee9() {
+   public void YAsVoid() {
       Path path = this.vAsPath();
       C.execute(() -> {
          try {
             Files.createDirectories(path);
-            Lunexheadles.execute(() -> class_156.method_668().method_60932(path));
+            mc.execute(() -> class_156.method_668().method_60932(path));
          } catch (Exception exception) {
             this.F = "Could not open skins folder";
             ClientLog.lAsVoid("SkinChanger", "Folder stage failed", exception);
@@ -140,7 +142,7 @@ public final class SkinChanger extends Module {
 
                ArrayList arraylist = new ArrayList<>(List.of("None", "Default"));
                arraylist.addAll(list);
-               Lunexheadles.execute(() -> this.p.oAsVoid(arraylist));
+               mc.execute(() -> this.p.oAsVoid(arraylist));
             } catch (Exception exception) {
                this.F = "Could not read skins folder";
                ClientLog.lAsVoid("SkinChanger", "Library stage failed", exception);
@@ -151,13 +153,13 @@ public final class SkinChanger extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(64) != 398840042) {
+         throw new AuthorizationChangedException();
       } else {
          this.f = "";
          this.h = 0L;
          this.fAsVoid();
-         this.RenderKStage();
+         this.KAsVoid();
       }
    }
 
@@ -167,34 +169,34 @@ public final class SkinChanger extends Module {
       this.tAsVoid();
       this.f = this.Q = "";
       this.F = "Original skin restored";
-      ClientLog.GenericVoidOps("SkinChanger", "Disabled; local texture released");
+      ClientLog.GAsVoid("SkinChanger", "Disabled; local texture released");
    }
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(65) == 825538850) {
          String s = this.U.getValue().strip();
          long i = System.nanoTime();
-         if (((s.equals(this.i)) != 0 ? 1 : 0) == 0) {
+         if (RecoveredRuntimeOperations.m4(s.equals(this.i), 0, 411543553) == 0) {
             this.i = s;
             this.g = i;
          }
 
-         if (((this.O) ? 1 : 0) == 0
+         if (RecoveredRuntimeOperations.m4(this.O, 0, 1888281602) == 0
             && (
-               ((this.L) ? 1 : 0) != 0
+               RecoveredRuntimeOperations.m4(this.L, 0, 1958351861) != 0
                   || !s.equals(this.f)
-                  || ((this.p.getValue().equals(this.Q)) != 0 ? 1 : 0) == 0
+                  || RecoveredRuntimeOperations.m4(this.p.getValue().equals(this.Q), 0, 1265091476) == 0
             )
             && i - this.g >= 600000000L
             && i >= this.h) {
-            this.RenderKStage();
+            this.KAsVoid();
          }
       }
    }
 
-   public void RenderKStage() {
-      if (this.isEnabled() && true && this.OAsBoolean()) {
+   public void KAsVoid() {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(66) == 1635748135 && this.OAsBoolean()) {
          if (this.O) {
             this.T.incrementAndGet();
             this.L = true;
@@ -214,7 +216,7 @@ public final class SkinChanger extends Module {
                      class_1011 class_1011 = null;
 
                      try {
-                        byte AuraEffectDispatcher = 0;
+                        byte b0 = 0;
                         byte[] abyte;
                         if (s.isEmpty()) {
                            Path path1 = path.resolve(s1).normalize();
@@ -256,17 +258,17 @@ public final class SkinChanger extends Module {
                               throw new IllegalArgumentException("Unexpected texture URL");
                            }
 
-                           AuraEffectDispatcher = (byte)(jsonobject2.has("metadata") && "slim".equals(jsonobject2.getAsJsonObject("metadata").get("model").getAsString()) ? 1 : 0);
+                           b0 = (byte)(jsonobject2.has("metadata") && "slim".equals(jsonobject2.getAsJsonObject("metadata").get("model").getAsString()) ? 1 : 0);
                            abyte = HttpsJsonClient.LAsByteArray(s3, 131072);
                         }
 
-                        TextStyleHelper(abyte);
+                        SAsVoid(abyte);
                         class_1011 = class_1011.method_4309(new ByteArrayInputStream(abyte));
-                        class_1011 = PlayerSkinTextureDownloaderInvoker.processSkin(class_1011, "Skin Changer");
+                        class_1011 = PlayerSkinTextureDownloaderInvoker.lunexProcessSkin(class_1011, "Skin Changer");
                         class_1011 class_1011x = class_1011;
                         class_1011 = null;
-                        byte b1 = AuraEffectDispatcher;
-                        Lunexheadles.execute(() -> {
+                        byte b1 = b0;
+                        mc.execute(() -> {
                            if (i == this.T.get() && this.OAsBoolean()) {
                               try {
                                  class_2960 class_2960 = SkinImageValidation.JAsIdentifier("skin-changer-" + i, class_1011x);
@@ -276,7 +278,7 @@ public final class SkinChanger extends Module {
                                  this.f = s;
                                  this.Q = s1;
                                  this.F = s.isEmpty() ? s1 : "Copied " + s;
-                                 ClientLog.GenericVoidOps("SkinChanger", "Skin applied: {}, model={}", this.F, this.I.getValue());
+                                 ClientLog.GAsVoid("SkinChanger", "Skin applied: {}, model={}", this.F, this.I.getValue());
                               } catch (RuntimeException runtimeexception) {
                                  class_1011x.close();
                                  this.F = "Texture registration failed";
@@ -287,7 +289,7 @@ public final class SkinChanger extends Module {
                            }
                         });
                      } catch (Exception exception) {
-                        Lunexheadles.execute(() -> {
+                        mc.execute(() -> {
                            if (i == this.T.get() && this.OAsBoolean()) {
                               this.F = "Skin failed: " + exception.getMessage();
                               this.h = System.nanoTime() + 30000000000L;
@@ -299,7 +301,7 @@ public final class SkinChanger extends Module {
                            class_1011.close();
                         }
 
-                        Lunexheadles.execute(() -> this.O = false);
+                        mc.execute(() -> this.O = false);
                      }
                   }
                );
@@ -328,7 +330,7 @@ public final class SkinChanger extends Module {
       return arg0 != null && arg0.matches("[A-Za-z0-9_]{1,16}");
    }
 
-   public static void TextStyleHelper(byte[] arg0) {
+   public static void SAsVoid(byte[] arg0) {
       if (arg0.length >= 33 && arg0.length <= 131072) {
          ByteBuffer bytebuffer = ByteBuffer.wrap(arg0);
          if (bytebuffer.getLong() == -8552249625308161526L && bytebuffer.getInt() == 13 && bytebuffer.getInt() == 1229472850) {
@@ -341,12 +343,12 @@ public final class SkinChanger extends Module {
             throw new IllegalArgumentException("Expected PNG");
          }
       } else {
-         throw new IllegalArgumentException("Skin must be a PNG of AtEStateHelper most 128 KiB");
+         throw new IllegalArgumentException("Skin must be a PNG of at most 128 KiB");
       }
    }
 
    private void tAsVoid() {
-      SkinImageValidation.XVoidOps(this.a);
+      SkinImageValidation.XAsVoid(this.a);
       this.a = null;
    }
 
@@ -362,7 +364,7 @@ public final class SkinChanger extends Module {
             this.s = true;
             this.f = this.Q = "";
             this.h = 0L;
-            ClientLog.XVoidOps("SkinChanger", "Menu preview loading the saved selection without a world");
+            ClientLog.XAsVoid("SkinChanger", "Menu preview loading the saved selection without a world");
          }
 
          this.onTick();
@@ -373,7 +375,7 @@ public final class SkinChanger extends Module {
             this.T.incrementAndGet();
             this.tAsVoid();
             this.f = this.Q = "";
-            ClientLog.XVoidOps("SkinChanger", "Menu preview ended; local texture released");
+            ClientLog.XAsVoid("SkinChanger", "Menu preview ended; local texture released");
          }
 
          return arg1;
@@ -381,8 +383,8 @@ public final class SkinChanger extends Module {
    }
 
    public class_8685 aAsSkinTextures(UUID arg1, class_8685 arg2) {
-      if (this.isEnabled() && true) {
-         return this.isRuntimeActive() && arg2 != null && Lunexheadles.field_1724 != null && arg1.equals(Lunexheadles.field_1724.method_5667()) ? this.ZAsSkinTextures(arg2) : arg2;
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(67) == 2044249746) {
+         return this.isRuntimeActive() && arg2 != null && mc.field_1724 != null && arg1.equals(mc.field_1724.method_5667()) ? this.ZAsSkinTextures(arg2) : arg2;
       } else {
          return arg2;
       }

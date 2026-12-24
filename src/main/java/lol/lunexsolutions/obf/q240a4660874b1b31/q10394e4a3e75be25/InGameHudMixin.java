@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class InGameHudMixin {
    @WrapOperation(
       method = {"method_1759(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1661;method_5438(I)Lnet/minecraft/class_1799;"
       )}
@@ -25,7 +25,7 @@ public abstract class InGameHudMixin {
 
    @WrapOperation(
       method = {"method_1759(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1661;method_67532()I"
       )}

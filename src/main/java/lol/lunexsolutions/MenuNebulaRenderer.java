@@ -53,17 +53,17 @@ public final class MenuNebulaRenderer {
    private static long G;
    private static float i;
    private static float n;
-   private static final Map<NEBULA, Boolean> u;
+   private static final Map<b4, Boolean> u;
    private static int P;
-   private static NEBULA J;
-   private static NEBULA z;
-   private static final W2 V;
-   private static final SVoid4Ops r;
+   private static b4 J;
+   private static b4 z;
+   private static final w2 V;
+   private static final rp r;
 
    private MenuNebulaRenderer() {
    }
 
-   public static void ChunkRegionHelper(class_332 arg0, int arg1, int arg2, boolean arg3) {
+   public static void MAsVoid(class_332 arg0, int arg1, int arg2, boolean arg3) {
       iAsVoid(arg0, arg1, arg2, arg3 ? 0.8 : 1.0, true);
    }
 
@@ -77,20 +77,20 @@ public final class MenuNebulaRenderer {
             E = false;
          }
 
-         byte AuraEffectDispatcher = 0;
+         byte b0 = 0;
          if (!E) {
             try {
                class_1041 class_1041 = class_310.method_22683();
                int wPx = class_1041.method_4489();
                int hPx = class_1041.method_4506();
-               double PDoubleOps = Math.min(1.0, 900.0 / Math.max(1, wPx));
-               int k = Math.max(1, (int)Math.round(wPx * PDoubleOps));
-               int hScaled = Math.max(1, (int)Math.round(hPx * PDoubleOps));
+               double d1 = Math.min(1.0, 900.0 / Math.max(1, wPx));
+               int k = Math.max(1, (int)Math.round(wPx * d1));
+               int hScaled = Math.max(1, (int)Math.round(hPx * d1));
                if (l == null || l.field_1482 != k || l.field_1481 != hScaled) {
                   yAsVoid();
                   WorldLabelLayout.DAsVoid(X);
-                  l = new class_6367("lunex website nebula", k, hScaled, false);
-                  w = RenderSystem.getDevice().createBuffer(() -> "lunex menu parameters", 136, 32L);
+                  l = new class_6367("Larp website nebula", k, hScaled, false);
+                  w = RenderSystem.getDevice().createBuffer(() -> "Larp menu parameters", 136, 32L);
                }
 
                long i1 = System.nanoTime();
@@ -113,7 +113,7 @@ public final class MenuNebulaRenderer {
                         .putVec4(new Vector4f(k, hScaled, (float)d0, 0.0F))
                         .putVec4(new Vector4f(i, n, 0.0F, 0.0F))
                         .get();
-                     commandencoder.writeToBuffer(StartupPresentation.slice(), bytebuffer);
+                     commandencoder.writeToBuffer(w.slice(), bytebuffer);
                   } catch (Throwable throwable3) {
                      if (memorystack != null) {
                         try {
@@ -130,11 +130,11 @@ public final class MenuNebulaRenderer {
                      memorystack.close();
                   }
 
-                  RenderPass renderpass = commandencoder.createRenderPass(() -> "lunex menu nebula", JumpFX.method_71639(), OptionalInt.empty());
+                  RenderPass renderpass = commandencoder.createRenderPass(() -> "Larp menu nebula", l.method_71639(), OptionalInt.empty());
 
                   try {
                      renderpass.setPipeline(X);
-                     renderpass.setUniform("MenuParameters", StartupPresentation.slice());
+                     renderpass.setUniform("MenuParameters", w.slice());
                      renderpass.draw(0, 3);
                   } catch (Throwable throwable2) {
                      if (renderpass != null) {
@@ -159,7 +159,7 @@ public final class MenuNebulaRenderer {
                   .method_70919(
                      new class_11241(
                         class_10799.field_56883,
-                        class_11231.method_70900(JumpFX.method_71639(), RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR)),
+                        class_11231.method_70900(l.method_71639(), RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR)),
                         new Matrix3x2f(arg0.method_51448()),
                         0,
                         0,
@@ -169,11 +169,11 @@ public final class MenuNebulaRenderer {
                         1.0F,
                         1.0F,
                         0.0F,
-                        Obf_fb0f88b2.Obf_fb0f88b2(-1, arg3),
+                        bg.XAsInt(-1, arg3),
                         null
                      )
                   );
-               AuraEffectDispatcher = 1;
+               b0 = 1;
             } catch (RuntimeException runtimeexception) {
                E = true;
                yAsVoid();
@@ -181,8 +181,8 @@ public final class MenuNebulaRenderer {
             }
          }
 
-         if (AuraEffectDispatcher == 0) {
-            GuiTextureDrawing.mAsVoid(arg0, 0, 0, arg1, arg2, Obf_fb0f88b2.Obf_fb0f88b2(-16116958, arg3), Obf_fb0f88b2.Obf_fb0f88b2(-16118252, arg3));
+         if (b0 == 0) {
+            GuiTextureDrawing.mAsVoid(arg0, 0, 0, arg1, arg2, bg.XAsInt(-16116958, arg3), bg.XAsInt(-16118252, arg3));
          }
 
          double d2 = Math.max(1, class_310.method_22683().method_4495());
@@ -192,7 +192,7 @@ public final class MenuNebulaRenderer {
             double[] adouble = S[k1];
             double d3 = (0.2 + (1.0 + Math.sin(d0 * 0.6 + adouble[3])) * 0.18) * 0.26;
             int l1 = Math.max(1, (int)Math.round(adouble[2] * 2.0 / d2));
-            GuiTextureDrawing.EmptyActionMarker(arg0, (int)(adouble[0] * arg1), (int)(adouble[1] * arg2), l1, l1, Obf_fb0f88b2.Obf_fb0f88b2(-4201985, d3 * arg3));
+            GuiTextureDrawing.CAsVoid(arg0, (int)(adouble[0] * arg1), (int)(adouble[1] * arg2), l1, l1, bg.XAsInt(-4201985, d3 * arg3));
          }
       }
    }
@@ -205,16 +205,16 @@ public final class MenuNebulaRenderer {
       return r.mAsDouble();
    }
 
-   public static void eAsVoid(class_332 arg0, int arg1, int arg2, NEBULA arg3, boolean arg4, boolean arg5) {
+   public static void eAsVoid(class_332 arg0, int arg1, int arg2, b4 arg3, boolean arg4, boolean arg5) {
       if (!(class_310.method_1551().field_1755 instanceof MenuAtmospherePanel)) {
          MenuLogoAssets.gAsVoid(arg0, arg1, arg2);
          if (arg4) {
-            GuiTextureDrawing.EmptyActionMarker(arg0, 0, 0, arg1, arg2, -2012607472);
+            GuiTextureDrawing.CAsVoid(arg0, 0, 0, arg1, arg2, -2012607472);
          }
       } else {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          class_1041 class_1041 = class_310.method_22683();
-         r.TextStyleHelper(
+         r.SAsVoid(
             class_310.field_1729.method_1603() / Math.max(1, class_1041.method_4480()) * 2.0 - 1.0,
             class_310.field_1729.method_1604() / Math.max(1, class_1041.method_4507()) * 2.0 - 1.0,
             System.nanoTime(),
@@ -223,28 +223,28 @@ public final class MenuNebulaRenderer {
          if (J != arg3) {
             z = J;
             J = arg3;
-            FontPreset.aAsVoid(z != null && arg5 ? 0.0 : 1.0);
+            V.aAsVoid(z != null && arg5 ? 0.0 : 1.0);
          }
 
-         double d0 = arg5 ? FontPreset.bAsDouble(1.0, 260) : 1.0;
+         double d0 = arg5 ? V.bAsDouble(1.0, 260) : 1.0;
          if (d0 < 0.999 && z != null) {
-            ChunkRegionHelper(arg0, z, 0, 0, arg1, arg2, 1.0, arg5);
+            MAsVoid(arg0, z, 0, 0, arg1, arg2, 1.0, arg5);
          }
 
-         ChunkRegionHelper(arg0, arg3, 0, 0, arg1, arg2, d0, arg5);
+         MAsVoid(arg0, arg3, 0, 0, arg1, arg2, d0, arg5);
          if (d0 >= 0.999) {
             z = null;
          }
 
          if (arg4) {
-            GuiTextureDrawing.EmptyActionMarker(arg0, 0, 0, arg1, arg2, -2012607472);
+            GuiTextureDrawing.CAsVoid(arg0, 0, 0, arg1, arg2, -2012607472);
          }
       }
    }
 
-   public static void ChunkRegionHelper(class_332 arg0, NEBULA arg1, int arg2, int arg3, int arg4, int arg5, double arg6, boolean arg8) {
+   public static void MAsVoid(class_332 arg0, b4 arg1, int arg2, int arg3, int arg4, int arg5, double arg6, boolean arg8) {
       if (arg4 > 0 && arg5 > 0 && !(arg6 <= 0.0)) {
-         if (arg1 == NEBULA.NEBULA) {
+         if (arg1 == b4.NEBULA) {
             arg0.method_51448().pushMatrix();
 
             try {
@@ -261,11 +261,11 @@ public final class MenuNebulaRenderer {
          } else {
             if (P != BloomQuality.J) {
                P = BloomQuality.J;
-               PetUniformBinder.clear();
+               u.clear();
             }
 
             class_2960 class_2960 = net.minecraft.class_2960.method_60655("lunexsolutions", "textures/menu/" + arg1.x + ".png");
-            boolean flag = PetUniformBinder.computeIfAbsent(arg1, var2x -> {
+            boolean flag = u.computeIfAbsent(arg1, var2x -> {
                try {
                   class_3298 class_3298 = (class_3298)class_310.method_1551().method_1478().method_14486(class_2960).orElseThrow();
 
@@ -300,7 +300,7 @@ public final class MenuNebulaRenderer {
                }
             });
             if (!flag) {
-               ChunkRegionHelper(arg0, NEBULA.NEBULA, arg2, arg3, arg4, arg5, arg6, arg8);
+               MAsVoid(arg0, b4.NEBULA, arg2, arg3, arg4, arg5, arg6, arg8);
                return;
             } else {
                try {
@@ -320,12 +320,12 @@ public final class MenuNebulaRenderer {
                      artworkdimensions.height(),
                      1672,
                      941,
-                     Obf_fb0f88b2.Obf_fb0f88b2(-1, arg6)
+                     bg.XAsInt(-1, arg6)
                   );
                } catch (RuntimeException runtimeexception) {
-                  PetUniformBinder.put(arg1, false);
+                  u.put(arg1, false);
                   ClientLog.lAsVoid("Menu", "Wallpaper unavailable; using nebula fallback until reload", runtimeexception);
-                  ChunkRegionHelper(arg0, NEBULA.NEBULA, arg2, arg3, arg4, arg5, arg6, arg8);
+                  MAsVoid(arg0, b4.NEBULA, arg2, arg3, arg4, arg5, arg6, arg8);
                }
 
                return;
@@ -337,12 +337,12 @@ public final class MenuNebulaRenderer {
    public static void yAsVoid() {
       MenuLogoAssets.ZAsVoid();
       if (l != null) {
-         JumpFX.method_1238();
+         l.method_1238();
          l = null;
       }
 
       if (w != null) {
-         StartupPresentation.close();
+         w.close();
          w = null;
       }
 
@@ -359,9 +359,9 @@ public final class MenuNebulaRenderer {
          adouble[3] = random.nextDouble() * 3.141592653589793 * 2.0;
       }
 
-      u = new EnumMap<>(NEBULA.class);
+      u = new EnumMap<>(b4.class);
       P = -1;
-      V = new W2(1.0);
-      r = new SVoid4Ops();
+      V = new w2(1.0);
+      r = new rp();
    }
 }

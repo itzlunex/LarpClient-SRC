@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class WeatherRenderingMixin {
    @Inject(
       method = {"method_62320(Lnet/minecraft/class_4597;Lnet/minecraft/class_243;Lnet/minecraft/class_12077;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void p(class_4597 arg1, class_243 arg2, class_12077 arg3, CallbackInfo arg4) {

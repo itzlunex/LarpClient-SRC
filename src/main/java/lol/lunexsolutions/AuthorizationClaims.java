@@ -3,6 +3,7 @@ package lol.lunexsolutions;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import lol.lunexsolutions.obf.RuntimeAdmission;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -23,7 +24,7 @@ public final class AuthorizationClaims {
    }
 
    public static AuthorizationClaims.Type_y FAsOc_Type_y(boolean arg0, String arg1, String arg2, String arg3, DeviceIdentityStore arg4, long arg5) throws IOException {
-      return wAsOc_Type_y(arg0, arg1, arg2, arg3, arg4, arg5, "0e8633f26d06a469a14f459ebd12f370");
+      return wAsOc_Type_y(arg0, arg1, arg2, arg3, arg4, arg5, RuntimeAdmission.m2());
    }
 
    static AuthorizationClaims.Type_y wAsOc_Type_y(boolean arg0, String arg1, String arg2, String arg3, DeviceIdentityStore arg4, long arg5, String arg7) throws IOException {
@@ -54,7 +55,7 @@ public final class AuthorizationClaims {
    static String QAsString(String arg0, String arg1, String arg2, String arg3, String arg4, String arg5, long arg6, String arg8) {
       String s = String.join(
          "\n",
-         arg8.isEmpty() ? "lunex-auth-v1" : "lunex-auth-v2",
+         arg8.isEmpty() ? "larp-auth-v1" : "larp-auth-v2",
          arg0,
          DeviceIdentityStore.yAsString(arg1),
          arg2,
@@ -159,9 +160,9 @@ public final class AuthorizationClaims {
    }
 
    private static final class Type_x {
-      static final Map<String, PublicKey> V = MapUtils();
+      static final Map<String, PublicKey> V = EAsMap();
 
-      static Map<String, PublicKey> MapUtils() {
+      static Map<String, PublicKey> EAsMap() {
          try {
             Map map;
             try (InputStream inputstream = AuthorizationClaims.class.getResourceAsStream("/assets/lunexsolutions/auth/trust.json")) {

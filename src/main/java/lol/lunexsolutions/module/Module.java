@@ -1,5 +1,8 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
+import lol.lunexsolutions.obf.RuntimeAdmission;
 import lol.lunexsolutions.AuthorizationState;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.KeybindNames;
@@ -20,14 +23,14 @@ public abstract class Module {
    private boolean heldByBind;
    private ModeSetting keybindMode;
    private final List<Setting<?>> settings = new ArrayList<>();
-   protected static class_310 Lunexheadles = null;
+   protected static class_310 mc = null;
 
    protected static class_310 getMc() {
-      if (Lunexheadles == null) {
-         Lunexheadles = class_310.method_1551();
+      if (mc == null) {
+         mc = class_310.method_1551();
       }
 
-      return Lunexheadles;
+      return mc;
    }
 
    public Module(String arg1, String arg2, Category arg3, int arg4) {
@@ -52,7 +55,7 @@ public abstract class Module {
          this.pendingEnable = true;
          this.activatePending();
          if (this.enabled) {
-            ClientLog.GenericVoidOps("Module", "Enabled {}", this.name);
+            ClientLog.GAsVoid("Module", "Enabled {}", this.name);
          }
       }
    }
@@ -63,7 +66,7 @@ public abstract class Module {
          int i = flag && this.isInGame() ? 1 : 0;
          int j = i != 0 && (getMc().field_1724.method_5805() || this.canActivateWhileDead()) ? 1 : 0;
          int k = (this.enabled ? 1 : 0) | (this.pendingEnable ? 2 : 0) | (flag ? 4 : 0) | (i != 0 ? 8 : 0) | (j != 0 ? 16 : 0);
-         if (((k) == 31)) {
+         if (RuntimeAdmission.m4(k)) {
             this.invokeActivation();
          }
       }
@@ -74,9 +77,9 @@ public abstract class Module {
 
       try {
          this.onEnable();
-      } catch (IllegalStateException authorizationchangedexception) {
+      } catch (AuthorizationChangedException authorizationchangedexception) {
          this.pendingEnable = true;
-         ClientLog.XVoidOps("Auth", "Deferred {} activation until authorization renews", this.name);
+         ClientLog.XAsVoid("Auth", "Deferred {} activation until authorization renews", this.name);
       } catch (RuntimeException runtimeexception1) {
          this.enabled = false;
 
@@ -104,7 +107,7 @@ public abstract class Module {
          }
 
          this.pendingEnable = false;
-         ClientLog.GenericVoidOps("Module", "Disabled {}", this.name);
+         ClientLog.GAsVoid("Module", "Disabled {}", this.name);
       }
    }
 
@@ -226,7 +229,7 @@ public abstract class Module {
          boolean flag = this.enabled;
          this.heldByBind = true;
          if (flag) {
-            ClientLog.XVoidOps("Input", "{} shortcut now holds the enabled module", this.name);
+            ClientLog.XAsVoid("Input", "{} shortcut now holds the enabled module", this.name);
             return false;
          } else {
             this.enable();
@@ -271,7 +274,7 @@ public abstract class Module {
 
    private void endHeldBind(String arg1) {
       if (this.heldByBind) {
-         ClientLog.XVoidOps("Input", "{} hold ended: {}", this.name, arg1);
+         ClientLog.XAsVoid("Input", "{} hold ended: {}", this.name, arg1);
          this.disable();
       }
    }
@@ -281,11 +284,11 @@ public abstract class Module {
    }
 
    public boolean isRuntimeActive() {
-      return this.isEnabled() && true ? this.isOperational() && !this.pendingEnable : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(11) == 978411216 ? this.isOperational() && !this.pendingEnable : false;
    }
 
    public boolean isOperational() {
-      return this.enabled && AuthorizationState.ZAsBoolean() && true;
+      return this.enabled && AuthorizationState.ZAsBoolean() && RuntimeAdmission.m1();
    }
 
    public String getStatus() {

@@ -33,16 +33,16 @@ public final class RiflePropRenderer {
    }
 
    public static boolean vAsBoolean(class_591 arg0, class_10055 arg1, class_4587 arg2, class_11659 arg3, int arg4) {
-      LunexemoteSample LunexemoteSample = (LunexemoteSample)arg1;
-      float f = LunexemoteSample.lunex$emoteWeight();
-      if (!(f <= 0.0F) && "ak47".equals(LunexemoteSample.lunex$emoteProp())) {
+      o6 o6 = (o6)arg1;
+      float f = o6.lunex$emoteWeight();
+      if (!(f <= 0.0F) && "ak47".equals(o6.lunex$emoteProp())) {
          PlayerModel playermodel = PlayerModel.hAsPlayerModel();
          if (playermodel != null && playermodel.FAsBoolean(arg1)) {
             return false;
          } else if (!rAsBoolean()) {
             return false;
          } else {
-            float[] afloat = LunexemoteSample.lunex$emoteSample();
+            float[] afloat = o6.lunex$emoteSample();
             int i = EmotecraftJsonReader.Type_r.PROP.ordinal() * 10;
             double d0 = qAsDouble(afloat[i + 7], 1.0) * f;
             if (d0 < 0.001) {
@@ -62,9 +62,9 @@ public final class RiflePropRenderer {
                   RifleMeshConstraints.uAsVoid(arg2, j != 0, qAsDouble(afloat[i + 3], 0.0), qAsDouble(afloat[i + 4], 0.0), qAsDouble(afloat[i + 5], 0.0), d0);
                   float[] afloat1 = y;
                   arg3.method_73483(arg2, class_12249.method_75982(Y), (var2x, var3x) -> DAsVoid(afloat1, var2x, var3x, arg4));
-                  Obf_258fd3b6.Obf_5819aee9("Rifle quads", afloat1.length / 8 / 4);
+                  op.YAsVoid("Rifle quads", afloat1.length / 8 / 4);
                   if (j != 0 && f >= 0.999F) {
-                     ChunkRegionHelper(arg2, arg3, arg4, LunexemoteSample.lunex$emoteCycle());
+                     MAsVoid(arg2, arg3, arg4, o6.lunex$emoteCycle());
                   }
                } finally {
                   arg2.method_22909();
@@ -78,7 +78,7 @@ public final class RiflePropRenderer {
       }
    }
 
-   private static void ChunkRegionHelper(class_4587 arg0, class_11659 arg1, int arg2, float arg3) {
+   private static void MAsVoid(class_4587 arg0, class_11659 arg1, int arg2, float arg3) {
       float[] afloat = RifleMeshConstraints.pAsFloatArray(arg3);
       if (afloat.length > 0) {
          arg1.method_73529(1).method_73483(arg0, class_12249.method_76014(Y), (var1x, var2x) -> DAsVoid(afloat, var1x, var2x, 15728880));
@@ -120,7 +120,7 @@ public final class RiflePropRenderer {
                class_310.method_1551().method_1478().getResourceOrThrow(Y);
                y = RifleMeshConstraints.FAsFloatArray(PropMeshReader.dAsNj_Type_a(inputstream));
                D = BloomQuality.J;
-               ClientLog.GenericVoidOps("Emotes", "Rifle ready: {} quads, resource generation {}", y.length / 8 / 4, D);
+               ClientLog.GAsVoid("Emotes", "Rifle ready: {} quads, resource generation {}", y.length / 8 / 4, D);
                flag = true;
             }
 

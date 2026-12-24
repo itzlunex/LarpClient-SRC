@@ -76,7 +76,7 @@ public final class ClickGuiTextRenderer {
    static boolean QAsBoolean(TextDrawing.Type_x arg0, String arg1) {
       if (arg0.name().startsWith("CLICK_") && class_310.method_1551() != null) {
          if (XAsBoolean() && !arg1.isEmpty() && arg1.indexOf(167) < 0) {
-            ClickGuiTextRenderer.Type_g clickguitextrenderer$type_g = PetGeometryBuilder.get(arg0);
+            ClickGuiTextRenderer.Type_g clickguitextrenderer$type_g = b.get(arg0);
             if (clickguitextrenderer$type_g == null) {
                return false;
             } else {
@@ -100,8 +100,8 @@ public final class ClickGuiTextRenderer {
       }
    }
 
-   static int IntTableOps(String arg0, TextDrawing.Type_x arg1) {
-      ClickGuiTextRenderer.Type_g clickguitextrenderer$type_g = PetGeometryBuilder.get(arg1);
+   static int TAsInt(String arg0, TextDrawing.Type_x arg1) {
+      ClickGuiTextRenderer.Type_g clickguitextrenderer$type_g = b.get(arg1);
       float f = 0.0F;
       int i = 0;
 
@@ -119,7 +119,7 @@ public final class ClickGuiTextRenderer {
          return false;
       } else {
          try {
-            return OAsBoolean(arg0, arg1, arg2, arg3, arg4, PetGeometryBuilder.get(arg5));
+            return OAsBoolean(arg0, arg1, arg2, arg3, arg4, b.get(arg5));
          } catch (RuntimeException runtimeexception) {
             nAsVoid("Exact-size ClickGUI text failed; native text until resource reload", runtimeexception);
             return false;
@@ -129,7 +129,7 @@ public final class ClickGuiTextRenderer {
 
    private static boolean OAsBoolean(class_332 arg0, String arg1, int arg2, int arg3, int arg4, ClickGuiTextRenderer.Type_g arg5) {
       if (U) {
-         GenericVoidOps();
+         GAsVoid();
       }
 
       Matrix3x2fStack matrix3x2fstack = arg0.method_51448();
@@ -138,7 +138,7 @@ public final class ClickGuiTextRenderer {
             && matrix3x2fstack.m10() == 0.0F
             && matrix3x2fstack.m00() > 0.0F
             && Math.abs(matrix3x2fstack.m00() - matrix3x2fstack.m11()) < 1.0E-4F
-            && !TypeSxt.zAsBoolean()
+            && !xt.zAsBoolean()
          ? 1
          : 0;
       float f1 = i != 0
@@ -237,7 +237,7 @@ public final class ClickGuiTextRenderer {
          arg0.field_59826
             .method_70919(
                new ClickGuiTextRenderer.Type_r(
-                  class_11231.method_70900(FontPreset.get((Integer)entry.getKey()), class_12137),
+                  class_11231.method_70900(V.get((Integer)entry.getKey()), class_12137),
                   List.copyOf((Collection<? extends float[]>)entry.getValue()),
                   arg4,
                   class_8030x,
@@ -318,10 +318,10 @@ public final class ClickGuiTextRenderer {
       if (clickguitextrenderer$type_l != null) {
          return clickguitextrenderer$type_l;
       } else {
-         Integer integer = PetParticleEmitter.get(arg0.face.address());
+         Integer integer = D.get(arg0.face.address());
          if (integer == null || integer != arg1) {
             oAsVoid(FreeType.FT_Set_Char_Size(arg0.face, 0L, arg1, 72, 72), "size");
-            PetParticleEmitter.put(arg0.face.address(), arg1);
+            D.put(arg0.face.address(), arg1);
          }
 
          MemoryStack memorystack = MemoryStack.stackPush();
@@ -433,16 +433,16 @@ public final class ClickGuiTextRenderer {
 
    private static void LAsVoid() {
       GpuDevice gpudevice = RenderSystem.getDevice();
-      GpuTexture gputexture = gpudevice.createTexture(() -> "lunex ClickGUI text " + I.size(), 5, TextureFormat.RGBA8, 512, 512, 1, 1);
+      GpuTexture gputexture = gpudevice.createTexture(() -> "Larp ClickGUI text " + I.size(), 5, TextureFormat.RGBA8, 512, 512, 1, 1);
       I.add(gputexture);
-      FontPreset.add(gpudevice.createTextureView(gputexture));
+      V.add(gpudevice.createTextureView(gputexture));
       M = 0;
       H = 0;
       J = 0;
-      ClientLog.XVoidOps("Font", "Exact-size ClickGUI text page {} opened", I.size());
+      ClientLog.XAsVoid("Font", "Exact-size ClickGUI text page {} opened", I.size());
    }
 
-   private static void GenericVoidOps() {
+   private static void GAsVoid() {
       U = false;
       K.clear();
 
@@ -454,12 +454,12 @@ public final class ClickGuiTextRenderer {
          gputexture.close();
       }
 
-      FontPreset.clear();
+      V.clear();
       I.clear();
       M = 0;
       H = 0;
       J = 0;
-      ClientLog.XVoidOps("Font", "Exact-size ClickGUI text pages full; glyphs will be rasterized again");
+      ClientLog.XAsVoid("Font", "Exact-size ClickGUI text pages full; glyphs will be rasterized again");
    }
 
    private static boolean XAsBoolean() {
@@ -475,7 +475,7 @@ public final class ClickGuiTextRenderer {
          }
       }
 
-      return !a && !PetGeometryBuilder.isEmpty();
+      return !a && !b.isEmpty();
    }
 
    private static void DAsVoid() throws IOException {
@@ -560,8 +560,8 @@ public final class ClickGuiTextRenderer {
             }
 
             JsonArray jsonarray = jsonobject.getAsJsonArray("shift");
-            int i = PetGeometryBuilder.size();
-            PetGeometryBuilder.put(
+            int i = b.size();
+            b.put(
                textdrawing$type_x,
                new ClickGuiTextRenderer.Type_g(
                   i,
@@ -575,8 +575,8 @@ public final class ClickGuiTextRenderer {
          }
       }
 
-      ClientLog.GenericVoidOps(
-         "Font", "Exact-size ClickGUI text ready: {} faces from {} files, rasterized by FreeType AtEStateHelper the on-screen pixel size", PetGeometryBuilder.size(), hashmap.size()
+      ClientLog.GAsVoid(
+         "Font", "Exact-size ClickGUI text ready: {} faces from {} files, rasterized by FreeType at the on-screen pixel size", b.size(), hashmap.size()
       );
    }
 
@@ -601,24 +601,24 @@ public final class ClickGuiTextRenderer {
          gputexture.close();
       }
 
-      FontPreset.clear();
+      V.clear();
       I.clear();
       K.clear();
       y.clear();
       P.clear();
-      PetParticleEmitter.clear();
+      D.clear();
       M = 0;
       H = 0;
       J = 0;
       HashSet hashset = new HashSet();
 
-      for (ClickGuiTextRenderer.Type_g clickguitextrenderer$type_g : PetGeometryBuilder.values()) {
+      for (ClickGuiTextRenderer.Type_g clickguitextrenderer$type_g : b.values()) {
          if (hashset.add(clickguitextrenderer$type_g.face.address())) {
             FreeType.FT_Done_Face(clickguitextrenderer$type_g.face);
          }
       }
 
-      PetGeometryBuilder.clear();
+      b.clear();
       if (L != 0L) {
          FreeType.FT_Done_FreeType(L);
          L = 0L;

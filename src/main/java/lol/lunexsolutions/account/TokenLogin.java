@@ -15,7 +15,7 @@ import java.util.UUID;
 
 public final class TokenLogin {
    static final URI PROFILE = URI.create("https://api.minecraftservices.com/minecraft/profile");
-   static final String KIND = "token";
+   static final String KIND = "larpToken";
    public static final int MAX_LENGTH = 8192;
 
    private TokenLogin() {
@@ -66,23 +66,23 @@ public final class TokenLogin {
       }
 
       JsonObject jsonobject1 = new JsonObject();
-      jsonobject1.add("token", jsonobject);
+      jsonobject1.add("larpToken", jsonobject);
       return jsonobject1;
    }
 
    public static boolean saved(JsonObject arg0) {
-      return arg0.has("token") && arg0.get("token").isJsonObject();
+      return arg0.has("larpToken") && arg0.get("larpToken").isJsonObject();
    }
 
    static String token(JsonObject arg0) {
-      return arg0.getAsJsonObject("token").get("accessToken").getAsString();
+      return arg0.getAsJsonObject("larpToken").get("accessToken").getAsString();
    }
 
    public static Instant expiresAt(JsonObject arg0) {
       if (!saved(arg0)) {
          return null;
       } else {
-         JsonObject jsonobject = arg0.getAsJsonObject("token");
+         JsonObject jsonobject = arg0.getAsJsonObject("larpToken");
          return jsonobject.has("expiresAt") ? Instant.ofEpochSecond(jsonobject.get("expiresAt").getAsLong()) : null;
       }
    }

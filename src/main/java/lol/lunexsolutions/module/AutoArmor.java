@@ -1,5 +1,6 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.class_10192;
@@ -53,7 +54,7 @@ public class AutoArmor extends Module {
          return false;
       } else {
          class_1792 class_1792 = arg1.method_7909();
-         if (PetGeometryBuilder.contains(class_1792)) {
+         if (b.contains(class_1792)) {
             return this.J.getValue();
          } else if (T.contains(class_1792)) {
             return this.h.getValue();
@@ -72,21 +73,21 @@ public class AutoArmor extends Module {
 
    @Override
    public void onTick() {
-      if (true && this.isInGame() && Lunexheadles.field_1755 == null) {
-         if (((this.u) <= 0 ? 1 : 0) == 0) {
-            this.u = ((this.u) - (1));
+      if (RecoveredRuntimeOperations.m2(507) == 1715587477 && this.isInGame() && mc.field_1755 == null) {
+         if (RecoveredRuntimeOperations.m4(this.u, 0, 1209200748) == 0) {
+            this.u = RecoveredRuntimeOperations.m4(this.u, 1, 876617749);
          } else {
             for (class_1304 class_1304 : new class_1304[]{class_1304.field_6169, class_1304.field_6174, class_1304.field_6172, class_1304.field_6166}) {
                int i = this.RAsInt(class_1304);
-               class_1799 class_1799 = Lunexheadles.field_1724.method_6118(class_1304);
-               int j = IntegerHelper(class_1799, class_1304);
+               class_1799 class_1799 = mc.field_1724.method_6118(class_1304);
+               int j = HAsInt(class_1799, class_1304);
                int k = -1;
                int l = j;
 
                for (int i1 = 0; i1 < 36; i1++) {
-                  class_1799 class_1799x = Lunexheadles.field_1724.method_31548().method_5438(i1);
+                  class_1799 class_1799x = mc.field_1724.method_31548().method_5438(i1);
                   if (this.xAsBoolean(class_1799x, class_1304)) {
-                     int j1 = IntegerHelper(class_1799x, class_1304);
+                     int j1 = HAsInt(class_1799x, class_1304);
                      if (j1 > l) {
                         l = j1;
                         k = i1;
@@ -95,12 +96,12 @@ public class AutoArmor extends Module {
                }
 
                if (k != -1) {
-                  int k1 = Lunexheadles.field_1724.field_7512.field_7763;
+                  int k1 = mc.field_1724.field_7512.field_7763;
                   int l1 = k < 9 ? k + 36 : k;
-                  Lunexheadles.field_1761.method_2906(k1, l1, 0, class_1713.field_7790, Lunexheadles.field_1724);
-                  Lunexheadles.field_1761.method_2906(k1, i, 0, class_1713.field_7790, Lunexheadles.field_1724);
+                  mc.field_1761.method_2906(k1, l1, 0, class_1713.field_7790, mc.field_1724);
+                  mc.field_1761.method_2906(k1, i, 0, class_1713.field_7790, mc.field_1724);
                   if (!class_1799.method_7960()) {
-                     Lunexheadles.field_1761.method_2906(k1, l1, 0, class_1713.field_7790, Lunexheadles.field_1724);
+                     mc.field_1761.method_2906(k1, l1, 0, class_1713.field_7790, mc.field_1724);
                   }
 
                   this.u = 3;
@@ -116,7 +117,7 @@ public class AutoArmor extends Module {
          return false;
       } else {
          class_1792 class_1792 = arg0.method_7909();
-         if (!PetGeometryBuilder.contains(class_1792) && !T.contains(class_1792) && !i.contains(class_1792) && !q.contains(class_1792) && !f.contains(class_1792)) {
+         if (!b.contains(class_1792) && !T.contains(class_1792) && !i.contains(class_1792) && !q.contains(class_1792) && !f.contains(class_1792)) {
             return false;
          } else {
             class_10192 class_10192 = (class_10192)arg0.method_58694(class_9334.field_54196);
@@ -125,7 +126,7 @@ public class AutoArmor extends Module {
       }
    }
 
-   private static int IntegerHelper(class_1799 arg0, class_1304 arg1) {
+   private static int HAsInt(class_1799 arg0, class_1304 arg1) {
       if (!arg0.method_7960() && pAsBoolean(arg0, arg1)) {
          double[] adouble = new double[]{0.0};
          arg0.method_57354(arg1, (var1x, var2xx) -> {

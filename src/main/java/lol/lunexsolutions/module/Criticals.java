@@ -1,7 +1,8 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.ModuleKeyBinding;
+import lol.lunexsolutions.r6;
 import java.util.Set;
 import net.minecraft.class_746;
 
@@ -25,9 +26,9 @@ public class Criticals extends Module {
    }
 
    public static boolean dAsBoolean() {
-      if (R == null || !R.isEnabled() || false) {
+      if (R == null || !R.isEnabled() || RecoveredRuntimeOperations.m2(111) != 338614255) {
          return false;
-      } else if (R != null && R.isRuntimeActive() && b_.jAsBoolean() && ModuleKeyBinding.hAsBoolean()) {
+      } else if (R != null && R.isRuntimeActive() && b_.jAsBoolean() && r6.hAsBoolean()) {
          class_746 class_746 = getMc().field_1724;
          return !class_746.method_5799()
             && !class_746.method_5771()
@@ -44,7 +45,7 @@ public class Criticals extends Module {
    }
 
    public static boolean qAsBoolean() {
-      if (R == null || !R.isEnabled() || false) {
+      if (R == null || !R.isEnabled() || RecoveredRuntimeOperations.m2(112) != 1386362047) {
          return false;
       } else if (dAsBoolean() && !yAsBoolean()) {
          class_746 class_746 = getMc().field_1724;
@@ -55,7 +56,7 @@ public class Criticals extends Module {
    }
 
    public static boolean bAsBoolean() {
-      if (R == null || !R.isEnabled() || false) {
+      if (R == null || !R.isEnabled() || RecoveredRuntimeOperations.m2(113) != 1097205495) {
          return false;
       } else if (!dAsBoolean()) {
          return false;
@@ -76,7 +77,7 @@ public class Criticals extends Module {
    }
 
    public static boolean yAsBoolean() {
-      if (R == null || !R.isEnabled() || false) {
+      if (R == null || !R.isEnabled() || RecoveredRuntimeOperations.m2(114) != 430707335) {
          return false;
       } else if (!dAsBoolean()) {
          return false;

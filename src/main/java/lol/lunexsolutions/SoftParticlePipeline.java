@@ -31,7 +31,7 @@ public final class SoftParticlePipeline {
       return n;
    }
 
-   public static void Obf_863015af(boolean arg0) {
+   public static void TAsVoid(boolean arg0) {
       n = false;
 
       try {
@@ -66,17 +66,17 @@ public final class SoftParticlePipeline {
          }
 
          if (a == null) {
-            a = RenderSystem.getDevice().createBuffer(() -> "lunex particle depth parameters", 136, 16L);
+            a = RenderSystem.getDevice().createBuffer(() -> "Larp particle depth parameters", 136, 16L);
          }
 
          CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
-         byte AuraEffectDispatcher = 0;
+         byte b0 = 0;
          MemoryStack memorystack = MemoryStack.stackPush();
 
          try {
             ByteBuffer bytebuffer = memorystack.malloc(16);
-            bytebuffer.putFloat(AuraEffectDispatcher != 0 ? 1.0F : 2.0F).putFloat(AuraEffectDispatcher != 0 ? 0.0F : -1.0F).putFloat(0.16F).putFloat(0.0F).flip();
-            commandencoder.writeToBuffer(ModuleArmorHud.slice(), bytebuffer);
+            bytebuffer.putFloat(b0 != 0 ? 1.0F : 2.0F).putFloat(b0 != 0 ? 0.0F : -1.0F).putFloat(0.16F).putFloat(0.0F).flip();
+            commandencoder.writeToBuffer(a.slice(), bytebuffer);
          } catch (Throwable throwable1) {
             if (memorystack != null) {
                try {
@@ -94,7 +94,7 @@ public final class SoftParticlePipeline {
          }
 
          n = true;
-         Obf_258fd3b6.Obf_5819aee9("Soft particle depth consumers", 1L);
+         op.YAsVoid("Soft particle depth consumers", 1L);
       } catch (RuntimeException runtimeexception1) {
          Q = true;
 
@@ -108,7 +108,7 @@ public final class SoftParticlePipeline {
       }
    }
 
-   static boolean FAsBoolean(ImmediateMaterialState arg0, AutoCloseableBk.Type_c arg1) {
+   static boolean FAsBoolean(ImmediateMaterialState arg0, bk.Type_c arg1) {
       if (!arg0.pipeline().getShaderDefines().comp_3104().contains("SOFT_PARTICLE")) {
          return false;
       } else if (!n) {
@@ -134,7 +134,7 @@ public final class SoftParticlePipeline {
                try {
                   RenderPass renderpass = RenderSystem.getDevice()
                      .createCommandEncoder()
-                     .createRenderPass(() -> "lunex soft particles", gputextureview1, OptionalInt.empty(), gputextureview2, OptionalDouble.empty());
+                     .createRenderPass(() -> "Larp soft particles", gputextureview1, OptionalInt.empty(), gputextureview2, OptionalDouble.empty());
 
                   try {
                      renderpass.setPipeline(arg0.pipeline());
@@ -145,7 +145,7 @@ public final class SoftParticlePipeline {
 
                      RenderSystem.bindDefaultUniforms(renderpass);
                      renderpass.setUniform("DynamicTransforms", arg0.dynamicTransforms());
-                     renderpass.setUniform("ParticleDepth", ModuleArmorHud.slice());
+                     renderpass.setUniform("ParticleDepth", a.slice());
                      renderpass.bindTexture("SceneDepth", gputextureview, RenderSystem.getSamplerCache().method_75294(FilterMode.NEAREST));
 
                      for (ImmediateMaterialState.Type_l immediatematerialstate$type_l : arg0.textures()) {

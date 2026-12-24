@@ -16,7 +16,7 @@ public class BuiltChunkMixin {
 
    @Inject(
       method = {"method_76298"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private void l(long arg1, CallbackInfoReturnable<Float> arg3) {

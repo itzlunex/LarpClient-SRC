@@ -1,7 +1,7 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.KnockbackVectorHelper;
-import lol.lunexsolutions.AuraCombatState;
+import lol.lunexsolutions.n5;
+import lol.lunexsolutions.p5;
 import lol.lunexsolutions.module.Aura;
 import lol.lunexsolutions.module.AutoAnchor;
 import lol.lunexsolutions.module.AutoCrystal;
@@ -29,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 public class LivingEntityApplyMovementInputMixin {
    @ModifyArg(
       method = {"method_26318(Lnet/minecraft/class_243;F)Lnet/minecraft/class_243;"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1309;method_5784(Lnet/minecraft/class_1313;Lnet/minecraft/class_243;)V"
       )},
@@ -41,7 +41,7 @@ public class LivingEntityApplyMovementInputMixin {
 
    @Inject(
       method = {"method_6007()V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1309;method_6070()V"
       )}
@@ -54,7 +54,7 @@ public class LivingEntityApplyMovementInputMixin {
 
    @ModifyVariable(
       method = {"method_6031(F)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       argsOnly = true
    )
    private float l(float arg1) {
@@ -88,21 +88,21 @@ public class LivingEntityApplyMovementInputMixin {
 
    @Inject(
       method = {"method_6043()V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void C(CallbackInfo arg1) {
       if (((Object)this) == class_310.method_1551().field_1724) {
          Aura.bAsVoid((class_746)(Object)this, "jump-before");
          JumpFX jumpfx = JumpFX.JAsJumpFX();
          if (jumpfx != null) {
-            jumpfx.PlayerActionHandler();
+            jumpfx.OAsVoid();
          }
       }
    }
 
    @Inject(
       method = {"method_6043()V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void v(CallbackInfo arg1) {
       if (((Object)this) == class_310.method_1551().field_1724) {
@@ -112,18 +112,18 @@ public class LivingEntityApplyMovementInputMixin {
 
    @Redirect(
       method = {"method_6043()V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1309;method_36454()F"
       )}
    )
    private float V(class_1309 arg1) {
-      return arg1 == class_310.method_1551().field_1724 && AuraCombatState.AuraCombatState() == AuraCombatState.Type_u.SCAFFOLD ? AuraCombatState.jAsFloat() : arg1.method_36454();
+      return arg1 == class_310.method_1551().field_1724 && p5.NAsP5_Type_u() == p5.Type_u.SCAFFOLD ? p5.jAsFloat() : arg1.method_36454();
    }
 
    @ModifyArgs(
       method = {"method_6005(DDD)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1309;method_18800(DDD)V"
       )}
@@ -132,7 +132,7 @@ public class LivingEntityApplyMovementInputMixin {
       if (((Object)this) == class_310.method_1551().field_1724) {
          class_243 class_243 = ((class_1309)(Object)this).method_18798();
          class_243 class_243x = new class_243((Double)arg1.get(0), (Double)arg1.get(1), (Double)arg1.get(2));
-         class_243 class_243xx = class_243.method_1019(KnockbackVectorHelper.eAsVec3d(class_243x.method_1020(class_243), false));
+         class_243 class_243xx = class_243.method_1019(n5.eAsVec3d(class_243x.method_1020(class_243), false));
          arg1.set(0, class_243xx.field_1352);
          arg1.set(1, class_243xx.field_1351);
          arg1.set(2, class_243xx.field_1350);

@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public final class EntityRenderManagerMixin {
    @Inject(
       method = {"method_72977(Lnet/minecraft/class_1297;F)Lnet/minecraft/class_10017;"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void v(class_1297 arg1, float arg2, CallbackInfoReturnable<class_10017> arg3) {
       KillFX killfx = KillFX.aAsKillFX();
@@ -28,7 +28,7 @@ public final class EntityRenderManagerMixin {
 
    @Inject(
       method = {"method_72976(Lnet/minecraft/class_10017;Lnet/minecraft/class_12075;DDDLnet/minecraft/class_4587;Lnet/minecraft/class_11659;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void L(class_10017 arg1, class_12075 arg2, double arg3, double arg5, double arg7, class_4587 arg9, class_11659 arg10, CallbackInfo arg11) {

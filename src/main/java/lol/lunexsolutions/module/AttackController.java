@@ -2,9 +2,9 @@ package lol.lunexsolutions.module;
 
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.EntityPacketProjection;
-import lol.lunexsolutions.Pg;
-import lol.lunexsolutions.PlayerActionHandler;
+import lol.lunexsolutions.db;
+import lol.lunexsolutions.pg;
+import lol.lunexsolutions.pk;
 import net.minecraft.class_1268;
 import net.minecraft.class_1294;
 import net.minecraft.class_1309;
@@ -18,7 +18,7 @@ import net.minecraft.class_746;
 
 public final class AttackController {
    private final Module W;
-   private final Pg i;
+   private final pg i;
    private int H;
    private boolean x;
    private long Z;
@@ -29,14 +29,14 @@ public final class AttackController {
 
    public AttackController(Module arg1) {
       this.W = arg1;
-      this.i = new Pg(arg1);
+      this.i = new pg(arg1);
    }
 
    public void wAsVoid(class_310 arg1) {
       this.i.IAsVoid(arg1, true);
    }
 
-   public void GenericVoidOps(class_310 arg1) {
+   public void GAsVoid(class_310 arg1) {
       if (this.i.FAsBoolean()) {
          this.i.vAsVoid(arg1, true);
       }
@@ -85,7 +85,7 @@ public final class AttackController {
                boolean flag = this.DAsBoolean(arg1, arg2.crit(), arg2.predictCrits(), arg2.blatant());
                if (arg2.sprint() != AttackController.Type_h.NONE && flag && !this.KAsBoolean(arg1)) {
                   int i = !arg1.method_5624() && !FAsBoolean() ? 0 : 1;
-                  this.PlayerActionHandler(arg1);
+                  this.OAsVoid(arg1);
                   if (i != 0 && arg2.sprint() == AttackController.Type_h.LEGIT) {
                      return false;
                   }
@@ -108,9 +108,9 @@ public final class AttackController {
                      }
 
                      return false;
-                  } else if (!EntityPacketProjection.mAsBoolean(arg1.method_5624())) {
+                  } else if (!db.mAsBoolean(arg1.method_5624())) {
                      if (!this.x) {
-                        ClientLog.XVoidOps("Aura", "Attack deferred: waiting for vanilla sprint report; localSprint=" + arg1.method_5624());
+                        ClientLog.XAsVoid("Aura", "Attack deferred: waiting for vanilla sprint report; localSprint=" + arg1.method_5624());
                      }
 
                      this.x = true;
@@ -122,14 +122,14 @@ public final class AttackController {
                            arg2.beforeAttack().run();
                         }
 
-                        this.EmptyActionMarker(arg1, class_1309, arg2.shieldBreaker());
+                        this.CAsVoid(arg1, class_1309, arg2.shieldBreaker());
                      });
                      if (!flag1) {
                         return false;
                      } else {
                         this.l = 0L;
                         if (arg2.legacy()) {
-                           this.ItemStackHelper(arg2.minCps(), arg2.maxCps(), arg2.tpsSync(), arg2.blatant());
+                           this.FAsVoid(arg2.minCps(), arg2.maxCps(), arg2.tpsSync(), arg2.blatant());
                         }
 
                         Aura.Y = false;
@@ -152,13 +152,13 @@ public final class AttackController {
       }
    }
 
-   private void EmptyActionMarker(class_746 arg1, class_1309 arg2, boolean arg3) {
+   private void CAsVoid(class_746 arg1, class_1309 arg2, boolean arg3) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
-      if (arg3 && !this.i.FAsBoolean() && arg2 instanceof class_1657 class_1657 && PlayerActionHandler.PAsBoolean(class_1657, arg1) && !PlayerActionHandler.NAsBoolean(class_1657)) {
-         int i = PlayerActionHandler.JAsInt(arg1);
+      if (arg3 && !this.i.FAsBoolean() && arg2 instanceof class_1657 class_1657 && pk.PAsBoolean(class_1657, arg1) && !pk.NAsBoolean(class_1657)) {
+         int i = pk.JAsInt(arg1);
          if (i >= 0 && this.i.uAsBoolean(arg1, i)) {
-            PlayerActionHandler.wAsVoid(class_1657);
-            ClientLog.XVoidOps("Aura", "Shield Breaker: hit " + class_1657.method_5628() + " with hotbar slot " + (i + 1));
+            pk.wAsVoid(class_1657);
+            ClientLog.XAsVoid("Aura", "Shield Breaker: hit " + class_1657.method_5628() + " with hotbar slot " + (i + 1));
          }
       }
 
@@ -170,7 +170,7 @@ public final class AttackController {
       this.H++;
    }
 
-   public void EmptyActionMarker() {
+   public void CAsVoid() {
       this.v = true;
       this.l = 0L;
    }
@@ -217,7 +217,7 @@ public final class AttackController {
       }
    }
 
-   private void PlayerActionHandler(class_746 arg1) {
+   private void OAsVoid(class_746 arg1) {
       this.S = System.currentTimeMillis() + 1200L;
       Aura.Y = true;
       gAsVoid(arg1);
@@ -259,7 +259,7 @@ public final class AttackController {
       }
    }
 
-   private void ItemStackHelper(float arg1, float arg2, boolean arg3, boolean arg4) {
+   private void FAsVoid(float arg1, float arg2, boolean arg3, boolean arg4) {
       float f = Math.max(1.0F, Math.min(arg1, arg2));
       float f1 = Math.max(f, Math.max(arg1, arg2));
       float f2 = arg4 ? f1 : f + (float)(Math.random() * (f1 - f));
@@ -301,12 +301,12 @@ public final class AttackController {
       } else if (!arg3) {
          return !arg1.method_24828() && arg1.method_18798().field_1351 < 0.0;
       } else {
-         int i = IntegerHelper(arg1);
+         int i = HAsInt(arg1);
          return i >= 0 && i <= (arg4 ? 1 : 2);
       }
    }
 
-   private static int IntegerHelper(class_746 arg0) {
+   private static int HAsInt(class_746 arg0) {
       if (y.iAsBoolean(arg0)) {
          return 0;
       } else {
@@ -320,13 +320,13 @@ public final class AttackController {
             d0 = 0.42;
          }
 
-         double PDoubleOps = arg0.field_6017;
+         double d1 = arg0.field_6017;
 
          for (int i = 1; i <= 8; i++) {
             d0 = (d0 - 0.08) * 0.98;
             if (d0 < 0.0) {
-               PDoubleOps += -d0;
-               if (PDoubleOps > 0.0) {
+               d1 += -d0;
+               if (d1 > 0.0) {
                   return i;
                }
             }

@@ -8,14 +8,14 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin({class_746.class})
 public interface ClientPlayerEntityAccessor {
    @Accessor("field_54156")
-   class_10185 lastSentInput();
+   class_10185 lunexLastSentInput();
 
    @Accessor("field_3919")
-   boolean wasSprinting();
+   boolean lunexWasSprinting();
 
    @Accessor("field_3941")
-   float yRotLast();
+   float lunexYRotLast();
 
    @Accessor("field_3925")
-   float xRotLast();
+   float lunexXRotLast();
 }

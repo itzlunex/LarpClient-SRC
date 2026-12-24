@@ -41,15 +41,15 @@ public final class CrosshairShape {
       long i = Math.max(1L, Math.round(arg1.thickness * d0));
       this.T = d0 >= 1.0 ? i / d0 : arg1.thickness;
       this.d = arg1.outline ? Math.min(1.0, Math.max(1L, Math.round(0.65 * d0)) / d0) : 0.0;
-      double PDoubleOps = arg1.size / 7.0;
-      long j = (long)Math.floor(PDoubleOps * d0 + 1.0E-9);
-      this.Q = d0 >= 1.0 && j >= 1L ? j / d0 : PDoubleOps;
+      double d1 = arg1.size / 7.0;
+      long j = (long)Math.floor(d1 * d0 + 1.0E-9);
+      this.Q = d0 >= 1.0 && j >= 1L ? j / d0 : d1;
       this.w = AAsBoolean(arg1.style) && i % 2L == 1L || "Draw Your Own".equals(arg1.style) && d0 >= 1.0 && j % 2L == 1L;
       this.r = this.rAsArea();
    }
 
    public static boolean AAsBoolean(String arg0) {
-      return PetAnimationController.contains(arg0);
+      return e.contains(arg0);
    }
 
    public static double uAsDouble(double arg0) {
@@ -84,31 +84,31 @@ public final class CrosshairShape {
       return switch (s) {
          case "Star of David" -> {
             double d6 = Math.max(d0 - this.T, d0 / 2.0) / 2.0;
-            double Obf_e9a65e8b = Math.floor(d6 * this.K.scale) / this.K.scale;
-            double d8 = !(this.K.scale < 1.0) && !(Obf_e9a65e8b <= 0.0) ? Obf_e9a65e8b : d6;
+            double d7 = Math.floor(d6 * this.K.scale) / this.K.scale;
+            double d8 = !(this.K.scale < 1.0) && !(d7 <= 0.0) ? d7 : d6;
             double d9 = 2.0 * d8;
-            double VoidPredicate3 = d9 * Math.sqrt(3.0) / 2.0;
-            Double Obf_37bd83b7 = new Double();
-            Obf_37bd83b7.moveTo(0.0, -d9);
-            Obf_37bd83b7.lineTo(VoidPredicate3, d8);
-            Obf_37bd83b7.lineTo(-VoidPredicate3, d8);
-            Obf_37bd83b7.closePath();
-            Obf_37bd83b7.moveTo(0.0, d9);
-            Obf_37bd83b7.lineTo(-VoidPredicate3, -d8);
-            Obf_37bd83b7.lineTo(VoidPredicate3, -d8);
-            Obf_37bd83b7.closePath();
-            yield new Area(new BasicStroke((float)this.T, 0, 0, 10.0F).createStrokedShape(Obf_37bd83b7));
+            double d4 = d9 * Math.sqrt(3.0) / 2.0;
+            Double d5 = new Double();
+            d5.moveTo(0.0, -d9);
+            d5.lineTo(d4, d8);
+            d5.lineTo(-d4, d8);
+            d5.closePath();
+            d5.moveTo(0.0, d9);
+            d5.lineTo(-d4, -d8);
+            d5.lineTo(d4, -d8);
+            d5.closePath();
+            yield new Area(new BasicStroke((float)this.T, 0, 0, 10.0F).createStrokedShape(d5));
          }
          case "67" -> bAsArea(pAsShape(), d0);
          case "Draw Your Own" -> this.bAsArea();
          case "Cross" -> {
-            double PDoubleOps = this.GAsDouble(Math.max(1.0, d0 * 0.3));
+            double d1 = this.GAsDouble(Math.max(1.0, d0 * 0.3));
             double d2 = this.T / 2.0;
             double d3 = this.GAsDouble(d0);
-            Area area = new Area(new java.awt.geom.Rectangle2D.Double(-d3, -d2, d3 - PDoubleOps, this.T));
-            area.add(new Area(new java.awt.geom.Rectangle2D.Double(PDoubleOps, -d2, d3 - PDoubleOps, this.T)));
-            area.add(new Area(new java.awt.geom.Rectangle2D.Double(-d2, PDoubleOps, this.T, d3 - PDoubleOps)));
-            area.add(new Area(new java.awt.geom.Rectangle2D.Double(-d2, -d3, this.T, d3 - PDoubleOps)));
+            Area area = new Area(new java.awt.geom.Rectangle2D.Double(-d3, -d2, d3 - d1, this.T));
+            area.add(new Area(new java.awt.geom.Rectangle2D.Double(d1, -d2, d3 - d1, this.T)));
+            area.add(new Area(new java.awt.geom.Rectangle2D.Double(-d2, d1, this.T, d3 - d1)));
+            area.add(new Area(new java.awt.geom.Rectangle2D.Double(-d2, -d3, this.T, d3 - d1)));
             yield area;
          }
          case "Dot" -> VAsArea(Math.max(1.0, d0 / 3.0));
@@ -176,14 +176,14 @@ public final class CrosshairShape {
       Double d0 = new Double();
 
       for (int i = 0; i < 160; i++) {
-         double PDoubleOps = i * 2 * 3.141592653589793 / 160.0;
-         double d2 = Math.sin(PDoubleOps);
+         double d1 = i * 2 * 3.141592653589793 / 160.0;
+         double d2 = Math.sin(d1);
          double d3 = 16.0 * d2 * d2 * d2;
-         double VoidPredicate3 = -(13.0 * Math.cos(PDoubleOps) - 5.0 * Math.cos(2.0 * PDoubleOps) - 2.0 * Math.cos(3.0 * PDoubleOps) - Math.cos(4.0 * PDoubleOps));
+         double d4 = -(13.0 * Math.cos(d1) - 5.0 * Math.cos(2.0 * d1) - 2.0 * Math.cos(3.0 * d1) - Math.cos(4.0 * d1));
          if (i == 0) {
-            d0.moveTo(d3, VoidPredicate3);
+            d0.moveTo(d3, d4);
          } else {
-            d0.lineTo(d3, VoidPredicate3);
+            d0.lineTo(d3, d4);
          }
       }
 
@@ -196,9 +196,9 @@ public final class CrosshairShape {
 
       for (int i = 0; i < 10; i++) {
          double d0 = -1.5707963267948966 + i * 3.141592653589793 / 5.0;
-         double PDoubleOps = i % 2 == 0 ? 1.0 : 0.46;
-         adouble[i * 2] = Math.cos(d0) * PDoubleOps;
-         adouble[i * 2 + 1] = Math.sin(d0) * PDoubleOps;
+         double d1 = i % 2 == 0 ? 1.0 : 0.46;
+         adouble[i * 2] = Math.cos(d0) * d1;
+         adouble[i * 2 + 1] = Math.sin(d0) * d1;
       }
 
       return tAsPath2D_Double(adouble);
@@ -239,8 +239,8 @@ public final class CrosshairShape {
 
    public CrosshairShape.Type_x jAsOr_Type_x() {
       double d0 = this.K.scale;
-      double PDoubleOps = ("Draw Your Own".equals(this.K.style) ? 15.0 * this.Q / 2.0 : Math.max(this.K.size + this.T / 2.0, this.K.size / 2.0 + this.T)) + this.d;
-      int i = (int)Math.ceil(PDoubleOps * d0) + 2;
+      double d1 = ("Draw Your Own".equals(this.K.style) ? 15.0 * this.Q / 2.0 : Math.max(this.K.size + this.T / 2.0, this.K.size / 2.0 + this.T)) + this.d;
+      int i = (int)Math.ceil(d1 * d0) + 2;
       int j = 2 * i + (this.w ? 1 : 0);
       int k = j;
       float[] afloat = this.zAsFloatArray(this.r, j, j);
@@ -276,17 +276,17 @@ public final class CrosshairShape {
       ArrayList arraylist = new ArrayList();
       double[] adouble = new double[6];
       double d0 = 0.0;
-      double PDoubleOps = 0.0;
+      double d1 = 0.0;
       double d2 = 0.0;
 
       for (double d3 = 0.0; !pathiterator.isDone(); pathiterator.next()) {
          switch (pathiterator.currentSegment(adouble)) {
             case 0:
                d0 = d2 = adouble[0];
-               PDoubleOps = d3 = adouble[1];
+               d1 = d3 = adouble[1];
                break;
             case 1:
-               Obf_5819aee9(arraylist, d2, d3, adouble[0], adouble[1]);
+               YAsVoid(arraylist, d2, d3, adouble[0], adouble[1]);
                d2 = adouble[0];
                d3 = adouble[1];
                break;
@@ -295,9 +295,9 @@ public final class CrosshairShape {
             default:
                throw new IllegalStateException("Unflattened crosshair segment");
             case 4:
-               Obf_5819aee9(arraylist, d2, d3, d0, PDoubleOps);
+               YAsVoid(arraylist, d2, d3, d0, d1);
                d2 = d0;
-               d3 = PDoubleOps;
+               d3 = d1;
          }
       }
 
@@ -307,13 +307,13 @@ public final class CrosshairShape {
       Integer[] ainteger = new Integer[arraylist.size()];
 
       for (int j = 0; j < arg3 * 8; j++) {
-         double VoidPredicate3 = (j + 0.5) / 8.0;
+         double d4 = (j + 0.5) / 8.0;
          int k = 0;
 
          for (Object _o : arraylist) {
             double[] adouble2 = (double[])_o;
-            if (!(VoidPredicate3 < adouble2[1]) && !(VoidPredicate3 >= adouble2[3])) {
-               adouble1[k] = adouble2[0] + (VoidPredicate3 - adouble2[1]) / (adouble2[3] - adouble2[1]) * (adouble2[2] - adouble2[0]);
+            if (!(d4 < adouble2[1]) && !(d4 >= adouble2[3])) {
+               adouble1[k] = adouble2[0] + (d4 - adouble2[1]) / (adouble2[3] - adouble2[1]) * (adouble2[2] - adouble2[0]);
                aint[k] = (int)adouble2[4];
                ainteger[k] = k++;
             }
@@ -337,7 +337,7 @@ public final class CrosshairShape {
       return afloat;
    }
 
-   private static void Obf_5819aee9(List<double[]> arg0, double arg1, double arg3, double arg5, double arg7) {
+   private static void YAsVoid(List<double[]> arg0, double arg1, double arg3, double arg5, double arg7) {
       if (arg3 != arg7) {
          arg0.add(arg3 < arg7 ? new double[]{arg1, arg3, arg5, arg7, 1.0} : new double[]{arg5, arg7, arg1, arg3, -1.0});
       }

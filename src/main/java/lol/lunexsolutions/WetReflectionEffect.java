@@ -71,7 +71,7 @@ public final class WetReflectionEffect {
          r = FabricLoader.getInstance().isModLoaded("sodium") || FabricLoader.getInstance().isModLoaded("iris");
          y = r && SodiumTerrainMaterialBridge.uAsBoolean();
          if (y) {
-            ClientLog.GenericVoidOps(
+            ClientLog.GAsVoid(
                "TerrainMaterials",
                "Sodium {} detected; Wet Ground and Snow Ground draw through a variant of Sodium's chunk program, other terrain materials keep Sodium output",
                SodiumTerrainMaterialBridge.uAsString()
@@ -84,7 +84,7 @@ public final class WetReflectionEffect {
 
          WorldRenderEvents.START_MAIN.register((StartMain)arg0 -> mAsVoid(arg0.worldState()));
          WorldRenderEvents.AFTER_ENTITIES.register((AfterEntities)arg0 -> PAsVoid());
-         WorldRenderEvents.BEFORE_TRANSLUCENT.register((BeforeTranslucent)arg0 -> XVoidOps());
+         WorldRenderEvents.BEFORE_TRANSLUCENT.register((BeforeTranslucent)arg0 -> XAsVoid());
          WorldRenderEvents.END_MAIN.register((EndMain)arg0 -> {
             if (gAsBoolean()) {
                try {
@@ -150,14 +150,14 @@ public final class WetReflectionEffect {
    }
 
    public static void gAsVoid() {
-      ClientLog.XVoidOps("TerrainMaterials", "Native terrain material activated; generations follow shader reloads");
+      ClientLog.XAsVoid("TerrainMaterials", "Native terrain material activated; generations follow shader reloads");
    }
 
-   static void ItemStackHelper(int arg0) {
+   static void FAsVoid(int arg0) {
       if (!r) {
-         ClientLog.GenericVoidOps("SnowGround", "Subdivided drift surfaces; cells per top={}, maximum relief={} blocks", arg0 >= 2 ? 9 : 4, 0.55F);
+         ClientLog.GAsVoid("SnowGround", "Subdivided drift surfaces; cells per top={}, maximum relief={} blocks", arg0 >= 2 ? 9 : 4, 0.55F);
       } else if (y) {
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "SnowGround",
             "Sodium {} chunk meshes carry snow tags; drift relief follows block corners without subdivision, maximum relief={} blocks",
             SodiumTerrainMaterialBridge.uAsString(),
@@ -168,7 +168,7 @@ public final class WetReflectionEffect {
       }
    }
 
-   public static void Obf_863015af() {
+   public static void TAsVoid() {
       TerrainMaterialClassifier.hAsVoid();
       class_310 class_310 = net.minecraft.class_310.method_1551();
       int i = !WAsBoolean(WavingFoliage.DAsWavingFoliage()) && !WAsBoolean(RealisticWater.tAsRealisticWater()) && !WAsBoolean(SnowGround.vAsSnowGround())
@@ -184,7 +184,7 @@ public final class WetReflectionEffect {
       }
    }
 
-   public static void PlayerActionHandler() {
+   public static void OAsVoid() {
       if (!bAsBoolean()) {
          QAsVoid();
       }
@@ -197,7 +197,7 @@ public final class WetReflectionEffect {
       if (U != class_310.field_1687) {
          QAsVoid();
          U = class_310.field_1687;
-         O = JDoubleOps.RDoubleOps();
+         O = mb.RAsDouble();
          o = 0.0;
          TerrainMaterialClassifier.hAsVoid();
       }
@@ -207,20 +207,20 @@ public final class WetReflectionEffect {
          D = false;
          H = BloomQuality.J;
          c.clear();
-         JumpFX.clear();
+         L.clear();
          SodiumTerrainMaterialBridge.hAsVoid();
-         Obf_863015af();
+         TAsVoid();
       }
 
-      if (bAsBoolean() && VAsBoolean() && arg0.field_63082.field_63078 != null && XVoidOps.QAsBoolean()) {
-         long i = Obf_258fd3b6.RAsLong();
+      if (bAsBoolean() && VAsBoolean() && arg0.field_63082.field_63078 != null && w3.QAsBoolean()) {
+         long i = op.RAsLong();
 
          try {
             if (J == null) {
-               J = RenderSystem.getDevice().createBuffer(() -> "lunex terrain material parameters", 136, 1088L);
+               J = RenderSystem.getDevice().createBuffer(() -> "Larp terrain material parameters", 136, 1088L);
                if (y) {
                   WorldLabelLayout.DAsVoid(k);
-                  ClientLog.GenericVoidOps("TerrainMaterials", "Sodium Wet Ground and Snow Ground material parameters and wet reflection shader ready");
+                  ClientLog.GAsVoid("TerrainMaterials", "Sodium Wet Ground and Snow Ground material parameters and wet reflection shader ready");
                } else {
                   kAsRenderPipeline(class_10799.field_64225);
                   kAsRenderPipeline(class_10799.field_64227);
@@ -230,7 +230,7 @@ public final class WetReflectionEffect {
                   tAsRenderPipeline(class_10799.field_56895);
                   WorldLabelLayout.DAsVoid(k);
                   WorldLabelLayout.DAsVoid(N);
-                  ClientLog.GenericVoidOps("TerrainMaterials", "Terrain, water, foliage, wet reflection, snow and underwater shaders ready");
+                  ClientLog.GAsVoid("TerrainMaterials", "Terrain, water, foliage, wet reflection, snow and underwater shaders ready");
                }
             }
 
@@ -243,7 +243,7 @@ public final class WetReflectionEffect {
          } catch (RuntimeException runtimeexception) {
             RAsVoid(y ? "sodium-prepare" : "prepare", runtimeexception);
          } finally {
-            Obf_258fd3b6.aAsVoid("TerrainMaterials", i);
+            op.aAsVoid("TerrainMaterials", i);
          }
       }
    }
@@ -262,7 +262,7 @@ public final class WetReflectionEffect {
                      .withLocation(WAsIdentifier("pipeline/temple/" + var0x.getLocation().method_12832()))
                      .withVertexShader(WAsIdentifier("temple/terrain"))
                      .withFragmentShader(WAsIdentifier("temple/terrain"))
-                     .withUniform("LunexMaterial", class_10789.field_60031);
+                     .withUniform("LarpMaterial", class_10789.field_60031);
                   if (i != 0) {
                      builder.withSampler("SceneColor").withSampler("SceneDepth");
                   }
@@ -277,12 +277,12 @@ public final class WetReflectionEffect {
                }
             );
       } else {
-         return JumpFX.getOrDefault(arg0, arg0);
+         return L.getOrDefault(arg0, arg0);
       }
    }
 
    private static RenderPipeline kAsRenderPipeline(RenderPipeline arg0) {
-      return JumpFX.computeIfAbsent(
+      return L.computeIfAbsent(
          arg0,
          var0x -> {
             Builder builder = WorldLabelLayout.GAsRenderPipeline_Builder(var0x)
@@ -297,7 +297,7 @@ public final class WetReflectionEffect {
 
    public static void EAsVoid(RenderPass arg0, RenderPipeline arg1) {
       if (J != null && !D && c.containsValue(arg1)) {
-         arg0.setUniform("LunexMaterial", PetMaterialCache.slice());
+         arg0.setUniform("LarpMaterial", J.slice());
          if (arg1.getShaderDefines().comp_3104().contains("LUNEX_WATER") && w.Y != null) {
             arg0.bindTexture("SceneColor", w.Y, RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR));
             arg0.bindTexture("SceneDepth", w.s, RenderSystem.getSamplerCache().method_75294(FilterMode.NEAREST));
@@ -314,7 +314,7 @@ public final class WetReflectionEffect {
       boolean flag1 = WAsBoolean(wavingfoliage);
       boolean flag2 = WAsBoolean(realisticwater);
       boolean flag3 = WAsBoolean(wetground);
-      double d0 = JDoubleOps.RDoubleOps();
+      double d0 = mb.RAsDouble();
       o = o + Math.clamp(d0 - O, 0.0, 0.1) * (flag1 ? wavingfoliage.m.getValue() : 1.0);
       O = d0;
       float f = Math.clamp(arg0.field_63085.field_63103, 0.0F, 1.0F);
@@ -328,7 +328,7 @@ public final class WetReflectionEffect {
       }
 
       class_12075 class_12075 = arg0.field_63082;
-      Matrix4f matrix4f = new Matrix4f(XVoidOps.CAsMatrix4fc()).mul(XVoidOps.VAsMatrix4fc());
+      Matrix4f matrix4f = new Matrix4f(w3.CAsMatrix4fc()).mul(w3.VAsMatrix4fc());
       Matrix4f matrix4f1 = new Matrix4f(matrix4f).invert();
       float f4 = arg0.field_63087.field_63091;
       float f5 = -((float)Math.sin(f4));
@@ -366,7 +366,7 @@ public final class WetReflectionEffect {
             flag3 ? 1.0F : 0.0F,
             flag3 && wetground.m.getValue() ? 1.0F : 0.0F,
             n ? 1.0F : 0.0F,
-            XVoidOps.bAsCameraSubmersionType() == class_5636.field_27886 ? 1.0F : 0.0F
+            w3.bAsCameraSubmersionType() == class_5636.field_27886 ? 1.0F : 0.0F
          );
          yAsVoid(bytebuffer, f5, f6, 0.0F, f7);
          yAsVoid(bytebuffer, (i >> 16 & 0xFF) / 255.0F, (i >> 8 & 0xFF) / 255.0F, (i & 0xFF) / 255.0F, f);
@@ -400,7 +400,7 @@ public final class WetReflectionEffect {
             bytebuffer, (float)class_12075.field_63078.field_1352, (float)class_12075.field_63078.field_1351, (float)class_12075.field_63078.field_1350, 0.0F
          );
          bytebuffer.flip();
-         RenderSystem.getDevice().createCommandEncoder().writeToBuffer(PetMaterialCache.slice(), bytebuffer);
+         RenderSystem.getDevice().createCommandEncoder().writeToBuffer(J.slice(), bytebuffer);
       } catch (Throwable throwable1) {
          if (memorystack != null) {
             try {
@@ -418,10 +418,10 @@ public final class WetReflectionEffect {
       }
    }
 
-   private static void XVoidOps() {
+   private static void XAsVoid() {
       if (gAsBoolean() && WAsBoolean(RealisticWater.tAsRealisticWater())) {
          try {
-            StartupPresentation.PlayerActionHandler(class_310.method_1551().method_1522());
+            w.OAsVoid(class_310.method_1551().method_1522());
             n = true;
             jAsVoid(Z);
          } catch (RuntimeException runtimeexception) {
@@ -435,7 +435,7 @@ public final class WetReflectionEffect {
       if (DAsBoolean() && WAsBoolean(wetground) && wetground.m.getValue()) {
          try {
             class_276 class_276 = class_310.method_1551().method_1522();
-            StartupPresentation.PlayerActionHandler(class_276);
+            w.OAsVoid(class_276);
             n = true;
             jAsVoid(Z);
             lAsVoid(k, class_276);
@@ -447,10 +447,10 @@ public final class WetReflectionEffect {
 
    private static void tAsVoid() {
       RealisticWater realisticwater = RealisticWater.tAsRealisticWater();
-      if (gAsBoolean() && WAsBoolean(realisticwater) && realisticwater.P.getValue() && XVoidOps.bAsCameraSubmersionType() == class_5636.field_27886) {
+      if (gAsBoolean() && WAsBoolean(realisticwater) && realisticwater.P.getValue() && w3.bAsCameraSubmersionType() == class_5636.field_27886) {
          try {
             class_276 class_276 = class_310.method_1551().method_1522();
-            StartupPresentation.PlayerActionHandler(class_276);
+            w.OAsVoid(class_276);
             n = true;
             jAsVoid(Z);
             lAsVoid(N, class_276);
@@ -462,11 +462,11 @@ public final class WetReflectionEffect {
 
    private static void lAsVoid(RenderPipeline arg0, class_276 arg1) {
       CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
-      RenderPass renderpass = commandencoder.createRenderPass(() -> "lunex " + arg0.getLocation(), arg1.method_71639(), OptionalInt.empty());
+      RenderPass renderpass = commandencoder.createRenderPass(() -> "Larp " + arg0.getLocation(), arg1.method_71639(), OptionalInt.empty());
 
       try {
          renderpass.setPipeline(arg0);
-         renderpass.setUniform("LunexMaterial", PetMaterialCache.slice());
+         renderpass.setUniform("LarpMaterial", J.slice());
          renderpass.bindTexture("SceneColor", w.Y, RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR));
          renderpass.bindTexture("SceneDepth", w.s, RenderSystem.getSamplerCache().method_75294(FilterMode.NEAREST));
          renderpass.draw(0, 3);
@@ -503,8 +503,8 @@ public final class WetReflectionEffect {
       return Z;
    }
 
-   static void ItemStackHelper() {
-      StartupPresentation.PlayerActionHandler(class_310.method_1551().method_1522());
+   static void FAsVoid() {
+      w.OAsVoid(class_310.method_1551().method_1522());
       n = true;
       jAsVoid(Z);
    }
@@ -514,7 +514,7 @@ public final class WetReflectionEffect {
          .withLocation(WAsIdentifier("pipeline/temple/" + arg0))
          .withVertexShader(WAsIdentifier("post/fullscreen"))
          .withFragmentShader(WAsIdentifier("temple/" + arg0))
-         .withUniform("LunexMaterial", class_10789.field_60031)
+         .withUniform("LarpMaterial", class_10789.field_60031)
          .withSampler("SceneColor")
          .withSampler("SceneDepth")
          .withVertexFormat(class_290.field_60033, class_5596.field_27379)
@@ -535,7 +535,7 @@ public final class WetReflectionEffect {
    private static void RAsVoid(String arg0, RuntimeException arg1) {
       D = true;
       QAsVoid();
-      Obf_863015af();
+      TAsVoid();
       ClientLog.lAsVoid("TerrainMaterials", "stage=" + arg0 + "; restored vanilla terrain; retry after resource reload", arg1);
    }
 
@@ -543,21 +543,21 @@ public final class WetReflectionEffect {
       n = false;
       t = false;
       if (J != null) {
-         PetMaterialCache.close();
+         J.close();
          J = null;
       }
 
-      StartupPresentation.Obf_5819aee9();
+      w.YAsVoid();
       DropletSurfaceRenderer.EAsVoid();
    }
 
    public static void jAsVoid() {
-      VolumetricWaterEngine.Obf_5819aee9();
+      VolumetricWaterEngine.YAsVoid();
       QAsVoid();
       Z = null;
       U = null;
       o = 0.0;
-      O = JDoubleOps.RDoubleOps();
+      O = mb.RAsDouble();
    }
 
    private WetReflectionEffect() {
@@ -569,7 +569,7 @@ public final class WetReflectionEffect {
       private GpuTextureView Y;
       private GpuTextureView s;
 
-      private void PlayerActionHandler(class_276 arg1) {
+      private void OAsVoid(class_276 arg1) {
          if (arg1.method_30278() == null) {
             throw new IllegalStateException("Terrain target has no depth texture");
          } else {
@@ -578,11 +578,11 @@ public final class WetReflectionEffect {
                || this.O.getHeight(0) != arg1.field_1481
                || this.O.getFormat() != arg1.method_30277().getFormat()
                || this.N.getFormat() != arg1.method_30278().getFormat()) {
-               this.Obf_5819aee9();
+               this.YAsVoid();
                GpuDevice gpudevice = RenderSystem.getDevice();
-               byte AuraEffectDispatcher = 5;
-               this.O = gpudevice.createTexture("lunex material scene", AuraEffectDispatcher, arg1.method_30277().getFormat(), arg1.field_1482, arg1.field_1481, 1, 1);
-               this.N = gpudevice.createTexture("lunex material depth", AuraEffectDispatcher, arg1.method_30278().getFormat(), arg1.field_1482, arg1.field_1481, 1, 1);
+               byte b0 = 5;
+               this.O = gpudevice.createTexture("Larp material scene", b0, arg1.method_30277().getFormat(), arg1.field_1482, arg1.field_1481, 1, 1);
+               this.N = gpudevice.createTexture("Larp material depth", b0, arg1.method_30278().getFormat(), arg1.field_1482, arg1.field_1481, 1, 1);
                this.Y = gpudevice.createTextureView(this.O);
                this.s = gpudevice.createTextureView(this.N);
             }
@@ -593,7 +593,7 @@ public final class WetReflectionEffect {
          }
       }
 
-      private void Obf_5819aee9() {
+      private void YAsVoid() {
          if (this.Y != null) {
             this.Y.close();
             this.Y = null;

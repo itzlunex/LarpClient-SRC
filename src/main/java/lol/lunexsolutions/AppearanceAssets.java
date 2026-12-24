@@ -3,7 +3,7 @@ package lol.lunexsolutions;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import lol.lunexsolutions.module.lunex;
+import lol.lunexsolutions.module.Lunex;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -20,7 +20,7 @@ import net.minecraft.class_310;
 
 public final class AppearanceAssets {
    private static final ExecutorService u = Executors.newSingleThreadExecutor(arg0 -> {
-      Thread thread = new Thread(arg0, "lunex-Assets");
+      Thread thread = new Thread(arg0, "Larp-Assets");
       thread.setDaemon(true);
       return thread;
    });
@@ -33,21 +33,21 @@ public final class AppearanceAssets {
    private static volatile long h;
 
    public static boolean lAsBoolean() {
-      return StartupPresentation.get();
+      return w.get();
    }
 
    private static Path bAsPath() {
-      return class_310.method_1551().field_1697.toPath().resolve("config/lunex-appearance.json");
+      return class_310.method_1551().field_1697.toPath().resolve("config/larp-appearance.json");
    }
 
    public static AppearanceCodec IAsWh() {
       return i;
    }
 
-   public static void GenericVoidOps() {
-      ClientLog.GenericVoidOps("Appearance", "Local appearance enabled; multiplayer sharing is removed");
+   public static void GAsVoid() {
+      ClientLog.GAsVoid("Appearance", "Local appearance enabled; multiplayer sharing is removed");
       long i = Z.incrementAndGet();
-      PetUniformBinder.execute(() -> {
+      u.execute(() -> {
          try {
             AppearanceCodec appearancecodec = AppearanceAssets.i;
             if (!r) {
@@ -68,16 +68,16 @@ public final class AppearanceAssets {
 
    public static void hAsVoid() {
       Z.incrementAndGet();
-      SkinTextureHelper.DAsVoid();
-      ClientLog.XVoidOps("Appearance", "Local appearance disabled; original textures restored");
+      nq.DAsVoid();
+      ClientLog.XAsVoid("Appearance", "Local appearance disabled; original textures restored");
    }
 
    public static void oAsVoid(String arg0) {
       long i = Z.incrementAndGet();
-      PetUniformBinder.execute(
+      u.execute(
          () -> {
             AppearanceCodec appearancecodec = AppearanceAssets.i;
-            QuaternionDoubleMath(
+            BAsVoid(
                new AppearanceCodec(
                   !arg0.equals("skin") && !arg0.equals("all") ? appearancecodec.skin() : "",
                   !arg0.equals("cape") && !arg0.equals("all") ? appearancecodec.cape() : "",
@@ -94,10 +94,10 @@ public final class AppearanceAssets {
 
    public static void rAsVoid(boolean arg0) {
       long i = Z.incrementAndGet();
-      PetUniformBinder.execute(
+      u.execute(
          () -> {
             AppearanceCodec appearancecodec = AppearanceAssets.i;
-            QuaternionDoubleMath(
+            BAsVoid(
                new AppearanceCodec(appearancecodec.skin(), appearancecodec.cape(), arg0, appearancecodec.hideCape(), appearancecodec.name(), new JsonObject()),
                i
             );
@@ -108,7 +108,7 @@ public final class AppearanceAssets {
    public static void NAsVoid(String arg0, boolean arg1) {
       long i = Z.incrementAndGet();
       O = "Loading PNG...";
-      PetUniformBinder.execute(
+      u.execute(
          () -> {
             try {
                Path path = Path.of(arg0);
@@ -146,11 +146,11 @@ public final class AppearanceAssets {
    public static void eAsVoid(String arg0) {
       if (!arg0.matches("[A-Za-z0-9_]{1,16}")) {
          O = "Enter a Minecraft username";
-      } else if (System.nanoTime() >= h && StartupPresentation.compareAndSet(false, true)) {
+      } else if (System.nanoTime() >= h && w.compareAndSet(false, true)) {
          h = System.nanoTime() + TimeUnit.SECONDS.toNanos(5L);
          long i = Z.incrementAndGet();
          O = "Looking up " + arg0 + "...";
-         PetUniformBinder.execute(
+         u.execute(
             () -> {
                try {
                   JsonObject jsonobject = HttpsJsonClient.rAsJsonObject("https://api.mojang.com/users/profiles/minecraft/" + arg0, 8192);
@@ -194,7 +194,7 @@ public final class AppearanceAssets {
                } catch (Exception exception) {
                   O = "Import failed: " + exception.getMessage();
                } finally {
-                  StartupPresentation.set(false);
+                  w.set(false);
                }
             }
          );
@@ -214,7 +214,7 @@ public final class AppearanceAssets {
       }
    }
 
-   private static void QuaternionDoubleMath(AppearanceCodec arg0, long arg1) {
+   private static void BAsVoid(AppearanceCodec arg0, long arg1) {
       try {
          lAsVoid(arg0, arg1, true);
       } catch (Exception exception) {
@@ -276,10 +276,10 @@ public final class AppearanceAssets {
                   class_1011.close();
                }
             } else {
-               SkinTextureHelper.DAsVoid();
-               AppearanceSync lunex = lunex.BAsLUNEX();
+               nq.DAsVoid();
+               Lunex lunex = Lunex.BAsLARP();
                if (lunex != null && lunex.isOperational()) {
-                  SkinTextureHelper.J = SkinTextureHelper.aAsNq_Type_i("own", arg0, class_1011, class_1011);
+                  nq.J = nq.aAsNq_Type_i("own", arg0, class_1011, class_1011);
                } else {
                   if (class_1011 != null) {
                      class_1011.close();

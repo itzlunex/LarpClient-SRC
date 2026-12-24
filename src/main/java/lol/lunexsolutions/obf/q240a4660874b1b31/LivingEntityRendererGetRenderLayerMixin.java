@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class LivingEntityRendererGetRenderLayerMixin {
    @Inject(
       method = {"method_24302(Lnet/minecraft/class_10042;ZZZ)Lnet/minecraft/class_1921;"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void t(class_10042 arg1, boolean arg2, boolean arg3, boolean arg4, CallbackInfoReturnable<class_1921> arg5) {

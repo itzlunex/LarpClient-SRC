@@ -33,7 +33,7 @@ public final class AccountCosmeticsRenderer {
    static final float H = 0.15F;
    static final float v = 1.4F;
    static final float W = 0.15F;
-   private final YListOps.Type_j r = new YListOps.Type_j();
+   private final ro.Type_j r = new ro.Type_j();
    private DragonWingRenderer.Type_q J;
    private String I = "";
    private static int c = -1;
@@ -54,7 +54,7 @@ public final class AccountCosmeticsRenderer {
       return headlesskorblox != null && headlesskorblox.AAsBoolean();
    }
 
-   static La pAsLa() {
+   static la pAsLa() {
       HeadlessKorblox headlesskorblox = HeadlessKorblox.lAsHeadlessKorblox();
       return headlesskorblox == null ? null : headlesskorblox.uAsLa();
    }
@@ -78,7 +78,7 @@ public final class AccountCosmeticsRenderer {
    }
 
    static class_8685 DAsSkinTextures(UUID arg0, class_8685 arg1) {
-      class_8685 class_8685 = SkinNameChanger.HAsSkinTextures(arg0, arg1);
+      class_8685 class_8685 = ml.HAsSkinTextures(arg0, arg1);
       SkinChanger skinchanger = SkinChanger.pAsSkinChanger();
       if (skinchanger != null) {
          class_8685 = skinchanger.zAsSkinTextures(class_8685);
@@ -88,7 +88,7 @@ public final class AccountCosmeticsRenderer {
       return capes == null ? class_8685 : capes.VAsSkinTextures(class_8685);
    }
 
-   static void DAsVoid(class_10055 arg0, W9.Type_w arg1) {
+   static void DAsVoid(class_10055 arg0, w9.Type_w arg1) {
       float f = arg1.walkSpeed() / 4.0F;
       arg0.field_53537 = Math.clamp(f * 300.0F, 0.0F, 150.0F);
       arg0.field_53538 = 0.0F;
@@ -101,12 +101,12 @@ public final class AccountCosmeticsRenderer {
       return arg0.comp_1627() != null && class_310.method_1551().field_1690.method_32594(class_1664.field_7559) ? arg0.comp_1627().comp_3627() : null;
    }
 
-   AccountCosmeticsRenderer.Type_b OAsB1_Type_b(class_2960 arg1, ChinaHat.Type_a arg2, Wings.Type_n arg3, W9.Type_w arg4, class_9950 arg5) {
+   AccountCosmeticsRenderer.Type_b OAsB1_Type_b(class_2960 arg1, ChinaHat.Type_a arg2, Wings.Type_n arg3, w9.Type_w arg4, class_9950 arg5) {
       return this.OAsB1_Type_b(arg1, arg2, arg3, false, null, arg4, arg5);
    }
 
    AccountCosmeticsRenderer.Type_b OAsB1_Type_b(
-      class_2960 arg1, ChinaHat.Type_a arg2, Wings.Type_n arg3, boolean arg4, La arg5, W9.Type_w arg6, class_9950 arg7
+      class_2960 arg1, ChinaHat.Type_a arg2, Wings.Type_n arg3, boolean arg4, la arg5, w9.Type_w arg6, class_9950 arg7
    ) {
       if (arg7 == null) {
          arg1 = null;
@@ -120,7 +120,7 @@ public final class AccountCosmeticsRenderer {
             this.J = DragonWingRenderer.Type_q.XAsMe_Type_q();
          }
 
-         this.r.PlayerActionHandler(DragonWingRenderer.MAsFloat(this.r.aAsFloat(), 0.0F, 0.0F, 0.0F));
+         this.r.OAsVoid(DragonWingRenderer.MAsFloat(this.r.aAsFloat(), 0.0F, 0.0F, 0.0F));
          dragonwingrenderer$type_n = DragonWingRenderer.NAsMe_Type_n(this.r.ZAsFloat(), this.r.aAsFloat(), 0.0F, 0.0F, 0.0F);
       }
 
@@ -135,7 +135,7 @@ public final class AccountCosmeticsRenderer {
          + (arg5 == null ? "-" : arg5.legs());
       if (!s.equals(this.I)) {
          this.I = s;
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "Menu",
             "Account model cosmetics: cape={}, hat={}, wings={}, headless={}, korblox={}",
             arg1 == null ? "none" : arg1,
@@ -155,7 +155,7 @@ public final class AccountCosmeticsRenderer {
       }
    }
 
-   public static void Obf_863015af(class_11255 arg0, Matrix4fc arg1, class_4587 arg2, class_4598 arg3) {
+   public static void TAsVoid(class_11255 arg0, Matrix4fc arg1, class_4587 arg2, class_4598 arg3) {
       if (arg0.comp_4141() instanceof CosmeticPlayerModel cosmeticplayermodel && cosmeticplayermodel.HAsB1_Type_b() != null) {
          int i = BloomQuality.J;
          if (c != i) {
@@ -169,14 +169,14 @@ public final class AccountCosmeticsRenderer {
                   arg3.method_22993();
                }
 
-               La La = accountcosmeticsrenderer$type_b.korblox();
-               if (La != null) {
-                  if (La.right()) {
-                     KorbloxLegRenderer.xAsVoid(arg2, arg3, cosmeticplayermodel.tAsModelPart(), La, 15728880, class_4608.field_21444, false);
+               la la = accountcosmeticsrenderer$type_b.korblox();
+               if (la != null) {
+                  if (la.right()) {
+                     KorbloxLegRenderer.xAsVoid(arg2, arg3, cosmeticplayermodel.tAsModelPart(), la, 15728880, class_4608.field_21444, false);
                   }
 
-                  if (La.left()) {
-                     KorbloxLegRenderer.xAsVoid(arg2, arg3, cosmeticplayermodel.PAsModelPart(), La, 15728880, class_4608.field_21444, true);
+                  if (la.left()) {
+                     KorbloxLegRenderer.xAsVoid(arg2, arg3, cosmeticplayermodel.PAsModelPart(), la, 15728880, class_4608.field_21444, true);
                   }
                }
 
@@ -223,7 +223,7 @@ public final class AccountCosmeticsRenderer {
          class_4587 class_4587 = new class_4587();
          class_4587.method_23760().method_23761().set(arg2);
          arg1.XAsModelPart().method_22703(class_4587);
-         arg0.blend(ParticleEmitterConfig.Type_g.ALPHA);
+         arg0.blend(x4.Type_g.ALPHA);
          HornsMeshRenderer.Type_s hornsmeshrenderer$type_s = chinahat$type_a.horns() != null ? HornsMeshRenderer.RAsM5_Type_s() : null;
          if (hornsmeshrenderer$type_s != null) {
             float f = (float)chinahat$type_a.radius();
@@ -243,7 +243,7 @@ public final class AccountCosmeticsRenderer {
                f * chinahat$type_a.horns().size(),
                chinahat$type_a.horns().heat()
             );
-            arg0.PlayerActionHandler(class_4587.method_23760().method_23761(), chinahat$type_a.radius(), chinahat$type_a.horns(), S);
+            arg0.OAsVoid(class_4587.method_23760().method_23761(), chinahat$type_a.radius(), chinahat$type_a.horns(), S);
          } else if (chinahat$type_a.accessory() != null) {
             List list = HatMeshLoader.aAsList(chinahat$type_a.accessory());
             int i = !list.isEmpty() && BitcoinPetMesh.nAsBoolean("Menu") ? 1 : 0;
@@ -258,14 +258,14 @@ public final class AccountCosmeticsRenderer {
             if (i != 0) {
                for (Object _o : list) {
                   HatMeshLoader.Type_a hatmeshloader$type_a = (HatMeshLoader.Type_a)_o;
-                  arg0.JDoubleOps(
+                  arg0.JAsVoid(
                      hatmeshloader$type_a.coin(),
                      HatMeshLoader.kAsMatrix4f(class_4587.method_23760().method_23761(), hatmeshloader$type_a, chinahat$type_a.radius(), new Matrix4f())
                   );
                }
             }
          } else if (chinahat$type_a.kippah()) {
-            Matrix4fTransformHelper.Obf_5819aee9(
+            xh.YAsVoid(
                arg0,
                class_4587.method_23760().method_23761(),
                chinahat$type_a.radius(),
@@ -276,7 +276,7 @@ public final class AccountCosmeticsRenderer {
                chinahat$type_a.outline()
             );
          } else {
-            MatrixOpsBasic.JDoubleOps(
+            mo.JAsVoid(
                arg0,
                class_4587.method_23760().method_23761(),
                chinahat$type_a.radius(),
@@ -290,31 +290,31 @@ public final class AccountCosmeticsRenderer {
       }
 
       if (arg3.wings() != null && !arg3.wings().dragon()) {
-         ChunkRegionHelper(arg0, arg1, arg2, arg3, arg3.wings());
+         MAsVoid(arg0, arg1, arg2, arg3, arg3.wings());
       }
    }
 
-   private static void ChunkRegionHelper(
+   private static void MAsVoid(
       AccountCosmeticsRenderer.Type_d arg0, CosmeticPlayerModel arg1, Matrix4f arg2, AccountCosmeticsRenderer.Type_b arg3, Wings.Type_n arg4
    ) {
       class_4587 class_4587 = new class_4587();
       class_4587.method_23760().method_23761().set(arg2);
       arg1.vAsModelPart().method_22703(class_4587);
-      YListOps.Type_h YListOps$type_h = YListOps.rAsRo_Type_h(0.0F, 0.0F, 0.0F, 0.0F);
-      YListOps.Type_v YListOps$type_v = YListOps.vAsRo_Type_v(arg3.age(), arg3.walking(), 0.0F, 0.0F);
-      YListOps.Type_r[] aro$type_r = new YListOps.Type_r[2];
+      ro.Type_h ro$type_h = ro.rAsRo_Type_h(0.0F, 0.0F, 0.0F, 0.0F);
+      ro.Type_v ro$type_v = ro.vAsRo_Type_v(arg3.age(), arg3.walking(), 0.0F, 0.0F);
+      ro.Type_r[] aro$type_r = new ro.Type_r[2];
       int i = -1;
 
       for (int j = 0; i <= 1; j++) {
          Matrix4f matrix4f = new Matrix4f(class_4587.method_23760().method_23761())
-            .mul(YListOps.RAsMatrix4f(YListOps$type_h, arg3.age(), arg3.walking(), arg4.size(), i, false));
-         aro$type_r[j] = YListOps.gAsRo_Type_r(class_243.field_1353, matrix4f, i, YListOps$type_v, arg3.primary(), arg3.secondary(), arg4.size());
+            .mul(ro.RAsMatrix4f(ro$type_h, arg3.age(), arg3.walking(), arg4.size(), i, false));
+         aro$type_r[j] = ro.gAsRo_Type_r(class_243.field_1353, matrix4f, i, ro$type_v, arg3.primary(), arg3.secondary(), arg4.size());
          i += 2;
       }
 
-      for (YListOps.Type_x YListOps$type_x : YListOps.Type_x.values()) {
-         for (YListOps.Type_r YListOps$type_r : aro$type_r) {
-            YListOps.vAsVoid(arg0, YListOps$type_r, YListOps$type_x);
+      for (ro.Type_x ro$type_x : ro.Type_x.values()) {
+         for (ro.Type_r ro$type_r : aro$type_r) {
+            ro.vAsVoid(arg0, ro$type_r, ro$type_x);
          }
       }
    }
@@ -331,7 +331,7 @@ public final class AccountCosmeticsRenderer {
       float age,
       float walking,
       boolean headless,
-      La korblox
+      la korblox
    ) {
    }
 
@@ -340,8 +340,8 @@ public final class AccountCosmeticsRenderer {
       private final List<AccountCosmeticsRenderer.Type_d.Type_z> k = new ArrayList<>();
       private AccountCosmeticsRenderer.Type_d.Type_f K;
       private final Vector3f z = new Vector3f();
-      private ParticleEmitterConfig.Type_g a = ParticleEmitterConfig.Type_g.ALPHA;
-      private ParticleEmitterConfig.Type_g s;
+      private x4.Type_g a = x4.Type_g.ALPHA;
+      private x4.Type_g s;
       private boolean L;
       private boolean b;
       private float[] l = new float[768];
@@ -349,7 +349,7 @@ public final class AccountCosmeticsRenderer {
       private int c;
 
       @Override
-      public void blend(ParticleEmitterConfig.Type_g arg1) {
+      public void blend(x4.Type_g arg1) {
          this.a = arg1;
       }
 
@@ -358,11 +358,11 @@ public final class AccountCosmeticsRenderer {
          this.L = arg1;
       }
 
-      void JDoubleOps(int arg1, Matrix4f arg2) {
+      void JAsVoid(int arg1, Matrix4f arg2) {
          this.k.add(new AccountCosmeticsRenderer.Type_d.Type_z(arg1, arg2));
       }
 
-      void PlayerActionHandler(Matrix4f arg1, double arg2, ChinaHat.Type_y arg4, ChinaHatFireRenderer arg5) {
+      void OAsVoid(Matrix4f arg1, double arg2, ChinaHat.Type_y arg4, ChinaHatFireRenderer arg5) {
          this.K = new AccountCosmeticsRenderer.Type_d.Type_f(new Matrix4f(arg1), arg2, arg4, arg5);
       }
 
@@ -394,16 +394,16 @@ public final class AccountCosmeticsRenderer {
       @Override
       public void ribbon(class_243 arg1, class_243 arg2, double arg3, int arg5, int arg6) {
          double d0 = arg2.field_1352 - arg1.field_1352;
-         double PDoubleOps = arg2.field_1351 - arg1.field_1351;
+         double d1 = arg2.field_1351 - arg1.field_1351;
          double d2 = arg2.field_1350 - arg1.field_1350;
-         if (!(d0 * d0 + PDoubleOps * PDoubleOps + d2 * d2 < 1.0E-10)) {
-            double d3 = Math.hypot(d0, PDoubleOps);
-            double VoidPredicate3 = d3 < 1.0E-8 ? 0.5 : PDoubleOps / d3 / 2.0;
-            double Obf_37bd83b7 = d3 < 1.0E-8 ? 0.0 : -d0 / d3 / 2.0;
-            this.vertex(arg1.field_1352 + VoidPredicate3 * arg3, arg1.field_1351 + Obf_37bd83b7 * arg3, arg1.field_1350, arg5);
-            this.vertex(arg2.field_1352 + VoidPredicate3 * arg3, arg2.field_1351 + Obf_37bd83b7 * arg3, arg2.field_1350, arg6);
-            this.vertex(arg2.field_1352 - VoidPredicate3 * arg3, arg2.field_1351 - Obf_37bd83b7 * arg3, arg2.field_1350, arg6);
-            this.vertex(arg1.field_1352 - VoidPredicate3 * arg3, arg1.field_1351 - Obf_37bd83b7 * arg3, arg1.field_1350, arg5);
+         if (!(d0 * d0 + d1 * d1 + d2 * d2 < 1.0E-10)) {
+            double d3 = Math.hypot(d0, d1);
+            double d4 = d3 < 1.0E-8 ? 0.5 : d1 / d3 / 2.0;
+            double d5 = d3 < 1.0E-8 ? 0.0 : -d0 / d3 / 2.0;
+            this.vertex(arg1.field_1352 + d4 * arg3, arg1.field_1351 + d5 * arg3, arg1.field_1350, arg5);
+            this.vertex(arg2.field_1352 + d4 * arg3, arg2.field_1351 + d5 * arg3, arg2.field_1350, arg6);
+            this.vertex(arg2.field_1352 - d4 * arg3, arg2.field_1351 - d5 * arg3, arg2.field_1350, arg6);
+            this.vertex(arg1.field_1352 - d4 * arg3, arg1.field_1351 - d5 * arg3, arg1.field_1350, arg5);
          }
       }
 
@@ -527,7 +527,7 @@ public final class AccountCosmeticsRenderer {
       private record Type_f(Matrix4f head, double scale, ChinaHat.Type_y look, ChinaHatFireRenderer fire) {
       }
 
-      private record Type_x(ParticleEmitterConfig.Type_g blend, boolean solid, float[] points, int[] colors) {
+      private record Type_x(x4.Type_g blend, boolean solid, float[] points, int[] colors) {
       }
 
       private record Type_z(int coin, Matrix4f transform) {

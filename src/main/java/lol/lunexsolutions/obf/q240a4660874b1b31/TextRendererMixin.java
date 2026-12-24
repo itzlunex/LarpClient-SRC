@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public class TextRendererMixin {
    @ModifyVariable(
       method = {"method_27525(Lnet/minecraft/class_5348;)I", "method_1728(Lnet/minecraft/class_5348;I)Ljava/util/List;"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       argsOnly = true
    )
    private class_5348 x(class_5348 arg1) {

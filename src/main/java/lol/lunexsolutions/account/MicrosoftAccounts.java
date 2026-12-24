@@ -41,7 +41,7 @@ public final class MicrosoftAccounts {
    public static final MicrosoftAccounts INSTANCE = new MicrosoftAccounts();
    private AccountVault vault;
    private final ThreadPoolExecutor worker = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.SECONDS, new ArrayBlockingQueue<>(4), arg0 -> {
-      Thread thread = new Thread(arg0, "lunex Microsoft accounts");
+      Thread thread = new Thread(arg0, "Larp Microsoft accounts");
       thread.setDaemon(true);
       return thread;
    });
@@ -186,7 +186,7 @@ public final class MicrosoftAccounts {
                   return minecraftprofile.getId();
                }
             }
-         }, var1x -> this.message("Microsoft account saved. Select it and choose AuraEffectDispatcher.", false));
+         }, var1x -> this.message("Microsoft account saved. Select it and choose Switch.", false));
       }
    }
 
@@ -210,7 +210,7 @@ public final class MicrosoftAccounts {
                interrupted();
                AccountVault.Entry accountvault$entry = this.vault.entry(tokenlogin$profile.id());
                if (accountvault$entry != null && !TokenLogin.saved(accountvault$entry.authentication())) {
-                  throw new AccountVault.Failure(tokenlogin$profile.name() + " is already saved with Microsoft sign-in. Choose AuraEffectDispatcher on that row.");
+                  throw new AccountVault.Failure(tokenlogin$profile.name() + " is already saved with Microsoft sign-in. Choose Switch on that row.");
                } else {
                   this.vault.put(new AccountVault.Entry(tokenlogin$profile.id(), tokenlogin$profile.name(), TokenLogin.state(s, TokenLogin.expiry(s))));
                   interrupted();
@@ -450,7 +450,7 @@ public final class MicrosoftAccounts {
 
    private void activate(MicrosoftAccounts.Tested arg1) {
       ProxyRoute.EAsVoid(arg1.proxy());
-      this.message("Proxy on: " + arg1.proxy().settings().label() + " (" + arg1.millis() + " Ms). Server traffic now uses it.", false);
+      this.message("Proxy on: " + arg1.proxy().settings().label() + " (" + arg1.millis() + " ms). Server traffic now uses it.", false);
    }
 
    private void syncProxy() throws IOException {
@@ -557,7 +557,7 @@ public final class MicrosoftAccounts {
          this.code = "";
          this.verification = null;
          this.message(arg2, false);
-         ClientLog.GenericVoidOps("Accounts", "Starting {}; explicit user request, local encrypted storage", arg2);
+         ClientLog.GAsVoid("Accounts", "Starting {}; explicit user request, local encrypted storage", arg2);
 
          try {
             this.pending = this.worker.submit(() -> {
@@ -667,7 +667,7 @@ public final class MicrosoftAccounts {
          this.code = "";
          this.verification = null;
          this.message("Cancelled. Your current Minecraft account was retained.", false);
-         ClientLog.GenericVoidOps("Accounts", "Pending account operation cancelled; late results will be discarded");
+         ClientLog.GAsVoid("Accounts", "Pending account operation cancelled; late results will be discarded");
       }
    }
 
@@ -689,7 +689,7 @@ public final class MicrosoftAccounts {
          if (this.vault != null) {
             this.vault.close();
          }
-      }, "lunex account cleanup");
+      }, "Larp account cleanup");
       thread.setDaemon(true);
       thread.start();
    }

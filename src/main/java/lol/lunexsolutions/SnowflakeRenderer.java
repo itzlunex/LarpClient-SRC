@@ -12,7 +12,7 @@ import net.minecraft.class_2960;
 public final class SnowflakeRenderer {
    private static int v = -1;
    private static final class_1921 N = class_1921.method_75940(
-      "lunex_snowflakes",
+      "larp_snowflakes",
       class_12247.method_75927(
             RenderPipeline.builder(new Snippet[]{class_10799.field_56864})
                .withLocation(class_2960.method_60655("lunexsolutions", "snowflakes"))
@@ -30,7 +30,7 @@ public final class SnowflakeRenderer {
 
    public static class_1921 VAsRenderLayer() {
       if (v != BloomQuality.J) {
-         WorldLabelLayout.DAsVoid(Aura.method_73243());
+         WorldLabelLayout.DAsVoid(N.method_73243());
          v = BloomQuality.J;
       }
 

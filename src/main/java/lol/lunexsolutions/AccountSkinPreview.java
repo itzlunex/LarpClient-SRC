@@ -24,7 +24,7 @@ public final class AccountSkinPreview {
          if (this.T != null && !this.T.id().equals(gameprofile.id())) {
             this.G = class_1068.method_52854(gameprofile);
             this.l = System.nanoTime();
-            ClientLog.GenericVoidOps("Accounts", "Game account changed; menu skin lookup restarted, native fallback shown until the texture loads");
+            ClientLog.GAsVoid("Accounts", "Game account changed; menu skin lookup restarted, native fallback shown until the texture loads");
          }
 
          this.T = gameprofile;
@@ -43,7 +43,7 @@ public final class AccountSkinPreview {
    private void pAsVoid(class_8685 arg1) {
       long i = System.nanoTime() - this.l;
       if (!arg1.equals(this.G)) {
-         ClientLog.GenericVoidOps("Accounts", "Switched account skin ready after {} Ms", i / 1000000L);
+         ClientLog.GAsVoid("Accounts", "Switched account skin ready after {} ms", i / 1000000L);
          this.l = -1L;
       } else if (i > 10000000000L) {
          ClientLog.oAsVoid(
@@ -54,6 +54,6 @@ public final class AccountSkinPreview {
    }
 
    public void fAsVoid(class_332 arg1, int arg2, int arg3, int arg4) {
-      class_7532.method_44443(arg1, this.FAsSkinTextures(), arg2, arg3, arg4, AutoCloseableQg.iAsInt(-1));
+      class_7532.method_44443(arg1, this.FAsSkinTextures(), arg2, arg3, arg4, qg.iAsInt(-1));
    }
 }

@@ -28,7 +28,7 @@ public final class FontPreset {
       return TextDrawing.sAsString(arg0, Math.max(0, (int)Math.floor(arg1 * rAsDouble() / arg3)), wAsV_Type_x());
    }
 
-   public static double ODoubleOps(String arg0) {
+   public static double OAsDouble(String arg0) {
       return switch (arg0) {
          case "SF Pro" -> 5.25;
          case "Minecraft" -> 4.5;
@@ -39,7 +39,7 @@ public final class FontPreset {
    public static double vAsDouble(double arg0, double arg2, double arg4) {
       HUD hud = HUD.EAsHUD();
       String s = hud == null ? "Inter" : hud.T.getValue();
-      return arg0 + arg2 / 2.0 - ODoubleOps(s) * arg4 / rAsDouble();
+      return arg0 + arg2 / 2.0 - OAsDouble(s) * arg4 / rAsDouble();
    }
 
    private FontPreset() {

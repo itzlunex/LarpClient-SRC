@@ -54,6 +54,6 @@ public final class GuiIcons {
    }
 
    public static void aAsVoid(class_332 arg0, class_2960 arg1, int arg2, int arg3, int arg4, int arg5) {
-      arg0.method_25293(class_10799.field_56883, arg1, arg2, arg3, 0.0F, 0.0F, arg4, arg4, 96, 96, 96, 96, AutoCloseableQg.iAsInt(arg5));
+      arg0.method_25293(class_10799.field_56883, arg1, arg2, arg3, 0.0F, 0.0F, arg4, arg4, 96, 96, 96, 96, qg.iAsInt(arg5));
    }
 }

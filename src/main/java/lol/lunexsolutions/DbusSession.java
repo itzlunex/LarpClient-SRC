@@ -37,7 +37,7 @@ final class DbusSession implements AutoCloseable {
 
       try {
          arg1.register(this.C, 0);
-         this.GenericVoidOps(arg2, arg3);
+         this.GAsVoid(arg2, arg3);
          if (this.JAsList("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "Hello", arg3) == null) {
             throw new IOException("D-Bus session refused Hello");
          }
@@ -136,11 +136,11 @@ final class DbusSession implements AutoCloseable {
       }
    }
 
-   private void GenericVoidOps(String arg1, long arg2) throws IOException, InterruptedException {
+   private void GAsVoid(String arg1, long arg2) throws IOException, InterruptedException {
       StringBuilder stringbuilder = new StringBuilder();
 
-      for (byte AuraEffectDispatcher : arg1.getBytes(StandardCharsets.US_ASCII)) {
-         stringbuilder.append(String.format(Locale.ROOT, "%02x", AuraEffectDispatcher));
+      for (byte b0 : arg1.getBytes(StandardCharsets.US_ASCII)) {
+         stringbuilder.append(String.format(Locale.ROOT, "%02x", b0));
       }
 
       this.xAsVoid(ByteBuffer.wrap(("\u0000AUTH EXTERNAL " + stringbuilder + "\r\n").getBytes(StandardCharsets.US_ASCII)), arg2);
@@ -195,11 +195,11 @@ final class DbusSession implements AutoCloseable {
       }
 
       bytebuffer.putInt(12, bytebuffer.position() - 16);
-      TextStyleHelper(bytebuffer, 8);
+      SAsVoid(bytebuffer, 8);
       int i = bytebuffer.position();
 
       for (String s : arg5) {
-         ChunkRegionHelper(bytebuffer, s);
+         MAsVoid(bytebuffer, s);
       }
 
       bytebuffer.putInt(4, bytebuffer.position() - i);
@@ -207,25 +207,25 @@ final class DbusSession implements AutoCloseable {
    }
 
    private static void xAsVoid(ByteBuffer arg0, int arg1, String arg2, String arg3) {
-      TextStyleHelper(arg0, 8);
+      SAsVoid(arg0, 8);
       arg0.put((byte)arg1);
       EAsVoid(arg0, arg2);
       if (arg2.equals("g")) {
          EAsVoid(arg0, arg3);
       } else {
-         ChunkRegionHelper(arg0, arg3);
+         MAsVoid(arg0, arg3);
       }
    }
 
-   private static void TextStyleHelper(ByteBuffer arg0, int arg1) {
+   private static void SAsVoid(ByteBuffer arg0, int arg1) {
       while (arg0.position() % arg1 != 0) {
          arg0.put((byte)0);
       }
    }
 
-   private static void ChunkRegionHelper(ByteBuffer arg0, String arg1) {
+   private static void MAsVoid(ByteBuffer arg0, String arg1) {
       byte[] abyte = arg1.getBytes(StandardCharsets.UTF_8);
-      TextStyleHelper(arg0, 4);
+      SAsVoid(arg0, 4);
       arg0.putInt(abyte.length).put(abyte).put((byte)0);
    }
 
@@ -237,11 +237,11 @@ final class DbusSession implements AutoCloseable {
    private ByteBuffer BAsByteBuffer(long arg1) throws IOException, InterruptedException {
       ByteBuffer bytebuffer = ByteBuffer.allocate(16);
       this.nAsVoid(bytebuffer, arg1);
-      byte AuraEffectDispatcher = bytebuffer.get(0);
-      if (AuraEffectDispatcher != 108 && AuraEffectDispatcher != 66) {
+      byte b0 = bytebuffer.get(0);
+      if (b0 != 108 && b0 != 66) {
          throw new IOException("Invalid D-Bus message");
       } else {
-         bytebuffer.order(AuraEffectDispatcher == 108 ? ByteOrder.LITTLE_ENDIAN : ByteOrder.BIG_ENDIAN);
+         bytebuffer.order(b0 == 108 ? ByteOrder.LITTLE_ENDIAN : ByteOrder.BIG_ENDIAN);
          long i = bytebuffer.getInt(12) & 4294967295L;
          long j = bytebuffer.getInt(4) & 4294967295L;
          long k = (16L + i + 7L & -8L) + j;

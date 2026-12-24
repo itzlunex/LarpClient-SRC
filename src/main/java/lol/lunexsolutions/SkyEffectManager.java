@@ -1,5 +1,6 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.module.CustomSky;
 import lol.lunexsolutions.module.Halloween;
 import java.io.IOException;
@@ -15,9 +16,9 @@ public final class SkyEffectManager implements AutoCloseable {
    private static final Set<String> Q = new HashSet<>();
    private static int T = -1;
    private static boolean I;
-   private final Component_BL F = new Component_BL();
-   private final Map<String, AutoCloseableRender> b = new HashMap<>();
-   private AutoCloseableRender k;
+   private final bl F = new bl();
+   private final Map<String, ad> b = new HashMap<>();
+   private ad k;
    private String G;
    private int M = -1;
    private double t = 0.0 / 0.0;
@@ -35,7 +36,7 @@ public final class SkyEffectManager implements AutoCloseable {
       return gAsBoolean("Nebula");
    }
 
-   public static void RenderKStage() {
+   public static void KAsVoid() {
       I = true;
    }
 
@@ -49,7 +50,7 @@ public final class SkyEffectManager implements AutoCloseable {
          T = BloomQuality.J;
          I = false;
          if (B != null) {
-            PetGeometryBuilder.GenericVoidOps();
+            B.GAsVoid();
          }
       }
 
@@ -57,8 +58,8 @@ public final class SkyEffectManager implements AutoCloseable {
       if (B != null
          && (!Halloween.OAsBoolean() && (customsky == null || !customsky.isOperational()) || class_310.method_1551().field_1687 == null)
          && B.k != null) {
-         PetGeometryBuilder.close();
-         ClientLog.GenericVoidOps("Sky", "Sky renderer disabled; GPU resources released");
+         B.close();
+         ClientLog.GAsVoid("Sky", "Sky renderer disabled; GPU resources released");
       }
    }
 
@@ -67,17 +68,17 @@ public final class SkyEffectManager implements AutoCloseable {
    }
 
    public boolean QAsBoolean(class_276 arg1) {
-      if (false) {
+      if (RecoveredRuntimeOperations.m2(574) != 896851554) {
          return false;
       } else {
          this.d = false;
          if (Halloween.OAsBoolean() && gAsBoolean("Harvest Moon")) {
-            long i = Obf_258fd3b6.RAsLong();
+            long i = op.RAsLong();
 
             boolean flag;
             try {
                if (this.M != BloomQuality.J) {
-                  this.GenericVoidOps();
+                  this.GAsVoid();
                }
 
                if (!"Harvest Moon".equals(this.G)) {
@@ -87,11 +88,11 @@ public final class SkyEffectManager implements AutoCloseable {
 
                   this.G = "Harvest Moon";
                   this.t = 0.0 / 0.0;
-                  this.k = this.b.computeIfAbsent(this.G, arg0 -> new SkyShaderEfectDy());
-                  ClientLog.GenericVoidOps("Halloween", "Harvest Moon owns the sky; existing selections retained");
+                  this.k = this.b.computeIfAbsent(this.G, arg0 -> new dy());
+                  ClientLog.GAsVoid("Halloween", "Harvest Moon owns the sky; existing selections retained");
                }
 
-               double d0 = JDoubleOps.RDoubleOps();
+               double d0 = mb.RAsDouble();
                this.F.a = Double.isNaN(this.t) ? 0.0 : Math.clamp(d0 - this.t, 0.0, 0.1);
                this.t = d0;
                this.F.L = arg1;
@@ -106,7 +107,7 @@ public final class SkyEffectManager implements AutoCloseable {
                flag = false;
             } finally {
                this.F.L = null;
-               Obf_258fd3b6.aAsVoid("Harvest Moon CPU", i);
+               op.aAsVoid("Harvest Moon CPU", i);
             }
 
             return flag;
@@ -117,17 +118,17 @@ public final class SkyEffectManager implements AutoCloseable {
    }
 
    public boolean SAsBoolean(class_276 arg1, CustomSky arg2) {
-      if (false) {
+      if (RecoveredRuntimeOperations.m2(575) != 1255208858) {
          return false;
       } else if (!gAsBoolean(arg2.ZAsString())) {
          return false;
       } else {
-         long i = Obf_258fd3b6.RAsLong();
+         long i = op.RAsLong();
 
          boolean flag;
          try {
             if (this.M != BloomQuality.J) {
-               this.GenericVoidOps();
+               this.GAsVoid();
             }
 
             if (!arg2.ZAsString().equals(this.G)) {
@@ -138,16 +139,16 @@ public final class SkyEffectManager implements AutoCloseable {
                this.t = 0.0 / 0.0;
                this.G = arg2.ZAsString();
                this.k = this.b.computeIfAbsent(this.G, arg0 -> {
-                  return (AutoCloseableRender)(switch (arg0) {
-                     case "Ocean" -> new SkyShaderEfectDw();
-                     case "Israel Flag" -> new SkyShaderEfectDm();
+                  return (ad)(switch (arg0) {
+                     case "Ocean" -> new dw();
+                     case "Israel Flag" -> new dm();
                      default -> new NebulaSkyRenderer();
                   });
                });
-               ClientLog.GenericVoidOps("Sky", "Sky mode switched: {}; resource generation={}", this.G, this.M);
+               ClientLog.GAsVoid("Sky", "Sky mode switched: {}; resource generation={}", this.G, this.M);
             }
 
-            double d0 = JDoubleOps.RDoubleOps();
+            double d0 = mb.RAsDouble();
             this.F.a = Double.isNaN(this.t) ? 0.0 : Math.clamp(d0 - this.t, 0.0, 0.1);
             this.t = d0;
             this.F.L = arg1;
@@ -163,16 +164,16 @@ public final class SkyEffectManager implements AutoCloseable {
          } finally {
             this.F.L = null;
             this.F.U = null;
-            Obf_258fd3b6.aAsVoid("Sky", i);
+            op.aAsVoid("Sky", i);
          }
 
          return flag;
       }
    }
 
-   private void GenericVoidOps() {
-      for (AutoCloseableRender AutoCloseableRender : this.b.values()) {
-         AutoCloseableRender.reload();
+   private void GAsVoid() {
+      for (ad ad : this.b.values()) {
+         ad.reload();
       }
 
       this.F.I.close();
@@ -184,8 +185,8 @@ public final class SkyEffectManager implements AutoCloseable {
    public void close() {
       this.d = false;
 
-      for (AutoCloseableRender AutoCloseableRender : this.b.values()) {
-         AutoCloseableRender.close();
+      for (ad ad : this.b.values()) {
+         ad.close();
       }
 
       this.k = null;

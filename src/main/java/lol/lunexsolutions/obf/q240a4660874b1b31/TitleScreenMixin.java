@@ -23,14 +23,14 @@ public abstract class TitleScreenMixin extends class_437 {
 
    @Inject(
       method = {"method_25426()V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void y(CallbackInfo arg1) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       LunexSolutions.F = true;
       if (SessionManager.HAsBoolean() && !ClientTitleScreen.QAsBoolean()) {
          this.method_37063(
-            class_4185.method_46430(class_2561.method_43470("lunex client"), var2xx -> class_310.method_1507(ModuleSearchPanel.MAsScreen(this)))
+            class_4185.method_46430(class_2561.method_43470("Larp client"), var2xx -> class_310.method_1507(ModuleSearchPanel.MAsScreen(this)))
                .method_46434(4, 4, 90, 20)
                .method_46431()
          );

@@ -1,9 +1,11 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.KeybindNames;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.ModuleKeyBinding;
+import lol.lunexsolutions.r6;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
 import net.minecraft.class_1268;
@@ -63,19 +65,19 @@ public final class ElytraHelper extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(498) != 90924031) {
+         throw new AuthorizationChangedException();
       } else {
          this.DAsVoid();
-         this.f = Lunexheadles.field_1724;
-         this.p = Lunexheadles.field_1687;
+         this.f = mc.field_1724;
+         this.p = mc.field_1687;
          this.h = System.nanoTime();
       }
    }
 
    @Override
    public void onDisable() {
-      b_.RenderKStage(this);
+      b_.KAsVoid(this);
       this.DAsVoid();
       this.f = null;
       this.p = null;
@@ -91,7 +93,7 @@ public final class ElytraHelper extends Module {
 
    private void aAsVoid() {
       if (this.m && this.c != null && this.c.method_1434() == this.J) {
-         this.c.method_23481(ModuleKeyBinding.pAsBoolean(this.c));
+         this.c.method_23481(r6.pAsBoolean(this.c));
       }
 
       this.m = false;
@@ -100,15 +102,15 @@ public final class ElytraHelper extends Module {
 
    private boolean nAsBoolean() {
       return this.isInGame()
-         && Lunexheadles.field_1724 == this.f
-         && Lunexheadles.field_1687 == this.p
-         && ModuleKeyBinding.VAsBoolean()
+         && mc.field_1724 == this.f
+         && mc.field_1687 == this.p
+         && r6.VAsBoolean()
          && b_.jAsBoolean()
-         && !Lunexheadles.field_1724.method_31549().field_7479
-         && !Lunexheadles.field_1724.method_5765()
-         && !Lunexheadles.field_1724.method_5799()
-         && !Lunexheadles.field_1724.method_5771()
-         && Lunexheadles.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)
+         && !mc.field_1724.method_31549().field_7479
+         && !mc.field_1724.method_5765()
+         && !mc.field_1724.method_5799()
+         && !mc.field_1724.method_5771()
+         && mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)
          && !this.FAsBoolean();
    }
 
@@ -120,25 +122,25 @@ public final class ElytraHelper extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(499) == 1022966416) {
          if (!this.nAsBoolean()) {
-            b_.RenderKStage(this);
+            b_.KAsVoid(this);
             this.DAsVoid();
          } else {
             long i = System.nanoTime();
             if (this.e != 0) {
-               if (((Lunexheadles.field_1724.field_6012) <= (this.u) ? 1 : 0) == 0) {
-                  b_.RenderKStage(this);
+               if (RecoveredRuntimeOperations.m4(mc.field_1724.field_6012, this.u, 1083645384) == 0) {
+                  b_.KAsVoid(this);
                   this.DAsVoid();
-                  ClientLog.XVoidOps("ElytraHelper", "Takeoff timed out; released jump input");
-               } else if (((this.e) != (1) ? 1 : 0) == 0) {
-                  if (Lunexheadles.field_1724.method_24828()) {
+                  ClientLog.XAsVoid("ElytraHelper", "Takeoff timed out; released jump input");
+               } else if (RecoveredRuntimeOperations.m4(this.e, 1, 1164623413) == 0) {
+                  if (mc.field_1724.method_24828()) {
                      this.DAsVoid();
                      return;
                   }
 
                   b_.UAsVoid(this, () -> {
-                     if (this.e == 1 && this.nAsBoolean() && !Lunexheadles.field_1724.method_24828()) {
+                     if (this.e == 1 && this.nAsBoolean() && !mc.field_1724.method_24828()) {
                         mAsVoid();
                         this.mAsVoid(true);
                         this.e = 2;
@@ -146,42 +148,42 @@ public final class ElytraHelper extends Module {
                            DAsVoid(() -> this.h = System.nanoTime());
                         }
 
-                        ClientLog.XVoidOps("ElytraHelper", "Takeoff requested; firework={}", this.E);
+                        ClientLog.XAsVoid("ElytraHelper", "Takeoff requested; firework={}", this.E);
                      }
-                  }, () -> this.e == 1 && this.nAsBoolean() && !Lunexheadles.field_1724.method_24828());
+                  }, () -> this.e == 1 && this.nAsBoolean() && !mc.field_1724.method_24828());
                } else {
                   this.aAsVoid();
                   this.e = 0;
                   this.E = false;
                }
-            } else if (Lunexheadles.field_1724.method_24828()) {
+            } else if (mc.field_1724.method_24828()) {
                this.l = false;
                if (this.y.getValue() && !this.F) {
-                  Lunexheadles.field_1724.method_6043();
+                  mc.field_1724.method_6043();
                   this.g = i;
                   this.F = true;
-                  ClientLog.XVoidOps("ElytraHelper", "Relaunch jump; waiting {} Ms", this.a.getValue());
+                  ClientLog.XAsVoid("ElytraHelper", "Relaunch jump; waiting {} ms", this.a.getValue());
                }
             } else {
-               if (!((this.F) ? 1 : 0) == 0 && !this.y.getValue()) {
+               if (RecoveredRuntimeOperations.m4(this.F, 0, 1605607986) == 0 && !this.y.getValue()) {
                   this.F = false;
                }
 
-               if (!((this.F) ? 1 : 0) == 0) {
+               if (RecoveredRuntimeOperations.m4(this.F, 0, 1617290721) == 0) {
                   if (i - this.g >= (long)(this.a.getValue() * 1000000.0)) {
                      this.iAsVoid(this.K.getValue());
                      this.F = false;
                      this.l = true;
                   }
-               } else if (this.V.getValue() && !Lunexheadles.field_1724.method_6128() && Lunexheadles.field_1724.field_6017 > 0.0) {
+               } else if (this.V.getValue() && !mc.field_1724.method_6128() && mc.field_1724.field_6017 > 0.0) {
                   this.iAsVoid(this.W.getValue() && !this.l);
                   this.l = true;
                } else {
-                  int j = Lunexheadles.field_1724.method_6128() && KeybindNames.sAsBoolean(Lunexheadles.method_22683().method_4490(), this.z.getValue()) ? 1 : 0;
+                  int j = mc.field_1724.method_6128() && KeybindNames.sAsBoolean(mc.method_22683().method_4490(), this.z.getValue()) ? 1 : 0;
                   if (j != 0 && i - this.h >= 180000000L) {
                      RAsVoid(
                         this,
-                        () -> this.nAsBoolean() && Lunexheadles.field_1724.method_6128() && KeybindNames.sAsBoolean(Lunexheadles.method_22683().method_4490(), this.z.getValue()),
+                        () -> this.nAsBoolean() && mc.field_1724.method_6128() && KeybindNames.sAsBoolean(mc.method_22683().method_4490(), this.z.getValue()),
                         () -> this.h = System.nanoTime()
                      );
                   } else if (this.P.getValue() && this.PAsBoolean() && i - this.h >= (long)(this.A.getValue() * 1000000.0)) {
@@ -194,7 +196,7 @@ public final class ElytraHelper extends Module {
    }
 
    private void mAsVoid(boolean arg1) {
-      this.c = Lunexheadles.field_1690.field_1903;
+      this.c = mc.field_1690.field_1903;
       this.c.method_23481(arg1);
       this.J = arg1;
       this.m = true;
@@ -204,21 +206,21 @@ public final class ElytraHelper extends Module {
       this.mAsVoid(false);
       this.E = arg1;
       this.e = 1;
-      this.u = Lunexheadles.field_1724.field_6012 + 3;
+      this.u = mc.field_1724.field_6012 + 3;
    }
 
    private boolean PAsBoolean() {
-      if (this.O.getValue() && !Lunexheadles.field_1724.method_6128()) {
+      if (this.O.getValue() && !mc.field_1724.method_6128()) {
          return false;
       } else {
          class_1309 class_1309 = pAsLivingEntity();
          if (this.v.getValue() && class_1309 == null) {
             return false;
          } else {
-            double d0 = Lunexheadles.field_1724.method_18798().method_37267() * 20.0;
+            double d0 = mc.field_1724.method_18798().method_37267() * 20.0;
             return class_1309 == null
                ? d0 <= 22.0
-               : !(Lunexheadles.field_1724.method_5739(class_1309) < 5.0F) || !(d0 > class_1309.method_18798().method_37267() * 20.0 * 0.9);
+               : !(mc.field_1724.method_5739(class_1309) < 5.0F) || !(d0 > class_1309.method_18798().method_37267() * 20.0 * 0.9);
          }
       }
    }
@@ -232,20 +234,20 @@ public final class ElytraHelper extends Module {
    }
 
    static void mAsVoid() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(500) == 1755936958) {
          getMc().field_1724.method_23669();
          getMc().field_1724.field_3944.method_52787(new class_2848(getMc().field_1724, class_2849.field_12982));
       }
    }
 
    static void RAsVoid(Module arg0, BooleanSupplier arg1, Runnable arg2) {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(501) == 1645032053) {
          b_.UAsVoid(arg0, () -> DAsVoid(arg2), arg1);
       }
    }
 
    static void DAsVoid(Runnable arg0) {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(502) == 1028839764) {
          class_310 class_310 = getMc();
          if (b_.jAsBoolean() && !class_310.field_1724.method_6115()) {
             class_1661 class_1661 = class_310.field_1724.method_31548();
@@ -260,7 +262,7 @@ public final class ElytraHelper extends Module {
 
             if (i < 0) {
                if (!Q) {
-                  ClientLog.XVoidOps("ElytraHelper", "Firework unavailable in hotbar");
+                  ClientLog.XAsVoid("ElytraHelper", "Firework unavailable in hotbar");
                }
 
                Q = true;

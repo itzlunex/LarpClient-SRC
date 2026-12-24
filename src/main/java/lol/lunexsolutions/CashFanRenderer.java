@@ -39,14 +39,14 @@ public final class CashFanRenderer {
    }
 
    public static boolean WAsBoolean(class_591 arg0, class_10055 arg1, class_4587 arg2, class_11659 arg3, int arg4) {
-      LunexemoteSample LunexemoteSample = (LunexemoteSample)arg1;
-      float f = LunexemoteSample.lunex$emoteWeight();
-      if (!(f <= 0.0F) && "cash_fans".equals(LunexemoteSample.lunex$emoteProp())) {
+      o6 o6 = (o6)arg1;
+      float f = o6.lunex$emoteWeight();
+      if (!(f <= 0.0F) && "cash_fans".equals(o6.lunex$emoteProp())) {
          PlayerModel playermodel = PlayerModel.hAsPlayerModel();
          if (playermodel != null && playermodel.FAsBoolean(arg1)) {
             return false;
          } else {
-            float[] afloat = LunexemoteSample.lunex$emoteSample();
+            float[] afloat = o6.lunex$emoteSample();
             int i = EmotecraftJsonReader.Type_r.PROP.ordinal() * 10;
             double d0 = dAsDouble(afloat[i + 7], 1.0) * f;
             if (!fAsBoolean()) {
@@ -54,24 +54,24 @@ public final class CashFanRenderer {
             } else if (d0 < 0.001) {
                return true;
             } else {
-               double PDoubleOps = dAsDouble(afloat[i + 3], 0.0);
+               double d1 = dAsDouble(afloat[i + 3], 0.0);
                double d2 = dAsDouble(afloat[i + 4], 0.0);
                double d3 = dAsDouble(afloat[i + 5], 0.0);
-               double VoidPredicate3 = dAsDouble(afloat[i + 8], 0.0);
+               double d4 = dAsDouble(afloat[i + 8], 0.0);
 
                for (class_1306 class_1306 : class_1306.values()) {
-                  float[] afloat1 = Pf.mAsFloatArray(class_1306 == class_1306.field_6183, PDoubleOps, d2, d3, VoidPredicate3, d0, LunexemoteSample.lunex$emoteCycle());
+                  float[] afloat1 = pf.mAsFloatArray(class_1306 == class_1306.field_6183, d1, d2, d3, d4, d0, o6.lunex$emoteCycle());
                   arg2.method_22903();
 
                   try {
                      arg0.method_72859(arg1, class_1306, arg2);
-                     arg3.method_73483(arg2, CashFanRenderer.Type_m.A, (var2x, var3x) -> QuaternionDoubleMath(afloat1, var2x, var3x, arg4));
+                     arg3.method_73483(arg2, CashFanRenderer.Type_m.A, (var2x, var3x) -> BAsVoid(afloat1, var2x, var3x, arg4));
                   } finally {
                      arg2.method_22909();
                   }
                }
 
-               Obf_258fd3b6.Obf_5819aee9("Cash fan bills", 14L);
+               op.YAsVoid("Cash fan bills", 14L);
                return true;
             }
          }
@@ -84,7 +84,7 @@ public final class CashFanRenderer {
       return Float.isNaN(arg0) ? arg1 : arg0;
    }
 
-   private static void QuaternionDoubleMath(float[] arg0, class_4665 arg1, class_4588 arg2, int arg3) {
+   private static void BAsVoid(float[] arg0, class_4665 arg1, class_4588 arg2, int arg3) {
       for (int i = 0; i < arg0.length; i += 9) {
          int j = Math.round(Math.clamp(arg0[i + 8], 0.0F, 1.0F) * 255.0F);
          arg2.method_56824(arg1, arg0[i], arg0[i + 1], arg0[i + 2])
@@ -103,7 +103,7 @@ public final class CashFanRenderer {
          return true;
       } else {
          try {
-            RenderKStage();
+            KAsVoid();
             return true;
          } catch (RuntimeException | IOException ioexception) {
             G = BloomQuality.J;
@@ -114,7 +114,7 @@ public final class CashFanRenderer {
       }
    }
 
-   private static void RenderKStage() throws IOException {
+   private static void KAsVoid() throws IOException {
       class_3300 class_3300 = class_310.method_1551().method_1478();
 
       int[] aint;
@@ -156,7 +156,7 @@ public final class CashFanRenderer {
             class_1011.method_61941(k % i, k / i, aint[k]);
          }
 
-         class_1043 = new class_1043(() -> "AppearanceSync cash fan", class_1011);
+         class_1043 = new class_1043(() -> "Lunex cash fan", class_1011);
       } catch (RuntimeException runtimeexception1) {
          class_1011.close();
          throw runtimeexception1;
@@ -171,7 +171,7 @@ public final class CashFanRenderer {
 
       o = class_1043;
       H = BloomQuality.J;
-      ClientLog.GenericVoidOps("Emotes", "Cash fan atlas ready: {}x{}, resource generation {}", i, j, H);
+      ClientLog.GAsVoid("Emotes", "Cash fan atlas ready: {}x{}, resource generation {}", i, j, H);
    }
 
    public static int[] jAsIntArray(int[] arg0, int arg1, int arg2, int arg3) {
@@ -216,8 +216,8 @@ public final class CashFanRenderer {
                   int j5 = 0;
 
                   for (int k5 = -1; k5 <= 1; k5++) {
-                     for (int L5 = -1; L5 <= 1; L5++) {
-                        int i6 = j1 + L5;
+                     for (int l5 = -1; l5 <= 1; l5++) {
+                        int i6 = j1 + l5;
                         int j3 = i4 + k5;
                         if (i6 >= 0 && j3 >= 0 && i6 < i && j3 < j) {
                            int k3 = aint[j3 * i + i6];
@@ -246,7 +246,7 @@ public final class CashFanRenderer {
 
    private static final class Type_m {
       static final class_1921 A = class_1921.method_75940(
-         "lunex_cash_fan",
+         "larp_cash_fan",
          class_12247.method_75927(class_10799.field_56903)
             .method_76560("Sampler0", CashFanRenderer.b, () -> RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR))
             .method_75928()

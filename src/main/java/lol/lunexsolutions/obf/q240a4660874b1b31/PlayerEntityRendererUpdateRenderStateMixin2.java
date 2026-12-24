@@ -2,8 +2,8 @@ package lol.lunexsolutions.obf.q240a4660874b1b31;
 
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.EmotecraftJsonReader;
-import lol.lunexsolutions.LunexemoteSample;
-import lol.lunexsolutions.Rg;
+import lol.lunexsolutions.o6;
+import lol.lunexsolutions.rg;
 import lol.lunexsolutions.module.Emotes;
 import net.minecraft.class_10055;
 import net.minecraft.class_1007;
@@ -19,30 +19,30 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class PlayerEntityRendererUpdateRenderStateMixin2 {
    @Inject(
       method = {"method_62604(Lnet/minecraft/class_11890;Lnet/minecraft/class_10055;F)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void R(class_11890 arg1, class_10055 arg2, float arg3, CallbackInfo arg4) {
       try {
          Emotes.gAsVoid(arg1, arg2, arg3);
       } catch (RuntimeException runtimeexception) {
-         ((LunexemoteSample)arg2).lunex$setEmoteWeight(0.0F);
+         ((o6)arg2).lunex$setEmoteWeight(0.0F);
          ClientLog.hAsVoid("Emotes", "Emote sampling failed; native pose kept", runtimeexception);
       }
    }
 
    @Inject(
       method = {"method_4212(Lnet/minecraft/class_10055;Lnet/minecraft/class_4587;FF)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void W(class_10055 arg1, class_4587 arg2, float arg3, float arg4, CallbackInfo arg5) {
-      LunexemoteSample LunexemoteSample = (LunexemoteSample)arg1;
-      if (LunexemoteSample.lunex$emoteWeight() > 0.0F) {
-         Rg.IAsVoid(arg2, LunexemoteSample.lunex$emoteSample(), LunexemoteSample.lunex$emoteWeight());
+      o6 o6 = (o6)arg1;
+      if (o6.lunex$emoteWeight() > 0.0F) {
+         rg.IAsVoid(arg2, o6.lunex$emoteSample(), o6.lunex$emoteWeight());
       }
    }
 
    @Mixin({class_10055.class})
-   public abstract static class q4644a4d563ac7edd implements LunexemoteSample {
+   public abstract static class q4644a4d563ac7edd implements o6 {
       @Unique
       private final float[] W = new float[EmotecraftJsonReader.O];
       @Unique

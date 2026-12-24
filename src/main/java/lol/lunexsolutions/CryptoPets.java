@@ -1,5 +1,7 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.module.BooleanSetting;
 import lol.lunexsolutions.module.Category;
 import lol.lunexsolutions.module.Module;
@@ -74,11 +76,11 @@ public final class CryptoPets extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(552) != 791227603) {
+         throw new AuthorizationChangedException();
       } else {
          this.sAsVoid();
-         ClientLog.XVoidOps("Pets", "Crypto Pets activated: {} coins", this.D.getValue().intValue());
+         ClientLog.XAsVoid("Pets", "Crypto Pets activated: {} coins", this.D.getValue().intValue());
       }
    }
 
@@ -97,7 +99,7 @@ public final class CryptoPets extends Module {
       this.r = this.A = false;
       Arrays.fill(this.l, 0.0);
       Arrays.fill(this.J, 0.0);
-      this.w = JDoubleOps.RDoubleOps();
+      this.w = mb.RAsDouble();
       this.h.setSeed(1129470288L);
    }
 
@@ -112,7 +114,7 @@ public final class CryptoPets extends Module {
    }
 
    public void WAsVoid(float arg1, class_12075 arg2) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(553) == 1240362532) {
          this.m = null;
          if (this.isRuntimeActive() && this.isInGame()) {
             class_310 class_310 = getMc();
@@ -122,19 +124,19 @@ public final class CryptoPets extends Module {
                this.B = class_310.field_1724;
             }
 
-            double d0 = Math.clamp(JDoubleOps.RDoubleOps() - this.w, 0.0, 0.1);
-            this.w = JDoubleOps.RDoubleOps();
+            double d0 = Math.clamp(mb.RAsDouble() - this.w, 0.0, 0.1);
+            this.w = mb.RAsDouble();
             this.n += d0;
             List list = this.zAsList();
             int i = list.isEmpty() ? 0 : this.D.getValue().intValue();
-            double PDoubleOps = this.A ? 1.0 - Math.exp(-6.0 * d0) : 1.0;
+            double d1 = this.A ? 1.0 - Math.exp(-6.0 * d0) : 1.0;
 
             for (int j = 0; j < 12; j++) {
                if (j < i) {
-                  this.l[j] = this.l[j] + (6.283185307179586 * j / i - this.l[j]) * PDoubleOps;
+                  this.l[j] = this.l[j] + (6.283185307179586 * j / i - this.l[j]) * d1;
                }
 
-               this.J[j] = this.J[j] + ((j < i ? 1 : 0) - this.J[j]) * PDoubleOps;
+               this.J[j] = this.J[j] + ((j < i ? 1 : 0) - this.J[j]) * d1;
             }
 
             this.A = true;
@@ -162,9 +164,9 @@ public final class CryptoPets extends Module {
                   if (!(this.J[k] < 0.01)) {
                      BitcoinPetMesh.Type_w bitcoinpetmesh$type_w = (BitcoinPetMesh.Type_w)list.get(k % list.size());
                      double d3 = VAsDouble(bitcoinpetmesh$type_w, this.b.getValue()) * this.J[k];
-                     double VoidPredicate3 = this.U + this.l[k];
+                     double d4 = this.U + this.l[k];
                      class_243 class_243x = class_243.method_1031(
-                        Math.cos(VoidPredicate3) * this.S.getValue(), -0.35 + Math.sin(this.n * 2.1 + k * 1.7) * 0.06, Math.sin(VoidPredicate3) * this.S.getValue()
+                        Math.cos(d4) * this.S.getValue(), -0.35 + Math.sin(this.n * 2.1 + k * 1.7) * 0.06, Math.sin(d4) * this.S.getValue()
                      );
                      class_3965 class_3965 = class_310.field_1687
                         .method_17742(new class_3959(class_243, class_243x, class_3960.field_17558, class_242.field_1348, class_310.field_1724));
@@ -181,11 +183,11 @@ public final class CryptoPets extends Module {
                      class_243 class_243xx = class_3965x.method_17783() == class_240.field_1332
                         ? class_3965x.method_17784().method_1031(0.0, 0.012, 0.0)
                         : null;
-                     double Obf_37bd83b7 = class_243xx == null
+                     double d5 = class_243xx == null
                         ? 0.0
                         : Math.pow(Math.max(0.0, 1.0 - (class_243x.field_1351 - class_243xx.field_1351) / 4.5), 2.0) * 0.4 * this.J[k];
                      Quaternionf quaternionf = new Quaternionf().rotationY((float)((this.n * 1.6 + k * 0.9 + d2) % 6.283185307179586));
-                     arraylist.add(new CryptoPets.Type_e(bitcoinpetmesh$type_w, class_243x, quaternionf, d3, class_243xx, Obf_37bd83b7));
+                     arraylist.add(new CryptoPets.Type_e(bitcoinpetmesh$type_w, class_243x, quaternionf, d3, class_243xx, d5));
                      if (this.G.getValue() && d0 > 0.0 && this.h.nextDouble() < d0 * 15.0) {
                         class_243 class_243xxx = class_243x.method_1031(
                            this.h.nextGaussian() * 0.06 * d3, this.h.nextGaussian() * 0.06 * d3, this.h.nextGaussian() * 0.06 * d3
@@ -215,13 +217,13 @@ public final class CryptoPets extends Module {
    }
 
    public boolean tAsBoolean() {
-      return this.isEnabled() && true
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(554) == 1684319491
          ? this.m != null && this.m.glowStrength > 0.0 && !this.m.coins.isEmpty()
          : false;
    }
 
    public void rAsVoid(EffectGeometryRenderer arg1, boolean arg2) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(555) == 295418970) {
          CryptoPets.Type_f cryptopets$type_f = this.m;
          if (cryptopets$type_f != null && (!arg2 || !(cryptopets$type_f.glowStrength <= 0.0))) {
             for (CryptoPets.Type_e cryptopets$type_e : cryptopets$type_f.coins) {
@@ -231,7 +233,7 @@ public final class CryptoPets extends Module {
                         cryptopets$type_e.shadow,
                         0.18 * cryptopets$type_e.scale,
                         0.16 * cryptopets$type_e.scale,
-                        Obf_fb0f88b2.Obf_fb0f88b2(-16777216, cryptopets$type_e.shadowAlpha)
+                        bg.XAsInt(-16777216, cryptopets$type_e.shadowAlpha)
                      );
                   }
 
@@ -241,13 +243,13 @@ public final class CryptoPets extends Module {
 
             for (CryptoPets.Type_b cryptopets$type_b : cryptopets$type_f.sparks) {
                double d0 = Math.clamp(1.0 - (cryptopets$type_f.time - cryptopets$type_b.birth) / cryptopets$type_b.lifetime, 0.0, 1.0);
-               arg1.QuaternionDoubleMath(
+               arg1.BAsVoid(
                   cryptopets$type_b.point.field_1352,
                   cryptopets$type_b.point.field_1351 + 0.08 * (1.0 - d0),
                   cryptopets$type_b.point.field_1350,
                   0.035 * this.b.getValue() * d0 * cryptopets$type_b.scale,
                   cryptopets$type_f.time,
-                  Obf_fb0f88b2.Obf_fb0f88b2(cryptopets$type_b.color, d0 * d0 * cryptopets$type_f.glowStrength)
+                  bg.XAsInt(cryptopets$type_b.color, d0 * d0 * cryptopets$type_f.glowStrength)
                );
             }
          }

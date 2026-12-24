@@ -20,7 +20,7 @@ import net.minecraft.class_259;
 import net.minecraft.class_310;
 
 public final class PlacementPreview {
-   private static final Dz j = Dz.build(class_259.method_1077());
+   private static final dz j = dz.build(class_259.method_1077());
    private final Module x;
    private final BooleanSetting z = new BooleanSetting("Highlight", "Show the next placement with a soft block outline", true);
    private final ModeSetting S = new ModeSetting("Highlight Color Mode", "Follow your theme or choose a custom color", "Theme", "Theme", "Custom");
@@ -33,7 +33,7 @@ public final class PlacementPreview {
    private final NumberSetting s;
    private final NumberSetting b;
    private final List<Setting<?>> I;
-   private final BlockPosListUtils B;
+   private final w4 B;
    private final RenderStateDataKey<PlacementPreview.Type_f> A;
    private class_2338 l;
    private Object a;
@@ -49,7 +49,7 @@ public final class PlacementPreview {
    }
 
    public PlacementPreview(Module arg1, Consumer<Setting<?>> arg2, double arg3, double arg5) {
-      this.f = new ColorSetting("Highlight Color", "Custom placement highlight color", AutoCloseableResource.w);
+      this.f = new ColorSetting("Highlight Color", "Custom placement highlight color", bd.w);
       this.C = hAsNumberSetting("Highlight Opacity", "Outline visibility", 0.85, 0.1, 1.0, 0.05);
       this.E = new NumberSetting("Highlight Thickness", "Outline width in blocks", 0.015, 0.005, 0.04, 0.005) {
          @Override
@@ -60,7 +60,7 @@ public final class PlacementPreview {
       this.Z = new BooleanSetting("Highlight Fill", "Subtle tint inside the placement box", true);
       this.g = hAsNumberSetting("Highlight Fill Opacity", "Keep the scene visible through the fill", 0.08, 0.01, 0.3, 0.01);
       this.d = hAsNumberSetting("Highlight Glow", "Soft edge halo and shared quality-controlled bloom", 0.65, 0.0, 1.5, 0.05);
-      this.B = new BlockPosListUtils();
+      this.B = new w4();
       this.w = -1;
       this.x = arg1;
       this.s = arg3 < 0.0 ? null : kAsNumberSetting("Highlight Hold", "Seconds to retain the previous placement box", arg3, 0.0, 3.0);
@@ -113,9 +113,9 @@ public final class PlacementPreview {
       this.B.gAsVoid();
    }
 
-   public void TextStyleHelper() {
+   public void SAsVoid() {
       this.rAsVoid();
-      ClientLog.GenericVoidOps(
+      ClientLog.GAsVoid(
          this.x.getName(),
          "Placement highlight {}; theme/custom color, world-fixed fades, shared depth-tested glow",
          this.z.getValue() ? "enabled" : "disabled"
@@ -124,7 +124,7 @@ public final class PlacementPreview {
 
    public void AAsVoid(WorldExtractionContext arg1) {
       class_11658 class_11658 = arg1.worldState();
-      class_11658.setData(this.A, null);
+      /* setData disabled */
       class_310 class_310 = net.minecraft.class_310.method_1551();
       if (this.x.isRuntimeActive()
          && this.z.getValue()
@@ -152,19 +152,9 @@ public final class PlacementPreview {
             )
             ? this.l
             : null;
-         List list = this.B.ZAsList(class_2338, JDoubleOps.RDoubleOps(), this.s == null ? 0.06 : this.s.getValue(), this.b == null ? 0.18 : this.b.getValue());
+         List list = this.B.ZAsList(class_2338, mb.RAsDouble(), this.s == null ? 0.06 : this.s.getValue(), this.b == null ? 0.18 : this.b.getValue());
          if (!list.isEmpty()) {
-            class_11658.setData(
-               this.A,
-               new PlacementPreview.Type_f(
-                  list,
-                  this.S.pAsBoolean("Theme") ? AutoCloseableResource.w : this.f.getValue(),
-                  this.C.getValue(),
-                  this.E.getValue(),
-                  this.Z.getValue() ? this.g.getValue() : 0.0,
-                  this.d.getValue()
-               )
-            );
+            /* setData disabled */
          }
       } else {
          this.rAsVoid();
@@ -172,7 +162,7 @@ public final class PlacementPreview {
    }
 
    private PlacementPreview.Type_f aAsA3_Type_f(class_11658 arg1) {
-      return (PlacementPreview.Type_f)arg1.getData(this.A);
+      return ((PlacementPreview.Type_f)null);
    }
 
    public boolean EAsBoolean(class_11658 arg1) {
@@ -183,15 +173,15 @@ public final class PlacementPreview {
    public void gAsVoid(EffectGeometryRenderer arg1, boolean arg2, class_11658 arg3) {
       PlacementPreview.Type_f placementpreview$type_f = this.aAsA3_Type_f(arg3);
       if (this.x.isRuntimeActive() && this.z.getValue() && placementpreview$type_f != null && (!arg2 || !(placementpreview$type_f.glow <= 0.0))) {
-         long i = Obf_258fd3b6.RAsLong();
+         long i = op.RAsLong();
 
-         for (BlockPosListUtils.Type_s BlockPosListUtils$type_s : placementpreview$type_f.boxes) {
-            BoxAxisProject.lAsVoid(
+         for (w4.Type_s w4$type_s : placementpreview$type_f.boxes) {
+            rh.lAsVoid(
                arg1,
                arg2,
                j,
-               new class_238(BlockPosListUtils$type_s.pos()).method_1014(0.002),
-               BlockPosListUtils$type_s.alpha(),
+               new class_238(w4$type_s.pos()).method_1014(0.002),
+               w4$type_s.alpha(),
                placementpreview$type_f.color,
                placementpreview$type_f.opacity,
                placementpreview$type_f.width,
@@ -200,7 +190,7 @@ public final class PlacementPreview {
             );
          }
 
-         Obf_258fd3b6.aAsVoid(this.x.getName() + (arg2 ? " highlight glow" : " highlight base"), i);
+         op.aAsVoid(this.x.getName() + (arg2 ? " highlight glow" : " highlight base"), i);
       }
    }
 
@@ -236,6 +226,6 @@ public final class PlacementPreview {
       PlacementPreview placementHighlight();
    }
 
-   private record Type_f(List<BlockPosListUtils.Type_s> boxes, int color, double opacity, double width, double fillOpacity, double glow) {
+   private record Type_f(List<w4.Type_s> boxes, int color, double opacity, double width, double fillOpacity, double glow) {
    }
 }

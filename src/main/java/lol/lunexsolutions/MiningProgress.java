@@ -21,7 +21,7 @@ import net.minecraft.class_3959.class_242;
 import net.minecraft.class_3959.class_3960;
 
 public final class MiningProgress {
-   private static ModuleNd y;
+   private static nd y;
    private static class_2338 W;
    private static Object S;
    private static Object Y;
@@ -49,7 +49,7 @@ public final class MiningProgress {
       return BAsBlockHitResult(null, arg0, arg1);
    }
 
-   static class_3965 BAsBlockHitResult(ModuleNd arg0, class_2338 arg1, double arg2) {
+   static class_3965 BAsBlockHitResult(nd arg0, class_2338 arg1, double arg2) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       if (!b_.tAsBoolean(arg0)) {
          return null;
@@ -128,7 +128,7 @@ public final class MiningProgress {
       return class_3965.method_17783() == class_240.field_1332 && class_3965.method_17777().equals(arg0) ? class_3965 : null;
    }
 
-   static boolean UAsBoolean(ModuleNd arg0, class_2338 arg1, double arg2, boolean arg4, float arg5, boolean arg6, BooleanSupplier arg7) {
+   static boolean UAsBoolean(nd arg0, class_2338 arg1, double arg2, boolean arg4, float arg5, boolean arg6, BooleanSupplier arg7) {
       if (arg0.fAsBoolean() && VAsBoolean(arg1)) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          class_2338 class_2338 = arg1.method_10062();
@@ -175,7 +175,7 @@ public final class MiningProgress {
 
                            if (!class_2338.equals(W)) {
                               if (W != null) {
-                                 ClientLog.XVoidOps(
+                                 ClientLog.XAsVoid(
                                     arg0.getName(), "Next block {}, {}, {}", class_2338.method_10263(), class_2338.method_10264(), class_2338.method_10260()
                                  );
                               }
@@ -196,7 +196,7 @@ public final class MiningProgress {
                               class_310.field_1724.method_6104(class_1268.field_5808);
                            }
 
-                           arg0.TextStyleHelper("Mining " + class_2338.method_10263() + ", " + class_2338.method_10264() + ", " + class_2338.method_10260());
+                           arg0.SAsVoid("Mining " + class_2338.method_10263() + ", " + class_2338.method_10264() + ", " + class_2338.method_10260());
                         }
                      }
                   }

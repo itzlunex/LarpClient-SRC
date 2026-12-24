@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ClientPlayerEntityMixin {
    @Inject(
       method = {"method_6007()V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_310;method_1577()Lnet/minecraft/class_1156;"
       )}

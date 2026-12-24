@@ -1,5 +1,6 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.RuntimeAdmission;
 
 public final class AuthorizationState {
    private static volatile AuthorizationClaims.Type_l E;
@@ -9,7 +10,8 @@ public final class AuthorizationState {
 
    static void uAsVoid(AuthorizationClaims.Type_l arg0) {
       if (arg0 == null) {
-         }
+         RuntimeAdmission.m3();
+      }
 
       E = arg0;
    }

@@ -48,7 +48,7 @@ import org.joml.Vector3f;
 
 public final class HudRenderer {
    public static final String BUILD_WATERMARK = "LunexSolutions.lol";
-   private static final Map<HudRenderer.Type_m, List<Obf_e9a65e8b.Type_p>> X = new LinkedHashMap<>();
+   private static final Map<HudRenderer.Type_m, List<d7.Type_p>> X = new LinkedHashMap<>();
    private static Object M;
    private static Object z;
    private static int d;
@@ -77,23 +77,23 @@ public final class HudRenderer {
       new HudRenderer.Type_m("keystrokes", 81, 98, 0.985, 0.93),
       new HudRenderer.Type_m("island", 300, 20, 0.5, 0.015)
    );
-   private static final W2 j = new W2(1.0);
-   private static final W2 T = new W2(0.0);
-   private static final W2 i = new W2(1.0);
+   private static final w2 j = new w2(1.0);
+   private static final w2 T = new w2(0.0);
+   private static final w2 i = new w2(1.0);
    private static double W = 1.0;
    private static long U;
    private static final class_2960 I = class_2960.method_60656("hud/heart/container");
    private static final class_2960 k = class_2960.method_60656("hud/heart/full");
    private static class_1309 N;
-   private static final Obf_863015af s = new Obf_863015af();
+   private static final n1 s = new n1();
    private static float b;
    private static long m;
    private static final GuiWorkspace.Type_z v = new GuiWorkspace.Type_z(1.0, false);
    private static final class_1304[] c = new class_1304[]{
       class_1304.field_6169, class_1304.field_6174, class_1304.field_6172, class_1304.field_6166, class_1304.field_6173, class_1304.field_6171
    };
-   private static final SVoid3Ops l = new SVoid3Ops();
-   private static final ModuleKeyList Q = new ModuleKeyList();
+   private static final rb l = new rb();
+   private static final oj Q = new oj();
    private static List<class_1799> G;
 
    public static void drawBuildWatermark(class_332 context) {
@@ -121,7 +121,7 @@ public final class HudRenderer {
       X.clear();
       M = null;
       z = null;
-      HudRenderer.RenderKStage();
+      ww.KAsVoid();
    }
 
    public static void wAsVoid(class_332 arg0) {
@@ -136,7 +136,7 @@ public final class HudRenderer {
       }
    }
 
-   public static void xAsVoid(HudRenderer.Type_m arg0, Obf_e9a65e8b.Type_p arg1) {
+   public static void xAsVoid(HudRenderer.Type_m arg0, d7.Type_p arg1) {
       if (arg1.width() > 0 && arg1.height() > 0) {
          X.computeIfAbsent(arg0, var0x -> new ArrayList<>()).add(arg1);
       }
@@ -153,8 +153,8 @@ public final class HudRenderer {
          ArrayList arraylist = new ArrayList();
          X.forEach((var1xx, arg2) -> {
             if (HAsBoolean(var1xx)) {
-               for (Obf_e9a65e8b.Type_p Obf_e9a65e8b$type_p : arg2) {
-                  arraylist.add(new HudRenderer.Type_p(var1xx, Obf_e9a65e8b$type_p));
+               for (d7.Type_p d7$type_p : arg2) {
+                  arraylist.add(new HudRenderer.Type_p(var1xx, d7$type_p));
                }
             }
          });
@@ -164,12 +164,12 @@ public final class HudRenderer {
       }
    }
 
-   public static Optional<Obf_e9a65e8b.Type_p> qAsOptional(List<HudRenderer.Type_p> arg0, HudRenderer.Type_m arg1) {
+   public static Optional<d7.Type_p> qAsOptional(List<HudRenderer.Type_p> arg0, HudRenderer.Type_m arg1) {
       return arg0.stream()
          .filter(var1xx -> var1xx.element() == arg1)
          .map(HudRenderer.Type_p::bounds)
          .reduce(
-            (var0x, var1x) -> new Obf_e9a65e8b.Type_p(
+            (var0x, var1x) -> new d7.Type_p(
                Math.min(var0x.x(), var1x.x()),
                Math.min(var0x.y(), var1x.y()),
                Math.max(var0x.x() + var0x.width(), var1x.x() + var1x.width()) - Math.min(var0x.x(), var1x.x()),
@@ -238,7 +238,7 @@ public final class HudRenderer {
                      ? 1
                      : 0;
                }
-               case "cooldowns", "staffs" -> HudRenderer.AAsBoolean(arg0.a, HudRenderer.cAsLj_Type_y(arg0.a, false)) ? 1 : 0;
+               case "cooldowns", "staffs" -> lj.AAsBoolean(arg0.a, lj.cAsLj_Type_y(arg0.a, false)) ? 1 : 0;
                case "crosshair" -> class_310.field_1690.method_31044().method_31034() ? 1 : 0;
                case "island" -> IslandLyrics.tAsBoolean() ? 1 : 0;
                default -> 1;
@@ -378,19 +378,19 @@ public final class HudRenderer {
             }
          }
       );
-      ClientLog.GenericVoidOps("HUD", "Registered {} lunex-styled movable elements; native fonts, saved placement and chat controls retained", S.size());
+      ClientLog.GAsVoid("HUD", "Registered {} Larp-styled movable elements; native fonts, saved placement and chat controls retained", S.size());
    }
 
-   public static void EmptyActionMarker(class_310 arg0) {
+   public static void CAsVoid(class_310 arg0) {
       HUD hud = HUD.EAsHUD();
       if (arg0.field_1687 == null || arg0.field_1724 == null || hud == null || !hud.isOperational()) {
-         JumpFX.fAsVoid();
+         l.fAsVoid();
       } else if (!arg0.method_1493() && arg0.field_1687.method_54719().method_54751()) {
-         JumpFX.cAsVoid(
+         l.cAsVoid(
             arg0.field_1687, arg0.field_1724, arg0.field_1724.method_23317(), arg0.field_1724.method_23321(), arg0.field_1687.method_54719().method_54748()
          );
       } else {
-         JumpFX.TextStyleHelper();
+         l.SAsVoid();
       }
    }
 
@@ -419,11 +419,11 @@ public final class HudRenderer {
       return u == GuiWorkspace.m ? L : List.of();
    }
 
-   public static void EmptyActionMarker() {
+   public static void CAsVoid() {
       L = List.of();
    }
 
-   public static void ChunkRegionHelper(class_332 arg0, HudRenderer.Type_m arg1, boolean arg2, boolean arg3) {
+   public static void MAsVoid(class_332 arg0, HudRenderer.Type_m arg1, boolean arg2, boolean arg3) {
       if (arg3) {
          wAsVoid(arg0);
          wAsVoid(arg0, false);
@@ -442,29 +442,29 @@ public final class HudRenderer {
             L = List.of();
          }
 
-         long i = Obf_258fd3b6.RAsLong();
+         long i = op.RAsLong();
          HUD hud = HUD.EAsHUD();
          int j = class_310.method_22683().method_4486();
          int k = class_310.method_22683().method_4502();
          int l = !arg1 && TAsBoolean() ? 1 : 0;
          if (!arg1 && l != (R ? 1 : 0)) {
             R = l != 0;
-            ClientLog.XVoidOps("HUD", l != 0 ? "Chat open; enabled overlays without content show samples" : "Chat closed; overlay samples removed");
+            ClientLog.XAsVoid("HUD", l != 0 ? "Chat open; enabled overlays without content show samples" : "Chat closed; overlay samples removed");
          }
 
-         List<ModuleKeyList.Type_x> list = Q.ModuleKeyList(
-            ModuleNk.sAsList(LunexSolutions.CAsLunexSolutions().mAsF().NAsList(), LunexSolutions.CAsLunexSolutions().fAsBo().yAsN7()),
+         List<oj.Type_x> list = Q.KAsList(
+            nk.sAsList(LunexSolutions.CAsLunexSolutions().mAsF().NAsList(), LunexSolutions.CAsLunexSolutions().fAsBo().yAsN7()),
             class_310.field_1772,
             TextDrawing.lAsInt(),
             BloomQuality.J,
-            Ww::VAsInt
+            ww::VAsInt
          );
          if ((arg1 || l != 0) && list.isEmpty()) {
-            list = List.of(new ModuleKeyList.Type_x("Sprint", HudRenderer.VAsInt("Sprint")), new ModuleKeyList.Type_x("Fullbright", HudRenderer.VAsInt("Fullbright")));
+            list = List.of(new oj.Type_x("Sprint", ww.VAsInt("Sprint")), new oj.Type_x("Fullbright", ww.VAsInt("Fullbright")));
          }
 
          HudRenderer.Type_m hudrenderer$type_m = QAsLp_Type_m("modules");
-         double d0 = hudrenderer$type_m.BowChargeMath();
+         double d0 = hudrenderer$type_m.BAsDouble();
          int i1 = Math.max(1, (int)((k - 24) / d0 / 17.0));
          int j1 = Math.max(1, (list.size() + i1 - 1) / i1);
          int k1 = Math.max(20, list.stream().mapToInt(var0x -> MenuLogoLayout.xAsInt(var0x.width())).max().orElse(0));
@@ -497,7 +497,7 @@ public final class HudRenderer {
 
          int j5 = hud != null && hud.q.pAsBoolean("Remaining") ? 46 : 26;
          int k5 = hud != null && !hud.q.pAsBoolean("Off") ? 37 : 27;
-         int L5 = hud == null ? 5 : hud.d.getValue().intValue();
+         int l5 = hud == null ? 5 : hud.d.getValue().intValue();
          int i6 = hud != null && hud.w.pAsBoolean("Vertical") ? 1 : 0;
          if (i6 != 0 && hud != null && !hud.q.pAsBoolean("Off")) {
             j5 += 38;
@@ -505,13 +505,13 @@ public final class HudRenderer {
          }
 
          int j6 = Math.max(1, arraylist1.size());
-         QAsLp_Type_m("armor").v = 6 + (i6 != 0 ? j5 : j6 * (j5 + L5) - L5);
-         QAsLp_Type_m("armor").y = 6 + (i6 != 0 ? j6 * (k5 + L5) - L5 : k5);
+         QAsLp_Type_m("armor").v = 6 + (i6 != 0 ? j5 : j6 * (j5 + l5) - l5);
+         QAsLp_Type_m("armor").y = 6 + (i6 != 0 ? j6 * (k5 + l5) - l5 : k5);
          String s = class_310.method_47599() + " fps";
-         String s1 = class_310.field_1724 == null ? "Player" : SkinNameChanger.cAsString(class_310.field_1724.method_5667(), class_310.field_1724.method_5477().getString());
-         s1 = HudRenderer.xAsString(s1, 130.0, 13.0);
+         String s1 = class_310.field_1724 == null ? "Player" : ml.cAsString(class_310.field_1724.method_5667(), class_310.field_1724.method_5477().getString());
+         s1 = ww.xAsString(s1, 130.0, 13.0);
          String s2 = !class_310.method_1496() && class_310.method_1558() != null ? class_310.method_1558().field_3761 : "singleplayer";
-         s2 = HudRenderer.xAsString(s2, 154.0, 13.0);
+         s2 = ww.xAsString(s2, 154.0, 13.0);
          String s3 = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm"));
          QAsLp_Type_m("watermark").v = MenuLogoLayout.QAsInt(s1, s2, s, s3);
          QAsLp_Type_m("watermark").y = 42;
@@ -525,10 +525,10 @@ public final class HudRenderer {
          HashMap hashmap = new HashMap();
 
          for (String s5 : List.of("cooldowns", "staffs", "inventory", "radar")) {
-            D7.Type_y Lj$type_y = HudRenderer.cAsLj_Type_y(s5, arg1);
-            hashmap.put(s5, Lj$type_y);
-            QAsLp_Type_m(s5).v = Lj$type_y.width();
-            QAsLp_Type_m(s5).y = Lj$type_y.height();
+            lj.Type_y lj$type_y = lj.cAsLj_Type_y(s5, arg1);
+            hashmap.put(s5, lj$type_y);
+            QAsLp_Type_m(s5).v = lj$type_y.width();
+            QAsLp_Type_m(s5).y = lj$type_y.height();
          }
 
          if (hud != null) {
@@ -536,17 +536,17 @@ public final class HudRenderer {
             QAsLp_Type_m("keystrokes").y = KeystrokesHud.QAsInt(hud);
          }
 
-         D7.Type_j Ww$type_j = HudRenderer.lAsWw_Type_j(arg1);
-         D7.Type_j Ww$type_jx = HudRenderer.DAsWw_Type_j(arg1);
+         ww.Type_j ww$type_j = ww.lAsWw_Type_j(arg1);
+         ww.Type_j ww$type_jx = ww.DAsWw_Type_j(arg1);
          int k6 = l != 0 && (class_310.field_1724 == null || class_310.field_1724.method_6026().isEmpty()) ? 1 : 0;
          if (k6 != 0) {
-            Ww$type_jx = HudRenderer.DAsWw_Type_j(true);
+            ww$type_jx = ww.DAsWw_Type_j(true);
          }
 
-         QAsLp_Type_m("keybinds").v = Ww$type_j.width();
-         QAsLp_Type_m("keybinds").y = Ww$type_j.height();
-         QAsLp_Type_m("effects").v = Ww$type_jx.width();
-         QAsLp_Type_m("effects").y = Ww$type_jx.height();
+         QAsLp_Type_m("keybinds").v = ww$type_j.width();
+         QAsLp_Type_m("keybinds").y = ww$type_j.height();
+         QAsLp_Type_m("effects").v = ww$type_jx.width();
+         QAsLp_Type_m("effects").y = ww$type_jx.height();
          Iterator iterator = S.iterator();
 
          while (true) {
@@ -560,23 +560,23 @@ public final class HudRenderer {
                      u = GuiWorkspace.m;
                   }
 
-                  if (!arg1 && Boolean.getBoolean("lunex.debug")) {
+                  if (!arg1 && Boolean.getBoolean("larp.debug")) {
                      int l6 = k - 15;
 
-                     for (Entry entry : Obf_258fd3b6.gAsMap().entrySet()) {
+                     for (Entry entry : op.gAsMap().entrySet()) {
                         String s8 = (String)entry.getKey() + " " + entry.getValue();
-                        TextDrawing.EmptyActionMarker(arg0, s8, j - TextDrawing.nAsInt(s8) - 5, l6, AutoCloseableResource.e);
+                        TextDrawing.CAsVoid(arg0, s8, j - TextDrawing.nAsInt(s8) - 5, l6, bd.e);
                         l6 -= 11;
                      }
 
-                     for (Entry entry1 : Obf_258fd3b6.pAsMap().entrySet()) {
-                        String s9 = String.format(Locale.ROOT, "%s %.2f Ms CPU", entry1.getKey(), entry1.getValue());
-                        TextDrawing.EmptyActionMarker(arg0, s9, j - TextDrawing.nAsInt(s9) - 5, l6, AutoCloseableResource.e);
+                     for (Entry entry1 : op.pAsMap().entrySet()) {
+                        String s9 = String.format(Locale.ROOT, "%s %.2f ms CPU", entry1.getKey(), entry1.getValue());
+                        TextDrawing.CAsVoid(arg0, s9, j - TextDrawing.nAsInt(s9) - 5, l6, bd.e);
                         l6 -= 11;
                      }
                   }
 
-                  Obf_258fd3b6.aAsVoid("HUD", i);
+                  op.aAsVoid("HUD", i);
                   return;
                }
 
@@ -585,7 +585,7 @@ public final class HudRenderer {
                int i2 = hudrenderer$type_m1.PAsInt(j);
                int j2 = hudrenderer$type_m1.ZAsInt(k);
                flag = HAsBoolean(hudrenderer$type_m1);
-               if ((arg1 ? Obf_e9a65e8b.oAsBoolean(flag, arg3, arg2 == hudrenderer$type_m1) : flag)
+               if ((arg1 ? d7.oAsBoolean(flag, arg3, arg2 == hudrenderer$type_m1) : flag)
                   && (
                      arg1
                         || (!hudrenderer$type_m1.a.equals("modules") || !list.isEmpty()) && (!hudrenderer$type_m1.a.equals("armor") || XAsBoolean(arraylist1))
@@ -594,7 +594,7 @@ public final class HudRenderer {
                      arg1
                         || l != 0
                         || !hashmap.containsKey(hudrenderer$type_m1.a)
-                        || HudRenderer.AAsBoolean(hudrenderer$type_m1.a, (D7.Type_y)hashmap.get(hudrenderer$type_m1.a))
+                        || lj.AAsBoolean(hudrenderer$type_m1.a, (lj.Type_y)hashmap.get(hudrenderer$type_m1.a))
                   )
                   && (
                      arg1
@@ -615,7 +615,7 @@ public final class HudRenderer {
                               case "staffs":
                               case "inventory":
                               case "radar":
-                                 HudRenderer.XVoidOps(arg0, hudrenderer$type_m1.a, (D7.Type_y)hashmap.get(hudrenderer$type_m1.a), i2, j2, arg1);
+                                 lj.XAsVoid(arg0, hudrenderer$type_m1.a, (lj.Type_y)hashmap.get(hudrenderer$type_m1.a), i2, j2, arg1);
                                  break label1025;
                               case "island":
                                  IslandLyrics islandlyrics = IslandLyrics.zAsIslandLyrics();
@@ -665,7 +665,7 @@ public final class HudRenderer {
                                     hAsVoid(arg0, i2, j2, hudrenderer$type_m1.v, hudrenderer$type_m1.y);
                                  }
 
-                                 MenuLogoLayout.Obf_5819aee9(arg0, i2, j2, hudrenderer$type_m1.v, s4);
+                                 MenuLogoLayout.YAsVoid(arg0, i2, j2, hudrenderer$type_m1.v, s4);
                                  break label1025;
                               case "modules":
                                  if (!arg1 && !hud.UAsBoolean()) {
@@ -685,14 +685,14 @@ public final class HudRenderer {
                                     int i8 = list.get(i3).width();
                                     int j8 = MenuLogoLayout.xAsInt(i8);
                                     int k8 = l7 - j8;
-                                    int L8 = j2 + j7 * 17;
-                                    MenuLogoLayout.aAsVoid(arg0, s10, i8, l7, L8, k7 != 0);
+                                    int l8 = j2 + j7 * 17;
+                                    MenuLogoLayout.aAsVoid(arg0, s10, i8, l7, l8, k7 != 0);
                                     if (!arg1) {
                                        xAsVoid(
                                           hudrenderer$type_m1,
-                                          new Obf_e9a65e8b.Type_p(
+                                          new d7.Type_p(
                                              i2 + (int)Math.floor((k8 - i2) * hudrenderer$type_m1.vAsDouble()),
-                                             j2 + (int)Math.floor((L8 - j2) * hudrenderer$type_m1.vAsDouble()),
+                                             j2 + (int)Math.floor((l8 - j2) * hudrenderer$type_m1.vAsDouble()),
                                              (int)Math.ceil(j8 * hudrenderer$type_m1.vAsDouble()),
                                              (int)Math.ceil(17.0 * hudrenderer$type_m1.vAsDouble())
                                           )
@@ -701,7 +701,7 @@ public final class HudRenderer {
                                  }
 
                                  if (arg1 && list.isEmpty()) {
-                                    TextDrawing.EmptyActionMarker(arg0, "No active modules", i2 + 4, j2 + 5, AutoCloseableResource.e);
+                                    TextDrawing.CAsVoid(arg0, "No active modules", i2 + 4, j2 + 5, bd.e);
                                  }
                                  break label1025;
                               case "target":
@@ -714,34 +714,34 @@ public final class HudRenderer {
                                  break label1025;
                               case "keybinds":
                               case "effects":
-                                 D7.Type_j Ww$type_jxx = hudrenderer$type_m1.a.equals("keybinds") ? Ww$type_j : Ww$type_jx;
+                                 ww.Type_j ww$type_jxx = hudrenderer$type_m1.a.equals("keybinds") ? ww$type_j : ww$type_jx;
                                  int j3 = i2 + hudrenderer$type_m1.vAsInt() / 2 > j / 2 ? 1 : 0;
                                  if (hud != null && hud.wAsBoolean() && !(class_310.field_1755 instanceof ClickGuiScreen)) {
-                                    for (Obf_e9a65e8b.Type_p Obf_e9a65e8b$type_p : HudRenderer.ModuleKeyList(Ww$type_jxx, i2, j2, j3 != 0)) {
-                                       hAsVoid(arg0, Obf_e9a65e8b$type_p.x(), Obf_e9a65e8b$type_p.y(), Obf_e9a65e8b$type_p.width(), Obf_e9a65e8b$type_p.height());
+                                    for (d7.Type_p d7$type_p : ww.KAsList(ww$type_jxx, i2, j2, j3 != 0)) {
+                                       hAsVoid(arg0, d7$type_p.x(), d7$type_p.y(), d7$type_p.width(), d7$type_p.height());
                                     }
                                  }
 
-                                 HudRenderer.XVoidOps(arg0, Ww$type_jxx, i2, j2, j3 != 0);
+                                 ww.XAsVoid(arg0, ww$type_jxx, i2, j2, j3 != 0);
                                  if (arg1) {
                                     break label1025;
                                  }
 
-                                 Iterator iterator1 = HudRenderer.ModuleKeyList(Ww$type_jxx, i2, j2, j3 != 0).iterator();
+                                 Iterator iterator1 = ww.KAsList(ww$type_jxx, i2, j2, j3 != 0).iterator();
 
                                  while (true) {
                                     if (!iterator1.hasNext()) {
                                        break label1025;
                                     }
 
-                                    Obf_e9a65e8b.Type_p Obf_e9a65e8b$type_p = (Obf_e9a65e8b.Type_p)iterator1.next();
+                                    d7.Type_p d7$type_p = (d7.Type_p)iterator1.next();
                                     xAsVoid(
                                        hudrenderer$type_m1,
-                                       new Obf_e9a65e8b.Type_p(
-                                          i2 + (int)Math.floor((Obf_e9a65e8b$type_p.x() - i2) * hudrenderer$type_m1.vAsDouble()),
-                                          j2 + (int)Math.floor((Obf_e9a65e8b$type_p.y() - j2) * hudrenderer$type_m1.vAsDouble()),
-                                          (int)Math.ceil(Obf_e9a65e8b$type_p.width() * hudrenderer$type_m1.vAsDouble()),
-                                          (int)Math.ceil(Obf_e9a65e8b$type_p.height() * hudrenderer$type_m1.vAsDouble())
+                                       new d7.Type_p(
+                                          i2 + (int)Math.floor((d7$type_p.x() - i2) * hudrenderer$type_m1.vAsDouble()),
+                                          j2 + (int)Math.floor((d7$type_p.y() - j2) * hudrenderer$type_m1.vAsDouble()),
+                                          (int)Math.ceil(d7$type_p.width() * hudrenderer$type_m1.vAsDouble()),
+                                          (int)Math.ceil(d7$type_p.height() * hudrenderer$type_m1.vAsDouble())
                                        )
                                     );
                                  }
@@ -757,8 +757,8 @@ public final class HudRenderer {
 
                                  for (int k3 = 0; k3 < arraylist1.size(); k3++) {
                                     class_1799 class_1799 = arraylist1.get(k3);
-                                    int l3 = i2 + 3 + (i6 != 0 ? 0 : k3 * (j5 + L5));
-                                    int i4 = j2 + 3 + (i6 != 0 ? k3 * (k5 + L5) : 0);
+                                    int l3 = i2 + 3 + (i6 != 0 ? 0 : k3 * (j5 + l5));
+                                    int i4 = j2 + 3 + (i6 != 0 ? k3 * (k5 + l5) : 0);
                                     if (!class_1799.method_7960()) {
                                        int j4 = i6 != 0 ? l3 : l3 + (j5 - 21) / 2;
                                        arg0.method_51448().pushMatrix();
@@ -767,17 +767,17 @@ public final class HudRenderer {
                                        arg0.method_51448().popMatrix();
                                        if (class_1799.method_7963()) {
                                           int k4 = Math.max(0, class_1799.method_7936() - class_1799.method_7919());
-                                          double PDoubleOps = (double)k4 / Math.max(1, class_1799.method_7936());
-                                          int l4 = Obf_fb0f88b2.xAsInt(-43434, -8790368, PDoubleOps);
+                                          double d1 = (double)k4 / Math.max(1, class_1799.method_7936());
+                                          int l4 = bg.xAsInt(-43434, -8790368, d1);
                                           if (hud.e.getValue()) {
-                                             GuiTextureDrawing.EmptyActionMarker(arg0, l3 + 2, i4 + 23, j5 - 4, 2, 1879048192);
-                                             GuiTextureDrawing.EmptyActionMarker(arg0, l3 + 2, i4 + 23, (int)Math.round((j5 - 4) * PDoubleOps), 2, l4);
+                                             GuiTextureDrawing.CAsVoid(arg0, l3 + 2, i4 + 23, j5 - 4, 2, 1879048192);
+                                             GuiTextureDrawing.CAsVoid(arg0, l3 + 2, i4 + 23, (int)Math.round((j5 - 4) * d1), 2, l4);
                                           }
 
                                           if (!hud.q.pAsBoolean("Off")) {
-                                             String s7 = hud.q.pAsBoolean("Percent") ? (int)Math.ceil(PDoubleOps * 100.0) + "%" : Integer.toString(k4);
-                                             int i5 = i6 != 0 ? l3 + 28 : l3 + (j5 - HudRenderer.WAsInt(s7, 10.4)) / 2;
-                                             HudRenderer.fAsVoid(arg0, s7, i5, i4 + (i6 != 0 ? 7 : 28), 10.4, l4);
+                                             String s7 = hud.q.pAsBoolean("Percent") ? (int)Math.ceil(d1 * 100.0) + "%" : Integer.toString(k4);
+                                             int i5 = i6 != 0 ? l3 + 28 : l3 + (j5 - ww.WAsInt(s7, 10.4)) / 2;
+                                             ww.fAsVoid(arg0, s7, i5, i4 + (i6 != 0 ? 7 : 28), 10.4, l4);
                                           }
                                        }
                                     }
@@ -807,8 +807,8 @@ public final class HudRenderer {
             }
 
             if (arg1 && !flag) {
-               Obf_e9a65e8b.Type_p Obf_e9a65e8b$type_p = hudrenderer$type_m1.mAsD7_Type_p(j, k);
-               GuiTextureDrawing.EmptyActionMarker(arg0, Obf_e9a65e8b$type_p.x(), Obf_e9a65e8b$type_p.y(), Obf_e9a65e8b$type_p.width(), Obf_e9a65e8b$type_p.height(), 1882207290);
+               d7.Type_p d7$type_p = hudrenderer$type_m1.mAsD7_Type_p(j, k);
+               GuiTextureDrawing.CAsVoid(arg0, d7$type_p.x(), d7$type_p.y(), d7$type_p.width(), d7$type_p.height(), 1882207290);
             }
          }
       }
@@ -816,14 +816,14 @@ public final class HudRenderer {
 
    private static void hAsVoid(class_332 arg0, int arg1, int arg2, int arg3, int arg4) {
       Vector2f vector2f = arg0.method_51448().transformPosition(arg1, arg2, new Vector2f());
-      BloomQuality.XVoidOps(
+      BloomQuality.XAsVoid(
          Math.round(vector2f.x), Math.round(vector2f.y), Math.round(arg3 * arg0.method_51448().m00()), Math.round(arg4 * arg0.method_51448().m11())
       );
    }
 
    public static void UAsVoid() {
       N = null;
-      PetMaterialCache.aAsVoid(1.0);
+      j.aAsVoid(1.0);
       i.aAsVoid(1.0);
       W = 1.0;
       U = 0L;
@@ -838,18 +838,18 @@ public final class HudRenderer {
    }
 
    private static void iAsVoid(class_332 arg0, int arg1, int arg2) {
-      long i = Obf_258fd3b6.RAsLong();
+      long i = op.RAsLong();
 
       try {
          class_310 class_310 = net.minecraft.class_310.method_1551();
-         if (N != null && Aura.method_73183() != class_310.field_1687) {
+         if (N != null && N.method_73183() != class_310.field_1687) {
             UAsVoid();
          }
 
          class_1309 class_1309 = SharedRenderEffects.HAsLivingEntity();
          if (class_1309 != null && class_1309 != N) {
             N = class_1309;
-            ClientLog.XVoidOps(
+            ClientLog.XAsVoid(
                "TargetHUD",
                "Target {}: {} x {} blocks, portrait scale {} before HUD transform",
                class_1309.method_5864(),
@@ -875,12 +875,12 @@ public final class HudRenderer {
          m = now;
          float f = N == null ? 0.0F : ScoreboardHealthResolver.UAsFloat(N);
          if (N != null) {
-            s.Obf_863015af(b - f, ThreadLocalRandom.current());
+            s.TAsVoid(b - f, ThreadLocalRandom.current());
             b = f;
          }
 
-         double PDoubleOps = T.bAsDouble(class_1309 == null ? 0.0 : 1.0, 200);
-         if (N == null || PDoubleOps < 0.01) {
+         double d1 = T.bAsDouble(class_1309 == null ? 0.0 : 1.0, 200);
+         if (N == null || d1 < 0.01) {
             if (class_1309 == null) {
                N = null;
                s.eAsVoid();
@@ -890,27 +890,27 @@ public final class HudRenderer {
          }
 
          HudRenderer.Type_m hudrenderer$type_m = QAsLp_Type_m("target");
-         double d2 = 0.92 + 0.08 * PDoubleOps;
-         xAsVoid(hudrenderer$type_m, vAsD7_Type_p(arg1, arg2, hudrenderer$type_m.vAsDouble(), d2, new Obf_e9a65e8b.Type_p(0, 0, 224, 72)));
-         double d3 = Math.clamp(f / Math.max(1.0F, Aura.method_6063()), 0.0F, 1.0F);
-         double VoidPredicate3 = PetMaterialCache.bAsDouble(d3, 220);
+         double d2 = 0.92 + 0.08 * d1;
+         xAsVoid(hudrenderer$type_m, vAsD7_Type_p(arg1, arg2, hudrenderer$type_m.vAsDouble(), d2, new d7.Type_p(0, 0, 224, 72)));
+         double d3 = Math.clamp(f / Math.max(1.0F, N.method_6063()), 0.0F, 1.0F);
+         double d4 = j.bAsDouble(d3, 220);
          sAsVoid(
             arg0,
             arg1,
             arg2,
             N,
-            SkinNameChanger.cAsString(Aura.method_5667(), Aura.method_5477().getString()),
+            ml.cAsString(N.method_5667(), N.method_5477().getString()),
             Math.max(0.0F, f),
-            Math.max(1.0F, Aura.method_6063()),
-            Math.max(0.0F, Aura.method_6067()),
+            Math.max(1.0F, N.method_6063()),
+            Math.max(0.0F, N.method_6067()),
             class_310.field_1724 == null ? 0.0 : class_310.field_1724.method_5739(N),
-            PDoubleOps,
-            VoidPredicate3,
-            rAsDouble(d3, VoidPredicate3, now),
+            d1,
+            d4,
+            rAsDouble(d3, d4, now),
             false
          );
       } finally {
-         Obf_258fd3b6.aAsVoid("TargetHUD", i);
+         op.aAsVoid("TargetHUD", i);
       }
    }
 
@@ -921,31 +921,31 @@ public final class HudRenderer {
       }
 
       W = arg0;
-      double d0 = arg4 < U ? i.yAsDouble() : i.YAsDouble(arg0, 450, W2.Type_e.QUAD_OUT);
+      double d0 = arg4 < U ? i.yAsDouble() : i.YAsDouble(arg0, 450, w2.Type_e.QUAD_OUT);
       return Math.max(d0, arg2);
    }
 
-   public static Obf_e9a65e8b.Type_p vAsD7_Type_p(int arg0, int arg1, double arg2, double arg4, Obf_e9a65e8b.Type_p arg6) {
+   public static d7.Type_p vAsD7_Type_p(int arg0, int arg1, double arg2, double arg4, d7.Type_p arg6) {
       double d0 = 112.0;
-      double PDoubleOps = 36.0;
+      double d1 = 36.0;
       double d2 = arg0 + (d0 + (arg6.x() - d0) * arg4) * arg2;
-      double d3 = arg1 + (PDoubleOps + (arg6.y() - PDoubleOps) * arg4) * arg2;
+      double d3 = arg1 + (d1 + (arg6.y() - d1) * arg4) * arg2;
       int i = (int)Math.floor(d2);
       int j = (int)Math.floor(d3);
-      return new Obf_e9a65e8b.Type_p(i, j, (int)Math.ceil(d2 + arg6.width() * arg4 * arg2) - i, (int)Math.ceil(d3 + arg6.height() * arg4 * arg2) - j);
+      return new d7.Type_p(i, j, (int)Math.ceil(d2 + arg6.width() * arg4 * arg2) - i, (int)Math.ceil(d3 + arg6.height() * arg4 * arg2) - j);
    }
 
    public static float gAsFloat(float arg0, float arg1) {
       return Float.isFinite(arg0) && Float.isFinite(arg1) && !(arg0 <= 0.0F) && !(arg1 <= 0.0F) ? Math.min(32.0F, 42.0F / Math.max(arg0, arg1)) : 0.0F;
    }
 
-   private static void EmptyActionMarker(class_332 arg0, int arg1, int arg2, class_1309 arg3) {
+   private static void CAsVoid(class_332 arg0, int arg1, int arg2, class_1309 arg3) {
       class_897 class_897 = class_310.method_1551().method_1561().method_3953(arg3);
       class_10017 class_10017 = class_897.method_62425(arg3, 1.0F);
       float f = gAsFloat(class_10017.field_53329, class_10017.field_53330);
       if (f <= 0.0F) {
          ClientLog.hAsVoid("TargetHUD", "Invalid portrait dimensions; using an icon until target state recovers", null);
-         HudRenderer.aAsVoid(arg0, "user", arg1 + 10, arg2 + 10, 30, -5592406);
+         ww.aAsVoid(arg0, "user", arg1 + 10, arg2 + 10, 30, -5592406);
       } else {
          class_10017.field_61823.clear();
          class_10017.field_61821 = 0;
@@ -994,31 +994,31 @@ public final class HudRenderer {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       TargetHUD targethud = LunexSolutions.CAsLunexSolutions().mAsF().EAsModule(TargetHUD.class);
       short short1 = 224;
-      byte AuraEffectDispatcher = 72;
+      byte b0 = 72;
       double d0 = 0.92 + 0.08 * arg10;
       arg0.method_51448().pushMatrix();
-      arg0.method_51448().translate(arg1 + short1 / 2.0F, arg2 + AuraEffectDispatcher / 2.0F).scale((float)d0).translate(-arg1 - short1 / 2.0F, -arg2 - AuraEffectDispatcher / 2.0F);
+      arg0.method_51448().translate(arg1 + short1 / 2.0F, arg2 + b0 / 2.0F).scale((float)d0).translate(-arg1 - short1 / 2.0F, -arg2 - b0 / 2.0F);
 
       try {
          HUD hud = HUD.EAsHUD();
          if (hud != null && hud.wAsBoolean() && !(class_310.field_1755 instanceof ClickGuiScreen)) {
-            hAsVoid(arg0, arg1, arg2, short1, AuraEffectDispatcher);
+            hAsVoid(arg0, arg1, arg2, short1, b0);
          }
 
-         GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, short1, AuraEffectDispatcher, 12.0F, Obf_fb0f88b2.pAsInt(-603321844, arg10));
+         GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, short1, b0, 12.0F, bg.pAsInt(-603321844, arg10));
          if (!arg16 && !s.tAsList().isEmpty()) {
-            arg0.method_44379(arg1, arg2, arg1 + short1, arg2 + AuraEffectDispatcher);
+            arg0.method_44379(arg1, arg2, arg1 + short1, arg2 + b0);
 
             try {
-               for (Obf_863015af.Type_v Obf_863015af$type_v : s.tAsList()) {
-                  double PDoubleOps = Math.clamp(Obf_863015af$type_v.T / Obf_863015af$type_v.a, 0.0, 1.0);
-                  double d2 = arg10 * (1.0 - PDoubleOps) * (Obf_863015af$type_v.p ? 1.0 : 0.72);
-                  int k = Math.max(1, (int)Math.round(Obf_863015af$type_v.z * (1.0 - PDoubleOps * 0.35)));
-                  int l = arg1 + 36 + (int)Math.round(Obf_863015af$type_v.U);
-                  int i1 = arg2 + 36 + (int)Math.round(Obf_863015af$type_v.R);
-                  int j1 = Obf_863015af$type_v.p ? AutoCloseableResource.w : -419430401;
-                  GuiTextureDrawing.RAsVoid(arg0, l, i1, (int)Math.ceil(k * 1.125), Obf_fb0f88b2.pAsInt(j1, d2 * 0.22));
-                  GuiTextureDrawing.RAsVoid(arg0, l, i1, Math.max(1, k / 2), Obf_fb0f88b2.pAsInt(j1, d2));
+               for (n1.Type_v n1$type_v : s.tAsList()) {
+                  double d1 = Math.clamp(n1$type_v.T / n1$type_v.a, 0.0, 1.0);
+                  double d2 = arg10 * (1.0 - d1) * (n1$type_v.p ? 1.0 : 0.72);
+                  int k = Math.max(1, (int)Math.round(n1$type_v.z * (1.0 - d1 * 0.35)));
+                  int l = arg1 + 36 + (int)Math.round(n1$type_v.U);
+                  int i1 = arg2 + 36 + (int)Math.round(n1$type_v.R);
+                  int j1 = n1$type_v.p ? bd.w : -419430401;
+                  GuiTextureDrawing.RAsVoid(arg0, l, i1, (int)Math.ceil(k * 1.125), bg.pAsInt(j1, d2 * 0.22));
+                  GuiTextureDrawing.RAsVoid(arg0, l, i1, Math.max(1, k / 2), bg.pAsInt(j1, d2));
                }
             } finally {
                arg0.method_44380();
@@ -1030,12 +1030,12 @@ public final class HudRenderer {
             arg0.method_51448().pushMatrix();
             float f = (float)Math.sin(class_742.field_6235 / 10.0 * 3.141592653589793 * 2.0) * 0.07F;
             arg0.method_51448().translate(arg1 + 36, arg2 + 36).rotate(f).translate(-arg1 - 36, -arg2 - 36);
-            class_7532.method_44443(arg0, class_742.method_52814(), arg1 + 11, arg2 + 11, 50, Obf_fb0f88b2.pAsInt(-65536 | 255 - l4 << 8 | 255 - l4, arg10));
+            class_7532.method_44443(arg0, class_742.method_52814(), arg1 + 11, arg2 + 11, 50, bg.pAsInt(-65536 | 255 - l4 << 8 | 255 - l4, arg10));
             arg0.method_51448().popMatrix();
          } else if (arg3 != null) {
-            EmptyActionMarker(arg0, arg1 + 11, arg2 + 11, arg3);
+            CAsVoid(arg0, arg1 + 11, arg2 + 11, arg3);
          } else {
-            HudRenderer.aAsVoid(arg0, "user", arg1 + 21, arg2 + 21, 30, Obf_fb0f88b2.pAsInt(-5592406, arg10));
+            ww.aAsVoid(arg0, "user", arg1 + 21, arg2 + 21, 30, bg.pAsInt(-5592406, arg10));
          }
 
          int k4 = targethud != null && !targethud.S.pAsBoolean("Above") ? 0 : 1;
@@ -1044,59 +1044,59 @@ public final class HudRenderer {
          int i = arg1 + short1 - 11;
          int k5 = i - j5;
          int j = arg2 + 10;
-         int L5 = k4 != 0 ? j : j + 17 + 6 + 5 + 6;
+         int l5 = k4 != 0 ? j : j + 17 + 6 + 5 + 6;
          int i6 = k4 != 0 ? j + 19 + 6 : j;
          int j6 = i5 != 0 ? i6 + 5 + 6 : i6;
          int k6 = i5 != 0 ? i6 : i6 + 17 + 6;
          String s = String.format(Locale.ROOT, "%.1f", arg5);
-         int k1 = i - HudRenderer.WAsInt(s, 16.0);
-         HudRenderer.fAsVoid(arg0, s, k1, j6 - 1, 16.0, Obf_fb0f88b2.pAsInt(-1, arg10));
+         int k1 = i - ww.WAsInt(s, 16.0);
+         ww.fAsVoid(arg0, s, k1, j6 - 1, 16.0, bg.pAsInt(-1, arg10));
          int l1 = k1 - 13;
          int i2 = j6 + 3;
-         arg0.method_52707(class_10799.field_56883, I, l1, i2, 9, 9, Obf_fb0f88b2.pAsInt(-1, arg10));
-         arg0.method_52707(class_10799.field_56883, k, l1, i2, 9, 9, Obf_fb0f88b2.pAsInt(-1, arg10));
+         arg0.method_52707(class_10799.field_56883, I, l1, i2, 9, 9, bg.pAsInt(-1, arg10));
+         arg0.method_52707(class_10799.field_56883, k, l1, i2, 9, 9, bg.pAsInt(-1, arg10));
          int j2 = l1 - 6;
          if (arg7 > 0.0F) {
             String s1 = String.format(Locale.ROOT, "+%.1f", arg7);
-            int k2 = l1 - 4 - HudRenderer.WAsInt(s1, 11.0);
-            HudRenderer.fAsVoid(arg0, s1, k2, j6 + 3, 11.0, Obf_fb0f88b2.pAsInt(-11443, arg10));
+            int k2 = l1 - 4 - ww.WAsInt(s1, 11.0);
+            ww.fAsVoid(arg0, s1, k2, j6 + 3, 11.0, bg.pAsInt(-11443, arg10));
             j2 = k2 - 6;
          }
 
-         String s2 = HudRenderer.xAsString(arg4, Math.max(0, j2 - j5), 13.0);
-         HudRenderer.fAsVoid(arg0, s2, j5, j6 + 1, 13.0, Obf_fb0f88b2.pAsInt(-1, arg10));
+         String s2 = ww.xAsString(arg4, Math.max(0, j2 - j5), 13.0);
+         ww.fAsVoid(arg0, s2, j5, j6 + 1, 13.0, bg.pAsInt(-1, arg10));
          double d3 = arg6 / (arg6 + Math.max(0.0F, arg7));
-         GuiTextureDrawing.AAsVoid(arg0, j5, k6, k5, 5.0F, 2.0F, Obf_fb0f88b2.pAsInt(788529151, arg10));
+         GuiTextureDrawing.AAsVoid(arg0, j5, k6, k5, 5.0F, 2.0F, bg.pAsInt(788529151, arg10));
          int l2 = (int)Math.round(k5 * Math.clamp(arg12, 0.0, 1.0) * d3);
          int i3 = (int)Math.round(k5 * Math.clamp(arg14, 0.0, 1.0) * d3);
          if (i3 > l2) {
-            GuiTextureDrawing.AAsVoid(arg0, j5, k6, i3, 5.0F, 2.0F, Obf_fb0f88b2.pAsInt(-922746881, arg10));
+            GuiTextureDrawing.AAsVoid(arg0, j5, k6, i3, 5.0F, 2.0F, bg.pAsInt(-922746881, arg10));
          }
 
          if (l2 > 0) {
             RoundedShapePipeline.gAsVoid(
-               arg0, j5, k6, l2, 5.0F, 2.0F, Obf_fb0f88b2.pAsInt(-3790808, arg10), Obf_fb0f88b2.pAsInt(Obf_fb0f88b2.xAsInt(-3790808, -38050, (double)l2 / k5), arg10)
+               arg0, j5, k6, l2, 5.0F, 2.0F, bg.pAsInt(-3790808, arg10), bg.pAsInt(bg.xAsInt(-3790808, -38050, (double)l2 / k5), arg10)
             );
          }
 
          if (arg7 > 0.0F) {
             int j3 = Math.min(k5 - l2, Math.round(k5 * arg7 / (arg6 + arg7)));
             if (j3 > 0) {
-               GuiTextureDrawing.AAsVoid(arg0, j5 + l2, k6, j3, 5.0F, 2.0F, Obf_fb0f88b2.pAsInt(-11443, arg10));
+               GuiTextureDrawing.AAsVoid(arg0, j5 + l2, k6, j3, 5.0F, 2.0F, bg.pAsInt(-11443, arg10));
             }
          }
 
          String s3 = String.format(Locale.ROOT, arg8 >= 100.0 ? "%.0fm" : "%.1fm", arg8);
-         int k3 = Obf_fb0f88b2.pAsInt(-5592406, arg10);
+         int k3 = bg.pAsInt(-5592406, arg10);
          if (arg3 instanceof class_742) {
             int l3 = targethud != null && targethud.Z.pAsBoolean("Left") ? 1 : 0;
             int i4 = l3 != 0 ? j5 + 36 + 6 : j5;
             int j4 = l3 != 0 ? j5 : j5 + 72 + 6;
-            RAsVoid(arg0, arg3, i4, L5, Arrays.copyOfRange(c, 0, 4), arg10);
-            RAsVoid(arg0, arg3, j4, L5, Arrays.copyOfRange(c, 4, 6), arg10);
-            HudRenderer.fAsVoid(arg0, s3, i - HudRenderer.WAsInt(s3, 11.0), L5 + 4, 11.0, k3);
+            RAsVoid(arg0, arg3, i4, l5, Arrays.copyOfRange(c, 0, 4), arg10);
+            RAsVoid(arg0, arg3, j4, l5, Arrays.copyOfRange(c, 4, 6), arg10);
+            ww.fAsVoid(arg0, s3, i - ww.WAsInt(s3, 11.0), l5 + 4, 11.0, k3);
          } else {
-            HudRenderer.fAsVoid(arg0, s3, j5, L5 + 4, 11.0, k3);
+            ww.fAsVoid(arg0, s3, j5, l5 + 4, 11.0, k3);
          }
       } finally {
          arg0.method_51448().popMatrix();
@@ -1108,7 +1108,7 @@ public final class HudRenderer {
          class_1799 class_1799 = arg1.method_6118(arg4[i]);
          int j = arg2 + i * 18;
          if (class_1799.method_7960()) {
-            GuiTextureDrawing.AAsVoid(arg0, j + 2, arg3 + 2, 12.0F, 12.0F, 3.0F, Obf_fb0f88b2.pAsInt(352321535, arg5));
+            GuiTextureDrawing.AAsVoid(arg0, j + 2, arg3 + 2, 12.0F, 12.0F, 3.0F, bg.pAsInt(352321535, arg5));
          } else {
             if (arg5 > 0.5) {
                arg0.method_51427(class_1799, j, arg3);
@@ -1116,8 +1116,8 @@ public final class HudRenderer {
 
             if (class_1799.method_7963()) {
                double d0 = Math.clamp((double)(class_1799.method_7936() - class_1799.method_7919()) / Math.max(1, class_1799.method_7936()), 0.0, 1.0);
-               GuiTextureDrawing.AAsVoid(arg0, j, arg3 + 17, 16.0F, 2.0F, 1.0F, Obf_fb0f88b2.pAsInt(-938208236, arg5));
-               GuiTextureDrawing.AAsVoid(arg0, j, arg3 + 17, (int)Math.round(16.0 * d0), 2.0F, 1.0F, Obf_fb0f88b2.pAsInt(Obf_fb0f88b2.xAsInt(-43434, -13710223, d0), arg5));
+               GuiTextureDrawing.AAsVoid(arg0, j, arg3 + 17, 16.0F, 2.0F, 1.0F, bg.pAsInt(-938208236, arg5));
+               GuiTextureDrawing.AAsVoid(arg0, j, arg3 + 17, (int)Math.round(16.0 * d0), 2.0F, 1.0F, bg.pAsInt(bg.xAsInt(-43434, -13710223, d0), arg5));
             }
          }
       }
@@ -1148,37 +1148,37 @@ public final class HudRenderer {
          };
       }
 
-      public double BowChargeMath() {
+      public double BAsDouble() {
          GuiWorkspace.Type_z guiworkspace$type_z = GuiWorkspace.v.get(this.a);
          return guiworkspace$type_z == null ? this.lAsDouble() : guiworkspace$type_z.scale();
       }
 
       public double vAsDouble() {
-         return Math.min(this.d, this.BowChargeMath());
+         return Math.min(this.d, this.BAsDouble());
       }
 
       public void PAsVoid(int arg1, int arg2) {
          this.d = Math.max(0.1, Math.min(2.5, Math.min((double)Math.max(1, arg1) / this.v, (double)Math.max(1, arg2) / this.y)));
       }
 
-      public Obf_e9a65e8b.Type_p mAsD7_Type_p(int arg1, int arg2) {
+      public d7.Type_p mAsD7_Type_p(int arg1, int arg2) {
          if (this.a.equals("crosshair")) {
             int i = CustomCrosshair.JAsInt();
-            return new Obf_e9a65e8b.Type_p(
+            return new d7.Type_p(
                this.PAsInt(arg1) + (int)Math.round((this.v / 2.0 - i) * this.vAsDouble()),
                this.ZAsInt(arg2) + (int)Math.round((this.y / 2.0 - i) * this.vAsDouble()),
                (int)Math.ceil(i * 2 * this.vAsDouble()),
                (int)Math.ceil(i * 2 * this.vAsDouble())
             );
          } else {
-            return new Obf_e9a65e8b.Type_p(
-               this.PAsInt(arg1), this.ZAsInt(arg2), this.vAsInt(), this.a.equals("notifications") ? (int)Math.round(30.0 * this.vAsDouble()) : this.IntTableOps()
+            return new d7.Type_p(
+               this.PAsInt(arg1), this.ZAsInt(arg2), this.vAsInt(), this.a.equals("notifications") ? (int)Math.round(30.0 * this.vAsDouble()) : this.TAsInt()
             );
          }
       }
 
-      public Obf_e9a65e8b.Type_p hAsD7_Type_p(int arg1, int arg2) {
-         return new Obf_e9a65e8b.Type_p(this.PAsInt(arg1), this.ZAsInt(arg2), this.vAsInt(), this.IntTableOps());
+      public d7.Type_p hAsD7_Type_p(int arg1, int arg2) {
+         return new d7.Type_p(this.PAsInt(arg1), this.ZAsInt(arg2), this.vAsInt(), this.TAsInt());
       }
 
       public void AAsVoid() {
@@ -1203,12 +1203,12 @@ public final class HudRenderer {
          return (int)Math.round(this.v * this.vAsDouble());
       }
 
-      public int IntTableOps() {
+      public int TAsInt() {
          return (int)Math.round(this.y * this.vAsDouble());
       }
 
       public void xAsVoid(boolean arg1) {
-         GuiWorkspace.v.put(this.a, new GuiWorkspace.Type_z(this.BowChargeMath(), arg1));
+         GuiWorkspace.v.put(this.a, new GuiWorkspace.Type_z(this.BAsDouble(), arg1));
       }
 
       public void iAsVoid(double arg1) {
@@ -1232,16 +1232,16 @@ public final class HudRenderer {
 
       public int ZAsInt(int arg1) {
          return this.a.equals("crosshair") && !GuiWorkspace.B.containsKey(this.a)
-            ? Math.max(0, arg1 / 2 - this.IntTableOps() / 2)
-            : (int)Math.round(GuiWorkspace.B.getOrDefault(this.a, this.z).y() * Math.max(0, arg1 - this.IntTableOps()));
+            ? Math.max(0, arg1 / 2 - this.TAsInt() / 2)
+            : (int)Math.round(GuiWorkspace.B.getOrDefault(this.a, this.z).y() * Math.max(0, arg1 - this.TAsInt()));
       }
 
-      public void TextStyleHelper(int arg1, int arg2, int arg3, int arg4) {
+      public void SAsVoid(int arg1, int arg2, int arg3, int arg4) {
          GuiWorkspace.B
-            .put(this.a, new GuiWorkspace.Type_g((double)arg1 / Math.max(1, arg3 - this.vAsInt()), (double)arg2 / Math.max(1, arg4 - this.IntTableOps())));
+            .put(this.a, new GuiWorkspace.Type_g((double)arg1 / Math.max(1, arg3 - this.vAsInt()), (double)arg2 / Math.max(1, arg4 - this.TAsInt())));
       }
    }
 
-   public record Type_p(HudRenderer.Type_m element, Obf_e9a65e8b.Type_p bounds) {
+   public record Type_p(HudRenderer.Type_m element, d7.Type_p bounds) {
    }
 }

@@ -22,11 +22,11 @@ import net.minecraft.class_526;
 import net.minecraft.class_5481;
 import net.minecraft.class_8015;
 
-public final class ClientTitleScreen extends class_437 implements Atmosphere {
-   private static final ClientTitleScreen.Type_c W = new ClientTitleScreen.Type_c();
-   private static final W9.Type_f N = new W9.Type_f();
+public final class ClientTitleScreen extends class_437 implements xs {
+   private static final nc.Type_c W = new nc.Type_c();
+   private static final w9.Type_f N = new w9.Type_f();
    private static final String Z = "LunexSolutions";
-   private final ClientTitleScreen D = StartupPresentation.cAsNc();
+   private final nc D = W.cAsNc();
    private final List<AnimatedButton> k = new ArrayList<>();
    private final List<ClientTitleScreen.Type_c> r = new ArrayList<>();
    private RootMenuLayout b;
@@ -38,9 +38,9 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
    private UpdateLayout.Notice g;
    private boolean e;
    private boolean m;
-   private Nc.Type_j G;
+   private nc.Type_j G;
    private final AccountSkinPreview f = new AccountSkinPreview();
-   private final AccountWalkOnAnimation S = new AccountWalkOnAnimation(Aura.GAsW9());
+   private final AccountWalkOnAnimation S = new AccountWalkOnAnimation(N.GAsW9());
    private final AccountPopupController R = new AccountPopupController(this);
 
    public ClientTitleScreen() {
@@ -52,7 +52,7 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
       return lunexsolutions == null || lunexsolutions.fAsBo() == null || lunexsolutions.fAsBo().yAsN7().l;
    }
 
-   protected void method_25426() {
+   public void method_25426() {
       this.b = RootMenuLayout.calculate(this.field_22789, this.field_22790, TextDrawing.qAsInt("LunexSolutions", TextDrawing.Type_x.SEMIBOLD));
       this.aAsVoid();
       this.k.clear();
@@ -86,13 +86,13 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
       this.method_37063(
          new AnimatedButton(class_2561.method_43471("menu.quit"), AnimatedButton.Type_u.QUIET, this.field_22787::method_1592, this.b.navigation(4))
       );
-      W9.Type_i W9$type_i = AccountWalkOnAnimation.UAsW9_Type_i(this.b);
+      w9.Type_i w9$type_i = w9.UAsW9_Type_i(this.b);
       this.X = (AnimatedButton)this.method_37063(
          new AnimatedButton(
-            class_2561.method_43470("AuraEffectDispatcher Microsoft account: " + this.field_22787.method_1548().method_1676()),
+            class_2561.method_43470("Switch Microsoft account: " + this.field_22787.method_1548().method_1676()),
             AnimatedButton.Type_u.SESSION,
             this.R::jAsVoid,
-            W9$type_i.visible() ? W9$type_i.name() : this.b.account()
+            w9$type_i.visible() ? w9$type_i.name() : this.b.account()
          )
       );
       this.R.fAsVoid(new MenuLayout.Type_c(this.X.method_46426(), this.X.method_46427(), this.X.method_25368(), this.X.method_25364()));
@@ -100,14 +100,14 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
          String s = TextDrawing.sAsString(this.field_22787.method_1548().method_1676(), this.X.method_25368() - 32, TextDrawing.Type_x.SEMIBOLD);
          int i = TextDrawing.qAsInt(s, TextDrawing.Type_x.SEMIBOLD);
          int j = this.X.method_46426() + (this.X.method_25368() - i - 14) / 2;
-         TextDrawing.oAsVoid(var1x, s, j, this.X.method_46427() + 4, Obf_fb0f88b2.pAsInt(-1513240, this.X.eAsDouble()), TextDrawing.Type_x.SEMIBOLD);
+         TextDrawing.oAsVoid(var1x, s, j, this.X.method_46427() + 4, bg.pAsInt(-1513240, this.X.eAsDouble()), TextDrawing.Type_x.SEMIBOLD);
          GuiIcons.aAsVoid(
             var1x,
             GuiIcons.PAsIdentifier(this.R.yAsBoolean() ? "chevron-up" : "chevron-down"),
             j + i + 5,
             this.X.method_46427() + 4,
             9,
-            Obf_fb0f88b2.pAsInt(-5592406, this.X.eAsDouble())
+            bg.pAsInt(-5592406, this.X.eAsDouble())
          );
          double d0 = this.X.HAsDouble();
          AnimatedButton.LAsVoid(
@@ -115,7 +115,7 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
             this.X.method_46426() + this.X.method_25368() / 2.0F,
             this.X.method_46427() + 17,
             (float)(20.0 + (i + 14 - 20) * d0),
-            Obf_fb0f88b2.pAsInt(Obf_fb0f88b2.xAsInt(-11447983, -4342339, d0), this.X.eAsDouble())
+            bg.pAsInt(bg.xAsInt(-11447983, -4342339, d0), this.X.eAsDouble())
          );
       };
 
@@ -127,7 +127,7 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
 
       this.Y = (AnimatedButton)this.method_37063(
          new AnimatedButton(
-            class_2561.method_43470("Press to enter"), AnimatedButton.Type_u.PRIMARY, this::oAsVoid, ClientTitleScreen.FAsD8_Type_c(this.field_22789, this.field_22790)
+            class_2561.method_43470("Press to enter"), AnimatedButton.Type_u.PRIMARY, this::oAsVoid, nc.FAsD8_Type_c(this.field_22789, this.field_22790)
          )
       );
       this.g = UpdateLayout.notice(this.field_22789, this.field_22790);
@@ -138,15 +138,15 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
          new AnimatedButton(class_2561.method_43470("Later"), AnimatedButton.Type_u.QUIET, UpdateRuntime::later, this.g.later())
       );
       this.WAsVoid();
-      ClientLog.XVoidOps(
+      ClientLog.XAsVoid(
          "Menu",
-         "Text navigation initialized AtEStateHelper {}x{}; centered labels, subtle selection markers, direct Minecraft options",
+         "Text navigation initialized at {}x{}; centered labels, subtle selection markers, direct Minecraft options",
          this.field_22789,
          this.field_22790
       );
    }
 
-   protected void method_56131() {
+   public void method_56131() {
       if (!this.D.wAsBoolean()) {
          if (this.D.LAsBoolean()) {
             this.method_48265(this.Y);
@@ -162,30 +162,30 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
 
    public void method_25394(class_332 arg1, int arg2, int arg3, float arg4) {
       this.ZAsNc();
-      Nc.Type_a Nc$type_a = this.D.TAsNc_Type_a(this.b, this.VAsBoolean());
+      nc.Type_a nc$type_a = this.D.TAsNc_Type_a(this.b, this.VAsBoolean());
       if (this.dAsN7().O && this.VAsBoolean()) {
          this.RAsVoid(arg1);
       }
 
       arg1.method_71048();
-      Nc.Type_h Nc$type_h = this.D.WAsNc_Type_h(this.b, this.VAsBoolean());
-      if (Nc$type_h.alpha() > 0.0) {
-         this.fAsVoid(arg1, Nc$type_h);
+      nc.Type_h nc$type_h = this.D.WAsNc_Type_h(this.b, this.VAsBoolean());
+      if (nc$type_h.alpha() > 0.0) {
+         this.fAsVoid(arg1, nc$type_h);
          arg1.method_71048();
       }
 
       arg1.method_51448().pushMatrix();
 
       try {
-         arg1.method_51448().translate((float)Nc$type_a.x(), (float)Nc$type_a.y());
-         arg1.method_51448().rotate((float)Nc$type_a.rotation());
-         arg1.method_51448().scale((float)(Nc$type_a.size() / 64.0), (float)(Nc$type_a.size() / 64.0 * Nc$type_a.stretch()));
+         arg1.method_51448().translate((float)nc$type_a.x(), (float)nc$type_a.y());
+         arg1.method_51448().rotate((float)nc$type_a.rotation());
+         arg1.method_51448().scale((float)(nc$type_a.size() / 64.0), (float)(nc$type_a.size() / 64.0 * nc$type_a.stretch()));
          arg1.method_25293(class_10799.field_56883, MenuLogoAssets.oAsIdentifier(), -32, -32, 0.0F, 0.0F, 64, 64, 64, 64, 64, 64, -855310);
       } finally {
          arg1.method_51448().popMatrix();
       }
 
-      Nc.Type_q arg7 = this.D.BAsNc_Type_q(this.VAsBoolean());
+      nc.Type_q arg7 = this.D.BAsNc_Type_q(this.VAsBoolean());
       if (!this.D.wAsBoolean() && arg7.alpha() > 0.0) {
          this.DAsVoid(
             arg1,
@@ -230,7 +230,7 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
                TextDrawing.Type_x.MEDIUM
             );
             String s = UpdateRuntime.noticeDetail();
-            TextDrawing.EmptyActionMarker(arg1, TextDrawing.LAsString(s, menulayout$type_c.width() - 16), menulayout$type_c.x() + 8, menulayout$type_c.y() + 25, -6513508);
+            TextDrawing.CAsVoid(arg1, TextDrawing.LAsString(s, menulayout$type_c.width() - 16), menulayout$type_c.x() + 8, menulayout$type_c.y() + 25, -6513508);
          }
       }
    }
@@ -242,24 +242,24 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
          arg1.method_51448().translate(arg2, arg3);
          arg1.method_51448().scale(arg4, arg4);
          TextDrawing.oAsVoid(
-            arg1, "LunexSolutions", -TextDrawing.qAsInt("LunexSolutions", TextDrawing.Type_x.SEMIBOLD) / 2, 0, Obf_fb0f88b2.pAsInt(-1644826, arg5), TextDrawing.Type_x.SEMIBOLD
+            arg1, "LunexSolutions", -TextDrawing.qAsInt("LunexSolutions", TextDrawing.Type_x.SEMIBOLD) / 2, 0, bg.pAsInt(-1644826, arg5), TextDrawing.Type_x.SEMIBOLD
          );
       } finally {
          arg1.method_51448().popMatrix();
       }
    }
 
-   private void fAsVoid(class_332 arg1, Nc.Type_h arg2) {
+   private void fAsVoid(class_332 arg1, nc.Type_h arg2) {
       MenuLayout.Type_c menulayout$type_c = this.b.title();
       float f = this.b.brandScale();
       float f1 = (float)(menulayout$type_c.y() + (menulayout$type_c.height() - 9.0F * f) / 2.0F + arg2.lift());
-      int i = Obf_fb0f88b2.pAsInt(-1644826, arg2.alpha());
+      int i = bg.pAsInt(-1644826, arg2.alpha());
       if (!(arg2.clip() <= arg2.x()) && !this.r.isEmpty()) {
          for (ClientTitleScreen.Type_c clienttitlescreen$type_c : this.r) {
             double d0 = arg2.x() + clienttitlescreen$type_c.x() * f;
-            double PDoubleOps = Math.max(1.0F, clienttitlescreen$type_c.width() * f);
-            double d2 = Math.clamp((d0 + PDoubleOps - arg2.clip()) / PDoubleOps, 0.0, 1.0);
-            int j = AutoCloseableQg.iAsInt(Obf_fb0f88b2.pAsInt(i, d2 * d2 * (3.0 - 2.0 * d2)));
+            double d1 = Math.max(1.0F, clienttitlescreen$type_c.width() * f);
+            double d2 = Math.clamp((d0 + d1 - arg2.clip()) / d1, 0.0, 1.0);
+            int j = qg.iAsInt(bg.pAsInt(i, d2 * d2 * (3.0 - 2.0 * d2)));
             if (j >>> 24 >= 4) {
                arg1.method_51448().pushMatrix();
 
@@ -300,17 +300,17 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
 
    private void RAsVoid(class_332 arg1) {
       for (int i = 0; i < 12; i++) {
-         Nc.Type_l Nc$type_l = this.D.oAsNc_Type_l(i, this.b);
-         if (!(Nc$type_l.alpha() <= 0.0)) {
+         nc.Type_l nc$type_l = this.D.oAsNc_Type_l(i, this.b);
+         if (!(nc$type_l.alpha() <= 0.0)) {
             arg1.method_51448().pushMatrix();
 
             try {
-               arg1.method_51448().translate((float)Nc$type_l.x(), (float)Nc$type_l.y());
-               arg1.method_51448().rotate((float)Nc$type_l.rotation());
-               float f = (float)(Nc$type_l.size() / 64.0);
+               arg1.method_51448().translate((float)nc$type_l.x(), (float)nc$type_l.y());
+               arg1.method_51448().rotate((float)nc$type_l.rotation());
+               float f = (float)(nc$type_l.size() / 64.0);
                arg1.method_51448().scale(f, f);
                arg1.method_25293(
-                  class_10799.field_56883, MenuLogoAssets.oAsIdentifier(), -32, -32, 0.0F, 0.0F, 64, 64, 64, 64, 64, 64, Obf_fb0f88b2.Obf_fb0f88b2(-1513240, Nc$type_l.alpha())
+                  class_10799.field_56883, MenuLogoAssets.oAsIdentifier(), -32, -32, 0.0F, 0.0F, 64, 64, 64, 64, 64, 64, bg.XAsInt(-1513240, nc$type_l.alpha())
                );
             } finally {
                arg1.method_51448().popMatrix();
@@ -327,12 +327,12 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
       if (arg1 instanceof ClickGuiScreen clickguiscreen) {
          clickguiscreen.IAsVoid();
       } else if (arg1 instanceof f f) {
-         f.openMenuPopup();
+         f.lunexOpenMenuPopup();
       } else {
          ClientLog.oAsVoid("Menu", "Popup hook unavailable for {}; opening destination directly", arg1.getClass().getSimpleName());
       }
 
-      ClientLog.XVoidOps("Menu", "Opening {} with the shared {} Ms popup", arg1.getClass().getSimpleName(), 240);
+      ClientLog.XAsVoid("Menu", "Opening {} with the shared {} ms popup", arg1.getClass().getSimpleName(), 240);
       this.field_22787.method_1507(arg1);
    }
 
@@ -340,7 +340,7 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
       return this.dAsN7().Z && this.dAsN7().L != WorldTimePreset.Type_b.STATIC && (Double)this.field_22787.field_1690.method_45581().method_41753() > 0.0;
    }
 
-   public Nc ZAsNc() {
+   public nc ZAsNc() {
       this.D.oAsVoid(var1x -> class_3675.method_15987(this.field_22787.method_22683(), var1x));
       long i = System.nanoTime();
       int j = this.field_22787.method_18506() == null && this.field_22787.method_1569() ? 1 : 0;
@@ -348,7 +348,7 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
       this.WAsVoid();
       if (!this.m && this.field_22787.method_18506() == null) {
          this.m = true;
-         ClientLog.GenericVoidOps("Menu", "Launch presentation: {}; Enter, Space or click to enter; another press skips motion", this.D.aAsNc_Type_j());
+         ClientLog.GAsVoid("Menu", "Launch presentation: {}; Enter, Space or click to enter; another press skips motion", this.D.aAsNc_Type_j());
       }
 
       return this.D;
@@ -362,9 +362,9 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
 
          for (int i = 0; i < this.k.size(); i++) {
             AnimatedButton animatedbutton = this.k.get(i);
-            Nc.Type_q Nc$type_q = this.D.mAsNc_Type_q(i);
-            animatedbutton.rAsVoid(Nc$type_q);
-            animatedbutton.field_22764 = Nc$type_q.alpha() > 0.0;
+            nc.Type_q nc$type_q = this.D.mAsNc_Type_q(i);
+            animatedbutton.rAsVoid(nc$type_q);
+            animatedbutton.field_22764 = nc$type_q.alpha() > 0.0;
             animatedbutton.field_22763 = this.D.wAsBoolean();
          }
 
@@ -377,13 +377,13 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
          }
 
          if (this.G != this.D.aAsNc_Type_j()) {
-            Nc.Type_j Nc$type_j = this.G;
+            nc.Type_j nc$type_j = this.G;
             this.G = this.D.aAsNc_Type_j();
             this.method_56131();
             if (this.D.wAsBoolean()) {
-               ClientLog.GenericVoidOps("Menu", "Launch reveal settled; native navigation active");
-            } else if (this.D.LAsBoolean() && Nc$type_j == Nc.Type_j.RETURN) {
-               ClientLog.GenericVoidOps("Menu", "Entrance replay reached the welcome pose; waiting for entry");
+               ClientLog.GAsVoid("Menu", "Launch reveal settled; native navigation active");
+            } else if (this.D.LAsBoolean() && nc$type_j == nc.Type_j.RETURN) {
+               ClientLog.GAsVoid("Menu", "Entrance replay reached the welcome pose; waiting for entry");
             }
          }
       }
@@ -391,10 +391,10 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
 
    private void RAsVoid() {
       if (this.X != null) {
-         int i = this.D.wAsBoolean() && (!AccountWalkOnAnimation.UAsW9_Type_i(this.b).visible() || this.S.AAsDouble() == 1.0) ? 1 : 0;
+         int i = this.D.wAsBoolean() && (!w9.UAsW9_Type_i(this.b).visible() || this.S.AAsDouble() == 1.0) ? 1 : 0;
          this.X.field_22764 = this.X.field_22763 = i != 0;
-         this.X.rAsVoid(Nc.Type_q.REST);
-         this.X.method_25355(class_2561.method_43470("AuraEffectDispatcher Microsoft account: " + this.field_22787.method_1548().method_1676()));
+         this.X.rAsVoid(nc.Type_q.REST);
+         this.X.method_25355(class_2561.method_43470("Switch Microsoft account: " + this.field_22787.method_1548().method_1676()));
       }
    }
 
@@ -403,7 +403,7 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
       if (this.D.RAsBoolean(this.VAsBoolean())) {
          this.method_48267();
          this.WAsVoid();
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "Menu", "Entry accepted; logo anticipation and side arc into the lockup, then the wordmark slides out from behind it while the menu staggers in"
          );
       }
@@ -428,9 +428,9 @@ public final class ClientTitleScreen extends class_437 implements Atmosphere {
       if (this.D.BAsBoolean(this.VAsBoolean())) {
          this.R.mAsVoid();
          this.method_48267();
-         this.S.RenderKStage();
+         this.S.KAsVoid();
          this.WAsVoid();
-         ClientLog.GenericVoidOps("Menu", "Logo clicked; rewinding the entrance to the welcome pose ({})", this.VAsBoolean() ? "animated" : "reduced motion");
+         ClientLog.GAsVoid("Menu", "Logo clicked; rewinding the entrance to the welcome pose ({})", this.VAsBoolean() ? "animated" : "reduced motion");
       }
    }
 

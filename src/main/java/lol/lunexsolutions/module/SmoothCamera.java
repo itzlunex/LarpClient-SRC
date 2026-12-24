@@ -1,7 +1,9 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
-import lol.lunexsolutions.AuraCombatState;
+import lol.lunexsolutions.p5;
 import java.util.Locale;
 import net.minecraft.class_1309;
 import net.minecraft.class_243;
@@ -46,16 +48,16 @@ public final class SmoothCamera extends Module {
       return w;
    }
 
-   public static boolean oAsBoolean(AuraCombatState.Type_u arg0) {
-      return arg0 == AuraCombatState.Type_u.NONE
-         || arg0 == AuraCombatState.Type_u.AURA
-         || arg0 == AuraCombatState.Type_u.AUTOTRAP
-         || arg0 == AuraCombatState.Type_u.AUTOWEB
-         || arg0 == AuraCombatState.Type_u.AUTOANCHOR
-         || arg0 == AuraCombatState.Type_u.MACE
-         || arg0 == AuraCombatState.Type_u.AUTOCRYSTAL
-         || arg0 == AuraCombatState.Type_u.PEARLCATCH
-         || arg0 == AuraCombatState.Type_u.WINDHOP;
+   public static boolean oAsBoolean(p5.Type_u arg0) {
+      return arg0 == p5.Type_u.NONE
+         || arg0 == p5.Type_u.AURA
+         || arg0 == p5.Type_u.AUTOTRAP
+         || arg0 == p5.Type_u.AUTOWEB
+         || arg0 == p5.Type_u.AUTOANCHOR
+         || arg0 == p5.Type_u.MACE
+         || arg0 == p5.Type_u.AUTOCRYSTAL
+         || arg0 == p5.Type_u.PEARLCATCH
+         || arg0 == p5.Type_u.WINDHOP;
    }
 
    private NumberSetting EAsNumberSetting(String arg1, String arg2, double arg3) {
@@ -68,7 +70,7 @@ public final class SmoothCamera extends Module {
    }
 
    public class_243 JAsVec3d(class_4184 arg1, class_243 arg2) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(419) == 279862748) {
          class_310 class_310 = getMc();
          if (this.isRuntimeActive()
             && class_310 != null
@@ -77,8 +79,8 @@ public final class SmoothCamera extends Module {
             && class_310.field_1724.method_5805()
             && arg1.method_19331() != null
             && !(arg1.method_19331() instanceof class_1309 class_1309 && class_1309.method_6113())
-            && !Lunexheadles.field_1773.method_35765()
-            && oAsBoolean(AuraCombatState.AuraCombatState())
+            && !mc.field_1773.method_35765()
+            && oAsBoolean(p5.NAsP5_Type_u())
             && (!class_310.field_1690.method_31044().method_31034() || this.p.getValue())) {
             long j = System.nanoTime();
             class_5498 class_5498 = class_310.field_1690.method_31044();
@@ -97,10 +99,10 @@ public final class SmoothCamera extends Module {
             this.B = arg2;
             this.x = j;
             if (i != 0) {
-               this.H.ChunkRegionHelper();
+               this.H.MAsVoid();
             }
 
-            return this.H.KnockbackVectorHelper(arg2, d0, this.n.pAsBoolean("Smooth"), this.d.getValue(), this.e.getValue(), this.A.getValue(), this.T.getValue());
+            return this.H.BAsVec3d(arg2, d0, this.n.pAsBoolean("Smooth"), this.d.getValue(), this.e.getValue(), this.A.getValue(), this.T.getValue());
          } else {
             this.wAsVoid();
             return arg2;
@@ -111,7 +113,7 @@ public final class SmoothCamera extends Module {
    }
 
    private void wAsVoid() {
-      this.H.ChunkRegionHelper();
+      this.H.MAsVoid();
       this.m = this.I = this.l = null;
       this.B = null;
       this.x = 0L;
@@ -119,11 +121,11 @@ public final class SmoothCamera extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(420) != 761731862) {
+         throw new AuthorizationChangedException();
       } else {
          this.wAsVoid();
-         ClientLog.XVoidOps("SmoothCamera", "Position smoothing enabled; mode={}, first POV={}", this.n.getValue(), this.p.getValue());
+         ClientLog.XAsVoid("SmoothCamera", "Position smoothing enabled; mode={}, first POV={}", this.n.getValue(), this.p.getValue());
       }
    }
 
@@ -137,14 +139,14 @@ public final class SmoothCamera extends Module {
       private class_243 Y;
       private double k;
 
-      public void ChunkRegionHelper() {
+      public void MAsVoid() {
          this.Y = null;
          this.k = 0.0;
       }
 
-      public class_243 KnockbackVectorHelper(class_243 arg1, double arg2, boolean arg4, double arg5, double arg7, double arg9, double arg11) {
+      public class_243 BAsVec3d(class_243 arg1, double arg2, boolean arg4, double arg5, double arg7, double arg9, double arg11) {
          if (!Double.isFinite(arg1.field_1352) || !Double.isFinite(arg1.field_1351) || !Double.isFinite(arg1.field_1350)) {
-            this.ChunkRegionHelper();
+            this.MAsVoid();
             return arg1;
          } else if (this.Y == null) {
             this.Y = arg1;
@@ -163,15 +165,15 @@ public final class SmoothCamera extends Module {
                );
                return this.Y;
             } else {
-               double PDoubleOps = arg1.field_1352 - this.Y.field_1352;
+               double d1 = arg1.field_1352 - this.Y.field_1352;
                double d2 = arg1.field_1350 - this.Y.field_1350;
-               double d3 = Math.hypot(PDoubleOps, d2);
-               double VoidPredicate3 = Math.max(arg9 * d0, d3 - 1.0);
-               double Obf_37bd83b7 = !(d3 <= VoidPredicate3) && !(d3 < 1.0E-5) ? VoidPredicate3 / d3 : 1.0;
+               double d3 = Math.hypot(d1, d2);
+               double d4 = Math.max(arg9 * d0, d3 - 1.0);
+               double d5 = !(d3 <= d4) && !(d3 < 1.0E-5) ? d4 / d3 : 1.0;
                double d6 = this.Y.field_1351;
                if (Math.abs(arg1.field_1351 - d6) > 6.0) {
-                  double Obf_e9a65e8b = arg11 * d0 * 4.0;
-                  d6 += Math.clamp(arg1.field_1351 - d6, -Obf_e9a65e8b, Obf_e9a65e8b);
+                  double d7 = arg11 * d0 * 4.0;
+                  d6 += Math.clamp(arg1.field_1351 - d6, -d7, d7);
                   this.k = 0.0;
                } else {
                   double d15 = 2.0 / Math.max(0.06, 0.42 / Math.max(0.1, arg11));
@@ -189,7 +191,7 @@ public final class SmoothCamera extends Module {
                   d6 = d12;
                }
 
-               this.Y = new class_243(this.Y.field_1352 + PDoubleOps * Obf_37bd83b7, d6, this.Y.field_1350 + d2 * Obf_37bd83b7);
+               this.Y = new class_243(this.Y.field_1352 + d1 * d5, d6, this.Y.field_1350 + d2 * d5);
                return this.Y;
             }
          }

@@ -1,5 +1,6 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.module.SelfVisuals;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderPipeline.Builder;
@@ -143,17 +144,17 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
       return class_4665;
    }
 
-   public static void XVoidOps() {
+   public static void XAsVoid() {
       x.P = false;
       x.R = false;
       f.clear();
-      PetGeometryBuilder.clear();
+      b.clear();
    }
 
-   public static void Obf_863015af(class_630 arg0, class_4587 arg1, EffectDrawBuffers arg2, class_2960 arg3, int arg4, double arg5, double arg7, boolean arg9) {
-      if (true) {
+   public static void TAsVoid(class_630 arg0, class_4587 arg1, EffectDrawBuffers arg2, class_2960 arg3, int arg4, double arg5, double arg7, boolean arg9) {
+      if (RecoveredRuntimeOperations.m2(556) == 883306959) {
          if (x.M != BloomQuality.J) {
-            XVoidOps();
+            XAsVoid();
             x.M = BloomQuality.J;
          }
 
@@ -179,7 +180,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
    public static void AAsVoid(
       class_10017 arg0, class_4587 arg1, EffectDrawBuffers arg2, CosmeticSubmissionHandler.Type_n arg3, int arg4, double arg5, boolean arg7
    ) {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(557) == 1229582452) {
          xAsVoid(arg0, arg1, arg2, arg3, arg4, arg5, arg7, true);
       }
    }
@@ -187,7 +188,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
    public static void xAsVoid(
       class_10017 arg0, class_4587 arg1, EffectDrawBuffers arg2, CosmeticSubmissionHandler.Type_n arg3, int arg4, double arg5, boolean arg7, boolean arg8
    ) {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(558) == 1217235105) {
          x.fAsVoid(arg0, arg1, arg2, arg3, arg4, arg5, arg7, arg8);
       }
    }
@@ -196,7 +197,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
       class_10017 arg1, class_4587 arg2, EffectDrawBuffers arg3, CosmeticSubmissionHandler.Type_n arg4, int arg5, double arg6, boolean arg8, boolean arg9
    ) {
       if (this.M != BloomQuality.J) {
-         XVoidOps();
+         XAsVoid();
          this.M = BloomQuality.J;
       }
 
@@ -300,7 +301,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
                   }
                case "submitItem":
                   if (!this.r || this.n || this.u != null && !this.u.YAsBoolean() && this.u.f.getValue()) {
-                     class_4587 Ms = (class_4587)arg3[0];
+                     class_4587 ms = (class_4587)arg3[0];
                      int[] aint = (int[])arg3[5];
                      class_1921 class_1921 = (class_1921)arg3[7];
                      class_12338 class_12338 = (class_12338)class_1921.field_64013.field_63987.get("Sampler0");
@@ -313,7 +314,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
                      for (Object o777 : (List<?>)arg3[6]) {
                         class_777 class_777 = (class_777)o777;
                         int i = class_777.comp_3722();
-                        iAsVoid(class_4588, KorbloxLegRenderer.method_23760(), class_777, i >= 0 && i < aint.length ? aint[i] : -1, (Integer)arg3[2], (Integer)arg3[3]);
+                        iAsVoid(class_4588, ms.method_23760(), class_777, i >= 0 && i < aint.length ? aint[i] : -1, (Integer)arg3[2], (Integer)arg3[3]);
                      }
 
                      return null;
@@ -333,7 +334,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
 
                   return null;
                case "toString":
-                  return "lunex visual model collector";
+                  return "Larp visual model collector";
                case "hashCode":
                   return System.identityHashCode(this);
                case "equals":
@@ -371,7 +372,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
    }
 
    public static class_11659 sAsOrderedRenderCommandQueue(class_11659 arg0) {
-      if (false) {
+      if (RecoveredRuntimeOperations.m2(559) != 137466891) {
          return arg0;
       } else {
          SelfVisuals selfvisuals = SelfVisuals.zAsSelfVisuals();
@@ -420,7 +421,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
                      linkedhashmap.computeIfAbsent(class_12338.comp_5228(), var0xx -> new ArrayList<>()).add(class_777);
                   }
 
-                  double PDoubleOps = class_4587.method_23760().method_23761().m30();
+                  double d1 = class_4587.method_23760().method_23761().m30();
                   double d2 = class_4587.method_23760().method_23761().m31();
                   double d0 = arg1.r.getValue();
 
@@ -431,7 +432,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
                         LAsRenderLayer((class_2960)entry.getKey(), arg2, true),
                         (var12x, arg13) -> {
                            CosmeticSubmissionHandler.Type_r cosmeticsubmissionhandler$type_r = new CosmeticSubmissionHandler.Type_r(
-                              arg13, arg2, AutoCloseableResource.w, d0, PDoubleOps, d2, arg1
+                              arg13, arg2, bd.w, d0, d1, d2, arg1
                            );
 
                            for (Object o777 : list1) {
@@ -451,7 +452,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
    }
 
    public static boolean TAsBoolean(class_630 arg0, class_4587 arg1, class_11659 arg2, class_1921 arg3, int arg4, int arg5, class_1058 arg6) {
-      if (false) {
+      if (RecoveredRuntimeOperations.m2(560) != 25817567) {
          return false;
       } else {
          SelfVisuals selfvisuals = SelfVisuals.zAsSelfVisuals();
@@ -468,16 +469,16 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
                   ? CosmeticSubmissionHandler.Type_n.TINT
                   : selfvisuals.rAsO0_Type_n();
                double d0 = arg1.method_23760().method_23761().m31();
-               double PDoubleOps = arg1.method_23760().method_23761().m30();
+               double d1 = arg1.method_23760().method_23761().m30();
                arg2.method_73483(
                   arg1,
                   LAsRenderLayer(class_12338.comp_5228(), cosmeticsubmissionhandler$type_n, true),
                   (var10xx, arg11) -> {
-                     long i = Obf_258fd3b6.RAsLong();
+                     long i = op.RAsLong();
                      class_4587 class_4587 = new class_4587();
                      class_4587.method_23760().method_66521(var10xx);
                      class_4588 class_4588 = new CosmeticSubmissionHandler.Type_r(
-                        arg11, cosmeticsubmissionhandler$type_n, AutoCloseableResource.w, selfvisuals.hAsDouble(), PDoubleOps, d0, selfvisuals
+                        arg11, cosmeticsubmissionhandler$type_n, bd.w, selfvisuals.hAsDouble(), d1, d0, selfvisuals
                      );
                      if (arg6 != null) {
                         class_4588 = arg6.method_24108(class_4588);
@@ -495,7 +496,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
                            selfvisuals.disable();
                         }
                      } finally {
-                        Obf_258fd3b6.aAsVoid("SelfVisuals", i);
+                        op.aAsVoid("SelfVisuals", i);
                      }
                   }
                );
@@ -574,7 +575,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
          }
 
          CosmeticSubmissionHandler.Type_p cosmeticsubmissionhandler$type_p = new CosmeticSubmissionHandler.Type_p(arg1, arg2);
-         RenderPipeline renderpipeline = PetGeometryBuilder.get(cosmeticsubmissionhandler$type_p);
+         RenderPipeline renderpipeline = b.get(cosmeticsubmissionhandler$type_p);
          if (renderpipeline == null) {
             Builder builder = RenderPipeline.builder(new Snippet[]{class_10799.field_56864})
                .withLocation(class_2960.method_60655("lunexsolutions", "model_" + arg1.name().toLowerCase(Locale.ROOT) + (arg2 ? "_solid" : "_transparent")))
@@ -645,12 +646,12 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
 
             renderpipeline = builder.build();
             WorldLabelLayout.DAsVoid(renderpipeline);
-            PetGeometryBuilder.put(cosmeticsubmissionhandler$type_p, renderpipeline);
-            ClientLog.GenericVoidOps("Shader", "Player material initialized: {} shader=model/material", arg1);
+            b.put(cosmeticsubmissionhandler$type_p, renderpipeline);
+            ClientLog.GAsVoid("Shader", "Player material initialized: {} shader=model/material", arg1);
          }
 
          class_1921 class_1921x = class_1921.method_75940(
-            "lunex_model_" + arg1, class_12247.method_75927(renderpipeline).method_75934("Sampler0", arg0).method_75937().method_75938()
+            "larp_model_" + arg1, class_12247.method_75927(renderpipeline).method_75934("Sampler0", arg0).method_75937().method_75938()
          );
          f.put(cosmeticsubmissionhandler$type_t, class_1921x);
          return class_1921x;
@@ -730,8 +731,8 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
          this.h = this.m && arg10.U.pAsBoolean("Horizontal");
          this.x = this.m ? arg10.M.getValue() : 0.0;
          this.K = this.W
-            ? JDoubleOps.RDoubleOps() * arg10.X.getValue() % 1.0
-            : (this.m && !arg10.U.pAsBoolean("Static") ? JDoubleOps.RDoubleOps() * arg10.Y.getValue() * (arg10.U.pAsBoolean("Upward") ? -1 : 1) % 1.0 : 0.0);
+            ? mb.RAsDouble() * arg10.X.getValue() % 1.0
+            : (this.m && !arg10.U.pAsBoolean("Static") ? mb.RAsDouble() * arg10.Y.getValue() * (arg10.U.pAsBoolean("Upward") ? -1 : 1) % 1.0 : 0.0);
          this.o = this.m
             || this.P
             || this.W
@@ -743,7 +744,7 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
          int j = this.m
             ? 0xFF000000 | (int)(arg10.n.getValue() * 255.0) << 16 | (int)(arg10.K.getValue() * 255.0) << 8
             : (this.P ? EntityMaterialRenderer.rAsInt(arg10, 1.0) : (this.W ? arg10.pAsInt() : arg3));
-         this.c = Obf_fb0f88b2.pAsInt(j, arg4);
+         this.c = bg.pAsInt(j, arg4);
       }
 
       public class_4588 method_22912(float arg1, float arg2, float arg3) {
@@ -769,13 +770,13 @@ public final class CosmeticSubmissionHandler implements InvocationHandler {
             i = (int)(this.K * 4096.0);
          } else if (this.m) {
             double d0 = this.h ? this.T - this.D : this.M - this.p;
-            double PDoubleOps = d0 * this.x + this.K;
-            i = Math.clamp(Math.round(PDoubleOps * 4096.0), -32768, 32767);
+            double d1 = d0 * this.x + this.K;
+            i = Math.clamp(Math.round(d1 * 4096.0), -32768, 32767);
          }
 
          int j = this.k & 3;
          this.d.method_22921(i, this.P ? (j == 2 ? 3 : (j == 3 ? 2 : j)) : (this.W ? this.Q : 0));
-         this.d.method_39415(this.o ? this.c : Obf_fb0f88b2.pAsInt(this.B == CosmeticSubmissionHandler.Type_n.ORIGINAL ? arg1 : Obf_fb0f88b2.xAsInt(arg1, this.H, 0.85), this.X));
+         this.d.method_39415(this.o ? this.c : bg.pAsInt(this.B == CosmeticSubmissionHandler.Type_n.ORIGINAL ? arg1 : bg.xAsInt(arg1, this.H, 0.85), this.X));
          return this;
       }
 

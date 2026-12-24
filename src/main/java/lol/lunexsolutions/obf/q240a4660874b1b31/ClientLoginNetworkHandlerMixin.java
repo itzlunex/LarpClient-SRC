@@ -20,12 +20,12 @@ public abstract class ClientLoginNetworkHandlerMixin {
 
    @Redirect(
       method = {"method_2892(Ljava/lang/String;)Lnet/minecraft/class_2561;"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lcom/mojang/authlib/minecraft/MinecraftSessionService;joinServer(Ljava/util/UUID;Ljava/lang/String;Ljava/lang/String;)V"
       )}
    )
    private void U(MinecraftSessionService arg1, UUID arg2, String arg3, String arg4) throws AuthenticationException {
-      ProxyRoute.mAsVoid(arg1, ((ClientConnectionAccessor)this.field_3707).proxyChannel(), arg2, arg3, arg4);
+      ProxyRoute.mAsVoid(arg1, ((ClientConnectionAccessor)this.field_3707).lunexProxyChannel(), arg2, arg3, arg4);
    }
 }

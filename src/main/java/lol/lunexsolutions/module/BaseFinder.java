@@ -1,11 +1,12 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.BlockChangeEvidence;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.ThemeSettings;
-import lol.lunexsolutions.Ae;
-import lol.lunexsolutions.BlockShulkerHelper;
-import lol.lunexsolutions.MapUtils;
+import lol.lunexsolutions.ae;
+import lol.lunexsolutions.qv;
+import lol.lunexsolutions.wl;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -23,7 +24,7 @@ import net.minecraft.class_2680;
 import net.minecraft.class_2818;
 import net.minecraft.class_638;
 
-public final class BaseFinder extends ModuleNumberSeting {
+public final class BaseFinder extends sf {
    private final ModeSetting i = this.addSetting(
       new ModeSetting(
          "Detection",
@@ -44,7 +45,7 @@ public final class BaseFinder extends ModuleNumberSeting {
       new NumberSetting("Min Ender Chests", "Ender chests needed in one 16-block height band outside the End", 1.0, 1.0, 64.0, 1.0)
    );
    private final NumberSetting F = this.addSetting(new NumberSetting("Min Scan Y", "Lowest received block height to inspect", -64.0, -64.0, 60.0, 1.0));
-   private final NumberSetting M = this.addSetting(new NumberSetting("Max Scan Y", "Highest block height to inspect, capped AtEStateHelper Y60", 60.0, -64.0, 60.0, 1.0));
+   private final NumberSetting M = this.addSetting(new NumberSetting("Max Scan Y", "Highest block height to inspect, capped at Y60", 60.0, -64.0, 60.0, 1.0));
    private final BooleanSetting U = this.addSetting(
       new BooleanSetting("Terrain Clues", "Include deepslate placement evidence in Broad detection; never proof on its own", true)
    );
@@ -52,7 +53,7 @@ public final class BaseFinder extends ModuleNumberSeting {
    private final ModeSetting w = this.addSetting(
       new ModeSetting("Base Style", "Box style for the detected building evidence", "Box", "Box", "Corners", "Filled")
    );
-   private final BlockShulkerHelper.Type_s G = new BlockShulkerHelper.Type_s();
+   private final qv.Type_s G = new qv.Type_s();
    private final BooleanSetting l = this.addSetting(
       new BooleanSetting("Visibility Diagnostic", "Experimental received-data observations in latest.log; does not recover hidden blocks", false)
    );
@@ -82,7 +83,7 @@ public final class BaseFinder extends ModuleNumberSeting {
       u = this;
       this.l.onChanged(arg1 -> {
          if (this.E != null) {
-            this.EmptyActionMarker("setting changed");
+            this.CAsVoid("setting changed");
          }
 
          this.DAsVoid();
@@ -112,13 +113,13 @@ public final class BaseFinder extends ModuleNumberSeting {
       return List.copyOf(arraylist);
    }
 
-   public static class_238 FAsBox(class_1923 arg0, MapUtils.Type_v arg1) {
+   public static class_238 FAsBox(class_1923 arg0, wl.Type_v arg1) {
       class_238 class_238 = arg1.base().bounds();
       return class_238 == null ? null : class_238.method_989(arg0.method_8326(), 0.0, arg0.method_8328()).method_1014(0.08);
    }
 
    @Override
-   protected void drawEvidence(class_1923 arg1, MapUtils.Type_v arg2, ThemeSettings arg3, int arg4) {
+   protected void drawEvidence(class_1923 arg1, wl.Type_v arg2, ThemeSettings arg3, int arg4) {
       if (this.N.getValue()) {
          class_238 class_238 = FAsBox(arg1, arg2);
          if (class_238 != null) {
@@ -129,18 +130,18 @@ public final class BaseFinder extends ModuleNumberSeting {
 
    @Override
    protected boolean candidate(class_2680 arg1) {
-      if (BlockShulkerHelper.GAsBoolean(arg1)) {
+      if (qv.GAsBoolean(arg1)) {
          return this.J.getValue();
       } else {
-         BlockShulkerHelper.Type_k BlockShulkerHelper$type_k = BlockShulkerHelper.xAsQv_Type_k(arg1, 16, this.V);
-         if (BlockShulkerHelper$type_k == BlockShulkerHelper.Type_k.DEDICATED) {
+         qv.Type_k qv$type_k = qv.xAsQv_Type_k(arg1, 16, this.V);
+         if (qv$type_k == qv.Type_k.DEDICATED) {
             return true;
          } else {
             return this.i.getValue().equals("Conservative")
                ? false
-               : BlockShulkerHelper$type_k == BlockShulkerHelper.Type_k.STORAGE
-                  || BlockShulkerHelper$type_k == BlockShulkerHelper.Type_k.UTILITY
-                  || this.i.getValue().equals("Broad") && (BlockShulkerHelper$type_k == BlockShulkerHelper.Type_k.CRAFTED || BlockShulkerHelper$type_k == BlockShulkerHelper.Type_k.ALTERED && this.U.getValue());
+               : qv$type_k == qv.Type_k.STORAGE
+                  || qv$type_k == qv.Type_k.UTILITY
+                  || this.i.getValue().equals("Broad") && (qv$type_k == qv.Type_k.CRAFTED || qv$type_k == qv.Type_k.ALTERED && this.U.getValue());
          }
       }
    }
@@ -190,24 +191,24 @@ public final class BaseFinder extends ModuleNumberSeting {
 
    @Override
    protected void count(class_2680 arg1, int arg2, int arg3, int arg4) {
-      if (arg3 >= this.minimumY() && arg3 <= this.maximumY() && (!BlockShulkerHelper.GAsBoolean(arg1) || this.J.getValue() && this.H)) {
+      if (arg3 >= this.minimumY() && arg3 <= this.maximumY() && (!qv.GAsBoolean(arg1) || this.J.getValue() && this.H)) {
          this.G.vAsVoid(arg1, arg2, arg3, arg4, this.V, this.i.getValue().equals("Broad") && this.U.getValue());
       }
    }
 
    @Override
-   protected MapUtils.Type_v evidence() {
-      Ae Ae = this.G.mAsAe(this.i.getValue(), this.T.getValue().intValue(), this.Q.getValue().intValue(), this.D.getValue().intValue());
-      return new MapUtils.Type_v(0, 0, 0, Ae.sampleY(), Ae);
+   protected wl.Type_v evidence() {
+      ae ae = this.G.mAsAe(this.i.getValue(), this.T.getValue().intValue(), this.Q.getValue().intValue(), this.D.getValue().intValue());
+      return new wl.Type_v(0, 0, 0, ae.sampleY(), ae);
    }
 
    @Override
-   protected boolean qualifies(MapUtils.Type_v arg1) {
+   protected boolean qualifies(wl.Type_v arg1) {
       return arg1.base().qualifies(this.i.getValue(), this.T.getValue().intValue(), this.Q.getValue().intValue(), this.D.getValue().intValue());
    }
 
    @Override
-   protected String describe(MapUtils.Type_v arg1) {
+   protected String describe(wl.Type_v arg1) {
       return arg1.base().describe();
    }
 
@@ -222,7 +223,7 @@ public final class BaseFinder extends ModuleNumberSeting {
       this.W.clear();
       this.H = false;
       if (this.E != null) {
-         this.EmptyActionMarker("scan reset or lifecycle cleanup");
+         this.CAsVoid("scan reset or lifecycle cleanup");
       }
 
       this.DAsVoid();
@@ -243,12 +244,12 @@ public final class BaseFinder extends ModuleNumberSeting {
       if (this.l.getValue() && !this.L && this.isRuntimeActive() && this.isInGame() && getMc().field_1687 == arg1 && getMc().method_18854()) {
          if (this.E != arg1) {
             if (this.E != null) {
-               this.EmptyActionMarker("world changed");
+               this.CAsVoid("world changed");
             }
 
             this.DAsVoid();
             this.E = arg1;
-            ClientLog.GenericVoidOps(
+            ClientLog.GAsVoid(
                "BaseFinding", "Visibility diagnostic active: received block-entity chunk snapshots and server-verified updates only; no bypass assumed"
             );
          }
@@ -270,8 +271,8 @@ public final class BaseFinder extends ModuleNumberSeting {
    }
 
    public static boolean hAsBoolean(class_2680 arg0, int arg1, boolean arg2) {
-      BlockShulkerHelper.Type_k BlockShulkerHelper$type_k = BlockShulkerHelper.xAsQv_Type_k(arg0, arg1, arg2);
-      return BlockShulkerHelper$type_k != BlockShulkerHelper.Type_k.NONE && BlockShulkerHelper$type_k != BlockShulkerHelper.Type_k.ALTERED || arg0.method_27852(class_2246.field_10260);
+      qv.Type_k qv$type_k = qv.xAsQv_Type_k(arg0, arg1, arg2);
+      return qv$type_k != qv.Type_k.NONE && qv$type_k != qv.Type_k.ALTERED || arg0.method_27852(class_2246.field_10260);
    }
 
    public static boolean UAsBoolean(class_2680 arg0) {
@@ -313,7 +314,7 @@ public final class BaseFinder extends ModuleNumberSeting {
             return;
          }
 
-         this.e.Obf_863015af();
+         this.e.TAsVoid();
 
          for (long i : this.e.gAsList(class_1923x.method_8324())) {
             class_2338 class_2338 = net.minecraft.class_2338.method_10092(i);
@@ -339,7 +340,7 @@ public final class BaseFinder extends ModuleNumberSeting {
    }
 
    public static void AAsVoid(class_638 arg0, class_2338 arg1, class_2680 arg2) {
-      if (u != null && PetUniformBinder.isEnabled() && true) {
+      if (u != null && u.isEnabled() && RecoveredRuntimeOperations.m2(115) == 1329938894) {
          BaseFinder basefinder = u;
          if (basefinder != null) {
             try {
@@ -364,12 +365,12 @@ public final class BaseFinder extends ModuleNumberSeting {
       ClientLog.hAsVoid("BaseFinding", "Visibility diagnostic failed; observations paused until reset, native updates and Base Finder remain active", arg1);
    }
 
-   private void EmptyActionMarker(String arg1) {
-      ClientLog.GenericVoidOps("BaseFinding", "Visibility diagnostic [{}]: {}", arg1, this.e.hAsXj_Type_y());
+   private void CAsVoid(String arg1) {
+      ClientLog.GAsVoid("BaseFinding", "Visibility diagnostic [{}]: {}", arg1, this.e.hAsXj_Type_y());
 
       for (BlockChangeEvidence.Type_i blockchangeevidence$type_i : this.e.jAsList(8)) {
          class_2338 class_2338 = net.minecraft.class_2338.method_10092(blockchangeevidence$type_i.position());
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "BaseFinding",
             "Visibility observation [{}, {}, {}] {} tick {}: {} -> {} ({})",
             class_2338.method_10263(),
@@ -386,18 +387,18 @@ public final class BaseFinder extends ModuleNumberSeting {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(116) == 1152740443) {
          super.onTick();
-         if (((this.dAsBoolean(getMc().field_1687)) != 0 ? 1 : 0) != 0) {
+         if (RecoveredRuntimeOperations.m4(this.dAsBoolean(getMc().field_1687), 0, 834106724) != 0) {
             this.f++;
             long i;
-            if ((((i = this.f % 20L - 0L) == 0L ? 0 : (i < 0L ? -1 : 1)) != 0 ? 1 : 0) == 0) {
+            if (RecoveredRuntimeOperations.m4((i = this.f % 20L - 0L) == 0L ? 0 : (i < 0L ? -1 : 1), 0, 177095631) == 0) {
                this.e.kAsVoid(this.f);
             }
 
             long j;
-            if ((((j = this.f % 200L - 0L) == 0L ? 0 : (j < 0L ? -1 : 1)) != 0 ? 1 : 0) == 0) {
-               this.EmptyActionMarker("10 seconds");
+            if (RecoveredRuntimeOperations.m4((j = this.f % 200L - 0L) == 0L ? 0 : (j < 0L ? -1 : 1), 0, 244730831) == 0) {
+               this.CAsVoid("10 seconds");
             }
          }
       }

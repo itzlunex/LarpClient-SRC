@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public abstract class ClientPlayNetworkHandlerMixin {
    @Redirect(
       method = {"method_48294(Lnet/minecraft/class_8042;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_2596;method_65081(Lnet/minecraft/class_2547;)V"
       )}

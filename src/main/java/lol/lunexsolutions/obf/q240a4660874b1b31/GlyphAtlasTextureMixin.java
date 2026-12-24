@@ -1,7 +1,7 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
 import lol.lunexsolutions.ClientLog;
-import lol.lunexsolutions.Xa;
+import lol.lunexsolutions.xa;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.FilterMode;
 import java.util.function.Supplier;
@@ -17,13 +17,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GlyphAtlasTextureMixin extends class_1044 {
    @Inject(
       method = {"<init>"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void B(Supplier<String> arg1, class_8538 arg2, boolean arg3, CallbackInfo arg4) {
       String s = arg1.get();
-      if (Xa.AAsBoolean(this.field_56974, s, arg3)) {
+      if (xa.AAsBoolean(this.field_56974, s, arg3)) {
          this.field_63613 = RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR);
-         ClientLog.XVoidOps("Font", "Linear UI glyph sampling selected for {}", s);
+         ClientLog.XAsVoid("Font", "Linear UI glyph sampling selected for {}", s);
       }
    }
 }

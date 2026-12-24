@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.CandidateGroup;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.NotificationHud;
@@ -51,12 +53,12 @@ public final class MotionScanner extends Module {
       this.u.onChanged(arg1 -> this.J = true);
       ClientChunkEvents.CHUNK_UNLOAD.register((Unload)(arg1, arg2) -> {
          if (arg1 == this.Z) {
-            this.a.EmptyActionMarker(arg2.method_12004().method_8324());
+            this.a.CAsVoid(arg2.method_12004().method_8324());
             this.J = true;
             this.d = this.a.jAsSet();
          }
       });
-      WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)arg1 -> this.JDoubleOps());
+      WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)arg1 -> this.JAsVoid());
    }
 
    public List<Setting<?>> LAsList() {
@@ -81,22 +83,22 @@ public final class MotionScanner extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(181) != 1743484550) {
+         throw new AuthorizationChangedException();
       } else {
          this.IAsVoid(getMc().field_1687);
-         ClientLog.GenericVoidOps("BaseFinding", "Motion Scanner active: explicit zeroed sky-light sections below Y 62, cluster threshold {}", this.u.getValue());
+         ClientLog.GAsVoid("BaseFinding", "Motion Scanner active: explicit zeroed sky-light sections below Y 62, cluster threshold {}", this.u.getValue());
       }
    }
 
    @Override
    public void onDisable() {
-      ClientLog.XVoidOps("BaseFinding", "Motion Scanner cleanup: {} tracked chunks", this.a.mAsInt());
+      ClientLog.XAsVoid("BaseFinding", "Motion Scanner cleanup: {} tracked chunks", this.a.mAsInt());
       this.IAsVoid(null);
    }
 
    public static void oAsVoid(class_638 arg0, int arg1, int arg2, class_6606 arg3) {
-      if (O != null && O.isEnabled() && true) {
+      if (O != null && O.isEnabled() && RecoveredRuntimeOperations.m2(182) == 330419421) {
          MotionScanner motionscanner = O;
          if (motionscanner != null && motionscanner.isRuntimeActive() && arg0 != null && arg3 != null) {
             class_310 class_310 = getMc();
@@ -122,22 +124,22 @@ public final class MotionScanner extends Module {
 
    @Override
    public void onTick() {
-      if (true && this.isInGame()) {
-         if (this.Z != Lunexheadles.field_1687) {
-            this.IAsVoid(Lunexheadles.field_1687);
+      if (RecoveredRuntimeOperations.m2(183) == 724609367 && this.isInGame()) {
+         if (this.Z != mc.field_1687) {
+            this.IAsVoid(mc.field_1687);
          }
 
-         if (((this.a.TAsBoolean(var1x -> {
+         if (RecoveredRuntimeOperations.m4(this.a.TAsBoolean(var1x -> {
             class_1923 class_1923 = new class_1923(var1x);
             return this.Z.method_2935().method_21730(class_1923.field_9181, class_1923.field_9180) != null;
-         })) == 0 ? 1 : 0) == 0) {
+         }), 0, 1584934295) == 0) {
             this.d = this.a.jAsSet();
          }
 
          double d0;
-         if ((((d0 = Lunexheadles.field_1724.method_23318() - 0.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) < 0 ? 1 : 0) == 0
-            && ((this.J) ? 1 : 0) != 0) {
-            class_1923 class_1923 = Lunexheadles.field_1724.method_31476();
+         if (RecoveredRuntimeOperations.m4((d0 = mc.field_1724.method_23318() - 0.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 1341138826) == 0
+            && RecoveredRuntimeOperations.m4(this.J, 0, 1543513015) != 0) {
+            class_1923 class_1923 = mc.field_1724.method_31476();
 
             for (long i : this.a.RAsList(this.u.getValue().intValue(), class_1923.field_9181, class_1923.field_9180)) {
                this.zAsVoid(i);
@@ -153,25 +155,25 @@ public final class MotionScanner extends Module {
       class_1923 class_1923 = new class_1923(arg1);
       int i = class_1923.method_8326() + 8;
       int j = class_1923.method_8328() + 8;
-      ClientLog.XVoidOps("BaseFinding", "Motion Scanner discovery: chunk [{}, {}], center {}, {}", class_1923.field_9181, class_1923.field_9180, i, j);
+      ClientLog.XAsVoid("BaseFinding", "Motion Scanner discovery: chunk [{}, {}], center {}, {}", class_1923.field_9181, class_1923.field_9180, i, j);
       if (this.W.getValue()) {
-         Lunexheadles.field_1724.method_5783((class_3414)class_3417.field_14725.comp_349(), 1.2F, 1.2F);
+         mc.field_1724.method_5783((class_3414)class_3417.field_14725.comp_349(), 1.2F, 1.2F);
       }
 
       if (this.b.getValue()) {
-         Lunexheadles.method_44714().method_44736(class_2561.method_43470("(Motion Scanner) Base detected" + (this.U.getValue() ? ": " + i + ", " + j : "")), false);
+         mc.method_44714().method_44736(class_2561.method_43470("(Motion Scanner) Base detected" + (this.U.getValue() ? ": " + i + ", " + j : "")), false);
       }
 
       if (this.I.getValue()) {
-         NotificationHud.GAsW8().ChunkRegionHelper(this.getName(), "Base detected", NotificationHud.Type_u.INFO);
+         NotificationHud.GAsW8().MAsVoid(this.getName(), "Base detected", NotificationHud.Type_u.INFO);
       }
    }
 
-   private void JDoubleOps() {
-      if (this.isRuntimeActive() && this.isInGame() && this.Z == Lunexheadles.field_1687) {
-         class_1923 class_1923 = Lunexheadles.field_1724.method_31476();
+   private void JAsVoid() {
+      if (this.isRuntimeActive() && this.isInGame() && this.Z == mc.field_1687) {
+         class_1923 class_1923 = mc.field_1724.method_31476();
          int i = this.Q.getValue() & 16777215 | this.c.getValue().intValue() << 24;
-         class_4184 class_4184 = Lunexheadles.field_1773.method_19418();
+         class_4184 class_4184 = mc.field_1773.method_19418();
          Vector3f vector3f = new Vector3f(0.0F, 0.0F, -1.0F).rotate(class_4184.method_23767());
          class_243 class_243 = class_4184.method_71156().method_1031(vector3f.x * 0.1, vector3f.y * 0.1, vector3f.z * 0.1);
 

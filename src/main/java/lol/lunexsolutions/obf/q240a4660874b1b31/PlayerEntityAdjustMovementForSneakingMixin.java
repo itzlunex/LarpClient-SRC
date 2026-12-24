@@ -10,11 +10,11 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin({class_1657.class})
 public abstract class PlayerEntityAdjustMovementForSneakingMixin {
    @Shadow
-   protected abstract boolean method_21825();
+   public abstract boolean method_21825();
 
    @Redirect(
       method = {"method_18796(Lnet/minecraft/class_243;Lnet/minecraft/class_1313;)Lnet/minecraft/class_243;"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1657;method_21825()Z"
       )}

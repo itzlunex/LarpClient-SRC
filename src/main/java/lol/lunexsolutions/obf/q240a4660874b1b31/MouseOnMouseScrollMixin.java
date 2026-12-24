@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MouseOnMouseScrollMixin {
    @Inject(
       method = {"method_1598(JDD)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1661;method_61496(I)V"
       )}

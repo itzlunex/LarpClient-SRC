@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 
 public class NoWeather extends Module {
    private static boolean F = false;
@@ -10,8 +12,8 @@ public class NoWeather extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(252) != 879467681) {
+         throw new AuthorizationChangedException();
       } else {
          F = true;
       }
@@ -23,6 +25,6 @@ public class NoWeather extends Module {
    }
 
    public static boolean iAsBoolean() {
-      return false ? false : F;
+      return RecoveredRuntimeOperations.m2(253) != 1590173737 ? false : F;
    }
 }

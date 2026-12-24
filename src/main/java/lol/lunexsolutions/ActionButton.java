@@ -29,19 +29,19 @@ public final class ActionButton extends GuiWidget {
    public double H = 1.0;
    public boolean v;
    private final Runnable G;
-   private final W2 b = new W2(0.0);
-   private final W2 f = new W2(0.0);
-   private final W2 J = new W2(0.0);
-   private final W2 I = new W2(0.0);
+   private final w2 b = new w2(0.0);
+   private final w2 f = new w2(0.0);
+   private final w2 J = new w2(0.0);
+   private final w2 I = new w2(0.0);
    private boolean U;
-   private Mi R = Mi.atAsMi(0.0, 0.0, AutoCloseableResource.tAsInt(this.k));
+   private mi R = mi.atAsMi(0.0, 0.0, bd.tAsInt(this.k));
    private long j;
    private long c;
    private float s;
    private float n;
    private float S;
 
-   public Mi IAsMi() {
+   public mi IAsMi() {
       return this.R;
    }
 
@@ -74,35 +74,35 @@ public final class ActionButton extends GuiWidget {
    public void render(class_332 arg1, int arg2, int arg3) {
       if (this.Y) {
          double d0 = this.bAsDouble(arg2, arg3);
-         double PDoubleOps = this.f.bAsDouble(this.i && !this.N ? 1.0 : 0.0, 180);
+         double d1 = this.f.bAsDouble(this.i && !this.N ? 1.0 : 0.0, 180);
          double d2 = this.I.bAsDouble(System.nanoTime() < this.j ? 1.0 : 0.0, 100);
          if (this.l) {
-            int i = this.p ? (this.A ? -24915 : Mi.readableAccent(AutoCloseableResource.tAsInt(this.k), AutoCloseableResource.m)) : AutoCloseableResource._Z;
+            int i = this.p ? (this.A ? -24915 : mi.readableAccent(bd.tAsInt(this.k), bd.m)) : bd._Z;
             if (!this.B) {
                d0 = 0.0;
             }
 
-            int j = AutoCloseableResource.T;
-            if (this.p && AutoCloseableResource.hAsBoolean()) {
-               GuiDrawing.HAsVoid(arg1, this.k, this.x, this.V, this.F, j, 5.0F, Obf_fb0f88b2.Obf_fb0f88b2(i, 0.18 + 0.14 * d0));
+            int j = bd.T;
+            if (this.p && bd.hAsBoolean()) {
+               GuiDrawing.HAsVoid(arg1, this.k, this.x, this.V, this.F, j, 5.0F, bg.XAsInt(i, 0.18 + 0.14 * d0));
             }
 
-            if (!this.p && AutoCloseableResource.hAsBoolean()) {
+            if (!this.p && bd.hAsBoolean()) {
                if (d0 > 0.001) {
-                  GuiDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, j, Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.u, d0 * 0.045));
+                  GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, j, bg.XAsInt(bd.u, d0 * 0.045));
                }
 
-               RoundedShapePipeline.TextStyleHelper(arg1, this.k, this.x, this.V, this.F, j, Obf_fb0f88b2.pAsInt(AutoCloseableResource.I, 1.3 + d0 * 0.7), Obf_fb0f88b2.pAsInt(AutoCloseableResource.a, 1.6 + d0 * 0.9));
+               RoundedShapePipeline.SAsVoid(arg1, this.k, this.x, this.V, this.F, j, bg.pAsInt(bd.I, 1.3 + d0 * 0.7), bg.pAsInt(bd.a, 1.6 + d0 * 0.9));
             } else {
-               GuiDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, j, Obf_fb0f88b2.xAsInt(i, AutoCloseableResource.h, d0 * 0.15));
+               GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, j, bg.xAsInt(i, bd.h, d0 * 0.15));
             }
 
-            int k = !this.B ? AutoCloseableResource.W : (this.p ? Mi.controlInk(i) : (this.A ? -24915 : Obf_fb0f88b2.xAsInt(AutoCloseableResource.e, AutoCloseableResource.u, d0)));
+            int k = !this.B ? bd.W : (this.p ? mi.controlInk(i) : (this.A ? -24915 : bg.xAsInt(bd.e, bd.u, d0)));
             if (!this.q.isEmpty()) {
                GuiIcons.aAsVoid(arg1, GuiIcons.PAsIdentifier(this.q), this.k + (this.V - 10) / 2, this.x + (this.F - 10) / 2, 10, k);
             } else {
                String s = TextDrawing.zAsString(this.X, this.V - 8, TextDrawing.Type_s.HELP);
-               int l = AutoCloseableResource.hAsBoolean() ? this.k + (this.V - TextDrawing.jAsInt(s, TextDrawing.Type_s.HELP)) / 2 : this.k + 4;
+               int l = bd.hAsBoolean() ? this.k + (this.V - TextDrawing.jAsInt(s, TextDrawing.Type_s.HELP)) / 2 : this.k + 4;
                TextDrawing.NAsVoid(arg1, s, l, this.x + (this.F - TextDrawing.Type_s.HELP.zAsInt()) / 2, k, TextDrawing.Type_s.HELP);
             }
 
@@ -110,16 +110,16 @@ public final class ActionButton extends GuiWidget {
                GuiDrawing.dAsVoid(arg1, this.k, this.x, this.V, this.F, j);
             }
          } else if (this.K) {
-            int k1 = AutoCloseableResource.hAsBoolean() ? AutoCloseableResource.E : 6;
-            if (AutoCloseableResource.hAsBoolean()) {
-               GuiDrawing.PAsVoid(arg1, this.k, this.x, this.V, this.F, k1, Obf_fb0f88b2.xAsInt(AutoCloseableResource.M, AutoCloseableResource.h, d0), 0.4 + 0.6 * d0);
+            int k1 = bd.hAsBoolean() ? bd.E : 6;
+            if (bd.hAsBoolean()) {
+               GuiDrawing.PAsVoid(arg1, this.k, this.x, this.V, this.F, k1, bg.xAsInt(bd.M, bd.h, d0), 0.4 + 0.6 * d0);
             } else {
-               GuiDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, k1, Obf_fb0f88b2.xAsInt(AutoCloseableResource.m, AutoCloseableResource.h, d0 * 0.35));
+               GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, k1, bg.xAsInt(bd.m, bd.h, d0 * 0.35));
             }
 
             int l1 = rAsInt(this.V);
             int i2 = l1 - 14;
-            GuiDrawing.EmptyActionMarker(arg1, this.k + 7, this.x + 7, i2, i2, 6, AutoCloseableResource.V);
+            GuiDrawing.CAsVoid(arg1, this.k + 7, this.x + 7, i2, i2, 6, bd.V);
             arg1.method_25293(
                class_10799.field_56883,
                class_2960.method_60655("minecraft", "textures/misc/unknown_server.png"),
@@ -133,21 +133,21 @@ public final class ActionButton extends GuiWidget {
                64,
                64,
                64,
-               AutoCloseableQg.iAsInt(-1)
+               qg.iAsInt(-1)
             );
             TextDrawing.NAsVoid(
-               arg1, TextDrawing.zAsString(this.X, this.V - l1 - 7, TextDrawing.Type_s.MODULE), this.k + l1, this.x + 6, AutoCloseableResource.u, TextDrawing.Type_s.MODULE
+               arg1, TextDrawing.zAsString(this.X, this.V - l1 - 7, TextDrawing.Type_s.MODULE), this.k + l1, this.x + 6, bd.u, TextDrawing.Type_s.MODULE
             );
             TextDrawing.NAsVoid(
-               arg1, TextDrawing.zAsString(this.E, this.V - l1 - 7, TextDrawing.Type_s.HELP), this.k + l1, this.x + 19, AutoCloseableResource.e, TextDrawing.Type_s.HELP
+               arg1, TextDrawing.zAsString(this.E, this.V - l1 - 7, TextDrawing.Type_s.HELP), this.k + l1, this.x + 19, bd.e, TextDrawing.Type_s.HELP
             );
             if (this.y && this.Q) {
                GuiDrawing.dAsVoid(arg1, this.k, this.x, this.V, this.F, k1);
             }
          } else if (this.M) {
-            this.Obf_863015af(arg1, d0, d2);
+            this.TAsVoid(arg1, d0, d2);
          } else if (this.W) {
-            this.QuaternionDoubleMath(arg1, d0, PDoubleOps, d2);
+            this.BAsVoid(arg1, d0, d1, d2);
          } else {
             if (!this.U && this.g != null) {
                this.J.aAsVoid(this.g ? 1.0 : 0.0);
@@ -158,66 +158,66 @@ public final class ActionButton extends GuiWidget {
             arg1.method_51448().pushMatrix();
 
             try {
-               if (this.r && AutoCloseableResource.hAsBoolean()) {
-                  this.R = Mi.atAsMi(d3, d0, AutoCloseableResource.tAsInt(this.k));
-                  AutoCloseableResource.Type_p AutoCloseableResource$type_p = AutoCloseableResource.yAsBd_Type_p();
+               if (this.r && bd.hAsBoolean()) {
+                  this.R = mi.atAsMi(d3, d0, bd.tAsInt(this.k));
+                  bd.Type_p bd$type_p = bd.yAsBd_Type_p();
                   int i3 = this.R.accent();
-                  boolean flag = AutoCloseableResource$type_p.enabled().equals("Glow");
-                  int k3 = !flag && !AutoCloseableResource$type_p.enabled().equals("Tint") ? 0 : 1;
-                  int i1 = AutoCloseableResource.E;
-                  this.S = AutoCloseableResource$type_p.hoverLift() ? (float)d0 : 0.0F;
-                  if (this.S > 0.01F && !AutoCloseableResource$type_p.card().equals("Flat")) {
-                     RoundedShapePipeline.EmptyActionMarker(
-                        arg1, this.k, this.x + 1.5F, this.V, this.F, i1, 8.0F, Obf_fb0f88b2.pAsInt(AutoCloseableResource.k, 0.4 * this.S), Obf_fb0f88b2.pAsInt(AutoCloseableResource.k, 0.6 * this.S)
+                  boolean flag = bd$type_p.enabled().equals("Glow");
+                  int k3 = !flag && !bd$type_p.enabled().equals("Tint") ? 0 : 1;
+                  int i1 = bd.E;
+                  this.S = bd$type_p.hoverLift() ? (float)d0 : 0.0F;
+                  if (this.S > 0.01F && !bd$type_p.card().equals("Flat")) {
+                     RoundedShapePipeline.CAsVoid(
+                        arg1, this.k, this.x + 1.5F, this.V, this.F, i1, 8.0F, bg.pAsInt(bd.k, 0.4 * this.S), bg.pAsInt(bd.k, 0.6 * this.S)
                      );
                   }
 
                   arg1.method_51448().translate(0.0F, -this.S);
                   if (flag && d3 > 0.01) {
-                     GuiDrawing.HAsVoid(arg1, this.k, this.x, this.V, this.F, i1, 9.0F, Obf_fb0f88b2.Obf_fb0f88b2(i3, 0.14 * d3));
+                     GuiDrawing.HAsVoid(arg1, this.k, this.x, this.V, this.F, i1, 9.0F, bg.XAsInt(i3, 0.14 * d3));
                   }
 
-                  String arg49 = AutoCloseableResource$type_p.card();
+                  String arg49 = bd$type_p.card();
                   switch (arg49) {
                      case "Outline":
                         if (d0 > 0.001) {
-                           GuiDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, i1, Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.u, 0.035 * d0));
+                           GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, i1, bg.XAsInt(bd.u, 0.035 * d0));
                         }
                         break;
                      case "Flat":
-                        GuiDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, i1, Obf_fb0f88b2.pAsInt(this.R.background(), 0.75));
+                        GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, i1, bg.pAsInt(this.R.background(), 0.75));
                         break;
                      default:
-                        GuiDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, i1, this.R.background());
+                        GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, i1, this.R.background());
                   }
 
                   if (k3 != 0 && d3 > 0.01) {
-                     RoundedShapePipeline.gAsVoid(arg1, this.k, this.x, this.V * 0.7F, this.F, i1, Obf_fb0f88b2.Obf_fb0f88b2(i3, (flag ? 0.15 : 0.22) * d3), Obf_fb0f88b2.Obf_fb0f88b2(i3, 0.0));
+                     RoundedShapePipeline.gAsVoid(arg1, this.k, this.x, this.V * 0.7F, this.F, i1, bg.XAsInt(i3, (flag ? 0.15 : 0.22) * d3), bg.XAsInt(i3, 0.0));
                   }
 
-                  if (!AutoCloseableResource$type_p.card().equals("Flat")) {
-                     double Obf_37bd83b7 = (AutoCloseableResource$type_p.card().equals("Outline") ? 0.85 : 0.55) + 0.25 * d0;
-                     int j1 = Obf_fb0f88b2.xAsInt(Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.A, Obf_37bd83b7), Obf_fb0f88b2.Obf_fb0f88b2(i3, 0.55), k3 != 0 ? 0.8 * d3 : 0.0);
-                     RoundedShapePipeline.TextStyleHelper(arg1, this.k, this.x, this.V, this.F, i1, j1, j1);
+                  if (!bd$type_p.card().equals("Flat")) {
+                     double d5 = (bd$type_p.card().equals("Outline") ? 0.85 : 0.55) + 0.25 * d0;
+                     int j1 = bg.xAsInt(bg.XAsInt(bd.A, d5), bg.XAsInt(i3, 0.55), k3 != 0 ? 0.8 * d3 : 0.0);
+                     RoundedShapePipeline.SAsVoid(arg1, this.k, this.x, this.V, this.F, i1, j1, j1);
                   }
 
                   double d6 = (System.nanoTime() - this.c) / 6.5E8;
-                  if (AutoCloseableResource$type_p.ripple() && d6 < 1.0) {
-                     float f = 10.0F + (float)W2.Type_e.CUBIC_OUT.zAsDouble(d6) * this.V * 0.9F;
-                     RoundedShapePipeline.pAsVoid(arg1, this.k, this.x, this.V, this.F, i1, this.s, this.n, f, Obf_fb0f88b2.Obf_fb0f88b2(i3, 0.22 * (1.0 - d6)));
+                  if (bd$type_p.ripple() && d6 < 1.0) {
+                     float f = 10.0F + (float)w2.Type_e.CUBIC_OUT.zAsDouble(d6) * this.V * 0.9F;
+                     RoundedShapePipeline.pAsVoid(arg1, this.k, this.x, this.V, this.F, i1, this.s, this.n, f, bg.XAsInt(i3, 0.22 * (1.0 - d6)));
                   }
 
-                  if (PDoubleOps > 0.001) {
-                     GuiDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.E, Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.u, 0.045 * PDoubleOps));
-                     RoundedShapePipeline.TextStyleHelper(
-                        arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.E, Obf_fb0f88b2.Obf_fb0f88b2(this.R.accent(), 0.28 * PDoubleOps), Obf_fb0f88b2.Obf_fb0f88b2(this.R.accent(), 0.18 * PDoubleOps)
+                  if (d1 > 0.001) {
+                     GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, bd.E, bg.XAsInt(bd.u, 0.045 * d1));
+                     RoundedShapePipeline.SAsVoid(
+                        arg1, this.k, this.x, this.V, this.F, bd.E, bg.XAsInt(this.R.accent(), 0.28 * d1), bg.XAsInt(this.R.accent(), 0.18 * d1)
                      );
-                     GuiDrawing.aAsVoid(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.E, Obf_fb0f88b2.Obf_fb0f88b2(this.R.accent(), PDoubleOps));
+                     GuiDrawing.aAsVoid(arg1, this.k, this.x, this.V, this.F, bd.E, bg.XAsInt(this.R.accent(), d1));
                   }
 
-                  int l3 = Obf_fb0f88b2.xAsInt(Obf_fb0f88b2.xAsInt(this.R.subtitle(), this.R.title(), 0.75 + 0.25 * d0), this.R.title(), d3);
-                  if (AutoCloseableResource$type_p.enabled().equals("Text")) {
-                     l3 = Obf_fb0f88b2.xAsInt(l3, i3, d3);
+                  int l3 = bg.xAsInt(bg.xAsInt(this.R.subtitle(), this.R.title(), 0.75 + 0.25 * d0), this.R.title(), d3);
+                  if (bd$type_p.enabled().equals("Text")) {
+                     l3 = bg.xAsInt(l3, i3, d3);
                   }
 
                   TextDrawing.NAsVoid(
@@ -236,12 +236,12 @@ public final class ActionButton extends GuiWidget {
                      this.R.subtitle(),
                      TextDrawing.Type_s.BODY
                   );
-                  GuiDrawing.ItemStackHelper(arg1, this.k + this.V - 32, this.lAsInt(), d3, this.R.accent(), this.R.light());
+                  GuiDrawing.FAsVoid(arg1, this.k + this.V - 32, this.lAsInt(), d3, this.R.accent(), this.R.light());
                } else if (this.r) {
-                  this.R = Mi.atAsMi(d3, d0, AutoCloseableResource.tAsInt(this.k));
-                  GuiDrawing.PlayerActionHandler(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.E, Obf_fb0f88b2.xAsInt(this.R.background(), AutoCloseableResource.y, PDoubleOps), 0.9 + d0 * 0.6);
-                  if (PDoubleOps > 0.001) {
-                     RoundedShapePipeline.TextStyleHelper(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.E, Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.u, 0.34 * PDoubleOps), Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.u, 0.26 * PDoubleOps));
+                  this.R = mi.atAsMi(d3, d0, bd.tAsInt(this.k));
+                  GuiDrawing.OAsVoid(arg1, this.k, this.x, this.V, this.F, bd.E, bg.xAsInt(this.R.background(), bd.y, d1), 0.9 + d0 * 0.6);
+                  if (d1 > 0.001) {
+                     RoundedShapePipeline.SAsVoid(arg1, this.k, this.x, this.V, this.F, bd.E, bg.XAsInt(bd.u, 0.34 * d1), bg.XAsInt(bd.u, 0.26 * d1));
                   }
 
                   TextDrawing.NAsVoid(
@@ -263,26 +263,26 @@ public final class ActionButton extends GuiWidget {
                   if (this.o) {
                      GuiIcons.aAsVoid(arg1, GuiIcons.PAsIdentifier("star"), this.k + this.V - 27, this.x + (this.F - 11) / 2, 11, this.R.accent());
                   } else {
-                     GuiDrawing.ItemStackHelper(arg1, this.k + this.V - 32, this.lAsInt(), d3, this.R.accent(), this.R.light());
+                     GuiDrawing.FAsVoid(arg1, this.k + this.V - 32, this.lAsInt(), d3, this.R.accent(), this.R.light());
                   }
                } else if (this.u) {
                   if (d0 > 0.001) {
-                     GuiDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.T, Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.u, d0 * 0.045));
+                     GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, bd.T, bg.XAsInt(bd.u, d0 * 0.045));
                   }
 
-                  RoundedShapePipeline.TextStyleHelper(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.T, Obf_fb0f88b2.pAsInt(AutoCloseableResource.I, 1.3 + d0 * 0.7), Obf_fb0f88b2.pAsInt(AutoCloseableResource.a, 1.6 + d0 * 0.9));
+                  RoundedShapePipeline.SAsVoid(arg1, this.k, this.x, this.V, this.F, bd.T, bg.pAsInt(bd.I, 1.3 + d0 * 0.7), bg.pAsInt(bd.a, 1.6 + d0 * 0.9));
                   String s2 = TextDrawing.HAsString(this.X, Math.max(1, this.V - 12));
                   TextDrawing.UAsVoid(
-                     arg1, s2, this.k + (this.V - TextDrawing.UAsInt(s2)) / 2, this.x + (this.F - 9) / 2, this.B ? Obf_fb0f88b2.xAsInt(AutoCloseableResource.e, AutoCloseableResource.u, d0) : AutoCloseableResource.W
+                     arg1, s2, this.k + (this.V - TextDrawing.UAsInt(s2)) / 2, this.x + (this.F - 9) / 2, this.B ? bg.xAsInt(bd.e, bd.u, d0) : bd.W
                   );
                } else {
                   if (this.e) {
-                     double VoidPredicate3 = Math.max(PDoubleOps, d0 * 0.6);
-                     if (VoidPredicate3 > 0.001) {
-                        GuiDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.T, Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.u, 0.065 * VoidPredicate3));
+                     double d4 = Math.max(d1, d0 * 0.6);
+                     if (d4 > 0.001) {
+                        GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, bd.T, bg.XAsInt(bd.u, 0.065 * d4));
                      }
                   } else {
-                     GuiDrawing.PlayerActionHandler(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.p, Obf_fb0f88b2.xAsInt(AutoCloseableResource.M, AutoCloseableResource.h, Math.max(PDoubleOps * 0.65, d0)), 0.9 + d0 * 0.6);
+                     GuiDrawing.OAsVoid(arg1, this.k, this.x, this.V, this.F, bd.p, bg.xAsInt(bd.M, bd.h, Math.max(d1 * 0.65, d0)), 0.9 + d0 * 0.6);
                   }
 
                   int j2 = this.q.isEmpty() ? 8 : 27;
@@ -294,7 +294,7 @@ public final class ActionButton extends GuiWidget {
                         this.k + (this.X.isEmpty() ? (this.V - l2) / 2 : 8),
                         this.x + (this.F - l2) / 2,
                         l2,
-                        this.i ? AutoCloseableResource.u : Obf_fb0f88b2.xAsInt(AutoCloseableResource.e, AutoCloseableResource.u, d0)
+                        this.i ? bd.u : bg.xAsInt(bd.e, bd.u, d0)
                      );
                   }
 
@@ -304,13 +304,13 @@ public final class ActionButton extends GuiWidget {
                         arg1.method_44379(this.k + j2, this.x, this.k + this.V - 8, this.x + this.F);
                      }
 
-                     try (AutoCloseableQg AutoCloseableQg = lol.lunexsolutions.AutoCloseableQg.nAsQg(this.H)) {
+                     try (qg qg = lol.lunexsolutions.qg.nAsQg(this.H)) {
                         TextDrawing.UAsVoid(
                            arg1,
                            this.v ? this.X : TextDrawing.HAsString(this.X, j3),
                            this.k + j2,
                            this.x + (this.E.isEmpty() ? (this.F - 9) / 2 : 4),
-                           this.B ? (this.A ? -24915 : (this.p ? AutoCloseableResource.tAsInt(this.k) : (this.N && !this.i ? Obf_fb0f88b2.xAsInt(AutoCloseableResource.e, AutoCloseableResource.u, d0) : AutoCloseableResource.u))) : AutoCloseableResource.e
+                           this.B ? (this.A ? -24915 : (this.p ? bd.tAsInt(this.k) : (this.N && !this.i ? bg.xAsInt(bd.e, bd.u, d0) : bd.u))) : bd.e
                         );
                      } finally {
                         if (this.v) {
@@ -320,7 +320,7 @@ public final class ActionButton extends GuiWidget {
                   }
 
                   if (!this.E.isEmpty()) {
-                     TextDrawing.UAsVoid(arg1, TextDrawing.HAsString(this.E, this.V - 42), this.k + 8, this.x + 16, AutoCloseableResource.e);
+                     TextDrawing.UAsVoid(arg1, TextDrawing.HAsString(this.E, this.V - 42), this.k + 8, this.x + 16, bd.e);
                   }
 
                   if (this.g != null) {
@@ -328,9 +328,9 @@ public final class ActionButton extends GuiWidget {
                   }
                }
 
-               int k2 = this.r ? AutoCloseableResource.E : AutoCloseableResource.T;
+               int k2 = this.r ? bd.E : bd.T;
                if (d2 > 0.001) {
-                  GuiDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, k2, Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.u, d2 * 0.07));
+                  GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, k2, bg.XAsInt(bd.u, d2 * 0.07));
                }
 
                if (this.y && this.Q) {
@@ -343,34 +343,34 @@ public final class ActionButton extends GuiWidget {
       }
    }
 
-   private void QuaternionDoubleMath(class_332 arg1, double arg2, double arg4, double arg6) {
+   private void BAsVoid(class_332 arg1, double arg2, double arg4, double arg6) {
       double d0 = Math.max(arg2, arg6) * (1.0 - arg4);
       if (d0 > 0.001) {
-         GuiTextureDrawing.AAsVoid(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.l, Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.u, 0.05 * d0));
+         GuiTextureDrawing.AAsVoid(arg1, this.k, this.x, this.V, this.F, bd.l, bg.XAsInt(bd.u, 0.05 * d0));
       }
 
-      int i = Obf_fb0f88b2.xAsInt(AutoCloseableResource.e, AutoCloseableResource.u, 0.45);
-      int j = Obf_fb0f88b2.xAsInt(Obf_fb0f88b2.xAsInt(i, AutoCloseableResource.u, arg2 * 0.85), AutoCloseableResource.u, arg4);
+      int i = bg.xAsInt(bd.e, bd.u, 0.45);
+      int j = bg.xAsInt(bg.xAsInt(i, bd.u, arg2 * 0.85), bd.u, arg4);
       int k = Math.min(12, this.F - 2);
-      int l = AutoCloseableResource.WAsInt(this.k, AutoCloseableResource.m);
-      if (Mi.controlInk(AutoCloseableResource.m) == -1) {
-         l = Obf_fb0f88b2.xAsInt(l, -1, 0.12);
+      int l = bd.WAsInt(this.k, bd.m);
+      if (mi.controlInk(bd.m) == -1) {
+         l = bg.xAsInt(l, -1, 0.12);
       }
 
       if (!this.q.isEmpty()) {
-         GuiIcons.aAsVoid(arg1, GuiIcons.PAsIdentifier(this.q), this.k + 8, this.x + (this.F - k) / 2, k, Obf_fb0f88b2.xAsInt(Obf_fb0f88b2.xAsInt(AutoCloseableResource.e, AutoCloseableResource.u, arg2 * 0.7), l, arg4));
+         GuiIcons.aAsVoid(arg1, GuiIcons.PAsIdentifier(this.q), this.k + 8, this.x + (this.F - k) / 2, k, bg.xAsInt(bg.xAsInt(bd.e, bd.u, arg2 * 0.7), l, arg4));
       }
 
       if (this.H > 0.001) {
-         byte AuraEffectDispatcher = 27;
-         arg1.method_44379(this.k + AuraEffectDispatcher, this.x, this.k + this.V - 4, this.x + this.F);
+         byte b0 = 27;
+         arg1.method_44379(this.k + b0, this.x, this.k + this.V - 4, this.x + this.F);
 
-         try (AutoCloseableQg AutoCloseableQg = lol.lunexsolutions.AutoCloseableQg.nAsQg(this.H)) {
+         try (qg qg = lol.lunexsolutions.qg.nAsQg(this.H)) {
             TextDrawing.Type_s textdrawing$type_s = TextDrawing.Type_s.NAVIGATION;
             TextDrawing.NAsVoid(
                arg1,
-               TextDrawing.zAsString(this.X, Math.max(1, this.V - AuraEffectDispatcher - 4), textdrawing$type_s),
-               this.k + AuraEffectDispatcher,
+               TextDrawing.zAsString(this.X, Math.max(1, this.V - b0 - 4), textdrawing$type_s),
+               this.k + b0,
                this.x + (this.F - textdrawing$type_s.zAsInt()) / 2,
                j,
                textdrawing$type_s
@@ -381,11 +381,11 @@ public final class ActionButton extends GuiWidget {
       }
 
       if (this.y && this.Q) {
-         GuiDrawing.dAsVoid(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.l);
+         GuiDrawing.dAsVoid(arg1, this.k, this.x, this.V, this.F, bd.l);
       }
    }
 
-   private void Obf_863015af(class_332 arg1, double arg2, double arg4) {
+   private void TAsVoid(class_332 arg1, double arg2, double arg4) {
       arg1.method_51448().pushMatrix();
 
       try {
@@ -393,8 +393,8 @@ public final class ActionButton extends GuiWidget {
          float f = (float)(1.0 + 0.018 * arg2 - 0.025 * arg4);
          arg1.method_51448().scale(f, f);
          arg1.method_51448().translate(-this.k - this.V / 2.0F, -this.x - this.F / 2.0F);
-         GuiDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, 2, Obf_fb0f88b2.pAsInt(Obf_fb0f88b2.xAsInt(-2144326101, -1337177788, arg2), this.h));
-         int i = Obf_fb0f88b2.pAsInt(this.B ? -1711656 : -6711922, this.h);
+         GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, 2, bg.pAsInt(bg.xAsInt(-2144326101, -1337177788, arg2), this.h));
+         int i = bg.pAsInt(this.B ? -1711656 : -6711922, this.h);
          int j = this.q.isEmpty() ? 7 : 22;
          if (!this.q.isEmpty()) {
             GuiIcons.aAsVoid(arg1, GuiIcons.PAsIdentifier(this.q), this.k + 6, this.x + (this.F - 10) / 2, 10, i);
@@ -402,7 +402,7 @@ public final class ActionButton extends GuiWidget {
 
          TextDrawing.UAsVoid(arg1, TextDrawing.HAsString(this.X, this.V - j - 6), this.k + j + (int)Math.round(arg2 * 2.0), this.x + (this.F - 9) / 2, i);
          if (this.y && this.Q) {
-            GuiDrawing.vAsVoid(arg1, this.k, this.x, this.V, this.F, Obf_fb0f88b2.pAsInt(-1711656, this.h));
+            GuiDrawing.vAsVoid(arg1, this.k, this.x, this.V, this.F, bg.pAsInt(-1711656, this.h));
          }
       } finally {
          arg1.method_51448().popMatrix();

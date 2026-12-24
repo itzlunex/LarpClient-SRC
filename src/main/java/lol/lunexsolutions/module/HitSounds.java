@@ -1,7 +1,9 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
-import lol.lunexsolutions.EntityPacketProjection;
+import lol.lunexsolutions.db;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -135,8 +137,8 @@ public final class HitSounds extends Module {
       k = this;
       this.g.visibleWhen(() -> !this.d.getValue());
       this.R.visibleWhen(() -> !this.m.getValue());
-      this.K.onChanged(arg0 -> ClientLog.GenericVoidOps("HitSounds", "Vanilla attack sounds muted: {}", arg0));
-      this.R.onChanged(arg0 -> ClientLog.GenericVoidOps("HitSounds", "Sound selected: {}", arg0));
+      this.K.onChanged(arg0 -> ClientLog.GAsVoid("HitSounds", "Vanilla attack sounds muted: {}", arg0));
+      this.R.onChanged(arg0 -> ClientLog.GAsVoid("HitSounds", "Sound selected: {}", arg0));
    }
 
    public static HitSounds hAsHitSounds() {
@@ -147,12 +149,12 @@ public final class HitSounds extends Module {
       return List.of(this.I, this.R, this.A, this.j, this.m, this.u);
    }
 
-   public List<Setting<?>> BoxListHelper() {
+   public List<Setting<?>> GAsList() {
       return List.of(this.d, this.Y, this.K, this.g);
    }
 
    public boolean bAsBoolean(class_1113 arg1) {
-      return this.isEnabled() && true
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(277) == 526843966
          ? this.isRuntimeActive()
             && this.K.getValue()
             && arg1 != null
@@ -219,7 +221,7 @@ public final class HitSounds extends Module {
 
    public void IAsVoid(class_1297 arg1) {
       if (this.isEnabled()
-         && true
+         && RecoveredRuntimeOperations.m2(278) == 264077273
          && this.isRuntimeActive()
          && this.isInGame()
          && arg1 != null
@@ -227,7 +229,7 @@ public final class HitSounds extends Module {
          && arg1.method_5805()
          && !arg1.method_31481()
          && (!this.d.getValue() && this.g.getValue() || arg1 instanceof class_1657)
-         && (!this.Y.getValue() || EntityPacketProjection.sAsBoolean(this.getPlayer(), arg1))) {
+         && (!this.Y.getValue() || db.sAsBoolean(this.getPlayer(), arg1))) {
          class_310 class_310 = getMc();
          this.wAsVoid();
          int i = class_310.field_1724.field_6012;
@@ -262,7 +264,7 @@ public final class HitSounds extends Module {
 
    public void NAsVoid() {
       if (this.F) {
-         this.QuaternionDoubleMath();
+         this.BAsVoid();
       }
    }
 
@@ -302,7 +304,7 @@ public final class HitSounds extends Module {
          + ", resolved pitch="
          + (class_1111 == null ? 0.0F : this.P.method_4782());
       if (arg1) {
-         ClientLog.GenericVoidOps("HitSounds", s1);
+         ClientLog.GAsVoid("HitSounds", s1);
       } else {
          this.kAsVoid(s1);
       }
@@ -311,18 +313,18 @@ public final class HitSounds extends Module {
    private void kAsVoid(String arg1) {
       if (!this.b) {
          this.b = true;
-         ClientLog.GenericVoidOps("HitSounds", arg1);
+         ClientLog.GAsVoid("HitSounds", arg1);
       }
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(279) != 1303520615) {
+         throw new AuthorizationChangedException();
       } else {
-         this.QuaternionDoubleMath();
+         this.BAsVoid();
          this.b = false;
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "HitSounds", "Local attack feedback enabled: sound={}, reference sample gain, paired local voices, Minecraft Players volume", this.R.getValue()
          );
       }
@@ -330,26 +332,26 @@ public final class HitSounds extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(280) == 750547081) {
          this.wAsVoid();
       }
    }
 
    @Override
    public void onDisable() {
-      this.QuaternionDoubleMath();
+      this.BAsVoid();
    }
 
    private void wAsVoid() {
       class_310 class_310 = getMc();
       if (this.B != class_310.field_1687 || this.S != class_310.field_1724) {
-         this.QuaternionDoubleMath();
+         this.BAsVoid();
          this.B = class_310.field_1687;
          this.S = class_310.field_1724;
       }
    }
 
-   private void QuaternionDoubleMath() {
+   private void BAsVoid() {
       class_310 class_310 = getMc();
       class_1109 class_1109 = this.P;
       if (this.t != null && class_310 != null) {

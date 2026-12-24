@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.x_;
 import java.util.ArrayDeque;
@@ -56,7 +58,7 @@ public final class HolesESP extends Module {
    public HolesESP() {
       super("Holes ESP", "Find enclosed vertical passages in received terrain", Category.RENDER, -1);
       u = this;
-      this.b.onChanged(arg1 -> this.GenericVoidOps());
+      this.b.onChanged(arg1 -> this.GAsVoid());
       WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)arg1 -> this.NAsVoid());
       ClientChunkEvents.CHUNK_LOAD.register((Load)(arg1, arg2) -> {
          if (this.isRuntimeActive() && this.l == arg1) {
@@ -66,7 +68,7 @@ public final class HolesESP extends Module {
       ClientChunkEvents.CHUNK_UNLOAD.register((Unload)(arg1, arg2) -> {
          if (this.l == arg1) {
             if (!this.isInGame()) {
-               this.ItemStackHelper();
+               this.FAsVoid();
                this.l = null;
             } else {
                long i = arg2.method_12004().method_8324();
@@ -78,7 +80,7 @@ public final class HolesESP extends Module {
                }
 
                this.gAsVoid(arg2.method_12004());
-               this.GenericVoidOps();
+               this.GAsVoid();
             }
          }
       });
@@ -99,23 +101,23 @@ public final class HolesESP extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(214) != 1009561116) {
+         throw new AuthorizationChangedException();
       } else {
-         this.ItemStackHelper();
+         this.FAsVoid();
          this.l = getMc().field_1687;
-         ClientLog.GenericVoidOps("BaseFinding", "Holes ESP active: four-level collision passages, {} reads/tick", 8192);
+         ClientLog.GAsVoid("BaseFinding", "Holes ESP active: four-level collision passages, {} reads/tick", 8192);
       }
    }
 
    @Override
    public void onDisable() {
-      this.ItemStackHelper();
+      this.FAsVoid();
       this.l = null;
-      ClientLog.XVoidOps("BaseFinding", "Holes ESP released scan and marker state");
+      ClientLog.XAsVoid("BaseFinding", "Holes ESP released scan and marker state");
    }
 
-   private void ItemStackHelper() {
+   private void FAsVoid() {
       this.Z.clear();
       this.U.clear();
       this.d.clear();
@@ -150,7 +152,7 @@ public final class HolesESP extends Module {
       return Math.abs((long)arg1.field_9181 - class_1923.field_9181) <= i && Math.abs((long)arg1.field_9180 - class_1923.field_9180) <= i;
    }
 
-   private void JDoubleOps(long arg1) {
+   private void JAsVoid(long arg1) {
       class_1923 class_1923 = new class_1923(Long.valueOf(arg1));
       if (this.AAsBoolean(class_1923) && this.l.method_2935().method_21730(class_1923.field_9181, class_1923.field_9180) != null && this.U.add(arg1)) {
          this.d.addLast(arg1);
@@ -166,13 +168,13 @@ public final class HolesESP extends Module {
             }
 
             this.AAsVoid(k);
-            this.JDoubleOps(k);
+            this.JAsVoid(k);
          }
       }
    }
 
    public static void NAsVoid(class_638 arg0, class_2338 arg1) {
-      if (u != null && PetUniformBinder.isEnabled() && true) {
+      if (u != null && u.isEnabled() && RecoveredRuntimeOperations.m2(215) == 1778832760) {
          HolesESP holesesp = u;
          if (holesesp != null && holesesp.isRuntimeActive() && holesesp.l == arg0 && getMc().method_18854()) {
             if (holesesp.K.size() < 4096) {
@@ -210,30 +212,30 @@ public final class HolesESP extends Module {
 
    @Override
    public void onTick() {
-      if (true && this.isInGame()) {
-         if (this.l != Lunexheadles.field_1687) {
-            this.ItemStackHelper();
-            this.l = Lunexheadles.field_1687;
+      if (RecoveredRuntimeOperations.m2(216) == 1336078394 && this.isInGame()) {
+         if (this.l != mc.field_1687) {
+            this.FAsVoid();
+            this.l = mc.field_1687;
          }
 
          int i = this.e;
-         this.e = ((this.e) + (1));
-         if (((i % 20) != 0 ? 1 : 0) == 0) {
+         this.e = RecoveredRuntimeOperations.m4(this.e, 1, 1879816443);
+         if (RecoveredRuntimeOperations.m4(i % 20, 0, 1964309814) == 0) {
             this.aAsVoid();
          }
 
-         if (((this.K.isEmpty()) != 0 ? 1 : 0) == 0) {
+         if (RecoveredRuntimeOperations.m4(this.K.isEmpty(), 0, 838719986) == 0) {
             for (long j : this.K) {
                this.gAsVoid(new class_1923(j));
             }
 
             this.K.clear();
-            this.GenericVoidOps();
+            this.GAsVoid();
          }
 
          this.z.clear();
          this.t = 0;
-         byte AuraEffectDispatcher = 0;
+         byte b0 = 0;
 
          for (int k1 = 0; k1 < 2048 && this.t < 8064; k1++) {
             if (this.D == null) {
@@ -261,7 +263,7 @@ public final class HolesESP extends Module {
                this.Z.put(this.N, this.X);
                this.L = this.L + this.X.size();
                this.ZAsVoid();
-               AuraEffectDispatcher = 1;
+               b0 = 1;
             } else {
                int i2 = this.M;
                int k = this.l.method_31607() + i2 % l1;
@@ -278,7 +280,7 @@ public final class HolesESP extends Module {
                         this.X.put(class_2338, j1);
                      } else if (!this.i) {
                         this.i = true;
-                        ClientLog.GenericVoidOps("BaseFinding", "Holes ESP dense-result ceiling reached; nearest retained markers remain visible");
+                        ClientLog.GAsVoid("BaseFinding", "Holes ESP dense-result ceiling reached; nearest retained markers remain visible");
                      }
                   }
                }
@@ -286,8 +288,8 @@ public final class HolesESP extends Module {
          }
 
          this.z.clear();
-         if (AuraEffectDispatcher != 0 || ((this.e % 20) != 0 ? 1 : 0) == 0) {
-            this.GenericVoidOps();
+         if (b0 != 0 || RecoveredRuntimeOperations.m4(this.e % 20, 0, 720844007) == 0) {
+            this.GAsVoid();
          }
       }
    }
@@ -317,7 +319,7 @@ public final class HolesESP extends Module {
 
          return k1 != 0;
       });
-      class_1923 class_1923 = Lunexheadles.field_1724.method_31476();
+      class_1923 class_1923 = mc.field_1724.method_31476();
       int l = this.xAsInt();
       ArrayList arraylist = new ArrayList();
 
@@ -337,13 +339,13 @@ public final class HolesESP extends Module {
 
       for (Object _o : arraylist) {
          long j1 = (Long)_o;
-         this.JDoubleOps(j1);
+         this.JAsVoid(j1);
       }
    }
 
-   private void GenericVoidOps() {
+   private void GAsVoid() {
       if (this.l != null && getMc().field_1724 != null) {
-         class_243 class_243 = Lunexheadles.field_1724.method_73189();
+         class_243 class_243 = mc.field_1724.method_73189();
          this.s = this.Z
             .values()
             .stream()
@@ -358,10 +360,10 @@ public final class HolesESP extends Module {
    }
 
    private void NAsVoid() {
-      if (this.isEnabled() && true && this.isRuntimeActive() && this.isInGame() && this.l == Lunexheadles.field_1687) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(217) == 1458841313 && this.isRuntimeActive() && this.isInGame() && this.l == mc.field_1687) {
          int i = Math.clamp((long)this.W.getValue().intValue(), 0, 255);
          if (i != 0) {
-            class_1923 class_1923 = Lunexheadles.field_1724.method_31476();
+            class_1923 class_1923 = mc.field_1724.method_31476();
             int j = this.xAsInt();
 
             for (HolesESP.Type_t holesesp$type_t : this.s) {

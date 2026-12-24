@@ -11,7 +11,7 @@ import net.minecraft.class_2874.class_12326;
 
 public final class HalloweenWorldEffects {
    private final HalloweenCinders H = new HalloweenCinders();
-   private final Wg C = new Wg();
+   private final wg C = new wg();
    private Object U;
    private Object x;
    private class_243 F;
@@ -34,7 +34,7 @@ public final class HalloweenWorldEffects {
                WeaponTrailRenderer.LAsVoid();
             }
 
-            ClientLog.XVoidOps("Halloween", "World effects initialized; reload and relocation clear transient geometry");
+            ClientLog.XAsVoid("Halloween", "World effects initialized; reload and relocation clear transient geometry");
          }
 
          if (arg2 && flag != this.O) {
@@ -58,7 +58,7 @@ public final class HalloweenWorldEffects {
                this.K = arg1.field_1687.method_22340(class_2338) && arg1.field_1687.method_8311(class_2338);
             }
 
-            this.H.Obf_5819aee9(this.F, arg2, this.K);
+            this.H.YAsVoid(this.F, arg2, this.K);
          } else {
             this.H.jAsVoid();
          }
@@ -71,7 +71,7 @@ public final class HalloweenWorldEffects {
             }
 
             this.f = i;
-            WeaponTrailRenderer.PAsVoid(JDoubleOps.dAsDouble(), 0.22);
+            WeaponTrailRenderer.PAsVoid(mb.dAsDouble(), 0.22);
          } else {
             this.C.yAsVoid();
          }
@@ -107,7 +107,7 @@ public final class HalloweenWorldEffects {
       }
    }
 
-   public void TextStyleHelper(EffectGeometryRenderer arg1, boolean arg2, boolean arg3, boolean arg4) {
+   public void SAsVoid(EffectGeometryRenderer arg1, boolean arg2, boolean arg3, boolean arg4) {
       if (this.B == BloomQuality.J) {
          if (arg3) {
             this.H.cAsVoid(arg1, arg2);

@@ -1,8 +1,10 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.ModuleKeyBinding;
+import lol.lunexsolutions.r6;
 import java.util.Set;
 import net.minecraft.class_1304;
 import net.minecraft.class_1309;
@@ -48,49 +50,49 @@ public final class ElytraMotion extends Module {
 
    @Override
    public Set<k> getNetworkImpacts() {
-      return Set.of(lol.lunexsolutions.module.ModuleKeystrokesHud.SERVER_STATE_MODIFYING);
+      return Set.of(lol.lunexsolutions.module.k.SERVER_STATE_MODIFYING);
    }
 
    private boolean lAsBoolean() {
       class_1309 class_1309 = ElytraHelper.pAsLivingEntity();
-      return class_1309 != null && Lunexheadles.field_1724.method_33571().method_1022(class_1309.method_73189()) < this.a.getValue();
+      return class_1309 != null && mc.field_1724.method_33571().method_1022(class_1309.method_73189()) < this.a.getValue();
    }
 
    public boolean ZAsBoolean() {
-      return this.isEnabled() && true
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(465) == 49677036
          ? this.isRuntimeActive()
             && this.OAsBoolean()
-            && ModuleKeyBinding.VAsBoolean()
-            && !Lunexheadles.field_1724.method_5765()
+            && r6.VAsBoolean()
+            && !mc.field_1724.method_5765()
             && this.lAsBoolean()
-            && (this.x >= 0 && this.qAsBoolean() || Lunexheadles.field_1724.method_6128())
+            && (this.x >= 0 && this.qAsBoolean() || mc.field_1724.method_6128())
          : false;
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(466) != 866243697) {
+         throw new AuthorizationChangedException();
       } else {
          this.Q = false;
          this.e = false;
-         this.JDoubleOps();
-         this.c = Lunexheadles.field_1724;
-         this.t = Lunexheadles.field_1687;
+         this.JAsVoid();
+         this.c = mc.field_1724;
+         this.t = mc.field_1687;
       }
    }
 
    private boolean OAsBoolean() {
-      return this.isInGame() && Lunexheadles.field_1724 == this.c && Lunexheadles.field_1687 == this.t;
+      return this.isInGame() && mc.field_1724 == this.c && mc.field_1687 == this.t;
    }
 
    private boolean qAsBoolean() {
-      return this.isInGame() && Lunexheadles.field_1724 == this.k && Lunexheadles.field_1687 == this.I;
+      return this.isInGame() && mc.field_1724 == this.k && mc.field_1687 == this.I;
    }
 
    @Override
    public void onDisable() {
-      b_.RenderKStage(this);
+      b_.KAsVoid(this);
       if (this.RAsBoolean() && this.oAsBoolean()) {
          this.mAsVoid();
       } else if (this.x >= 0) {
@@ -99,37 +101,37 @@ public final class ElytraMotion extends Module {
 
       this.Q = false;
       this.e = false;
-      this.JDoubleOps();
+      this.JAsVoid();
       this.c = null;
       this.t = null;
    }
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(467) == 1610854899) {
          if (!this.OAsBoolean()) {
-            b_.RenderKStage(this);
+            b_.KAsVoid(this);
             this.Q = false;
             this.e = false;
-            this.JDoubleOps();
-         } else if (ModuleKeyBinding.VAsBoolean()) {
+            this.JAsVoid();
+         } else if (r6.VAsBoolean()) {
             if (this.x >= 0 && !this.RAsBoolean()) {
-               this.JDoubleOps();
+               this.JAsVoid();
                this.Q = false;
-               ClientLog.XVoidOps("ElytraMotion", "Equipment changed externally; released swap ownership");
+               ClientLog.XAsVoid("ElytraMotion", "Equipment changed externally; released swap ownership");
             }
 
             boolean flag = this.ZAsBoolean();
             if (flag) {
-               Lunexheadles.field_1724.method_18799(class_243.field_1353);
+               mc.field_1724.method_18799(class_243.field_1353);
                if (!this.Q) {
-                  ClientLog.XVoidOps("ElytraMotion", "Holding near Aura target");
+                  ClientLog.XAsVoid("ElytraMotion", "Holding near Aura target");
                }
 
                this.Q = true;
                if (this.u.getValue()
-                  && ((this.x) >= 0 ? 1 : 0) == 0
-                  && Lunexheadles.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)
+                  && RecoveredRuntimeOperations.m4(this.x, 0, 1058167740) == 0
+                  && mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)
                   && this.jAsBoolean()) {
                   b_.UAsVoid(
                      this,
@@ -137,19 +139,19 @@ public final class ElytraMotion extends Module {
                      () -> this.ZAsBoolean()
                         && this.u.getValue()
                         && this.jAsBoolean()
-                        && Lunexheadles.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)
+                        && mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)
                   );
                }
             } else {
-               if (!((this.Q) ? 1 : 0) == 0) {
+               if (RecoveredRuntimeOperations.m4(this.Q, 0, 352277873) == 0) {
                   this.Q = false;
                   this.e = this.x >= 0;
-                  ClientLog.XVoidOps("ElytraMotion", "Target left hold range; restoring flight");
+                  ClientLog.XAsVoid("ElytraMotion", "Target left hold range; restoring flight");
                }
 
                if (this.x >= 0 && this.jAsBoolean()) {
                   b_.UAsVoid(this, this::mAsVoid, () -> !this.ZAsBoolean() && this.RAsBoolean() && this.jAsBoolean());
-               } else if (!((this.e) ? 1 : 0) == 0 && ((this.x) >= 0 ? 1 : 0) == 0) {
+               } else if (RecoveredRuntimeOperations.m4(this.e, 0, 2062604739) == 0 && RecoveredRuntimeOperations.m4(this.x, 0, 1295390129) == 0) {
                   if (!this.VAsBoolean()) {
                      this.e = false;
                      return;
@@ -163,7 +165,7 @@ public final class ElytraMotion extends Module {
                         }
 
                         this.e = false;
-                        ClientLog.XVoidOps("ElytraMotion", "Flight restored; firework={}", this.o.getValue());
+                        ClientLog.XAsVoid("ElytraMotion", "Flight restored; firework={}", this.o.getValue());
                      }
                   }, this::VAsBoolean);
                }
@@ -175,15 +177,15 @@ public final class ElytraMotion extends Module {
    private boolean VAsBoolean() {
       AirStuck airstuck = AirStuck.zAsAirStuck();
       return this.OAsBoolean()
-         && ModuleKeyBinding.VAsBoolean()
+         && r6.VAsBoolean()
          && b_.jAsBoolean()
-         && !Lunexheadles.field_1724.method_31549().field_7479
-         && !Lunexheadles.field_1724.method_24828()
-         && !Lunexheadles.field_1724.method_5799()
-         && !Lunexheadles.field_1724.method_5771()
-         && !Lunexheadles.field_1724.method_5765()
+         && !mc.field_1724.method_31549().field_7479
+         && !mc.field_1724.method_24828()
+         && !mc.field_1724.method_5799()
+         && !mc.field_1724.method_5771()
+         && !mc.field_1724.method_5765()
          && !this.lAsBoolean()
-         && Lunexheadles.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)
+         && mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)
          && (airstuck == null || !airstuck.wAsBoolean());
    }
 
@@ -193,27 +195,27 @@ public final class ElytraMotion extends Module {
 
    private boolean oAsBoolean() {
       return this.OAsBoolean()
-         && Lunexheadles.field_1761 != null
-         && Lunexheadles.field_1724.method_5805()
-         && !Lunexheadles.field_1724.method_6115()
-         && Lunexheadles.field_1724.field_7512 == Lunexheadles.field_1724.field_7498
-         && Lunexheadles.field_1724.field_7498.method_34255().method_7960();
+         && mc.field_1761 != null
+         && mc.field_1724.method_5805()
+         && !mc.field_1724.method_6115()
+         && mc.field_1724.field_7512 == mc.field_1724.field_7498
+         && mc.field_1724.field_7498.method_34255().method_7960();
    }
 
    private void sAsVoid() {
       int i = this.FAsInt();
       if (i >= 0) {
-         class_1799 class_1799 = Lunexheadles.field_1724.method_6118(class_1304.field_6174).method_7972();
-         class_1799 class_1799x = Lunexheadles.field_1724.field_7498.method_7611(i).method_7677().method_7972();
+         class_1799 class_1799 = mc.field_1724.method_6118(class_1304.field_6174).method_7972();
+         class_1799 class_1799x = mc.field_1724.field_7498.method_7611(i).method_7677().method_7972();
          this.bAsVoid(i);
-         if (class_1799.method_31577(Lunexheadles.field_1724.method_6118(class_1304.field_6174), class_1799x)
-            && class_1799.method_31577(Lunexheadles.field_1724.field_7498.method_7611(i).method_7677(), class_1799)) {
+         if (class_1799.method_31577(mc.field_1724.method_6118(class_1304.field_6174), class_1799x)
+            && class_1799.method_31577(mc.field_1724.field_7498.method_7611(i).method_7677(), class_1799)) {
             this.x = i;
             this.g = class_1799;
             this.l = class_1799x;
-            this.k = Lunexheadles.field_1724;
-            this.I = Lunexheadles.field_1687;
-            ClientLog.XVoidOps("ElytraMotion", "Equipped chestplate from slot {}", i);
+            this.k = mc.field_1724;
+            this.I = mc.field_1687;
+            ClientLog.XAsVoid("ElytraMotion", "Equipped chestplate from slot {}", i);
          } else {
             ClientLog.oAsVoid("ElytraMotion", "Chest swap prediction differed; kept current equipment");
          }
@@ -227,7 +229,7 @@ public final class ElytraMotion extends Module {
 
       for (int i = 9; i < 45; i++) {
          for (class_1792 class_1792 : aclass_1792) {
-            if (Lunexheadles.field_1724.field_7498.method_7611(i).method_7677().method_31574(class_1792)) {
+            if (mc.field_1724.field_7498.method_7611(i).method_7677().method_31574(class_1792)) {
                return i;
             }
          }
@@ -239,8 +241,8 @@ public final class ElytraMotion extends Module {
    private boolean RAsBoolean() {
       return this.x >= 0
          && this.qAsBoolean()
-         && NAsBoolean(Lunexheadles.field_1724.method_6118(class_1304.field_6174), this.l)
-         && NAsBoolean(Lunexheadles.field_1724.field_7498.method_7611(this.x).method_7677(), this.g);
+         && NAsBoolean(mc.field_1724.method_6118(class_1304.field_6174), this.l)
+         && NAsBoolean(mc.field_1724.field_7498.method_7611(this.x).method_7677(), this.g);
    }
 
    private static boolean NAsBoolean(class_1799 arg0, class_1799 arg1) {
@@ -252,9 +254,9 @@ public final class ElytraMotion extends Module {
    private void mAsVoid() {
       if (this.RAsBoolean() && this.oAsBoolean()) {
          this.bAsVoid(this.x);
-         if (Lunexheadles.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)) {
-            ClientLog.XVoidOps("ElytraMotion", "Restored owned elytra");
-            this.JDoubleOps();
+         if (mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)) {
+            ClientLog.XAsVoid("ElytraMotion", "Restored owned elytra");
+            this.JAsVoid();
          } else {
             ClientLog.oAsVoid("ElytraMotion", "Elytra restore prediction differed; retaining ownership for retry");
          }
@@ -262,13 +264,13 @@ public final class ElytraMotion extends Module {
    }
 
    private void bAsVoid(int arg1) {
-      int i = Lunexheadles.field_1724.field_7498.field_7763;
-      Lunexheadles.field_1761.method_2906(i, arg1, 0, class_1713.field_7790, Lunexheadles.field_1724);
-      Lunexheadles.field_1761.method_2906(i, 6, 0, class_1713.field_7790, Lunexheadles.field_1724);
-      Lunexheadles.field_1761.method_2906(i, arg1, 0, class_1713.field_7790, Lunexheadles.field_1724);
+      int i = mc.field_1724.field_7498.field_7763;
+      mc.field_1761.method_2906(i, arg1, 0, class_1713.field_7790, mc.field_1724);
+      mc.field_1761.method_2906(i, 6, 0, class_1713.field_7790, mc.field_1724);
+      mc.field_1761.method_2906(i, arg1, 0, class_1713.field_7790, mc.field_1724);
    }
 
-   private void JDoubleOps() {
+   private void JAsVoid() {
       this.x = -1;
       this.g = class_1799.field_8037;
       this.l = class_1799.field_8037;

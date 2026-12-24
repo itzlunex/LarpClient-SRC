@@ -26,7 +26,7 @@ public final class GuiWorkspace {
          default -> "Modules";
       };
       if (!s.equals(arg0)) {
-         ClientLog.GenericVoidOps("GUI", "Restored obsolete destination {} as {}", arg0, s);
+         ClientLog.GAsVoid("GUI", "Restored obsolete destination {} as {}", arg0, s);
       }
 
       return s;
@@ -36,14 +36,14 @@ public final class GuiWorkspace {
       JsonObject jsonobject = new JsonObject();
       jsonobject.addProperty("category", I);
       jsonobject.add("clickGui", y.save());
-      jsonobject.addProperty("accent", AutoCloseableResource.w);
-      jsonobject.addProperty("secondary", AutoCloseableResource.Q);
+      jsonobject.addProperty("accent", bd.w);
+      jsonobject.addProperty("secondary", bd.Q);
       jsonobject.addProperty("bloom", BloomQuality.U.name());
       jsonobject.addProperty("blur", BloomQuality.v.name());
       jsonobject.addProperty("bloomIntensity", BloomQuality.h);
       jsonobject.addProperty("bloomRadius", BloomQuality.X);
       JsonObject jsonobject1 = new JsonObject();
-      PetGeometryBuilder.forEach((var1xx, var2x) -> {
+      B.forEach((var1xx, var2x) -> {
          JsonArray jsonarray = new JsonArray();
          jsonarray.add(var2x.x());
          jsonarray.add(var2x.y());
@@ -51,7 +51,7 @@ public final class GuiWorkspace {
       });
       jsonobject.add("hud", jsonobject1);
       JsonObject jsonobject2 = new JsonObject();
-      FontPreset.forEach((var1x, var2xx) -> {
+      v.forEach((var1x, var2xx) -> {
          JsonObject jsonobject4 = new JsonObject();
          jsonobject4.addProperty("scale", var2xx.scale());
          jsonobject4.addProperty("hidden", var2xx.hidden());
@@ -68,7 +68,7 @@ public final class GuiWorkspace {
       return jsonobject;
    }
 
-   private static float EntityDistanceCalc(JsonElement arg0, float arg1, float arg2) {
+   private static float CAsFloat(JsonElement arg0, float arg1, float arg2) {
       float f = arg0.getAsFloat();
       if (!Float.isFinite(f)) {
          throw new IllegalArgumentException("Nonfinite post setting");
@@ -77,10 +77,10 @@ public final class GuiWorkspace {
       }
    }
 
-   public static void Obf_863015af(JsonObject arg0) {
+   public static void TAsVoid(JsonObject arg0) {
       m++;
-      FontPreset.clear();
-      PetGeometryBuilder.clear();
+      v.clear();
+      B.clear();
       c = new GuiWorkspace.Type_a(new GuiWorkspace.Type_g(1.0, 0.05), false, true, false);
       y = n;
 
@@ -106,19 +106,19 @@ public final class GuiWorkspace {
                   y = GuiWorkspace.Type_e.load(jsonelement.getAsJsonObject());
                   break;
                case "accent":
-                  AutoCloseableResource.w = jsonelement.getAsInt();
+                  bd.w = jsonelement.getAsInt();
                   break;
                case "secondary":
-                  AutoCloseableResource.Q = jsonelement.getAsInt();
+                  bd.Q = jsonelement.getAsInt();
                   break;
                case "bloom":
                   BloomQuality.U = BloomQuality.Type_w.valueOf(jsonelement.getAsString());
                   break;
                case "bloomIntensity":
-                  BloomQuality.h = EntityDistanceCalc(jsonelement, 0.0F, 2.0F);
+                  BloomQuality.h = CAsFloat(jsonelement, 0.0F, 2.0F);
                   break;
                case "bloomRadius":
-                  BloomQuality.X = EntityDistanceCalc(jsonelement, 0.5F, 3.0F);
+                  BloomQuality.X = CAsFloat(jsonelement, 0.5F, 3.0F);
                   break;
                case "blur":
                   BloomQuality.v = BloomQuality.Type_w.valueOf(jsonelement.getAsString());
@@ -138,7 +138,7 @@ public final class GuiWorkspace {
                   for (Entry entry2 : jsonelement.getAsJsonObject().entrySet()) {
                      try {
                         JsonObject jsonobject1 = ((JsonElement)entry2.getValue()).getAsJsonObject();
-                        FontPreset.put(
+                        v.put(
                            (String)entry2.getKey(),
                            new GuiWorkspace.Type_z(
                               jsonobject1.has("scale") ? jsonobject1.get("scale").getAsDouble() : 1.0,
@@ -154,7 +154,7 @@ public final class GuiWorkspace {
                   for (Entry entry1 : jsonelement.getAsJsonObject().entrySet()) {
                      try {
                         JsonArray jsonarray = ((JsonElement)entry1.getValue()).getAsJsonArray();
-                        PetGeometryBuilder.put((String)entry1.getKey(), new GuiWorkspace.Type_g(jsonarray.get(0).getAsDouble(), jsonarray.get(1).getAsDouble()));
+                        B.put((String)entry1.getKey(), new GuiWorkspace.Type_g(jsonarray.get(0).getAsDouble(), jsonarray.get(1).getAsDouble()));
                      } catch (RuntimeException runtimeexception) {
                         ClientLog.oAsVoid("Config", "Invalid HUD position {} ignored: {}", entry1.getKey(), runtimeexception.toString());
                      }

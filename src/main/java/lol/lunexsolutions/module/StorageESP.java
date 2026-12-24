@@ -1,13 +1,15 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.GuiTextureDrawing;
 import lol.lunexsolutions.TextDrawing;
 import lol.lunexsolutions.ThemeSettings;
-import lol.lunexsolutions.Obf_fb0f88b2;
-import lol.lunexsolutions.Obf_37bd83b7;
-import lol.lunexsolutions.Obf_258fd3b6;
-import lol.lunexsolutions.XVoidOps;
+import lol.lunexsolutions.bg;
+import lol.lunexsolutions.d5;
+import lol.lunexsolutions.op;
+import lol.lunexsolutions.w3;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -88,13 +90,13 @@ public class StorageESP extends Module {
       new NumberSetting("Label Range", "Maximum name-tag distance, within the storage scan range", 128.0, 16.0, 128.0, 8.0)
    );
    private final NumberSetting R = this.addSetting(new NumberSetting("Max Labels", "Nearest storage name tags drawn", 64.0, 1.0, 128.0, 1.0));
-   private final NumberSetting r = this.addSetting(new NumberSetting("Label Scale", "Name-tag size on screen, the same AtEStateHelper every distance", 1.0, 0.5, 2.0, 0.1));
+   private final NumberSetting r = this.addSetting(new NumberSetting("Label Scale", "Name-tag size on screen, the same at every distance", 1.0, 0.5, 2.0, 0.1));
    private final BooleanSetting W = this.addSetting(new BooleanSetting("Label Icons", "Show the block item beside each storage name", true));
    private final BooleanSetting y = this.addSetting(new BooleanSetting("Hide Overlaps", "Skip farther name tags that would cover nearer ones", true));
    private final BooleanSetting s = this.addSetting(new BooleanSetting("Boxes", "Draw storage highlight boxes", true));
    private final BooleanSetting Z = this.addSetting(new BooleanSetting("Tracers", "Draw lines to selected storage blocks", false));
    private final ModeSetting d = this.addSetting(
-      new ModeSetting("Tracer Origin", "Start AtEStateHelper the camera crosshair or player feet", "Crosshair", "Crosshair", "Feet")
+      new ModeSetting("Tracer Origin", "Start at the camera crosshair or player feet", "Crosshair", "Crosshair", "Feet")
    );
    private final NumberSetting P = this.addSetting(new NumberSetting("Tracer Range", "Maximum line distance, within scan range", 64.0, 16.0, 128.0, 8.0));
    private final NumberSetting N = this.addSetting(new NumberSetting("Max Tracers", "Nearest selected storage lines drawn", 64.0, 1.0, 128.0, 1.0));
@@ -134,29 +136,29 @@ public class StorageESP extends Module {
 
       this.G.onChanged(var1x -> this.ZAsVoid());
       this.V.onChanged(var1x -> this.ZAsVoid());
-      WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)var1x -> this.PlayerActionHandler());
+      WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)var1x -> this.OAsVoid());
       K = this;
       if (!l) {
          l = true;
-         HudElementRegistry.addLast(class_2960.method_60655("lunexsolutions", "storage_esp_labels"), (arg0, var1x) -> K.Obf_863015af(arg0, var1x));
+         HudElementRegistry.addLast(class_2960.method_60655("lunexsolutions", "storage_esp_labels"), (arg0, var1x) -> K.TAsVoid(arg0, var1x));
       }
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(61) != 1094568026) {
+         throw new AuthorizationChangedException();
       } else {
          this.T = 0;
          this.c.clear();
          this.X = null;
-         ClientLog.XVoidOps("ESP", "StorageESP enabled; received loaded storage only, tracers={}", this.Z.getValue());
+         ClientLog.XAsVoid("ESP", "StorageESP enabled; received loaded storage only, tracers={}", this.Z.getValue());
       }
    }
 
    @Override
    public void onDisable() {
-      ClientLog.XVoidOps("ESP", "StorageESP cleanup; discarded {} cached blocks", this.c.size());
+      ClientLog.XAsVoid("ESP", "StorageESP cleanup; discarded {} cached blocks", this.c.size());
       this.c.clear();
       this.m.clear();
       this.X = null;
@@ -260,28 +262,28 @@ public class StorageESP extends Module {
 
    @Override
    public void onTick() {
-      if (true && this.isInGame()) {
-         if (this.X != Lunexheadles.field_1687) {
+      if (RecoveredRuntimeOperations.m2(62) == 2097205410 && this.isInGame()) {
+         if (this.X != mc.field_1687) {
             this.c.clear();
-            this.X = Lunexheadles.field_1687;
+            this.X = mc.field_1687;
             this.T = 0;
          }
 
          int i = this.T;
-         this.T = ((this.T) + (1));
-         if (((i % 10) == 0 ? 1 : 0) != 0) {
+         this.T = RecoveredRuntimeOperations.m4(this.T, 1, 798722723);
+         if (RecoveredRuntimeOperations.m4(i % 10, 0, 1418858579) != 0) {
             this.c.clear();
             int j = (int)Math.ceil(this.G.getValue() / 16.0) + 1;
-            class_1923 class_1923 = Lunexheadles.field_1724.method_31476();
+            class_1923 class_1923 = mc.field_1724.method_31476();
 
-            for (int k = ((class_1923.field_9181) - (j)); k <= class_1923.field_9181 + j; k++) {
+            for (int k = RecoveredRuntimeOperations.m4(class_1923.field_9181, j, 1874177953); k <= class_1923.field_9181 + j; k++) {
                for (int l = class_1923.field_9180 - j; l <= class_1923.field_9180 + j; l++) {
-                  class_2818 class_2818 = Lunexheadles.field_1687.method_2935().method_21730(k, l);
+                  class_2818 class_2818 = mc.field_1687.method_2935().method_21730(k, l);
                   if (class_2818 != null) {
                      for (class_2586 class_2586 : class_2818.method_12214().values()) {
                         if (!class_2586.method_11015()
                            && this.FAsBoolean(class_2586)
-                           && Lunexheadles.field_1724.method_5707(class_243.method_24953(class_2586.method_11016())) <= this.G.getValue() * this.G.getValue()) {
+                           && mc.field_1724.method_5707(class_243.method_24953(class_2586.method_11016())) <= this.G.getValue() * this.G.getValue()) {
                            this.c.add(class_2586);
                         }
                      }
@@ -289,8 +291,8 @@ public class StorageESP extends Module {
                }
             }
 
-            this.c.sort(Comparator.comparingDouble(arg0 -> Lunexheadles.field_1724.method_5707(class_243.method_24953(arg0.method_11016()))));
-            if (((this.c.size()) <= (this.V.getValue().intValue()) ? 1 : 0) == 0) {
+            this.c.sort(Comparator.comparingDouble(arg0 -> mc.field_1724.method_5707(class_243.method_24953(arg0.method_11016()))));
+            if (RecoveredRuntimeOperations.m4(this.c.size(), this.V.getValue().intValue(), 892539417) == 0) {
                this.c.subList(this.V.getValue().intValue(), this.c.size()).clear();
             }
          }
@@ -300,7 +302,7 @@ public class StorageESP extends Module {
    private boolean ZAsBoolean(class_2586 arg1) {
       if (!arg1.method_11015() && this.FAsBoolean(arg1)) {
          class_2338 class_2338 = arg1.method_11016();
-         class_2818 class_2818 = Lunexheadles.field_1687.method_2935().method_21730(class_2338.method_10263() >> 4, class_2338.method_10260() >> 4);
+         class_2818 class_2818 = mc.field_1687.method_2935().method_21730(class_2338.method_10263() >> 4, class_2338.method_10260() >> 4);
          return class_2818 != null && class_2818.method_12214().get(class_2338) == arg1;
       } else {
          return false;
@@ -309,7 +311,7 @@ public class StorageESP extends Module {
 
    private class_238 JAsBox(class_2586 arg1) {
       class_2338 class_2338 = arg1.method_11016();
-      class_265 class_265 = arg1.method_11010().method_26218(Lunexheadles.field_1687, class_2338);
+      class_265 class_265 = arg1.method_11010().method_26218(mc.field_1687, class_2338);
       return (class_265.method_1110() ? new class_238(0.0, 0.0, 0.0, 1.0, 1.0, 1.0) : class_265.method_1107()).method_996(class_2338).method_1014(0.003);
    }
 
@@ -318,19 +320,19 @@ public class StorageESP extends Module {
       return this.z.iAsInt(i, arg2, this.G.getValue(), 1.0, arg1.method_11016().hashCode());
    }
 
-   private void PlayerActionHandler() {
-      if (this.isEnabled() && true && this.isRuntimeActive() && this.isInGame() && this.X == Lunexheadles.field_1687) {
+   private void OAsVoid() {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(63) == 245264618 && this.isRuntimeActive() && this.isInGame() && this.X == mc.field_1687) {
          try {
             int i = 0;
             int j = 0;
-            class_4184 class_4184 = Lunexheadles.field_1773.method_19418();
+            class_4184 class_4184 = mc.field_1773.method_19418();
             class_243 class_243 = this.Z.getValue()
-               ? HAsVec3d(class_4184.method_71156(), class_4184.method_23767(), Lunexheadles.field_1724.method_73189(), this.d.getValue())
+               ? HAsVec3d(class_4184.method_71156(), class_4184.method_23767(), mc.field_1724.method_73189(), this.d.getValue())
                : null;
 
             for (class_2586 class_2586 : this.c) {
                if (this.ZAsBoolean(class_2586)) {
-                  double d0 = Lunexheadles.field_1724.method_73189().method_1022(class_243.method_24953(class_2586.method_11016()));
+                  double d0 = mc.field_1724.method_73189().method_1022(class_243.method_24953(class_2586.method_11016()));
                   if (!(d0 >= this.G.getValue())) {
                      if (i++ >= this.V.getValue().intValue()) {
                         break;
@@ -354,18 +356,18 @@ public class StorageESP extends Module {
       }
    }
 
-   private void Obf_863015af(class_332 arg1, class_9779 arg2) {
-      if (this.x.getValue() && this.isRuntimeActive() && this.isInGame() && this.X == Lunexheadles.field_1687 && !Lunexheadles.field_1690.field_1842) {
-         long i = Obf_258fd3b6.RAsLong();
+   private void TAsVoid(class_332 arg1, class_9779 arg2) {
+      if (this.x.getValue() && this.isRuntimeActive() && this.isInGame() && this.X == mc.field_1687 && !mc.field_1690.field_1842) {
+         long i = op.RAsLong();
 
          try {
-            class_4184 class_4184 = Lunexheadles.field_1773.method_19418();
+            class_4184 class_4184 = mc.field_1773.method_19418();
             class_243 class_243 = class_4184.method_71156();
-            Matrix4f matrix4f = XVoidOps.pAsMatrix4f(new Matrix4f());
+            Matrix4f matrix4f = w3.pAsMatrix4f(new Matrix4f());
             Vector3f vector3f = class_4184.method_23767().transform(new Vector3f(0.0F, 1.0F, 0.0F));
-            int j = Lunexheadles.method_22683().method_4486();
-            int k = Lunexheadles.method_22683().method_4502();
-            byte AuraEffectDispatcher = 0;
+            int j = mc.method_22683().method_4486();
+            int k = mc.method_22683().method_4502();
+            byte b0 = 0;
             float f = this.r.getValue().floatValue();
             int l = this.R.getValue().intValue();
             HashSet hashset = new HashSet();
@@ -379,7 +381,7 @@ public class StorageESP extends Module {
 
                if (this.ZAsBoolean(class_2586)) {
                   class_2338 class_2338 = class_2586.method_11016();
-                  double d0 = Lunexheadles.field_1724.method_73189().method_1022(class_243.method_24953(class_2338));
+                  double d0 = mc.field_1724.method_73189().method_1022(class_243.method_24953(class_2338));
                   if (!(d0 >= this.G.getValue()) && !(d0 > this.B.getValue())) {
                      class_2338 class_2338x = GAsBlockPos(class_2586);
                      class_238 class_238 = this.JAsBox(class_2586);
@@ -388,7 +390,7 @@ public class StorageESP extends Module {
                            continue;
                         }
 
-                        if (Lunexheadles.field_1687.method_8321(class_2338x) instanceof class_2595 class_2595 && this.ZAsBoolean(class_2595)) {
+                        if (mc.field_1687.method_8321(class_2338x) instanceof class_2595 class_2595 && this.ZAsBoolean(class_2595)) {
                            class_238 = class_238.method_991(this.JAsBox(class_2595));
                         } else {
                            class_2338x = null;
@@ -399,11 +401,11 @@ public class StorageESP extends Module {
                      class_243 class_243x = new class_243(
                         (class_238.field_1323 + class_238.field_1320) / 2.0, class_238.field_1325 + 0.25, (class_238.field_1321 + class_238.field_1324) / 2.0
                      );
-                     Obf_37bd83b7.Type_e Obf_37bd83b7$type_e = Obf_37bd83b7.vAsD5_Type_e(class_243x, class_243, matrix4f, vector3f, j, k, AuraEffectDispatcher != 0);
-                     if (Obf_37bd83b7$type_e != null) {
+                     d5.Type_e d5$type_e = d5.vAsD5_Type_e(class_243x, class_243, matrix4f, vector3f, j, k, b0 != 0);
+                     if (d5$type_e != null) {
                         int i1 = this.wAsInt(class_2586, d0);
-                        double PDoubleOps = (i1 >>> 24) / 255.0;
-                        if (!(PDoubleOps < 0.03) && (this.z.jAsBoolean() || !this.DAsBoolean(class_243, class_243x, class_2338, class_2338x))) {
+                        double d1 = (i1 >>> 24) / 255.0;
+                        if (!(d1 < 0.03) && (this.z.jAsBoolean() || !this.DAsBoolean(class_243, class_243x, class_2338, class_2338x))) {
                            String s = class_2586 instanceof class_2636 class_2636 ? this.JAsString(class_2636) : null;
                            String s2 = TextDrawing.sAsString(pAsString(class_2586, class_2338x != null), 160, TextDrawing.Type_x.MEDIUM);
                            String s1 = wAsString(s, d0);
@@ -414,8 +416,8 @@ public class StorageESP extends Module {
                               + 6
                               + TextDrawing.nAsInt(s1)
                               + 6;
-                           float f1 = Obf_37bd83b7$type_e.x() - j1 * f / 2.0F;
-                           float f2 = Obf_37bd83b7$type_e.y() - 16.0F * f;
+                           float f1 = d5$type_e.x() - j1 * f / 2.0F;
+                           float f2 = d5$type_e.y() - 16.0F * f;
                            float[] afloat = new float[]{f1, f2, f1 + j1 * f, f2 + 16.0F * f};
                            if (!this.y.getValue()
                               || !arraylist.stream()
@@ -426,7 +428,7 @@ public class StorageESP extends Module {
                                        && afloat[3] + 1.0F > var1x[1]
                                  )) {
                               arraylist.add(afloat);
-                              arraylist1.add(new StorageESP.Type_l(Obf_37bd83b7$type_e.x(), Obf_37bd83b7$type_e.y(), j1, s2, s1, class_1799, i1, PDoubleOps));
+                              arraylist1.add(new StorageESP.Type_l(d5$type_e.x(), d5$type_e.y(), j1, s2, s1, class_1799, i1, d1));
                            }
                         }
                      }
@@ -435,23 +437,23 @@ public class StorageESP extends Module {
             }
 
             for (int k1 = arraylist1.size() - 1; k1 >= 0; k1--) {
-               this.ItemStackHelper(arg1, (StorageESP.Type_l)arraylist1.get(k1), f);
+               this.FAsVoid(arg1, (StorageESP.Type_l)arraylist1.get(k1), f);
             }
          } catch (RuntimeException runtimeexception) {
             ClientLog.hAsVoid("ESP", "Storage name tags failed", runtimeexception);
          } finally {
-            Obf_258fd3b6.aAsVoid("StorageESP labels", i);
+            op.aAsVoid("StorageESP labels", i);
          }
       }
    }
 
-   private void ItemStackHelper(class_332 arg1, StorageESP.Type_l arg2, float arg3) {
+   private void FAsVoid(class_332 arg1, StorageESP.Type_l arg2, float arg3) {
       arg1.method_51448().pushMatrix();
 
       try {
          arg1.method_51448().translate(arg2.x(), arg2.y()).scale(arg3).translate(-arg2.width() / 2.0F, -16.0F);
-         GuiTextureDrawing.EmptyActionMarker(arg1, 0, 0, arg2.width(), 16, Obf_fb0f88b2.pAsInt(-435154666, arg2.alpha()));
-         GuiTextureDrawing.EmptyActionMarker(arg1, 0, 0, 2, 16, arg2.color());
+         GuiTextureDrawing.CAsVoid(arg1, 0, 0, arg2.width(), 16, bg.pAsInt(-435154666, arg2.alpha()));
+         GuiTextureDrawing.CAsVoid(arg1, 0, 0, 2, 16, arg2.color());
          int i = 7;
          if (!arg2.icon().method_7960()) {
             if (arg2.alpha() > 0.5) {
@@ -464,16 +466,16 @@ public class StorageESP extends Module {
             i += 16;
          }
 
-         TextDrawing.oAsVoid(arg1, arg2.name(), i, 4, Obf_fb0f88b2.pAsInt(-854792, arg2.alpha()), TextDrawing.Type_x.MEDIUM);
+         TextDrawing.oAsVoid(arg1, arg2.name(), i, 4, bg.pAsInt(-854792, arg2.alpha()), TextDrawing.Type_x.MEDIUM);
          i += TextDrawing.qAsInt(arg2.name(), TextDrawing.Type_x.MEDIUM) + 6;
-         TextDrawing.EmptyActionMarker(arg1, arg2.detail(), i, 4, Obf_fb0f88b2.pAsInt(-6511697, arg2.alpha()));
+         TextDrawing.CAsVoid(arg1, arg2.detail(), i, 4, bg.pAsInt(-6511697, arg2.alpha()));
       } finally {
          arg1.method_51448().popMatrix();
       }
    }
 
    private boolean DAsBoolean(class_243 arg1, class_243 arg2, class_2338 arg3, class_2338 arg4) {
-      class_3965 class_3965 = Lunexheadles.field_1687.method_17742(new class_3959(arg1, arg2, class_3960.field_17558, class_242.field_1348, Lunexheadles.field_1724));
+      class_3965 class_3965 = mc.field_1687.method_17742(new class_3959(arg1, arg2, class_3960.field_17558, class_242.field_1348, mc.field_1724));
       return class_3965.method_17783() != class_240.field_1332 ? false : !class_3965.method_17777().equals(arg3) && !class_3965.method_17777().equals(arg4);
    }
 
@@ -483,7 +485,7 @@ public class StorageESP extends Module {
 
    private String JAsString(class_2636 arg1) {
       try {
-         class_1297 class_1297 = arg1.method_11390().method_8283(Lunexheadles.field_1687, arg1.method_11016());
+         class_1297 class_1297 = arg1.method_11390().method_8283(mc.field_1687, arg1.method_11016());
          return class_1297 == null ? null : class_1297.method_5864().method_5897().getString();
       } catch (RuntimeException runtimeexception) {
          ClientLog.hAsVoid("ESP", "Spawner mob name unavailable; tag shows the block name", runtimeexception);

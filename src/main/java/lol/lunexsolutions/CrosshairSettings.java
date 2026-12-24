@@ -52,12 +52,12 @@ public final class CrosshairSettings {
 
          CrosshairSettings.Type_p crosshairsettings$type_p = arg1 ? j : Y;
          int i = Math.clamp((long)arg0, 1, 512);
-         int j = IntegerHelper(X, i);
+         int j = HAsInt(X, i);
          if (crosshairsettings$type_p.R == null || j != crosshairsettings$type_p.L) {
             CrosshairSettings.Type_h crosshairsettings$type_h = new CrosshairSettings.Type_h(crosshairsettings$type_p.B, VAsA0_Type_q(X, i));
 
             try {
-               Aura.method_65876(crosshairsettings$type_p.B, crosshairsettings$type_h);
+               n.method_65876(crosshairsettings$type_p.B, crosshairsettings$type_h);
             } catch (RuntimeException runtimeexception) {
                crosshairsettings$type_h.close();
                X = null;
@@ -69,7 +69,7 @@ public final class CrosshairSettings {
 
             crosshairsettings$type_p.R = crosshairsettings$type_h;
             crosshairsettings$type_p.L = j;
-            ClientLog.XVoidOps("Crosshair", "Prepared image AtEStateHelper {}x{} for {} pixels", crosshairsettings$type_h.g.width(), crosshairsettings$type_h.g.height(), i);
+            ClientLog.XAsVoid("Crosshair", "Prepared image at {}x{} for {} pixels", crosshairsettings$type_h.g.width(), crosshairsettings$type_h.g.height(), i);
          }
 
          return new CrosshairSettings.Type_i(crosshairsettings$type_p.B, crosshairsettings$type_p.R.g.width(), crosshairsettings$type_p.R.g.height());
@@ -82,7 +82,7 @@ public final class CrosshairSettings {
       if (Y.R != null || j.R != null) {
          class_1060 class_1060 = class_310.method_1551().method_1531();
          Y.NAsVoid(class_1060);
-         PetMaterialCache.NAsVoid(class_1060);
+         j.NAsVoid(class_1060);
       }
    }
 
@@ -96,9 +96,9 @@ public final class CrosshairSettings {
             CrosshairSettings.Type_q crosshairsettings$type_q;
             try (InputStream inputstream = ((class_3298)optional.get()).method_14482()) {
                CrosshairSettings.Type_c crosshairsettings$type_c = KAsA0_Type_c(inputstream);
-               ClientLog.GenericVoidOps(
+               ClientLog.GAsVoid(
                   "Crosshair",
-                  "Loaded {} ({}), kept AtEStateHelper {}x{}",
+                  "Loaded {} ({}), kept at {}x{}",
                   x,
                   crosshairsettings$type_c.original(),
                   crosshairsettings$type_c.picture().width(),
@@ -138,7 +138,7 @@ public final class CrosshairSettings {
                int i = imagereader.getWidth(0);
                int j = imagereader.getHeight(0);
                if (i > 4096 || j > 4096) {
-                  throw new IOException(i + "x" + j + " is too large; use AtEStateHelper most 4096 pixels per side");
+                  throw new IOException(i + "x" + j + " is too large; use at most 4096 pixels per side");
                }
 
                bufferedimage = imagereader.read(0);
@@ -159,7 +159,7 @@ public final class CrosshairSettings {
       }
    }
 
-   public static int IntegerHelper(CrosshairSettings.Type_q arg0, int arg1) {
+   public static int HAsInt(CrosshairSettings.Type_q arg0, int arg1) {
       int i = 0;
       int j = Math.max(arg0.width(), arg0.height());
 
@@ -174,7 +174,7 @@ public final class CrosshairSettings {
    public static CrosshairSettings.Type_q VAsA0_Type_q(CrosshairSettings.Type_q arg0, int arg1) {
       CrosshairSettings.Type_q crosshairsettings$type_q = arg0;
 
-      for (int i = IntegerHelper(arg0, arg1); i > 0; i--) {
+      for (int i = HAsInt(arg0, arg1); i > 0; i--) {
          crosshairsettings$type_q = bAsA0_Type_q(crosshairsettings$type_q);
       }
 

@@ -3,7 +3,7 @@ package lol.lunexsolutions.obf.q240a4660874b1b31;
 import lol.lunexsolutions.BladeGeometry;
 import lol.lunexsolutions.CosmeticSubmissionHandler;
 import lol.lunexsolutions.WeaponTrailRenderer;
-import lol.lunexsolutions.ViewModelGate;
+import lol.lunexsolutions.li;
 import lol.lunexsolutions.module.Animations;
 import lol.lunexsolutions.module.ViewModel;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -44,7 +44,7 @@ public class HeldItemRendererRenderItemMixin {
 
    @Inject(
       method = {"method_3233(Lnet/minecraft/class_1309;Lnet/minecraft/class_1799;Lnet/minecraft/class_811;Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;I)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void R(class_1309 arg1, class_1799 arg2, class_811 arg3, class_4587 arg4, class_11659 arg5, int arg6, CallbackInfo arg7) {
       arg4.method_22903();
@@ -63,7 +63,7 @@ public class HeldItemRendererRenderItemMixin {
 
    @Inject(
       method = {"method_3233(Lnet/minecraft/class_1309;Lnet/minecraft/class_1799;Lnet/minecraft/class_811;Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;I)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void Z(class_1309 arg1, class_1799 arg2, class_811 arg3, class_4587 arg4, class_11659 arg5, int arg6, CallbackInfo arg7) {
       arg4.method_22909();
@@ -71,7 +71,7 @@ public class HeldItemRendererRenderItemMixin {
 
    @Redirect(
       method = {"method_3233(Lnet/minecraft/class_1309;Lnet/minecraft/class_1799;Lnet/minecraft/class_811;Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;I)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_10444;method_65604(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;III)V"
       )}
@@ -94,7 +94,7 @@ public class HeldItemRendererRenderItemMixin {
          ? CosmeticSubmissionHandler.sAsOrderedRenderCommandQueue(arg3)
          : arg3;
       if (arg9.method_29998() && arg7 == class_310.method_1551().field_1724) {
-         ViewModelGate.AAsVoid(this.S, arg9 == class_811.field_4321, arg2, arg1);
+         li.AAsVoid(this.S, arg9 == class_811.field_4321, arg2, arg1);
       }
 
       if (arg9.method_29998() && arg7 == class_310.method_1551().field_1724) {
@@ -116,7 +116,7 @@ public class HeldItemRendererRenderItemMixin {
 
    @Redirect(
       method = {"method_3228(Lnet/minecraft/class_742;FFLnet/minecraft/class_1268;FLnet/minecraft/class_1799;FLnet/minecraft/class_4587;Lnet/minecraft/class_11659;I)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_759;method_65816(FLnet/minecraft/class_4587;ILnet/minecraft/class_1306;)V",
          ordinal = 2
@@ -135,7 +135,7 @@ public class HeldItemRendererRenderItemMixin {
 
    @Redirect(
       method = {"method_3228(Lnet/minecraft/class_742;FFLnet/minecraft/class_1268;FLnet/minecraft/class_1799;FLnet/minecraft/class_4587;Lnet/minecraft/class_11659;I)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_759;method_3224(Lnet/minecraft/class_4587;Lnet/minecraft/class_1306;F)V",
          ordinal = 4
@@ -168,7 +168,7 @@ public class HeldItemRendererRenderItemMixin {
 
    @Inject(
       method = {"method_3228(Lnet/minecraft/class_742;FFLnet/minecraft/class_1268;FLnet/minecraft/class_1799;FLnet/minecraft/class_4587;Lnet/minecraft/class_11659;I)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void s(
@@ -194,22 +194,22 @@ public class HeldItemRendererRenderItemMixin {
          ViewModel viewmodel = ViewModel.qAsViewModel();
          if (viewmodel != null && viewmodel.isRuntimeActive()) {
             boolean flag = arg4 == class_1268.field_5808 ? arg1.method_6068() == class_1306.field_6182 : arg1.method_6068() != class_1306.field_6182;
-            viewmodel.GenericVoidOps(arg8, arg4, flag);
+            viewmodel.GAsVoid(arg8, arg4, flag);
          }
       }
    }
 
    @Inject(
       method = {"method_22976(FLnet/minecraft/class_4587;Lnet/minecraft/class_11659;Lnet/minecraft/class_746;I)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void N(float arg1, class_4587 arg2, class_11659 arg3, class_746 arg4, int arg5, CallbackInfo arg6) {
-      ViewModelGate.kAsVoid();
+      li.kAsVoid();
    }
 
    @WrapOperation(
       method = {"method_3219(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;IFFLnet/minecraft/class_1306;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1007;method_4220(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;ILnet/minecraft/class_2960;Z)V"
       )},
@@ -219,12 +219,12 @@ public class HeldItemRendererRenderItemMixin {
    private void U(class_1007 arg1, class_4587 arg2, class_11659 arg3, int arg4, class_2960 arg5, boolean arg6, Operation<Void> arg7) {
       Y(arg2, false);
       arg7.call(new Object[]{arg1, arg2, arg3, arg4, arg5, arg6});
-      ViewModelGate.WAsVoid(class_1268.field_5808, false, arg2, ((class_591)arg1.method_4038()).field_3401);
+      li.WAsVoid(class_1268.field_5808, false, arg2, ((class_591)arg1.method_4038()).field_3401);
    }
 
    @WrapOperation(
       method = {"method_3219(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;IFFLnet/minecraft/class_1306;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1007;method_4221(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;ILnet/minecraft/class_2960;Z)V"
       )},
@@ -234,7 +234,7 @@ public class HeldItemRendererRenderItemMixin {
    private void q(class_1007 arg1, class_4587 arg2, class_11659 arg3, int arg4, class_2960 arg5, boolean arg6, Operation<Void> arg7) {
       Y(arg2, true);
       arg7.call(new Object[]{arg1, arg2, arg3, arg4, arg5, arg6});
-      ViewModelGate.WAsVoid(class_1268.field_5808, true, arg2, ((class_591)arg1.method_4038()).field_27433);
+      li.WAsVoid(class_1268.field_5808, true, arg2, ((class_591)arg1.method_4038()).field_27433);
    }
 
    @Unique
@@ -247,7 +247,7 @@ public class HeldItemRendererRenderItemMixin {
 
    @Inject(
       method = {"method_3228(Lnet/minecraft/class_742;FFLnet/minecraft/class_1268;FLnet/minecraft/class_1799;FLnet/minecraft/class_4587;Lnet/minecraft/class_11659;I)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void u(
       class_742 arg1,

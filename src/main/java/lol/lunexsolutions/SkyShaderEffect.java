@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import org.lwjgl.system.MemoryStack;
 
-public abstract class SkyShaderEffect implements AutoCloseableRender {
+public abstract class SkyShaderEffect implements ad {
    private final RenderPipeline t;
    private boolean Q;
    protected double i;
@@ -22,12 +22,12 @@ public abstract class SkyShaderEffect implements AutoCloseableRender {
    }
 
    @Override
-   public final void render(Component_BL arg1) throws IOException {
+   public final void render(bl arg1) throws IOException {
       if (!this.Q) {
          WorldLabelLayout.DAsVoid(this.t);
          this.load(arg1);
          this.Q = true;
-         ClientLog.GenericVoidOps("Sky", "Shader compiled and resources ready: {}", this.t.getFragmentShader());
+         ClientLog.GAsVoid("Sky", "Shader compiled and resources ready: {}", this.t.getFragmentShader());
       }
 
       this.advance(arg1);
@@ -55,39 +55,39 @@ public abstract class SkyShaderEffect implements AutoCloseableRender {
       }
    }
 
-   protected void advance(Component_BL arg1) {
+   protected void advance(bl arg1) {
       this.i = this.i + arg1.a * arg1.U.FAsFloat();
       this.T = (this.T + arg1.a * Math.toRadians(arg1.U.DAsFloat())) % 6.283185307179586;
    }
 
-   protected void load(Component_BL arg1) throws IOException {
+   protected void load(bl arg1) throws IOException {
    }
 
    public void bindTextures(RenderPass arg1) {
    }
 
-   protected abstract void write(Component_BL arg1, ByteBuffer arg2);
+   protected abstract void write(bl arg1, ByteBuffer arg2);
 
-   protected void AAsVoid(Component_BL arg1, ByteBuffer arg2) {
+   protected void AAsVoid(bl arg1, ByteBuffer arg2) {
       this.NAsVoid(arg1, arg2, 1.0F, 1.0F);
    }
 
-   protected void NAsVoid(Component_BL arg1, ByteBuffer arg2, float arg3, float arg4) {
+   protected void NAsVoid(bl arg1, ByteBuffer arg2, float arg3, float arg4) {
       CustomSky customsky = arg1.U;
       fAsVoid(arg2, customsky.YAsNv().zenith());
       fAsVoid(arg2, customsky.YAsNv().horizon());
-      Obf_5819aee9(arg2, (float)this.i, (float)this.T, customsky.tAsFloat(), customsky.RAsBoolean() ? 1.0F : 0.0F);
-      Obf_5819aee9(arg2, customsky.KAsFloat() * arg3, customsky.eAsFloat() * arg4, 0.0F, customsky.AAsFloat());
+      YAsVoid(arg2, (float)this.i, (float)this.T, customsky.tAsFloat(), customsky.RAsBoolean() ? 1.0F : 0.0F);
+      YAsVoid(arg2, customsky.KAsFloat() * arg3, customsky.eAsFloat() * arg4, 0.0F, customsky.AAsFloat());
       fAsVoid(arg2, customsky.aAsInt());
       fAsVoid(arg2, customsky.qAsInt());
    }
 
-   protected static void Obf_5819aee9(ByteBuffer arg0, float arg1, float arg2, float arg3, float arg4) {
+   protected static void YAsVoid(ByteBuffer arg0, float arg1, float arg2, float arg3, float arg4) {
       arg0.putFloat(arg1).putFloat(arg2).putFloat(arg3).putFloat(arg4);
    }
 
    protected static void fAsVoid(ByteBuffer arg0, int arg1) {
-      Obf_5819aee9(arg0, (arg1 >> 16 & 0xFF) / 255.0F, (arg1 >> 8 & 0xFF) / 255.0F, (arg1 & 0xFF) / 255.0F, 1.0F);
+      YAsVoid(arg0, (arg1 >> 16 & 0xFF) / 255.0F, (arg1 >> 8 & 0xFF) / 255.0F, (arg1 & 0xFF) / 255.0F, 1.0F);
    }
 
    @Override

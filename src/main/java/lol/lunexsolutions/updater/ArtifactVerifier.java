@@ -42,7 +42,7 @@ public final class ArtifactVerifier {
    public static final int MAX_ENTRIES = 65535;
    public static final long MAX_EXPANDED_BYTES = 536870912L;
    private static final int MAX_PROPERTIES_BYTES = 16384;
-   private static final Set<String> IDENTITY_FIELDS = Set.of("version", "minecraftVersion", "product", "edition", "loader", "channel", "flavor", "buildId");
+   private static final Set<String> IDENTITY_FIELDS = Set.of("larpVersion", "minecraftVersion", "product", "edition", "loader", "channel", "flavor", "buildId");
 
    private ArtifactVerifier() {
    }
@@ -215,9 +215,9 @@ public final class ArtifactVerifier {
                      )
                    {
                      boolean flag = s.endsWith(".jar") && !zipentry1.isDirectory();
-                     int k = s.equals("lunex-version.properties")
+                     int k = s.equals("larp-version.properties")
                         ? 16384
-                        : (s.equals("fabric.mod.json") ? 131072 : (s.startsWith("lunex/native/") ? 4096 : (flag ? 33554432 : 0)));
+                        : (s.equals("fabric.mod.json") ? 131072 : (s.startsWith("larp/native/") ? 4096 : (flag ? 33554432 : 0)));
                      ByteArrayOutputStream bytearrayoutputstream = k > 0 ? new ByteArrayOutputStream() : null;
                      CRC32 crc32 = new CRC32();
                      long l = 0L;
@@ -249,7 +249,7 @@ public final class ArtifactVerifier {
                         && crc32.getValue() == artifactverifier$central.crc
                         && zipentry1.getCrc() == artifactverifier$central.crc
                         && zipentry1.getSize() == artifactverifier$central.size) {
-                        if (s.equals("lunex-version.properties")) {
+                        if (s.equals("larp-version.properties")) {
                            if (l > 16384L) {
                               throw StrictJson.fail("Identity properties size limit");
                            }
@@ -261,8 +261,8 @@ public final class ArtifactVerifier {
                            }
 
                            abyte2 = bytearrayoutputstream.toByteArray();
-                        } else if (s.startsWith("lunex/native/")) {
-                           if (!s.equals("lunex/native/linux-x64.so") && !s.equals("lunex/native/windows-x64.dll") && !zipentry1.isDirectory()) {
+                        } else if (s.startsWith("larp/native/")) {
+                           if (!s.equals("larp/native/linux-x64.so") && !s.equals("larp/native/windows-x64.dll") && !zipentry1.isDirectory()) {
                               throw StrictJson.fail("Unknown protected native resource");
                            }
 
@@ -384,7 +384,7 @@ public final class ArtifactVerifier {
             properties.getProperty("loader"),
             properties.getProperty("channel"),
             properties.getProperty("flavor"),
-            properties.getProperty("version"),
+            properties.getProperty("larpVersion"),
             properties.getProperty("buildId")
          );
       }
@@ -462,8 +462,8 @@ public final class ArtifactVerifier {
 
    private static String nativePath(String arg0) throws IOException {
       return switch (arg0) {
-         case "linux-x64" -> "lunex/native/linux-x64.so";
-         case "windows-x64" -> "lunex/native/windows-x64.dll";
+         case "linux-x64" -> "larp/native/linux-x64.so";
+         case "windows-x64" -> "larp/native/windows-x64.dll";
          default -> throw StrictJson.fail("Unsupported native platform");
       };
    }

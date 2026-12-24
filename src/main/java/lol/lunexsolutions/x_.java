@@ -33,16 +33,16 @@ public final class x_ {
    public static int LAsInt(class_2338 arg0, int arg1, x_.Type_e arg2) {
       if (arg0.method_10264() <= arg1 - 3 && arg2.GAsX__Type_m(arg0) == x_.Type_m.OPEN) {
          for (int i = 0; i < 3; i++) {
-            byte AuraEffectDispatcher = 1;
+            byte b0 = 1;
 
             for (int j = 0; j < 4; j++) {
                if (!zAsBoolean(arg0.method_10086(j), i, arg2)) {
-                  AuraEffectDispatcher = 0;
+                  b0 = 0;
                   break;
                }
             }
 
-            if (AuraEffectDispatcher != 0) {
+            if (b0 != 0) {
                return i;
             }
          }

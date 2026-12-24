@@ -62,7 +62,7 @@ public class LunexSolutions implements ClientModInitializer {
 
    public void onInitializeClient() {
       r = this;
-      JumpFX.info("LunexSolutions v{} by LunexSolutions - loading...", C);
+      L.info("LunexSolutions v{} by LunexSolutions - loading...", C);
       SessionManager.HAsVoid();
       ActivityReporter.mAsVoid();
       this.E = new ModuleManager();
@@ -76,14 +76,14 @@ public class LunexSolutions implements ClientModInitializer {
       this.T.lAsVoid();
       NotificationHud.GAsW8().nAsVoid();
       AttackRaycast.kAsVoid();
-      lol.lunexsolutions.module.ModuleGeneralRenderer.hAsVoid();
+      lol.lunexsolutions.module.g.hAsVoid();
       ClientLifecycleEvents.CLIENT_STOPPING.register((ClientStopping)arg1 -> {
          this.d.close();
          ActivityReporter.lAsVoid();
          this.U = true;
          this.wAsVoid();
          this.l.hAsVoid();
-         SessionManager.XVoidOps();
+         SessionManager.XAsVoid();
          MicrosoftAccounts.INSTANCE.stop();
          UpdateRuntime.stop();
       });
@@ -91,7 +91,7 @@ public class LunexSolutions implements ClientModInitializer {
       SharedRenderEffects.sAsVoid();
       this.D = KeyBindingHelper.registerKeyBinding(new class_304("key.lunexsolutions.open_gui", class_307.field_1668, 344, j));
       this.z = KeyBindingHelper.registerKeyBinding(new class_304("key.lunexsolutions.open_editor", class_307.field_1668, -1, b));
-      ClientLog.GenericVoidOps("Input", "Module shortcuts use ClickGUI/profile keybinds only; legacy Minecraft module shortcuts are ignored");
+      ClientLog.GAsVoid("Input", "Module shortcuts use ClickGUI/profile keybinds only; legacy Minecraft module shortcuts are ignored");
       ClientPlayConnectionEvents.DISCONNECT.register((Disconnect)(arg1, arg2) -> {
          ActivityReporter.bAsVoid();
          if (!this.U) {
@@ -103,8 +103,8 @@ public class LunexSolutions implements ClientModInitializer {
          }
       });
       ClientTickEvents.END_CLIENT_TICK.register(this::yAsVoid);
-      JumpFX.info("LunexSolutions v{} loaded! {} modules registered.", C, this.E.NAsList().size());
-      JumpFX.info("Press RIGHT SHIFT to open the GUI.");
+      L.info("LunexSolutions v{} loaded! {} modules registered.", C, this.E.NAsList().size());
+      L.info("Press RIGHT SHIFT to open the GUI.");
    }
 
    public void tAsVoid(boolean arg1) {
@@ -126,7 +126,7 @@ public class LunexSolutions implements ClientModInitializer {
 
    public void vAsVoid(int arg1) {
       KeystrokesHud.AAsVoid(arg1);
-      CustomCrosshair.ChunkRegionHelper(arg1);
+      CustomCrosshair.MAsVoid(arg1);
       ClickPulse.HAsVoid(arg1);
       int i = KeybindNames.ZAsInt(arg1);
       if (i != -1) {
@@ -134,12 +134,12 @@ public class LunexSolutions implements ClientModInitializer {
             this.Y.qAsVoid(i);
             this.w.qAsVoid(i);
          } else {
-            this.PlayerActionHandler(i);
+            this.OAsVoid(i);
          }
       }
    }
 
-   public void PlayerActionHandler(int arg1) {
+   public void OAsVoid(int arg1) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       if (!this.U
          && SessionManager.HAsBoolean()
@@ -148,11 +148,11 @@ public class LunexSolutions implements ClientModInitializer {
          && class_310.method_18506() == null
          && class_310.method_1569()
          && !WorldMenu.IAsBoolean()) {
-         this.Y.EmptyActionMarker(arg1);
-         this.w.EmptyActionMarker(arg1);
-         LungeSwap.TextStyleHelper(arg1);
+         this.Y.CAsVoid(arg1);
+         this.w.CAsVoid(arg1);
+         LungeSwap.SAsVoid(arg1);
          RodSwap.WAsVoid(arg1);
-         AutoPearlCatch.JDoubleOps(arg1);
+         AutoPearlCatch.JAsVoid(arg1);
          WindChargeHop.qAsVoid(arg1);
          SwordModels swordmodels = SwordModels.vAsSwordModels();
          if (swordmodels != null) {
@@ -165,18 +165,18 @@ public class LunexSolutions implements ClientModInitializer {
    }
 
    private void yAsVoid(class_310 arg1) {
-      SessionManager.GenericVoidOps();
-      Freecam.XVoidOps();
+      SessionManager.GAsVoid();
+      Freecam.XAsVoid();
       Freelook.lAsVoid();
 
       for (Module module : this.E.NAsList()) {
          module.validateHeldBind();
       }
 
-      this.E.PlayerActionHandler();
+      this.E.OAsVoid();
       AimAssist.aAsVoid();
       WTap.EAsVoid();
-      HudRenderer.EmptyActionMarker(arg1);
+      HudRenderer.CAsVoid(arg1);
       ActivityReporter.HAsVoid(arg1);
       DisplayAliasManager.kAsVoid();
       if (SessionManager.HAsBoolean()) {
@@ -190,7 +190,7 @@ public class LunexSolutions implements ClientModInitializer {
       if (!this.R && arg1.field_1755 instanceof class_442) {
          this.R = true;
          if (!SessionManager.HAsBoolean()) {
-            JumpFX.info("Not authenticated - redirecting to AuthScreen");
+            L.info("Not authenticated - redirecting to AuthScreen");
             arg1.method_1507(new ActivationScreen());
             return;
          }
@@ -209,20 +209,20 @@ public class LunexSolutions implements ClientModInitializer {
             }
          }
 
-         List list = this.Y.BlockPosListUtils();
+         List list = this.Y.CAsList();
          this.w.xAsVoid();
 
          for (SettingShortcuts.Type_x settingshortcuts$type_x : this.l.yAsN7().k.oAsList(this.E.NAsList())) {
             this.w.AAsVoid(settingshortcuts$type_x, settingshortcuts$type_x.code(), KeybindNames.sAsBoolean(j, settingshortcuts$type_x.code()));
          }
 
-         List list1 = this.w.BlockPosListUtils();
+         List list1 = this.w.CAsList();
          int k = arg1.field_1755 == null && arg1.method_18506() == null && arg1.method_1569() && !WorldMenu.IAsBoolean() ? 1 : 0;
          boolean flag = this.D.method_1436();
-         byte AuraEffectDispatcher = 0;
+         byte b0 = 0;
 
          while (this.z.method_1436()) {
-            AuraEffectDispatcher = 1;
+            b0 = 1;
          }
 
          if (!SessionManager.HAsBoolean()) {
@@ -231,14 +231,14 @@ public class LunexSolutions implements ClientModInitializer {
                ClientLog.oAsVoid("Auth", "Authorization unavailable; modules suspended and preferences retained");
             }
          } else if (arg1.field_1724 != null) {
-            if (AuraEffectDispatcher != 0 && k != 0 && !flag && arg1.field_1687 != null) {
+            if (b0 != 0 && k != 0 && !flag && arg1.field_1687 != null) {
                arg1.method_1507(new HudEditorScreen(null));
             } else {
                if (!this.e) {
                   this.e = true;
                   arg1.field_1690.method_42454().method_41748(0.0);
                   arg1.field_1690.method_42448().method_41748(false);
-                  JumpFX.info("Applied AppearanceSync defaults: dynamic FOV off, view bobbing off");
+                  L.info("Applied Lunex defaults: dynamic FOV off, view bobbing off");
                }
 
                if (flag) {
@@ -270,7 +270,7 @@ public class LunexSolutions implements ClientModInitializer {
                         module2.toggle();
                      }
 
-                     NotificationHud.GAsW8().RenderKStage(module2.getDisplayName(), module2.isEnabled());
+                     NotificationHud.GAsW8().KAsVoid(module2.getDisplayName(), module2.isEnabled());
                   }
 
                   for (Object oSc : list1) {
@@ -287,18 +287,18 @@ public class LunexSolutions implements ClientModInitializer {
       Setting setting = arg0.setting();
       String s = arg0.module().getDisplayName() + " " + setting.getDisplayName();
       if (!setting.isVisible()) {
-         ClientLog.XVoidOps("Input", "Setting shortcut {} skipped while the setting is hidden", s);
+         ClientLog.XAsVoid("Input", "Setting shortcut {} skipped while the setting is hidden", s);
       } else {
          try {
             if (setting instanceof BooleanSetting booleansetting) {
                booleansetting.toggle();
-               NotificationHud.GAsW8().RenderKStage(s, booleansetting.getValue());
+               NotificationHud.GAsW8().KAsVoid(s, booleansetting.getValue());
             } else if (setting instanceof ModeSetting modesetting) {
                modesetting.pAsVoid();
                NotificationHud.GAsW8().oAsVoid(modesetting.getModeLabel(modesetting.getValue()), s, NotificationHud.Type_u.INFO, 2000L);
             }
 
-            ClientLog.XVoidOps("Input", "Setting shortcut changed {} to {}", s, setting.getValueAsString());
+            ClientLog.XAsVoid("Input", "Setting shortcut changed {} to {}", s, setting.getValueAsString());
          } catch (RuntimeException runtimeexception) {
             ClientLog.oAsVoid("Input", "Setting shortcut for {} was rejected: {}", s, runtimeexception.toString());
          }
@@ -342,7 +342,7 @@ public class LunexSolutions implements ClientModInitializer {
          }
 
          class_310.method_1551().field_1690.method_1640();
-         ClientLog.GenericVoidOps("Input", "ClickUI shortcut changed to {}", this.D.method_16007().getString());
+         ClientLog.GAsVoid("Input", "ClickUI shortcut changed to {}", this.D.method_16007().getString());
       }
    }
 }

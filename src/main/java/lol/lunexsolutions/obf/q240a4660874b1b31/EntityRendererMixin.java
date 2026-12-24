@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class EntityRendererMixin {
    @Inject(
       method = {"method_62354(Lnet/minecraft/class_1297;Lnet/minecraft/class_10017;F)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void O(class_1297 arg1, class_10017 arg2, float arg3, CallbackInfo arg4) {
       if (arg1 instanceof class_1657 && arg2.field_53337 != null) {

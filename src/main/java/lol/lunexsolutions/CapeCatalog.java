@@ -60,7 +60,7 @@ public final class CapeCatalog {
    }
 
    public static String[] AAsStringArray() {
-      return PetAnimationController.stream().map(CapeCatalog.Type_r::name).toArray(String[]::new);
+      return e.stream().map(CapeCatalog.Type_r::name).toArray(String[]::new);
    }
 
    public static String FAsString(String arg0) {

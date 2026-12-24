@@ -1,6 +1,6 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.EntityPacketProjection;
+import lol.lunexsolutions.db;
 import lol.lunexsolutions.module.Backtrack;
 import lol.lunexsolutions.module.FakeLag;
 import lol.lunexsolutions.module.FakePay;
@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ClientConnectionSendMixin {
    @Inject(
       method = {"method_52906(Lnet/minecraft/class_2596;Lio/netty/channel/ChannelFutureListener;Z)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void L(class_2596<?> arg1, ChannelFutureListener arg2, boolean arg3, CallbackInfo arg4) {
@@ -29,16 +29,16 @@ public class ClientConnectionSendMixin {
          } else if (FakeLag.JAsBoolean() && FakeLag.FAsBoolean((class_2535)(Object)this, arg1, arg2, arg3)) {
             arg4.cancel();
          } else {
-            EntityPacketProjection.uAsVoid(arg1);
+            db.uAsVoid(arg1);
          }
       }
    }
 
    @Inject(
       method = {"method_10759(Lnet/minecraft/class_2596;Lnet/minecraft/class_2547;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private static void Q(class_2596<?> arg0, class_2547 arg1, CallbackInfo arg2) {
-      Backtrack.RenderKStage(arg0, arg1);
+      Backtrack.KAsVoid(arg0, arg1);
    }
 }

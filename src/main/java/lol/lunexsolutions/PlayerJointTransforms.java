@@ -70,7 +70,7 @@ public final class PlayerJointTransforms {
             class_630x.field_3665 = false;
             this.M[i] = class_630x;
             this.j[i] = true;
-            ((ModelPartAccessor)(Object)this.b[i]).walkChildren().put("lunex_walk_joint", class_630x);
+            ((ModelPartAccessor)(Object)this.b[i]).lunexWalkChildren().put("larp_walk_joint", class_630x);
          }
       }
    }
@@ -108,7 +108,7 @@ public final class PlayerJointTransforms {
       return playerjointtransforms$type_u == null ? null : playerjointtransforms$type_u.whole();
    }
 
-   public void TextStyleHelper() {
+   public void SAsVoid() {
       if (this.Y) {
          for (int i = 0; i < 8; i++) {
             if (this.j[i]) {
@@ -162,7 +162,7 @@ public final class PlayerJointTransforms {
       int u, int v, float x, float y, float z, float w, float h, float d, float growX, float growY, float growZ, boolean mirror, float texW, float texH
    ) {
       static PlayerJointTransforms.Type_u ofAsNz_Type_u(class_630 arg0) {
-         return ofAsNz_Type_u(((ModelPartAccessor)(Object)arg0).walkCubes());
+         return ofAsNz_Type_u(((ModelPartAccessor)(Object)arg0).lunexWalkCubes());
       }
 
       static PlayerJointTransforms.Type_u ofAsNz_Type_u(List<class_628> arg0) {
@@ -206,7 +206,7 @@ public final class PlayerJointTransforms {
                   float f12 = -3.4028235E38F;
                   float f13 = 3.4028235E38F;
                   float f14 = -3.4028235E38F;
-                  byte AuraEffectDispatcher = 1;
+                  byte b0 = 1;
                   byte b1 = 1;
 
                   for (class_618 class_618 : aclass_618) {
@@ -214,11 +214,11 @@ public final class PlayerJointTransforms {
                      f12 = Math.max(f12, class_618.comp_3187());
                      f13 = Math.min(f13, class_618.comp_3188());
                      f14 = Math.max(f14, class_618.comp_3188());
-                     AuraEffectDispatcher = (byte)(AuraEffectDispatcher & (Math.abs(class_618.comp_4805() - f5) < 1.0E-4 ? 1 : 0));
+                     b0 = (byte)(b0 & (Math.abs(class_618.comp_4805() - f5) < 1.0E-4 ? 1 : 0));
                      b1 = (byte)(b1 & (Math.abs(class_618.comp_4804() - aclass_618[0].comp_4804()) < 1.0E-4 ? 1 : 0));
                   }
 
-                  if (AuraEffectDispatcher != 0 && f12 > f11 && f14 > f13) {
+                  if (b0 != 0 && f12 > f11 && f14 > f13) {
                      f15 = f / (f12 - f11);
                      f16 = f2 / (f14 - f13);
                   }

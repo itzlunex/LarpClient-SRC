@@ -30,7 +30,7 @@ public abstract class FluidRendererMixin {
 
    @ModifyArg(
       method = {"method_23072(Lnet/minecraft/class_4588;FFFFFFFFI)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_4588;method_22915(FFFF)Lnet/minecraft/class_4588;"
       )},

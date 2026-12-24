@@ -38,8 +38,8 @@ public final class WorldColorPostEffect {
    private static int u = -1;
    private static boolean K;
 
-   public static void EmptyActionMarker(int arg0) {
-      I = JDoubleOps.RDoubleOps();
+   public static void CAsVoid(int arg0) {
+      I = mb.RAsDouble();
       q = arg0;
    }
 
@@ -47,28 +47,28 @@ public final class WorldColorPostEffect {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       WorldColor worldcolor = WorldColor.FAsWorldColor();
       if (class_310.field_1687 != null) {
-         double d0 = Math.max(0.0, 1.0 - (JDoubleOps.RDoubleOps() - I) / 0.24);
+         double d0 = Math.max(0.0, 1.0 - (mb.RAsDouble() - I) / 0.24);
          d0 *= d0;
          int i = worldcolor != null && worldcolor.isRuntimeActive() ? 1 : 0;
          if (i != 0 || d0 != 0.0) {
             if (u != BloomQuality.J) {
-               Obf_5819aee9();
+               YAsVoid();
                K = false;
                u = BloomQuality.J;
             }
 
             if (!K) {
-               long j = Obf_258fd3b6.RAsLong();
+               long j = op.RAsLong();
 
                try {
                   if (d == null) {
                      WorldLabelLayout.DAsVoid(k);
-                     d = RenderSystem.getDevice().createBuffer(() -> "lunex WorldColor parameters", 136, 96L);
-                     ClientLog.GenericVoidOps("Shader", "WorldColor shader loaded");
+                     d = RenderSystem.getDevice().createBuffer(() -> "Larp WorldColor parameters", 136, 96L);
+                     ClientLog.GAsVoid("Shader", "WorldColor shader loaded");
                   }
 
                   class_276 class_276 = class_310.method_1522();
-                  FontPreset.ItemStackHelper(class_276.field_1482, class_276.field_1481, 1, BloomFramebuffers.Type_b.COLOR);
+                  v.FAsVoid(class_276.field_1482, class_276.field_1481, 1, BloomFramebuffers.Type_b.COLOR);
                   BloomQuality.aAsVoid(WorldLabelLayout.u, class_276, v.f);
                   CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
                   MemoryStack memorystack = MemoryStack.stackPush();
@@ -85,7 +85,7 @@ public final class WorldColorPostEffect {
                      NAsVoid(bytebuffer, q, (float)d0);
                      bytebuffer.putFloat(1.0F / class_276.field_1482).putFloat(1.0F / class_276.field_1481).putFloat(0.0F).putFloat(0.0F);
                      bytebuffer.flip();
-                     commandencoder.writeToBuffer(PetParticleEmitter.slice(), bytebuffer);
+                     commandencoder.writeToBuffer(d.slice(), bytebuffer);
                   } catch (Throwable throwable3) {
                      if (memorystack != null) {
                         try {
@@ -102,11 +102,11 @@ public final class WorldColorPostEffect {
                      memorystack.close();
                   }
 
-                  RenderPass renderpass = commandencoder.createRenderPass(() -> "lunex WorldColor grade + impact", class_276.method_71639(), OptionalInt.empty());
+                  RenderPass renderpass = commandencoder.createRenderPass(() -> "Larp WorldColor grade + impact", class_276.method_71639(), OptionalInt.empty());
 
                   try {
                      renderpass.setPipeline(k);
-                     renderpass.setUniform("Grade", PetParticleEmitter.slice());
+                     renderpass.setUniform("Grade", d.slice());
                      renderpass.bindTexture("Source", v.f.method_71639(), RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR));
                      renderpass.draw(0, 3);
                   } catch (Throwable throwable2) {
@@ -126,12 +126,12 @@ public final class WorldColorPostEffect {
                   }
                } catch (RuntimeException runtimeexception) {
                   K = true;
-                  Obf_5819aee9();
+                  YAsVoid();
                   ClientLog.lAsVoid(
                      "WorldColor", "WorldPostRenderer stage=grade framebuffer=scene shader=post/world_color; disabled until reload", runtimeexception
                   );
                } finally {
-                  Obf_258fd3b6.aAsVoid("WorldColor", j);
+                  op.aAsVoid("WorldColor", j);
                }
             }
          }
@@ -142,17 +142,17 @@ public final class WorldColorPostEffect {
       arg0.putFloat((arg1 >> 16 & 0xFF) / 255.0F).putFloat((arg1 >> 8 & 0xFF) / 255.0F).putFloat((arg1 & 0xFF) / 255.0F).putFloat(arg2);
    }
 
-   public static void Obf_5819aee9() {
-      FontPreset.close();
+   public static void YAsVoid() {
+      v.close();
       if (d != null) {
-         PetParticleEmitter.close();
+         d.close();
          d = null;
       }
    }
 
    public static void fAsVoid() {
       I = -100.0;
-      Obf_5819aee9();
+      YAsVoid();
    }
 
    private static class_2960 ZAsIdentifier(String arg0) {

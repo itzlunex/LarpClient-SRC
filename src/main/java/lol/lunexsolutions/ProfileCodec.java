@@ -31,7 +31,7 @@ public final class ProfileCodec {
       jsonobject.addProperty("description", "");
       jsonobject.add("tags", new JsonArray());
       jsonobject.addProperty("minecraftVersion", BuildMetadata.e);
-      jsonobject.addProperty("version", BuildMetadata.I);
+      jsonobject.addProperty("larpVersion", BuildMetadata.I);
       jsonobject.add("schemaVersion", arg1.get("schema").deepCopy());
       JsonObject jsonobject1 = arg1.deepCopy();
       if (jsonobject1.has("ui")) {
@@ -63,7 +63,7 @@ public final class ProfileCodec {
 
    public static ProfileCodec.Type_t VAsAg_Type_t(JsonObject arg0, List<Module> arg1) {
       String s = IAsString(MAsString(arg0, "name", 32));
-      String s1 = MAsString(arg0, "version", 40);
+      String s1 = MAsString(arg0, "larpVersion", 40);
       String s2 = MAsString(arg0, "minecraftVersion", 40);
 
       for (String s3 : List.of(s1, s2)) {
@@ -73,14 +73,14 @@ public final class ProfileCodec {
       }
 
       if (arg0.has("schemaVersion")) {
-         Obf_5819aee9(arg0.get("schemaVersion"), 1.0, 2.147483647E9, true);
+         YAsVoid(arg0.get("schemaVersion"), 1.0, 2.147483647E9, true);
       }
 
       JsonObject jsonobject = aAsJsonObject(DAsJsonObject(arg0.get("config")));
       if (!s1.equals(BuildMetadata.I) || !s2.equals(BuildMetadata.e)) {
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "Config",
-            "Accepted profile from lunex {} / Minecraft {} for lunex {} / Minecraft {}; unavailable settings stay saved",
+            "Accepted profile from Larp {} / Minecraft {} for Larp {} / Minecraft {}; unavailable settings stay saved",
             s1,
             s2,
             BuildMetadata.I,
@@ -130,7 +130,7 @@ public final class ProfileCodec {
          jsonobject.add("ui", new JsonObject());
       }
 
-      Obf_5819aee9(jsonobject.get("schema"), 1.0, 2.147483647E9, true);
+      YAsVoid(jsonobject.get("schema"), 1.0, 2.147483647E9, true);
       JsonObject jsonobject3 = DAsJsonObject(jsonobject.get("modules"));
       if (jsonobject3.size() > 200) {
          throw new IllegalArgumentException("Too many modules");
@@ -144,7 +144,7 @@ public final class ProfileCodec {
             }
 
             if (jsonobject2.has("keybind")) {
-               Obf_5819aee9(jsonobject2.get("keybind"), -1.0, 348.0, true);
+               YAsVoid(jsonobject2.get("keybind"), -1.0, 348.0, true);
             }
 
             if (jsonobject2.has("settings") && DAsJsonObject(jsonobject2.get("settings")).size() > 200) {
@@ -199,14 +199,14 @@ public final class ProfileCodec {
                   HAsVoid(jsonelement, arg1 + 1, arg2, arg3);
                }
             } else if (arg0.getAsJsonPrimitive().isNumber()) {
-               Obf_5819aee9(arg0, -1.0E15, 1.0E15, false);
+               YAsVoid(arg0, -1.0E15, 1.0E15, false);
             } else if (arg0.getAsJsonPrimitive().isString()) {
                String s1 = arg0.getAsString();
                if (s1.length() > 8192 || s1.chars().anyMatch(var0x -> Character.isISOControl(var0x) && var0x != 9 && var0x != 10 && var0x != 13)) {
                   throw new IllegalArgumentException("Invalid profile text");
                }
 
-               if (arg3 && PetAnimationController.matcher(s1).find()) {
+               if (arg3 && E.matcher(s1).find()) {
                   throw new IllegalArgumentException(
                      "Text that looks like a credential, such as \"Bearer ...\", cannot be shared. Change it, then share again."
                   );
@@ -234,24 +234,24 @@ public final class ProfileCodec {
                break;
             case "accent":
             case "secondary":
-               Obf_5819aee9(jsonelement, -2.147483648E9, 2.147483647E9, true);
+               YAsVoid(jsonelement, -2.147483648E9, 2.147483647E9, true);
                break;
             case "bloom":
             case "blur":
                MAsString(arg0, (String)entry1.getKey(), 128);
                break;
             case "bloomIntensity":
-               Obf_5819aee9(jsonelement, 0.0, 2.0, false);
+               YAsVoid(jsonelement, 0.0, 2.0, false);
                break;
             case "bloomRadius":
-               Obf_5819aee9(jsonelement, 0.5, 3.0, false);
+               YAsVoid(jsonelement, 0.5, 3.0, false);
                break;
             case "hudEditor":
                JsonObject jsonobject = DAsJsonObject(jsonelement);
 
                for (String s2 : List.of("x", "y")) {
                   if (jsonobject.has(s2)) {
-                     Obf_5819aee9(jsonobject.get(s2), 0.0, 1.0, false);
+                     YAsVoid(jsonobject.get(s2), 0.0, 1.0, false);
                   }
                }
 
@@ -277,7 +277,7 @@ public final class ProfileCodec {
 
                for (String s4 : List.of("moduleScroll", "settingScroll")) {
                   if (jsonobject1.has(s4)) {
-                     Obf_5819aee9(jsonobject1.get(s4), 0.0, 100000.0, true);
+                     YAsVoid(jsonobject1.get(s4), 0.0, 100000.0, true);
                   }
                }
                break;
@@ -295,12 +295,12 @@ public final class ProfileCodec {
                      }
 
                      for (JsonElement jsonelement1 : ((JsonElement)entry.getValue()).getAsJsonArray()) {
-                        Obf_5819aee9(jsonelement1, 0.0, 1.0, false);
+                        YAsVoid(jsonelement1, 0.0, 1.0, false);
                      }
                   } else {
                      JsonObject jsonobject3 = DAsJsonObject((JsonElement)entry.getValue());
                      if (jsonobject3.has("scale")) {
-                        Obf_5819aee9(jsonobject3.get("scale"), 0.5, 2.5, false);
+                        YAsVoid(jsonobject3.get("scale"), 0.5, 2.5, false);
                      }
 
                      if (jsonobject3.has("hidden")) {
@@ -340,7 +340,7 @@ public final class ProfileCodec {
       }
    }
 
-   public static void Obf_5819aee9(JsonElement arg0, double arg1, double arg3, boolean arg5) {
+   public static void YAsVoid(JsonElement arg0, double arg1, double arg3, boolean arg5) {
       if (arg0 != null && arg0.isJsonPrimitive() && arg0.getAsJsonPrimitive().isNumber()) {
          double d0 = arg0.getAsDouble();
          if (!Double.isFinite(d0) || d0 < arg1 || d0 > arg3 || arg5 && d0 != Math.rint(d0)) {
@@ -367,6 +367,6 @@ public final class ProfileCodec {
       }
    }
 
-   public record Type_t(String name, String version, String minecraftVersion, int modules, int enabled, JsonObject config) {
+   public record Type_t(String name, String lunexVersion, String minecraftVersion, int modules, int enabled, JsonObject config) {
    }
 }

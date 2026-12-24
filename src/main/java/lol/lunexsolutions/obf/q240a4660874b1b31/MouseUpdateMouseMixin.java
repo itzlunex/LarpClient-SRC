@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 public abstract class MouseUpdateMouseMixin {
    @ModifyArgs(
       method = {"method_1606(D)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_746;method_5872(DD)V"
       )}
@@ -29,7 +29,7 @@ public abstract class MouseUpdateMouseMixin {
 
    @Inject(
       method = {"method_1598(JDD)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void W(long arg1, double arg3, double arg5, CallbackInfo arg7) {

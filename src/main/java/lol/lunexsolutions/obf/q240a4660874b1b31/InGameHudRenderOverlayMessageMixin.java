@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class InGameHudRenderOverlayMessageMixin {
    @ModifyExpressionValue(
       method = {"method_55800(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "FIELD",
          target = "Lnet/minecraft/class_329;field_2018:Lnet/minecraft/class_2561;"
       )}

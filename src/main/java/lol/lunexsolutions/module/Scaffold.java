@@ -1,14 +1,16 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.BlockPlacementController;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.PlacementPreview;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.PlayerStateCheck;
-import lol.lunexsolutions.BlockMathUtils;
-import lol.lunexsolutions.FloatArrayMath;
-import lol.lunexsolutions.AuraCombatState;
-import lol.lunexsolutions.ModuleKeyBinding;
+import lol.lunexsolutions.dq;
+import lol.lunexsolutions.ds;
+import lol.lunexsolutions.m1;
+import lol.lunexsolutions.p5;
+import lol.lunexsolutions.r6;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
@@ -31,12 +33,12 @@ import net.minecraft.class_746;
 
 public final class Scaffold extends Module implements BlockPlacementController.Type_n, PlacementPreview.Type_e {
    private static Scaffold f;
-   private final BooleanSetting b = this.addSetting(new BooleanSetting("Auto AuraEffectDispatcher", "Use suitable hotbar blocks and restore your selected slot", true));
+   private final BooleanSetting b = this.addSetting(new BooleanSetting("Auto Switch", "Use suitable hotbar blocks and restore your selected slot", true));
    private final BooleanSetting i = this.addSetting(
       new BooleanSetting("Safe Walk", "Use vanilla ledge protection while grounded; jumping and sneak remain manual", true)
    );
    private final BooleanSetting C = this.addSetting(
-      new BooleanSetting("Keep Height", "Build AtEStateHelper the height captured when enabled or when this setting changes", false)
+      new BooleanSetting("Keep Height", "Build at the height captured when enabled or when this setting changes", false)
    );
    private final ModeSetting k = this.addSetting(
       new ModeSetting("Rotation", "Turn the actual player while keeping mouse look free", "Instant", "Instant", "Smooth")
@@ -52,7 +54,7 @@ public final class Scaffold extends Module implements BlockPlacementController.T
    private final BooleanSetting L = this.addSetting(new BooleanSetting("Pause Using Item", "Pause while eating or using an item", true));
    private final BooleanSetting Q = this.addSetting(new BooleanSetting("Pause Mining", "Pause while the attack key is held", true));
    private final PlacementPreview G = new PlacementPreview(this, arg1 -> this.addSetting(arg1));
-   private final FloatArrayMath U = new FloatArrayMath();
+   private final m1 U = new m1();
    private Object J;
    private Object M;
    private class_2338 o;
@@ -69,13 +71,13 @@ public final class Scaffold extends Module implements BlockPlacementController.T
       f = this;
       this.T.visibleWhen(() -> this.k.pAsBoolean("Smooth"));
       this.C.onChanged(arg1 -> {
-         this.Obf_863015af();
+         this.TAsVoid();
          if (this.isInGame()) {
-            this.X = BlockMathUtils.vAsInt(Lunexheadles.field_1724.method_23318());
+            this.X = ds.vAsInt(mc.field_1724.method_23318());
          }
       });
-      this.k.onChanged(arg1 -> this.Obf_863015af());
-      this.b.onChanged(arg1 -> this.Obf_863015af());
+      this.k.onChanged(arg1 -> this.TAsVoid());
+      this.b.onChanged(arg1 -> this.TAsVoid());
    }
 
    public static Scaffold FAsScaffold() {
@@ -89,7 +91,7 @@ public final class Scaffold extends Module implements BlockPlacementController.T
 
    @Override
    public Set<k> getNetworkImpacts() {
-      return Set.of(lol.lunexsolutions.module.ModuleKeystrokesHud.SERVER_STATE_MODIFYING);
+      return Set.of(lol.lunexsolutions.module.k.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -112,20 +114,20 @@ public final class Scaffold extends Module implements BlockPlacementController.T
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(488) != 585621942) {
+         throw new AuthorizationChangedException();
       } else {
          getMc();
-         this.Obf_863015af();
+         this.TAsVoid();
          this.d = 0;
-         this.J = Lunexheadles.field_1687;
-         this.M = Lunexheadles.field_1724;
-         this.X = BlockMathUtils.vAsInt(Lunexheadles.field_1724.method_23318());
+         this.J = mc.field_1687;
+         this.M = mc.field_1724;
+         this.X = ds.vAsInt(mc.field_1724.method_23318());
          this.E = "Ready";
          this.r = "";
          this.u = 0L;
-         this.G.TextStyleHelper();
-         ClientLog.GenericVoidOps(
+         this.G.SAsVoid();
+         ClientLog.GAsVoid(
             this.getName(),
             "Enabled: real {} player aim, free camera, native placement, safe walk={}, keep height={}; selected slot is restored",
             this.k.getValue(),
@@ -137,34 +139,34 @@ public final class Scaffold extends Module implements BlockPlacementController.T
 
    @Override
    public void onDisable() {
-      this.Obf_863015af();
+      this.TAsVoid();
       this.J = this.M = null;
       this.d = 0;
       this.E = "Inactive";
-      ClientLog.XVoidOps(this.getName(), "Released placement, independent camera and ledge protection");
+      ClientLog.XAsVoid(this.getName(), "Released placement, independent camera and ledge protection");
    }
 
-   private void Obf_863015af() {
+   private void TAsVoid() {
       this.o = null;
       this.R = false;
       this.U.aAsVoid();
       this.G.rAsVoid();
       BlockPlacementController.WAsVoid(this);
-      AuraCombatState.GenericVoidOps(AuraCombatState.Type_u.SCAFFOLD);
+      p5.GAsVoid(p5.Type_u.SCAFFOLD);
    }
 
    private boolean pAsBoolean() {
       if (this.isRuntimeActive()
-         && Lunexheadles != null
-         && Lunexheadles.field_1724 != null
-         && Lunexheadles.field_1687 != null
-         && this.J == Lunexheadles.field_1687
-         && this.M == Lunexheadles.field_1724
-         && Lunexheadles.field_1724.method_5805()
-         && !Lunexheadles.field_1724.method_7325()
-         && Lunexheadles.field_1755 == null
-         && Lunexheadles.method_1569()) {
-         class_746 class_746 = Lunexheadles.field_1724;
+         && mc != null
+         && mc.field_1724 != null
+         && mc.field_1687 != null
+         && this.J == mc.field_1687
+         && this.M == mc.field_1724
+         && mc.field_1724.method_5805()
+         && !mc.field_1724.method_7325()
+         && mc.field_1755 == null
+         && mc.method_1569()) {
+         class_746 class_746 = mc.field_1724;
          return !class_746.method_5765()
             && !class_746.method_6128()
             && !class_746.method_31549().field_7479
@@ -176,7 +178,7 @@ public final class Scaffold extends Module implements BlockPlacementController.T
             && !class_746.method_5771()
             && class_746.field_6017 <= 3.0
             && (!this.L.getValue() || !class_746.method_6115())
-            && (!this.Q.getValue() || !Lunexheadles.field_1690.field_1886.method_1434());
+            && (!this.Q.getValue() || !mc.field_1690.field_1886.method_1434());
       } else {
          return false;
       }
@@ -185,7 +187,7 @@ public final class Scaffold extends Module implements BlockPlacementController.T
    private boolean EAsBoolean() {
       if (!this.pAsBoolean() || !b_.jAsBoolean() || b_.MAsBoolean()) {
          return false;
-      } else if (!AuraCombatState.fAsBoolean(AuraCombatState.Type_u.SCAFFOLD)) {
+      } else if (!p5.fAsBoolean(p5.Type_u.SCAFFOLD)) {
          return false;
       } else {
          Fly fly = Fly.bAsFly();
@@ -199,49 +201,49 @@ public final class Scaffold extends Module implements BlockPlacementController.T
    }
 
    public boolean bAsBoolean() {
-      return this.isEnabled() && true
-         ? this.pAsBoolean() && (this.o != null || this.R && Lunexheadles.field_1724.field_6012 - this.P >= 0 && Lunexheadles.field_1724.field_6012 - this.P <= 3)
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(489) == 1262844411
+         ? this.pAsBoolean() && (this.o != null || this.R && mc.field_1724.field_6012 - this.P >= 0 && mc.field_1724.field_6012 - this.P <= 3)
          : false;
    }
 
    @Override
    public void aimPlacement(float arg1, float arg2) {
-      if (this.isEnabled() && true && this.EAsBoolean() && b_.nAsBoolean(this)) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(490) == 1752942167 && this.EAsBoolean() && b_.nAsBoolean(this)) {
          float[] afloat = this.k.pAsBoolean("Smooth")
-            ? this.U.DAsFloatArray(Lunexheadles.field_1724.field_6012, Lunexheadles.field_1724.method_36454(), Lunexheadles.field_1724.method_36455(), arg1, arg2, this.T.getValue())
+            ? this.U.DAsFloatArray(mc.field_1724.field_6012, mc.field_1724.method_36454(), mc.field_1724.method_36455(), arg1, arg2, this.T.getValue())
             : new float[]{arg1, arg2};
-         PlayerStateCheck.RAsVoid(this, PlayerStateCheck.Type_s.PLACEMENT, afloat[0], afloat[1], 1.0);
-         if (!PlayerStateCheck.CAsBoolean(PlayerStateCheck.Type_s.PLACEMENT)) {
+         dq.RAsVoid(this, dq.Type_s.PLACEMENT, afloat[0], afloat[1], 1.0);
+         if (!dq.CAsBoolean(dq.Type_s.PLACEMENT)) {
             this.R = false;
-            AuraCombatState.GenericVoidOps(AuraCombatState.Type_u.SCAFFOLD);
+            p5.GAsVoid(p5.Type_u.SCAFFOLD);
          } else {
-            AuraCombatState.jAsVoid(AuraCombatState.Type_u.SCAFFOLD);
+            p5.jAsVoid(p5.Type_u.SCAFFOLD);
             this.R = true;
-            this.P = Lunexheadles.field_1724.field_6012;
+            this.P = mc.field_1724.field_6012;
          }
       }
    }
 
    public float UAsFloat(float arg1) {
-      if (!this.isEnabled() || false) {
+      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(491) != 371608510) {
          return arg1;
-      } else if (this.isRuntimeActive() && AuraCombatState.AuraCombatState() == AuraCombatState.Type_u.SCAFFOLD) {
-         Lunexheadles.field_1724.method_5847(Lunexheadles.field_1724.method_36454());
-         return Lunexheadles.field_1724.method_36454();
+      } else if (this.isRuntimeActive() && p5.NAsP5_Type_u() == p5.Type_u.SCAFFOLD) {
+         mc.field_1724.method_5847(mc.field_1724.method_36454());
+         return mc.field_1724.method_36454();
       } else {
          return arg1;
       }
    }
 
    public static boolean yAsBoolean(class_1657 arg0) {
-      if (f != null && f.isEnabled() && true) {
+      if (f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(492) == 1774519906) {
          Scaffold scaffold = f;
          return scaffold != null
             && arg0 == getMc().field_1724
             && scaffold.i.getValue()
             && scaffold.EAsBoolean()
             && arg0.method_24828()
-            && !Lunexheadles.field_1690.field_1832.method_1434();
+            && !mc.field_1690.field_1832.method_1434();
       } else {
          return false;
       }
@@ -268,14 +270,14 @@ public final class Scaffold extends Module implements BlockPlacementController.T
 
    private List<class_1792> AAsList() {
       LinkedHashSet linkedhashset = new LinkedHashSet();
-      class_1661 class_1661 = Lunexheadles.field_1724.method_31548();
-      class_1799 class_1799 = Lunexheadles.field_1724.method_6047();
-      class_1799 class_1799x = Lunexheadles.field_1724.method_6079();
-      if (nAsBoolean(class_1799, Lunexheadles.field_1687, Lunexheadles.field_1724.method_24515())) {
+      class_1661 class_1661 = mc.field_1724.method_31548();
+      class_1799 class_1799 = mc.field_1724.method_6047();
+      class_1799 class_1799x = mc.field_1724.method_6079();
+      if (nAsBoolean(class_1799, mc.field_1687, mc.field_1724.method_24515())) {
          linkedhashset.add(class_1799.method_7909());
       }
 
-      if (nAsBoolean(class_1799x, Lunexheadles.field_1687, Lunexheadles.field_1724.method_24515())) {
+      if (nAsBoolean(class_1799x, mc.field_1687, mc.field_1724.method_24515())) {
          linkedhashset.add(class_1799x.method_7909());
       }
 
@@ -284,7 +286,7 @@ public final class Scaffold extends Module implements BlockPlacementController.T
 
          for (int i = 0; i < 9; i++) {
             class_1799 class_1799xx = class_1661.method_5438(i);
-            if (nAsBoolean(class_1799xx, Lunexheadles.field_1687, Lunexheadles.field_1724.method_24515())) {
+            if (nAsBoolean(class_1799xx, mc.field_1687, mc.field_1724.method_24515())) {
                arraylist.add(class_1799xx);
             }
          }
@@ -297,13 +299,13 @@ public final class Scaffold extends Module implements BlockPlacementController.T
    }
 
    private List<class_2338> qAsList() {
-      class_243 class_243 = ModuleKeyBinding.JAsVec3d().method_1021(this.A.getValue());
-      class_243 class_243x = Lunexheadles.field_1724.method_18798().method_18805(1.0, 0.0, 1.0);
-      return BlockMathUtils.oAsList(
-         Lunexheadles.field_1724.method_73189(),
-         Lunexheadles.field_1724.method_5829(),
+      class_243 class_243 = r6.JAsVec3d().method_1021(this.A.getValue());
+      class_243 class_243x = mc.field_1724.method_18798().method_18805(1.0, 0.0, 1.0);
+      return ds.oAsList(
+         mc.field_1724.method_73189(),
+         mc.field_1724.method_5829(),
          class_243.method_1019(class_243x),
-         this.C.getValue() ? this.X : BlockMathUtils.vAsInt(Lunexheadles.field_1724.method_23318())
+         this.C.getValue() ? this.X : ds.vAsInt(mc.field_1724.method_23318())
       );
    }
 
@@ -313,30 +315,30 @@ public final class Scaffold extends Module implements BlockPlacementController.T
       if (!arg1.equals(this.r) && i - this.u >= 2000000000L) {
          this.r = arg1;
          this.u = i;
-         ClientLog.XVoidOps(this.getName(), "{}; will retry when the current placement conditions permit", arg1);
+         ClientLog.XAsVoid(this.getName(), "{}; will retry when the current placement conditions permit", arg1);
       }
    }
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(493) == 297517146) {
          BlockPlacementController.WAsVoid(this);
          this.o = null;
-         if (((this.EAsBoolean()) != 0 ? 1 : 0) == 0) {
-            this.Obf_863015af();
+         if (RecoveredRuntimeOperations.m4(this.EAsBoolean(), 0, 357568917) == 0) {
+            this.TAsVoid();
             this.cAsVoid("Paused: screen, movement, item use or another camera owns control");
          } else {
-            if (((this.bAsBoolean()) != 0 ? 1 : 0) == 0) {
-               AuraCombatState.GenericVoidOps(AuraCombatState.Type_u.SCAFFOLD);
+            if (RecoveredRuntimeOperations.m4(this.bAsBoolean(), 0, 693177153) == 0) {
+               p5.GAsVoid(p5.Type_u.SCAFFOLD);
             }
 
-            if (((Lunexheadles.field_1724.field_6012) >= (this.d) ? 1 : 0) == 0) {
+            if (RecoveredRuntimeOperations.m4(mc.field_1724.field_6012, this.d, 1530297760) == 0) {
                this.G.mAsVoid(null);
                this.E = "Placement delay";
             } else {
                List list = this.AAsList();
-               if (((list.isEmpty()) == 0 ? 1 : 0) == 0) {
-                  this.Obf_863015af();
+               if (RecoveredRuntimeOperations.m4(list.isEmpty(), 0, 1574668388) == 0) {
+                  this.TAsVoid();
                   this.cAsVoid("No suitable blocks in held hands or hotbar");
                } else {
                   for (class_2338 class_2338 : this.qAsList()) {
@@ -354,13 +356,13 @@ public final class Scaffold extends Module implements BlockPlacementController.T
                                  this.b.getValue(),
                                  () -> this.EAsBoolean() && class_2338.equals(this.o) && this.qAsList().contains(class_2338),
                                  var1x -> {
-                                    this.d = Lunexheadles.field_1724.field_6012 + this.t.getValue().intValue() + 1;
+                                    this.d = mc.field_1724.field_6012 + this.t.getValue().intValue() + 1;
                                     this.E = var1x ? "Bridging" : "Placement rejected; retrying";
                                  }
                               );
                               if (flag) {
                                  this.G.mAsVoid(class_2338);
-                                 this.E = "Aiming AtEStateHelper bridge block";
+                                 this.E = "Aiming at bridge block";
                                  return;
                               }
 

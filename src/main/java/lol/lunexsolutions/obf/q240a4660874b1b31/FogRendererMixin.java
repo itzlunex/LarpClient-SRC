@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class FogRendererMixin {
    @Inject(
       method = {"method_71652(Lnet/minecraft/class_4184;)Lnet/minecraft/class_5636;"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private void m(class_4184 arg1, CallbackInfoReturnable<class_5636> arg2) {
@@ -29,7 +29,7 @@ public class FogRendererMixin {
 
    @Redirect(
       method = {"method_62185(Lnet/minecraft/class_4184;FLnet/minecraft/class_638;IF)Lorg/joml/Vector4f;", "method_3211(Lnet/minecraft/class_4184;ILnet/minecraft/class_9779;FLnet/minecraft/class_638;)Lorg/joml/Vector4f;"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_11400;method_42593(Lnet/minecraft/class_5636;Lnet/minecraft/class_1297;)Z"
       )},

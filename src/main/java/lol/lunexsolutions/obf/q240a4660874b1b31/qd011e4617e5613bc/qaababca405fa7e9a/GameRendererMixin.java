@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class GameRendererMixin {
    @WrapOperation(
       method = {"method_3192(Lnet/minecraft/class_9779;Z)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_310;method_20539(Z)V"
       )}

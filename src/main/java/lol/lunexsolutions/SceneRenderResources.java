@@ -6,7 +6,7 @@ import com.mojang.blaze3d.textures.GpuTextureView;
 import net.minecraft.class_310;
 
 public final class SceneRenderResources {
-   private static final GenericVoidOps s = new GenericVoidOps();
+   private static final w6 s = new w6();
    private static GpuTexture M;
    private static GpuTexture j;
    private static GpuTextureView D;
@@ -31,7 +31,7 @@ public final class SceneRenderResources {
          y = false;
 
          try {
-            QuaternionDoubleMath();
+            BAsVoid();
          } catch (RuntimeException runtimeexception) {
             V = true;
             g = true;
@@ -40,7 +40,7 @@ public final class SceneRenderResources {
          }
       }
 
-      s.GenericVoidOps();
+      s.GAsVoid();
       W = false;
       B = false;
       d = false;
@@ -55,19 +55,19 @@ public final class SceneRenderResources {
             }
 
             if (!jAsBoolean(c, gputexture)) {
-               XVoidOps();
-               c = PAsGpuTexture("lunex depth before translucent terrain", gputexture);
+               XAsVoid();
+               c = PAsGpuTexture("Larp depth before translucent terrain", gputexture);
                u = RenderSystem.getDevice().createTextureView(c);
             }
 
             xAsVoid(gputexture, c);
             W = true;
-            Obf_258fd3b6.ItemStackHelper("Scene depth copies", 1L);
+            op.FAsVoid("Scene depth copies", 1L);
          } catch (RuntimeException runtimeexception1) {
             V = true;
 
             try {
-               XVoidOps();
+               XAsVoid();
             } catch (RuntimeException runtimeexception) {
                runtimeexception1.addSuppressed(runtimeexception);
             }
@@ -84,10 +84,10 @@ public final class SceneRenderResources {
    }
 
    public static void cAsVoid() {
-      s.PlayerActionHandler();
+      s.OAsVoid();
    }
 
-   public static void Obf_5819aee9() {
+   public static void YAsVoid() {
       s.lAsVoid();
    }
 
@@ -103,20 +103,20 @@ public final class SceneRenderResources {
             } else {
                if (!jAsBoolean(M, gputexture)) {
                   HAsVoid();
-                  M = PAsGpuTexture("lunex shared scene color", gputexture);
+                  M = PAsGpuTexture("Larp shared scene color", gputexture);
                   D = RenderSystem.getDevice().createTextureView(M);
-                  s.PlayerActionHandler();
+                  s.OAsVoid();
                }
 
                if (gputexture != J) {
                   J = gputexture;
-                  s.PlayerActionHandler();
+                  s.OAsVoid();
                }
 
                if (!s.vAsBoolean()) {
                   xAsVoid(gputexture, M);
-                  s.QuaternionDoubleMath();
-                  Obf_258fd3b6.ItemStackHelper("Scene color copies", 1L);
+                  s.BAsVoid();
+                  op.FAsVoid("Scene color copies", 1L);
                }
 
                return D;
@@ -148,7 +148,7 @@ public final class SceneRenderResources {
             } else {
                if (!jAsBoolean(j, gputexture)) {
                   AAsVoid();
-                  j = PAsGpuTexture("lunex shared scene depth", gputexture);
+                  j = PAsGpuTexture("Larp shared scene depth", gputexture);
                   U = RenderSystem.getDevice().createTextureView(j);
                   s.lAsVoid();
                }
@@ -161,7 +161,7 @@ public final class SceneRenderResources {
                if (!s.BAsBoolean()) {
                   xAsVoid(gputexture, j);
                   s.RAsVoid();
-                  Obf_258fd3b6.ItemStackHelper("Scene depth copies", 1L);
+                  op.FAsVoid("Scene depth copies", 1L);
                }
 
                return U;
@@ -188,7 +188,7 @@ public final class SceneRenderResources {
    private static GpuTexture PAsGpuTexture(String arg0, GpuTexture arg1) {
       GpuTexture gputexture = RenderSystem.getDevice()
          .createTexture(arg0, 5 | (arg1.getFormat().hasDepthAspect() ? 8 : 0), arg1.getFormat(), arg1.getWidth(0), arg1.getHeight(0), 1, 1);
-      ClientLog.XVoidOps("Scene resources", "Allocated {} {}x{}, {} bytes before alignment", arg0, arg1.getWidth(0), arg1.getHeight(0), SAsLong(gputexture));
+      ClientLog.XAsVoid("Scene resources", "Allocated {} {}x{}, {} bytes before alignment", arg0, arg1.getWidth(0), arg1.getHeight(0), SAsLong(gputexture));
       return gputexture;
    }
 
@@ -220,12 +220,12 @@ public final class SceneRenderResources {
             }
          } finally {
             if (!W) {
-               XVoidOps();
+               XAsVoid();
             }
          }
       }
 
-      Obf_258fd3b6.Obf_5819aee9("Scene attachment bytes (estimate)", xAsLong());
+      op.YAsVoid("Scene attachment bytes (estimate)", xAsLong());
    }
 
    private static void HAsVoid() {
@@ -245,7 +245,7 @@ public final class SceneRenderResources {
          }
       }
 
-      s.PlayerActionHandler();
+      s.OAsVoid();
    }
 
    private static void AAsVoid() {
@@ -268,7 +268,7 @@ public final class SceneRenderResources {
       s.lAsVoid();
    }
 
-   private static void XVoidOps() {
+   private static void XAsVoid() {
       GpuTextureView gputextureview = u;
       GpuTexture gputexture = c;
       u = null;
@@ -286,14 +286,14 @@ public final class SceneRenderResources {
       }
    }
 
-   public static void QuaternionDoubleMath() {
+   public static void BAsVoid() {
       try {
          HAsVoid();
       } finally {
          try {
             AAsVoid();
          } finally {
-            XVoidOps();
+            XAsVoid();
             s.zAsVoid();
          }
       }

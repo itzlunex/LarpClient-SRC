@@ -35,7 +35,7 @@ public final class SkinImageValidation {
             throw new IOException("Expected PNG");
          }
       } else {
-         throw new IOException("PNG must be AtEStateHelper most 128 KiB");
+         throw new IOException("PNG must be at most 128 KiB");
       }
    }
 
@@ -49,7 +49,7 @@ public final class SkinImageValidation {
       }
    }
 
-   public static void XVoidOps(class_2960 arg0) {
+   public static void XAsVoid(class_2960 arg0) {
       if (arg0 != null) {
          class_310.method_1551().method_1531().method_4615(arg0);
       }

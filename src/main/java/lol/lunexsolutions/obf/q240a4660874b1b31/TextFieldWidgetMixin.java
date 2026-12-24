@@ -1,6 +1,6 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.DoubleRollingState;
+import lol.lunexsolutions.dn;
 import lol.lunexsolutions.module.GUIAnimation;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -25,7 +25,7 @@ public abstract class TextFieldWidgetMixin {
    @Shadow
    private int field_60435;
    @Unique
-   private final DoubleRollingState j = new DoubleRollingState();
+   private final dn j = new dn();
    @Unique
    private int L;
 
@@ -34,7 +34,7 @@ public abstract class TextFieldWidgetMixin {
 
    @Inject(
       method = {"method_48579(Lnet/minecraft/class_332;IIF)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void m(class_332 arg1, int arg2, int arg3, float arg4, CallbackInfo arg5) {
       GUIAnimation guianimation = GUIAnimation.kAsGUIAnimation();
@@ -46,7 +46,7 @@ public abstract class TextFieldWidgetMixin {
 
    @WrapOperation(
       method = {"method_48579(Lnet/minecraft/class_332;IIF)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_342;method_73211(Ljava/lang/String;I)Lnet/minecraft/class_5481;"
       )}
@@ -58,7 +58,7 @@ public abstract class TextFieldWidgetMixin {
 
    @WrapOperation(
       method = {"method_48579(Lnet/minecraft/class_332;IIF)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_332;method_51430(Lnet/minecraft/class_327;Lnet/minecraft/class_5481;IIIZ)V"
       )}
@@ -68,7 +68,7 @@ public abstract class TextFieldWidgetMixin {
          arg8.call(new Object[]{arg1, arg2, arg3, arg4, arg5, arg6, arg7});
       } else {
          float[] afloat = new float[]{0.0F};
-         DoubleRollingState.Type_x DoubleRollingState$type_x = new DoubleRollingState.Type_x(this.L);
+         dn.Type_x dn$type_x = new dn.Type_x(this.L);
          class_342 class_342 = (class_342)(Object)this;
          arg1.method_44379(
             this.field_60435, class_342.method_46427(), this.field_60435 + this.method_1859(), class_342.method_46427() + class_342.method_25364()
@@ -76,7 +76,7 @@ public abstract class TextFieldWidgetMixin {
 
          try {
             arg3.accept((var10xx, var11x, arg12) -> {
-               int i = DoubleRollingState$type_x.sAsInt(arg12);
+               int i = dn$type_x.sAsInt(arg12);
                class_5481 class_5481 = net.minecraft.class_5481.method_30741(arg12, var11x);
                arg1.method_51448().pushMatrix();
                arg1.method_51448().translate(afloat[0], (float)this.j.WAsDouble(i));

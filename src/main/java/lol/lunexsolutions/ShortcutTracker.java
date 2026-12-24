@@ -16,7 +16,7 @@ public final class ShortcutTracker<T> {
       this.n = new boolean[arg1];
    }
 
-   public void EmptyActionMarker(int arg1) {
+   public void CAsVoid(int arg1) {
       if (arg1 > 0 && arg1 < this.n.length) {
          this.n[arg1] = true;
       }
@@ -53,7 +53,7 @@ public final class ShortcutTracker<T> {
       }
    }
 
-   public List<T> BlockPosListUtils() {
+   public List<T> CAsList() {
       System.arraycopy(this.C, 0, this.B, 0, this.C.length);
       this.gAsVoid();
       return List.copyOf(this.p);

@@ -62,7 +62,7 @@ public record ImmediateMaterialState(
       return immediatematerialstate;
    }
 
-   public void drawFromBuffer(AutoCloseableBk.Type_c arg1) {
+   public void drawFromBuffer(bk.Type_c arg1) {
       class_276 class_276 = this.outputTarget.method_75921();
       GpuTextureView gputextureview = RenderSystem.outputColorTextureOverride != null ? RenderSystem.outputColorTextureOverride : class_276.method_71639();
       GpuTextureView gputextureview1 = !class_276.field_1478
@@ -71,7 +71,7 @@ public record ImmediateMaterialState(
       RenderPass renderpass = RenderSystem.getDevice()
          .createCommandEncoder()
          .createRenderPass(
-            () -> "lunex immediate material " + this.pipeline.getLocation(), gputextureview, OptionalInt.empty(), gputextureview1, OptionalDouble.empty()
+            () -> "Larp immediate material " + this.pipeline.getLocation(), gputextureview, OptionalInt.empty(), gputextureview1, OptionalDouble.empty()
          );
 
       try {

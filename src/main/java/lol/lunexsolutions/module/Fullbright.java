@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import net.minecraft.class_1293;
 import net.minecraft.class_1294;
 
@@ -15,8 +17,8 @@ public class Fullbright extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(313) != 2106384541) {
+         throw new AuthorizationChangedException();
       } else {
          a = true;
          this.i = null;
@@ -25,17 +27,17 @@ public class Fullbright extends Module {
 
    @Override
    public void onTick() {
-      if (true && this.isInGame()) {
+      if (RecoveredRuntimeOperations.m2(314) == 130562454 && this.isInGame()) {
          String s = this.x.getValue();
-         if (((s.equals(this.i)) != 0 ? 1 : 0) == 0) {
+         if (RecoveredRuntimeOperations.m4(s.equals(this.i), 0, 837362948) == 0) {
             this.oAsVoid(this.i);
             this.pAsVoid(s);
             this.i = s;
          }
 
-         if ((("NightVision".equals(this.i)) == 0 ? 1 : 0) == 0) {
-            Lunexheadles.field_1724.method_6092(new class_1293(class_1294.field_5925, 400, 0, false, false, false));
-         } else if ((("Gamma".equals(this.i)) == 0 ? 1 : 0) == 0) {
+         if (RecoveredRuntimeOperations.m4("NightVision".equals(this.i), 0, 1898502242) == 0) {
+            mc.field_1724.method_6092(new class_1293(class_1294.field_5925, 400, 0, false, false, false));
+         } else if (RecoveredRuntimeOperations.m4("Gamma".equals(this.i), 0, 191872480) == 0) {
             this.DAsVoid(16.0);
          }
       }
@@ -55,7 +57,7 @@ public class Fullbright extends Module {
 
    private void pAsVoid(String arg1) {
       if ("Gamma".equals(arg1)) {
-         this.G = (Double)Lunexheadles.field_1690.method_42473().method_41753();
+         this.G = (Double)mc.field_1690.method_42473().method_41753();
          this.DAsVoid(16.0);
       }
    }
@@ -65,16 +67,16 @@ public class Fullbright extends Module {
          if ("Gamma".equals(arg1)) {
             this.DAsVoid(this.G);
          } else if ("NightVision".equals(arg1)) {
-            Lunexheadles.field_1724.method_6016(class_1294.field_5925);
+            mc.field_1724.method_6016(class_1294.field_5925);
          }
       }
    }
 
    private void DAsVoid(double arg1) {
-      Lunexheadles.field_1690.method_42473().field_37868 = arg1;
+      mc.field_1690.method_42473().field_37868 = arg1;
    }
 
    public static boolean UAsBoolean() {
-      return false ? false : a;
+      return RecoveredRuntimeOperations.m2(315) != 1480924700 ? false : a;
    }
 }

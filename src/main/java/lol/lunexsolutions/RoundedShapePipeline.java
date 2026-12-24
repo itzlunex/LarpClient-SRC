@@ -96,7 +96,7 @@ public final class RoundedShapePipeline {
             WorldLabelLayout.DAsVoid(RoundedShapePipeline.Type_j.G);
             WorldLabelLayout.DAsVoid(RoundedShapePipeline.Type_j.V);
             g = true;
-            ClientLog.GenericVoidOps("UI", "Smooth GUI/HUD fills, one-pixel rims, focus rings and soft glows ready; native batching and clipping retained");
+            ClientLog.GAsVoid("UI", "Smooth GUI/HUD fills, one-pixel rims, focus rings and soft glows ready; native batching and clipping retained");
          } catch (RuntimeException runtimeexception4) {
             z = true;
             ClientLog.lAsVoid("UI", "Rounded shape pipeline unavailable; smooth texture fallback until resource reload", runtimeexception4);
@@ -107,7 +107,7 @@ public final class RoundedShapePipeline {
          try {
             WorldLabelLayout.DAsVoid(RoundedShapePipeline.Type_j.m);
             p = true;
-            ClientLog.GenericVoidOps("UI", "Selected-card contour light ready");
+            ClientLog.GAsVoid("UI", "Selected-card contour light ready");
          } catch (RuntimeException runtimeexception3) {
             R = true;
             ClientLog.lAsVoid("UI", "Contour light pipeline unavailable; the selected card keeps its accent contour until resource reload", runtimeexception3);
@@ -118,7 +118,7 @@ public final class RoundedShapePipeline {
          try {
             WorldLabelLayout.DAsVoid(RoundedShapePipeline.Type_j.O);
             C = true;
-            ClientLog.GenericVoidOps("UI", "Rounded click ripples ready");
+            ClientLog.GAsVoid("UI", "Rounded click ripples ready");
          } catch (RuntimeException runtimeexception2) {
             w = true;
             ClientLog.lAsVoid("UI", "Ripple pipeline unavailable; module cards show no click ripple until resource reload", runtimeexception2);
@@ -132,7 +132,7 @@ public final class RoundedShapePipeline {
             WorldLabelLayout.DAsVoid(RoundedShapePipeline.Type_j.N);
             WorldLabelLayout.DAsVoid(RoundedShapePipeline.Type_j.S);
             W = true;
-            ClientLog.GenericVoidOps("UI", "World Menu rounded shapes ready: split and clipped exactly on the panel");
+            ClientLog.GAsVoid("UI", "World Menu rounded shapes ready: split and clipped exactly on the panel");
          } catch (RuntimeException runtimeexception1) {
             N = true;
             ClientLog.lAsVoid("UI", "World Menu shape pipeline unavailable; panel shapes keep their four corners until resource reload", runtimeexception1);
@@ -167,13 +167,13 @@ public final class RoundedShapePipeline {
       if (!(arg3 <= 0.0F) && !(arg4 <= 0.0F)) {
          float f = Math.clamp(arg5, 0.0F, Math.min(arg3, arg4) * 0.5F);
          if (f == 0.0F && arg1 == (int)arg1 && arg2 == (int)arg2 && arg3 == (int)arg3 && arg4 == (int)arg4) {
-            GuiTextureDrawing.EmptyActionMarker(arg0, (int)arg1, (int)arg2, (int)arg3, (int)arg4, arg6);
+            GuiTextureDrawing.CAsVoid(arg0, (int)arg1, (int)arg2, (int)arg3, (int)arg4, arg6);
          } else {
             A = true;
             if (!g) {
-               GuiDrawing.RenderKStage(arg0, Math.round(arg1), Math.round(arg2), Math.round(arg3), Math.round(arg4), Math.max(1, Math.round(f)), arg6);
+               GuiDrawing.KAsVoid(arg0, Math.round(arg1), Math.round(arg2), Math.round(arg3), Math.round(arg4), Math.max(1, Math.round(f)), arg6);
             } else {
-               int i = AutoCloseableQg.iAsInt(arg6);
+               int i = qg.iAsInt(arg6);
                if (i >>> 24 != 0) {
                   arg0.field_59826
                      .method_70919(
@@ -203,12 +203,12 @@ public final class RoundedShapePipeline {
                f = mAsFloat(f, arg3, arg4);
                A = true;
                if (!g) {
-                  GuiDrawing.RenderKStage(
-                     arg0, Math.round(arg1), Math.round(arg2), Math.round(arg3), Math.round(arg4), Math.max(1, Math.round(f)), Obf_fb0f88b2.xAsInt(arg6, arg7, 0.5)
+                  GuiDrawing.KAsVoid(
+                     arg0, Math.round(arg1), Math.round(arg2), Math.round(arg3), Math.round(arg4), Math.max(1, Math.round(f)), bg.xAsInt(arg6, arg7, 0.5)
                   );
                } else {
-                  arg6 = AutoCloseableQg.iAsInt(arg6);
-                  arg7 = AutoCloseableQg.iAsInt(arg7);
+                  arg6 = qg.iAsInt(arg6);
+                  arg7 = qg.iAsInt(arg7);
                   if (arg6 >>> 24 != 0 || arg7 >>> 24 != 0) {
                      arg0.field_59826
                         .method_70919(
@@ -234,15 +234,15 @@ public final class RoundedShapePipeline {
       }
    }
 
-   public static void TextStyleHelper(class_332 arg0, float arg1, float arg2, float arg3, float arg4, float arg5, int arg6, int arg7) {
+   public static void SAsVoid(class_332 arg0, float arg1, float arg2, float arg3, float arg4, float arg5, int arg6, int arg7) {
       if (!(arg3 <= 0.0F) && !(arg4 <= 0.0F)) {
          float f = Math.clamp(arg5, 0.5F, Math.max(0.5F, Math.min(arg3, arg4) * 0.5F));
          A = true;
          if (!g) {
             GuiDrawing.WAsVoid(arg0, Math.round(arg1), Math.round(arg2), Math.round(arg3), Math.round(arg4), Math.max(1, Math.round(f)), arg6);
          } else {
-            arg6 = AutoCloseableQg.iAsInt(arg6);
-            arg7 = AutoCloseableQg.iAsInt(arg7);
+            arg6 = qg.iAsInt(arg6);
+            arg7 = qg.iAsInt(arg7);
             if (arg6 >>> 24 != 0 || arg7 >>> 24 != 0) {
                arg0.field_59826
                   .method_70919(
@@ -260,7 +260,7 @@ public final class RoundedShapePipeline {
          if (!g) {
             GuiDrawing.WAsVoid(arg0, Math.round(arg1), Math.round(arg2), Math.round(arg3), Math.round(arg4), Math.max(1, Math.round(f)), arg6);
          } else {
-            arg6 = AutoCloseableQg.iAsInt(arg6);
+            arg6 = qg.iAsInt(arg6);
             if (arg6 >>> 24 != 0) {
                arg0.field_59826
                   .method_70919(
@@ -284,13 +284,13 @@ public final class RoundedShapePipeline {
       }
    }
 
-   public static void EmptyActionMarker(class_332 arg0, float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, int arg7, int arg8) {
+   public static void CAsVoid(class_332 arg0, float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, int arg7, int arg8) {
       if (!(arg3 <= 0.0F) && !(arg4 <= 0.0F) && !(arg6 <= 0.0F)) {
          float f = Math.clamp(arg5, 0.5F, Math.max(0.5F, Math.min(arg3, arg4) * 0.5F));
          A = true;
          if (g) {
-            arg7 = AutoCloseableQg.iAsInt(arg7);
-            arg8 = AutoCloseableQg.iAsInt(arg8);
+            arg7 = qg.iAsInt(arg7);
+            arg8 = qg.iAsInt(arg8);
             if (arg7 >>> 24 != 0 || arg8 >>> 24 != 0) {
                float f1 = arg6 + 1.0F;
                arg0.field_59826
@@ -322,7 +322,7 @@ public final class RoundedShapePipeline {
          A = true;
          S = true;
          if (p) {
-            arg9 = AutoCloseableQg.iAsInt(arg9);
+            arg9 = qg.iAsInt(arg9);
             if (arg9 >>> 24 != 0) {
                float f1 = Math.max(0.0F, arg6) + 1.0F;
                arg0.field_59826
@@ -355,7 +355,7 @@ public final class RoundedShapePipeline {
          A = true;
          G = true;
          if (C) {
-            arg9 = AutoCloseableQg.iAsInt(arg9);
+            arg9 = qg.iAsInt(arg9);
             if (arg9 >>> 24 != 0) {
                arg0.field_59826
                   .method_70919(

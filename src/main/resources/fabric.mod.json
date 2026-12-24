@@ -1,26 +1,28 @@
 {
   "schemaVersion": 1,
-  "id": "larp-client",
+  "id": "lunexsolutions",
   "version": "2.2.6",
-  "name": "LarpClient",
-  "icon": "assets/larp-client/icon.png",
-  "description": "A utility mod for Minecraft by Tobias.",
+  "name": "LunexSolutions",
+  "icon": "assets/lunexsolutions/icon.png",
+  "description": "LunexSolutions.lol \u2014 utility client (open sourced).",
   "authors": [
-    "Tobias"
+    "LunexSolutions"
   ],
-  "contact": {},
-  "license": "LicenseRef-LarpClient-EULA",
+  "contact": {
+    "homepage": "https://lunexsolutions.lol"
+  },
+  "license": "LicenseRef-LunexSolutions-EULA",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.larpclient.LarpClient"
+      "lol.lunexsolutions.LunexSolutions"
     ]
   },
   "mixins": [
-    "larpclient.mixins.json",
+    "lunexsolutions.mixins.json",
     "fake-spawner.mixins.json"
   ],
-  "accessWidener": "larpclient.accesswidener",
+  "accessWidener": "lunexsolutions.accesswidener",
   "depends": {
     "fabricloader": ">=0.19.5",
     "minecraft": "~1.21.11",

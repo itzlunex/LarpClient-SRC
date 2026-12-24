@@ -1,6 +1,6 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.PlayerActionHandler;
+import lol.lunexsolutions.pk;
 import net.minecraft.class_1657;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -11,9 +11,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class PlayerEntityMixin {
    @Inject(
       method = {"method_75124()V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void R(CallbackInfo arg1) {
-      PlayerActionHandler.PlayerActionHandler((class_1657)(Object)this);
+      pk.OAsVoid((class_1657)(Object)this);
    }
 }

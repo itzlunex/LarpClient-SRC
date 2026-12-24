@@ -24,7 +24,7 @@ public abstract class BlockRendererMixin {
 
    @Inject(
       method = {"prepare"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       require = 0,
       remap = false
    )
@@ -34,7 +34,7 @@ public abstract class BlockRendererMixin {
 
    @Inject(
       method = {"release"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       require = 0,
       remap = false
    )
@@ -45,7 +45,7 @@ public abstract class BlockRendererMixin {
 
    @Inject(
       method = {"renderModel"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       require = 0,
       remap = false
    )
@@ -55,7 +55,7 @@ public abstract class BlockRendererMixin {
 
    @Inject(
       method = {"renderModel"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       require = 0,
       remap = false
    )
@@ -65,7 +65,7 @@ public abstract class BlockRendererMixin {
 
    @Inject(
       method = {"bufferQuad"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/caffeinemc/mods/sodium/client/render/chunk/vertex/builder/ChunkMeshBufferBuilder;push([Lnet/caffeinemc/mods/sodium/client/render/chunk/vertex/format/ChunkVertexEncoder$Vertex;I)V"
       )},

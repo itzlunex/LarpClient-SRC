@@ -1,15 +1,17 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.obf.q240a4660874b1b31.ClientPlayerInteractionManagerAccessor;
 import lol.lunexsolutions.obf.q240a4660874b1b31.MinecraftClientAccessor;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.RodAttemptState;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.PlayerStateCheck;
-import lol.lunexsolutions.M3dStateHelper;
-import lol.lunexsolutions.BoxOptionalMath;
-import lol.lunexsolutions.Pg;
-import lol.lunexsolutions.PlayerActionHandler;
+import lol.lunexsolutions.dq;
+import lol.lunexsolutions.m3;
+import lol.lunexsolutions.o5;
+import lol.lunexsolutions.pg;
+import lol.lunexsolutions.pk;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.class_1268;
@@ -39,10 +41,10 @@ public final class RodSwap extends Module {
       )
    );
    private final KeybindSetting x = this.addSetting(
-      new KeybindSetting("Cast Bind", "Press once for a rod attempt AtEStateHelper the player in your cast path; separate from the module toggle", -1)
+      new KeybindSetting("Cast Bind", "Press once for a rod attempt at the player in your cast path; separate from the module toggle", -1)
    );
    private final BooleanSetting Z = this.addSetting(
-      new BooleanSetting("Automatic", "Cast once per encounter AtEStateHelper an approaching player beyond sword reach", false)
+      new BooleanSetting("Automatic", "Cast once per encounter at an approaching player beyond sword reach", false)
    );
    private final BooleanSetting n = this.addSetting(new BooleanSetting("Attack Held", "Require holding attack for automatic casts", true));
    private final NumberSetting E = this.addSetting(new NumberSetting("Range", "Maximum target distance; aim the rod yourself", 6.0, 3.0, 8.0, 0.25));
@@ -50,7 +52,7 @@ public final class RodSwap extends Module {
    private final NumberSetting e = this.addSetting(
       new NumberSetting("Timeout", "Maximum milliseconds before returning to the sword, including delayed server replies", 1000.0, 250.0, 2000.0, 50.0)
    );
-   private final Pg d = new Pg(this);
+   private final pg d = new pg(this);
    private final RodAttemptState H = new RodAttemptState();
    private final RodAttemptState.Type_g P = new RodAttemptState.Type_g();
    private class_746 c;
@@ -64,7 +66,7 @@ public final class RodSwap extends Module {
    private String J = "Set a Cast Bind";
 
    public RodSwap() {
-      super("Rod Swap", "Cast a hotbar rod AtEStateHelper a player, then return to your sword", Category.COMBAT, -1);
+      super("Rod Swap", "Cast a hotbar rod at a player, then return to your sword", Category.COMBAT, -1);
       f = this;
       this.n.visibleWhen(this.Z::getValue);
       this.b.onChanged(arg1 -> this.lAsVoid("Mode changed", true));
@@ -84,7 +86,7 @@ public final class RodSwap extends Module {
    }
 
    public static void WAsVoid(int arg0) {
-      if (f != null && f.isEnabled() && true) {
+      if (f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(225) == 341823289) {
          RodSwap rodswap = f;
          if (rodswap != null && rodswap.isRuntimeActive() && arg0 > 0 && arg0 == rodswap.x.getValue() && rodswap.FAsBoolean() && !rodswap.H.yAsBoolean()) {
             rodswap.H.kAsVoid(System.nanoTime());
@@ -95,12 +97,12 @@ public final class RodSwap extends Module {
    public static void bAsVoid() {
       if (f != null && f.isRuntimeActive()) {
          f.lAsVoid("Manual slot selection", false);
-         f.H.Obf_5819aee9(System.nanoTime());
+         f.H.YAsVoid(System.nanoTime());
       }
    }
 
    public static boolean DAsBoolean() {
-      return f != null && f.isEnabled() && true
+      return f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(226) == 1017788871
          ? f != null && f.isRuntimeActive() && f.H.yAsBoolean() && f.d.PAsBoolean()
          : false;
    }
@@ -123,16 +125,16 @@ public final class RodSwap extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(227) != 163109449) {
+         throw new AuthorizationChangedException();
       } else {
          this.c = getMc().field_1724;
-         this.T = Lunexheadles.field_1687;
-         this.H.QuaternionDoubleMath();
+         this.T = mc.field_1687;
+         this.H.BAsVoid();
          this.P.oAsVoid();
          this.h = System.nanoTime();
          this.J = "Ready";
-         ClientLog.GenericVoidOps("RodSwap", "Enabled; mode={}, automatic={}, manual aim, bounded hotbar return", this.b.getValue(), this.Z.getValue());
+         ClientLog.GAsVoid("RodSwap", "Enabled; mode={}, automatic={}, manual aim, bounded hotbar return", this.b.getValue(), this.Z.getValue());
       }
    }
 
@@ -150,14 +152,14 @@ public final class RodSwap extends Module {
          && this.c == class_310.field_1724
          && this.T != null
          && this.T == class_310.field_1687
-         && PlayerActionHandler.eAsBoolean(class_310)
+         && pk.eAsBoolean(class_310)
          && !this.c.method_7325()
          && this.c.method_5805();
    }
 
    private boolean QAsBoolean() {
-      for (class_304 class_304 : Lunexheadles.field_1690.field_1852) {
-         if (PlayerActionHandler.fAsBoolean(class_304)) {
+      for (class_304 class_304 : mc.field_1690.field_1852) {
+         if (pk.fAsBoolean(class_304)) {
             return true;
          }
       }
@@ -196,7 +198,7 @@ public final class RodSwap extends Module {
    }
 
    private boolean LAsBoolean(class_1297 arg1) {
-      return arg1 instanceof class_1657 class_1657 && PlayerActionHandler.FAsBoolean(this.c, class_1657) && !this.c.method_5722(class_1657) && class_1657.method_5863();
+      return arg1 instanceof class_1657 class_1657 && pk.FAsBoolean(this.c, class_1657) && !this.c.method_5722(class_1657) && class_1657.method_5863();
    }
 
    private static class_243 pAsVec3d(class_1297 arg0) {
@@ -204,7 +206,7 @@ public final class RodSwap extends Module {
    }
 
    private class_1657 dAsPlayerEntity() {
-      M3dStateHelper.Type_d M3dStateHelper$type_d = M3dStateHelper.kAsM3_Type_d(this.c.method_33571(), this.c.method_36454(), this.c.method_36455());
+      m3.Type_d m3$type_d = m3.kAsM3_Type_d(this.c.method_33571(), this.c.method_36454(), this.c.method_36455());
       List list = this.T
          .method_8333(
             this.c,
@@ -213,24 +215,24 @@ public final class RodSwap extends Module {
          );
 
       for (int i = 0; i < 20; i++) {
-         class_243 class_243 = M3dStateHelper$type_d.position();
-         class_243 class_243x = M3dStateHelper$type_d.collisionEnd();
+         class_243 class_243 = m3$type_d.position();
+         class_243 class_243x = m3$type_d.collisionEnd();
          class_3965 class_3965 = this.T.method_17742(new class_3959(class_243, class_243x, class_3960.field_17558, class_242.field_1347, this.c));
          double d0 = class_3965.method_17783() == class_240.field_1333 ? 1.0 / 0.0 : class_243.method_1025(class_3965.method_17784());
          class_1297 class_1297 = null;
 
          for (Object _o : list) {
             class_1297 class_1297x = (class_1297)_o;
-            class_238 class_238 = class_1297x.method_5829().method_997(M3dStateHelper.EAsVec3d(pAsVec3d(class_1297x), i)).method_1014(M3dStateHelper.XAsDouble(i));
-            double PDoubleOps = M3dStateHelper.rAsDouble(class_243, class_243x, class_238);
-            if (PDoubleOps < d0) {
-               d0 = PDoubleOps;
+            class_238 class_238 = class_1297x.method_5829().method_997(m3.EAsVec3d(pAsVec3d(class_1297x), i)).method_1014(m3.XAsDouble(i));
+            double d1 = m3.rAsDouble(class_243, class_243x, class_238);
+            if (d1 < d0) {
+               d0 = d1;
                class_1297 = class_1297x;
             }
          }
 
          if (class_1297 != null) {
-            return this.LAsBoolean(class_1297) && BoxOptionalMath.lAsDouble(this.c.method_33571(), class_1297.method_5829()) <= this.E.getValue()
+            return this.LAsBoolean(class_1297) && o5.lAsDouble(this.c.method_33571(), class_1297.method_5829()) <= this.E.getValue()
                ? (class_1657)class_1297
                : null;
          }
@@ -239,7 +241,7 @@ public final class RodSwap extends Module {
             return null;
          }
 
-         M3dStateHelper$type_d = M3dStateHelper$type_d.next();
+         m3$type_d = m3$type_d.next();
       }
 
       return null;
@@ -255,52 +257,52 @@ public final class RodSwap extends Module {
          && this.c.field_7513 == null
          && !this.c.method_6079().method_31574(class_1802.field_8378)
          && !this.c.method_5799()
-         && PlayerActionHandler.hAsBoolean(Lunexheadles, this.c)
-         && !PlayerActionHandler.BAsBoolean(this.c)
-         && !PlayerActionHandler.BAsBoolean(Lunexheadles)
-         && !PlayerActionHandler.IAsBoolean(Lunexheadles)
+         && pk.hAsBoolean(mc, this.c)
+         && !pk.BAsBoolean(this.c)
+         && !pk.BAsBoolean(mc)
+         && !pk.IAsBoolean(mc)
          && !this.QAsBoolean()
-         && !PlayerStateCheck.YAsBoolean()
-         && Pg.yAsBoolean(this)
+         && !dq.YAsBoolean()
+         && pg.yAsBoolean(this)
          && !b_.MAsBoolean()
-         && ((MinecraftClientAccessor)Lunexheadles).useDelay() <= 0;
+         && ((MinecraftClientAccessor)mc).lunexUseDelay() <= 0;
    }
 
    private boolean KAsBoolean(class_1657 arg1) {
       return arg1 != null
          && this.Z.getValue()
-         && (!this.n.getValue() || Lunexheadles.field_1690.field_1886.method_1434())
+         && (!this.n.getValue() || mc.field_1690.field_1886.method_1434())
          && this.P.gAsBoolean(arg1.method_5628())
-         && M3dStateHelper.kAsBoolean(BoxOptionalMath.lAsDouble(this.c.method_33571(), arg1.method_5829()), this.c.method_55755(), this.E.getValue())
-         && M3dStateHelper.EAsBoolean(arg1.method_73189().method_1020(this.c.method_73189()), pAsVec3d(arg1).method_1020(pAsVec3d(this.c)));
+         && m3.kAsBoolean(o5.lAsDouble(this.c.method_33571(), arg1.method_5829()), this.c.method_55755(), this.E.getValue())
+         && m3.EAsBoolean(arg1.method_73189().method_1020(this.c.method_73189()), pAsVec3d(arg1).method_1020(pAsVec3d(this.c)));
    }
 
-   public void EmptyActionMarker() {
-      if (this.isEnabled() && true && this.isRuntimeActive()) {
-         if (this.c != getMc().field_1724 || this.T != Lunexheadles.field_1687) {
+   public void CAsVoid() {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(228) == 411047133 && this.isRuntimeActive()) {
+         if (this.c != getMc().field_1724 || this.T != mc.field_1687) {
             this.lAsVoid("World changed", false);
             this.P.oAsVoid();
-            this.c = Lunexheadles.field_1724;
-            this.T = Lunexheadles.field_1687;
+            this.c = mc.field_1724;
+            this.T = mc.field_1687;
          }
 
          if (!this.FAsBoolean()) {
             this.lAsVoid("Paused", true);
          } else if (this.QAsBoolean()) {
             this.lAsVoid("Manual slot selection", false);
-            this.H.Obf_5819aee9(System.nanoTime());
+            this.H.YAsVoid(System.nanoTime());
          } else if (this.H.yAsBoolean()) {
             if (!this.d.PAsBoolean()) {
                this.lAsVoid("Slot ownership changed", false);
-               this.H.Obf_5819aee9(System.nanoTime());
+               this.H.YAsVoid(System.nanoTime());
             } else if (this.JAsBoolean()
                && this.KAsBoolean(this.S)
-               && Pg.yAsBoolean(this)
-               && PlayerActionHandler.hAsBoolean(Lunexheadles, this.c)
-               && !PlayerActionHandler.IAsBoolean(Lunexheadles)
-               && !PlayerActionHandler.BAsBoolean(Lunexheadles)
-               && (!Lunexheadles.field_1690.field_1886.method_1434() || Lunexheadles.field_1765 == null || Lunexheadles.field_1765.method_17783() != class_240.field_1332)
-               && (!this.LAsBoolean(this.U) || !(BoxOptionalMath.lAsDouble(this.c.method_33571(), this.U.method_5829()) <= this.c.method_55755() + 0.15))) {
+               && pg.yAsBoolean(this)
+               && pk.hAsBoolean(mc, this.c)
+               && !pk.IAsBoolean(mc)
+               && !pk.BAsBoolean(mc)
+               && (!mc.field_1690.field_1886.method_1434() || mc.field_1765 == null || mc.field_1765.method_17783() != class_240.field_1332)
+               && (!this.LAsBoolean(this.U) || !(o5.lAsDouble(this.c.method_33571(), this.U.method_5829()) <= this.c.method_55755() + 0.15))) {
                if (!this.LAsBoolean(this.U)) {
                   this.lAsVoid("Target unavailable", true);
                } else {
@@ -311,7 +313,7 @@ public final class RodSwap extends Module {
                      } else {
                         if (class_1536 != null && this.a == null) {
                            this.a = class_1536;
-                           ClientLog.XVoidOps("RodSwap", "Owned bobber observed; entity={}", this.a.method_5628());
+                           ClientLog.XAsVoid("RodSwap", "Owned bobber observed; entity={}", this.a.method_5628());
                         }
 
                         class_1297 class_1297 = class_1536 == null ? null : class_1536.method_26957();
@@ -349,21 +351,21 @@ public final class RodSwap extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(229) == 579523659) {
          if (!this.FAsBoolean()) {
             this.lAsVoid("Paused", true);
-         } else if (((this.H.yAsBoolean()) == 0 ? 1 : 0) == 0) {
+         } else if (RecoveredRuntimeOperations.m4(this.H.yAsBoolean(), 0, 1120752931) == 0) {
             if (this.H.QAsAn_Type_o() == RodAttemptState.Type_o.REEL) {
                b_.UAsVoid(this, this::VAsVoid, this::VAsBoolean);
             }
          } else {
             long i = System.nanoTime();
-            byte AuraEffectDispatcher = (byte)(this.H.vAsBoolean(i) ? 1 : 0);
-            if (((AuraEffectDispatcher) != 0 ? 1 : 0) != 0
-               || this.Z.getValue() && (((this.n.getValue()) == 0 ? 1 : 0) != 0 || Lunexheadles.field_1690.field_1886.method_1434())) {
+            byte b0 = (byte)(this.H.vAsBoolean(i) ? 1 : 0);
+            if (RecoveredRuntimeOperations.m4(b0, 0, 1335178620) != 0
+               || this.Z.getValue() && (RecoveredRuntimeOperations.m4(this.n.getValue(), 0, 313733389) != 0 || mc.field_1690.field_1886.method_1434())) {
                if (!this.xAsBoolean(i)) {
                   this.H.vAsBoolean(i);
-                  this.J = ((this.c.method_6047().method_31573(class_3489.field_42611)) != 0 ? 1 : 0) == 0
+                  this.J = RecoveredRuntimeOperations.m4(this.c.method_6047().method_31573(class_3489.field_42611), 0, 1513548853) == 0
                      ? "Equip a sword"
                      : (
                         this.c.method_6079().method_31574(class_1802.field_8378)
@@ -372,10 +374,10 @@ public final class RodSwap extends Module {
                      );
                } else {
                   class_1657 class_1657 = this.dAsPlayerEntity();
-                  this.P.Obf_5819aee9(class_1657 == null ? -1 : class_1657.method_5628());
+                  this.P.YAsVoid(class_1657 == null ? -1 : class_1657.method_5628());
                   if (class_1657 == null) {
-                     this.J = "Aim AtEStateHelper a player in rod range";
-                  } else if (AuraEffectDispatcher == 0 && !this.KAsBoolean(class_1657)) {
+                     this.J = "Aim at a player in rod range";
+                  } else if (b0 == 0 && !this.KAsBoolean(class_1657)) {
                      this.J = "Ready";
                   } else {
                      int j = this.jAsInt();
@@ -388,7 +390,7 @@ public final class RodSwap extends Module {
                            () -> this.xAsBoolean(System.nanoTime())
                               && this.KAsBoolean(j)
                               && this.LAsBoolean(class_1657)
-                              && (AuraEffectDispatcher != 0 ? this.H.vAsBoolean(System.nanoTime()) : this.KAsBoolean(class_1657))
+                              && (b0 != 0 ? this.H.vAsBoolean(System.nanoTime()) : this.KAsBoolean(class_1657))
                               && this.dAsPlayerEntity() == class_1657
                         );
                      }
@@ -413,14 +415,14 @@ public final class RodSwap extends Module {
          this.H.lAsVoid(System.nanoTime(), this.e.getValue().longValue() * 1000000L, this.b.pAsBoolean("Hook and Reel"));
          this.P.tAsVoid(arg1.method_5628());
          this.h = System.nanoTime() + this.r.getValue().longValue() * 1000000L;
-         boolean flag = Lunexheadles.field_1761.method_2919(this.c, class_1268.field_5808).method_23665();
+         boolean flag = mc.field_1761.method_2919(this.c, class_1268.field_5808).method_23665();
          if (!flag) {
             this.lAsVoid("Cast rejected locally", true);
          } else {
             this.c.method_6104(class_1268.field_5808);
-            ((MinecraftClientAccessor)Lunexheadles).useDelay(4);
+            ((MinecraftClientAccessor)mc).lunexUseDelay(4);
             this.J = "Cast requested";
-            ClientLog.XVoidOps(
+            ClientLog.XAsVoid(
                "RodSwap", "Cast requested; mode={}, rodSlot={}, swordSlot={}, target={}", this.b.getValue(), arg2 + 1, this.K + 1, this.U.method_5628()
             );
          }
@@ -434,12 +436,12 @@ public final class RodSwap extends Module {
          && this.d.PAsBoolean()
          && this.JAsBoolean()
          && this.KAsBoolean(this.S)
-         && Pg.yAsBoolean(this)
-         && PlayerActionHandler.hAsBoolean(Lunexheadles, this.c)
-         && !PlayerActionHandler.IAsBoolean(Lunexheadles)
-         && !PlayerActionHandler.BAsBoolean(Lunexheadles)
-         && !PlayerActionHandler.BAsBoolean(this.c)
-         && ((MinecraftClientAccessor)Lunexheadles).useDelay() <= 0
+         && pg.yAsBoolean(this)
+         && pk.hAsBoolean(mc, this.c)
+         && !pk.IAsBoolean(mc)
+         && !pk.BAsBoolean(mc)
+         && !pk.BAsBoolean(this.c)
+         && ((MinecraftClientAccessor)mc).lunexUseDelay() <= 0
          && this.a != null
          && this.c.field_7513 == this.a
          && this.a.method_26957() == this.U
@@ -449,29 +451,29 @@ public final class RodSwap extends Module {
    private void VAsVoid() {
       if (this.VAsBoolean()) {
          this.H.aAsVoid();
-         if (!Lunexheadles.field_1761.method_2919(this.c, class_1268.field_5808).method_23665()) {
+         if (!mc.field_1761.method_2919(this.c, class_1268.field_5808).method_23665()) {
             this.lAsVoid("Reel rejected locally", true);
          } else {
             this.c.method_6104(class_1268.field_5808);
-            ((MinecraftClientAccessor)Lunexheadles).useDelay(4);
+            ((MinecraftClientAccessor)mc).lunexUseDelay(4);
             this.J = "Reel requested";
-            ClientLog.XVoidOps("RodSwap", "Reel requested for confirmed target {}; awaiting bobber removal", this.U.method_5628());
+            ClientLog.XAsVoid("RodSwap", "Reel requested for confirmed target {}; awaiting bobber removal", this.U.method_5628());
          }
       }
    }
 
    private void lAsVoid(String arg1, boolean arg2) {
-      b_.RenderKStage(this);
+      b_.KAsVoid(this);
       int i = !this.H.yAsBoolean() && !this.d.FAsBoolean() ? 0 : 1;
       RodAttemptState.Type_o rodattemptstate$type_o = this.H.QAsAn_Type_o();
-      int j = this.c != null && this.c == getMc().field_1724 && this.T == Lunexheadles.field_1687 && this.c.method_5805() ? 1 : 0;
+      int j = this.c != null && this.c == getMc().field_1724 && this.T == mc.field_1687 && this.c.method_5805() ? 1 : 0;
       int k = j != 0 ? this.c.method_31548().method_67532() : -1;
       this.d.vAsVoid(getMc(), arg2 && j != 0 && this.JAsBoolean());
-      if (j != 0 && Lunexheadles.field_1761 != null && k != this.c.method_31548().method_67532()) {
-         ((ClientPlayerInteractionManagerAccessor)Lunexheadles.field_1761).syncCarriedItem();
+      if (j != 0 && mc.field_1761 != null && k != this.c.method_31548().method_67532()) {
+         ((ClientPlayerInteractionManagerAccessor)mc.field_1761).lunexSyncCarriedItem();
       }
 
-      this.H.QuaternionDoubleMath();
+      this.H.BAsVoid();
       this.U = null;
       this.a = null;
       this.V = class_1799.field_8037;
@@ -479,9 +481,9 @@ public final class RodSwap extends Module {
       this.S = -1;
       this.J = arg1;
       if (i != 0) {
-         ClientLog.XVoidOps(
+         ClientLog.XAsVoid(
             "RodSwap",
-            "{} AtEStateHelper {}; return requested={}, original slot restored={}",
+            "{} at {}; return requested={}, original slot restored={}",
             arg1,
             rodattemptstate$type_o,
             arg2,

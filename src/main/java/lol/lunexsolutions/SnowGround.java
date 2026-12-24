@@ -1,5 +1,7 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.module.BooleanSetting;
 import lol.lunexsolutions.module.Category;
 import lol.lunexsolutions.module.ModeSetting;
@@ -28,7 +30,7 @@ public final class SnowGround extends Module {
    public final ModeSetting P = this.addSetting(new ModeSetting("Quality", "Snow detail and bounded flake count", "High", "Low", "Medium", "High"));
    public final BooleanSetting Q = this.addSetting(new BooleanSetting("Footsteps", "Clear powder beneath you and leave a soft walking trail", true));
    public final NumberSetting Y = this.fAsNumberSetting("Trail Time", "Seconds before walking trails fill back in", 12.0, 2.0, 30.0, 1.0);
-   private final TVoid2Ops X = new TVoid2Ops();
+   private final wd X = new wd();
    private class_243 i = class_243.field_1353;
    private final SnowOptions T = new SnowOptions();
    private Object z;
@@ -47,17 +49,17 @@ public final class SnowGround extends Module {
       this.S.visibleWhen(this.a::getValue);
       this.o.visibleWhen(this.a::getValue);
       this.Y.visibleWhen(this.Q::getValue);
-      this.Q.onChanged(arg1 -> this.X.Obf_863015af());
+      this.Q.onChanged(arg1 -> this.X.TAsVoid());
       this.a.onChanged(arg1 -> this.T.yAsVoid());
       this.P.onChanged(arg1 -> {
          this.T.yAsVoid();
-         WetReflectionEffect.Obf_863015af();
+         WetReflectionEffect.TAsVoid();
       });
       this.o.onChanged(arg1 -> this.T.yAsVoid());
    }
 
    public static boolean hAsBoolean() {
-      return l != null && JumpFX.isEnabled() && true ? l != null && JumpFX.isRuntimeActive() : false;
+      return l != null && l.isEnabled() && RecoveredRuntimeOperations.m2(515) == 46380887 ? l != null && l.isRuntimeActive() : false;
    }
 
    public static SnowGround vAsSnowGround() {
@@ -73,7 +75,7 @@ public final class SnowGround extends Module {
    }
 
    public static boolean rAsBoolean() {
-      if (l != null && JumpFX.isEnabled() && true) {
+      if (l != null && l.isEnabled() && RecoveredRuntimeOperations.m2(516) == 954862945) {
          SnowGround snowground = l;
          return snowground != null
             && hAsBoolean()
@@ -93,42 +95,42 @@ public final class SnowGround extends Module {
 
    public void wAsVoid() {
       this.T.yAsVoid();
-      this.X.Obf_863015af();
+      this.X.TAsVoid();
       this.i = class_243.field_1353;
       this.z = this.g = null;
    }
 
-   public TVoid2Ops WAsWd() {
+   public wd WAsWd() {
       return this.X;
    }
 
    public void DAsVoid(ByteBuffer arg1, class_243 arg2, double arg3, boolean arg5) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(517) == 918965624) {
          this.X
             .DAsVoid(
-               arg1, arg2, this.i, arg3, this.Y.getValue(), arg5 && hAsBoolean() && this.Q.getValue() && this.z == Lunexheadles.field_1687 && this.g == Lunexheadles.field_1724
+               arg1, arg2, this.i, arg3, this.Y.getValue(), arg5 && hAsBoolean() && this.Q.getValue() && this.z == mc.field_1687 && this.g == mc.field_1724
             );
       }
    }
 
-   public void ChunkRegionHelper() {
+   public void MAsVoid() {
       this.wAsVoid();
       this.t = BloomQuality.J;
    }
 
    public static boolean FAsBoolean() {
-      return l != null && JumpFX.isEnabled() && true ? rAsBoolean() && l.T.cAsInt() > 0 : false;
+      return l != null && l.isEnabled() && RecoveredRuntimeOperations.m2(518) == 1817752440 ? rAsBoolean() && l.T.cAsInt() > 0 : false;
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(519) != 1469229682) {
+         throw new AuthorizationChangedException();
       } else {
          this.wAsVoid();
          WetReflectionEffect.gAsVoid();
-         WetReflectionEffect.Obf_863015af();
-         ClientLog.GenericVoidOps(
+         WetReflectionEffect.TAsVoid();
+         ClientLog.GAsVoid(
             "SnowGround",
             "Enabled powder and snowfall; quality={}, flake cap={}, radius={} blocks, footsteps={}, trail={} seconds",
             this.P.getValue(),
@@ -137,10 +139,10 @@ public final class SnowGround extends Module {
             this.Q.getValue(),
             this.Y.getValue()
          );
-         WetReflectionEffect.ItemStackHelper(this.pAsInt());
+         WetReflectionEffect.FAsVoid(this.pAsInt());
          boolean flag = NoWeather.iAsBoolean();
          if (this.a.getValue() && (flag || Removals.xAsBoolean("weather"))) {
-            ClientLog.GenericVoidOps("SnowGround", "Snowfall hidden while {} removes weather; powder and footsteps still draw", flag ? "NoWeather" : "Removals");
+            ClientLog.GAsVoid("SnowGround", "Snowfall hidden while {} removes weather; powder and footsteps still draw", flag ? "NoWeather" : "Removals");
          }
       }
    }
@@ -148,8 +150,8 @@ public final class SnowGround extends Module {
    @Override
    public void onDisable() {
       this.wAsVoid();
-      WetReflectionEffect.Obf_863015af();
-      WetReflectionEffect.PlayerActionHandler();
+      WetReflectionEffect.TAsVoid();
+      WetReflectionEffect.OAsVoid();
    }
 
    @Override
@@ -159,8 +161,8 @@ public final class SnowGround extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
-         if (((this.F) == (BloomQuality.J) ? 1 : 0) == 0) {
+      if (RecoveredRuntimeOperations.m2(520) == 1190776241) {
+         if (RecoveredRuntimeOperations.m4(this.F, BloomQuality.J, 293292632) == 0) {
             this.wAsVoid();
             this.F = BloomQuality.J;
          }
@@ -168,27 +170,27 @@ public final class SnowGround extends Module {
          if (!this.isInGame()) {
             this.wAsVoid();
          } else {
-            if (this.z != Lunexheadles.field_1687 || this.g != Lunexheadles.field_1724) {
+            if (this.z != mc.field_1687 || this.g != mc.field_1724) {
                this.wAsVoid();
-               this.z = Lunexheadles.field_1687;
-               this.g = Lunexheadles.field_1724;
+               this.z = mc.field_1687;
+               this.g = mc.field_1724;
             }
 
-            if (!Lunexheadles.method_1493()) {
-               class_243 class_243 = new class_243(Lunexheadles.field_1724.method_23317(), Lunexheadles.field_1724.method_5829().field_1322, Lunexheadles.field_1724.method_23321());
+            if (!mc.method_1493()) {
+               class_243 class_243 = new class_243(mc.field_1724.method_23317(), mc.field_1724.method_5829().field_1322, mc.field_1724.method_23321());
                this.i = class_243;
-               if (((this.Q.getValue()) == 0 ? 1 : 0) != 0) {
-                  this.X.Obf_863015af();
+               if (RecoveredRuntimeOperations.m4(this.Q.getValue(), 0, 442947710) != 0) {
+                  this.X.TAsVoid();
                } else {
                   this.X
                      .vAsVoid(
                         class_243,
-                        Lunexheadles.field_1724.method_24828()
-                           && !Lunexheadles.field_1724.method_5765()
-                           && !Lunexheadles.field_1724.method_7325()
-                           && ((Lunexheadles.field_1724.method_5799()) != 0 ? 1 : 0) == 0
-                           && ((Lunexheadles.field_1724.method_31549().field_7479) != 0 ? 1 : 0) == 0,
-                        JDoubleOps.dAsDouble(),
+                        mc.field_1724.method_24828()
+                           && !mc.field_1724.method_5765()
+                           && !mc.field_1724.method_7325()
+                           && RecoveredRuntimeOperations.m4(mc.field_1724.method_5799(), 0, 1627339457) == 0
+                           && RecoveredRuntimeOperations.m4(mc.field_1724.method_31549().field_7479, 0, 1487755296) == 0,
+                        mb.dAsDouble(),
                         this.Y.getValue()
                      );
                }
@@ -198,19 +200,19 @@ public final class SnowGround extends Module {
                } else {
                   this.T
                      .ZAsVoid(
-                        Lunexheadles.field_1773.method_19418().method_71156(),
+                        mc.field_1773.method_19418().method_71156(),
                         new SnowOptions.Type_k(this.o.getValue(), this.R.getValue() / 100.0, this.S.getValue() / 100.0, xAsInt(this.pAsInt())),
                         (arg0, var1x) -> {
-                           if (!Lunexheadles.field_1687.method_8393(arg0 >> 4, var1x >> 4)) {
+                           if (!mc.field_1687.method_8393(arg0 >> 4, var1x >> 4)) {
                               return SnowOptions.Type_t.UNAVAILABLE;
                            } else {
-                              int i = Lunexheadles.field_1687.method_8624(class_2903.field_13197, arg0, var1x) - 1;
+                              int i = mc.field_1687.method_8624(class_2903.field_13197, arg0, var1x) - 1;
                               class_2338 class_2338 = new class_2338(arg0, i, var1x);
-                              class_2680 class_2680 = Lunexheadles.field_1687.method_8320(class_2338);
-                              class_265 class_265 = class_2680.method_26220(Lunexheadles.field_1687, class_2338);
+                              class_2680 class_2680 = mc.field_1687.method_8320(class_2338);
+                              class_265 class_265 = class_2680.method_26220(mc.field_1687, class_2338);
                               double d0 = i
                                  + (!class_265.method_1110() && class_2680.method_26227().method_15769() ? class_265.method_1105(class_2351.field_11052) : 1.0);
-                              int j = Lunexheadles.field_1687.method_22339(class_2338.method_10084());
+                              int j = mc.field_1687.method_22339(class_2338.method_10084());
                               return new SnowOptions.Type_t(d0, j / 15.0);
                            }
                         }
@@ -222,9 +224,9 @@ public final class SnowGround extends Module {
    }
 
    public void EAsVoid(float arg1, class_12075 arg2) {
-      if (this.isEnabled() && true) {
-         if (hAsBoolean() && this.z == Lunexheadles.field_1687 && this.g == Lunexheadles.field_1724) {
-            this.i = Lunexheadles.field_1724.method_5836(arg1).method_1023(0.0, Lunexheadles.field_1724.method_5751(), 0.0);
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(521) == 1537262464) {
+         if (hAsBoolean() && this.z == mc.field_1687 && this.g == mc.field_1724) {
+            this.i = mc.field_1724.method_5836(arg1).method_1023(0.0, mc.field_1724.method_5751(), 0.0);
             if (!rAsBoolean()) {
                this.T.yAsVoid();
             } else {
@@ -238,11 +240,11 @@ public final class SnowGround extends Module {
 
    public void NAsVoid(EffectGeometryRenderer arg1) {
       if (this.isEnabled()
-         && true
+         && RecoveredRuntimeOperations.m2(522) == 1907430256
          && hAsBoolean()
          && rAsBoolean()
-         && this.z == Lunexheadles.field_1687
-         && this.g == Lunexheadles.field_1724) {
+         && this.z == mc.field_1687
+         && this.g == mc.field_1724) {
          this.T.lAsVoid(arg1);
       }
    }

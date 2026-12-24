@@ -25,18 +25,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ClientWorldMixin {
    @Inject(
       method = {"method_30092(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;II)Z"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void t(class_2338 arg1, class_2680 arg2, int arg3, int arg4, CallbackInfoReturnable<Boolean> arg5) {
       FakeSpawnerController fakespawnercontroller = FakeSpawnerController.ZAsMa();
       if ((Boolean)arg5.getReturnValue() && fakespawnercontroller.XAsBoolean()) {
-         fakespawnercontroller.ItemStackHelper(arg1, arg2);
+         fakespawnercontroller.FAsVoid(arg1, arg2);
       }
    }
 
    @Inject(
       method = {"method_41926(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_243;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void h(class_2338 arg1, class_2680 arg2, class_243 arg3, CallbackInfo arg4) {
       FakeSpawnerController fakespawnercontroller = FakeSpawnerController.ZAsMa();
@@ -47,7 +47,7 @@ public abstract class ClientWorldMixin {
 
    @Redirect(
       method = {"method_30092(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;II)Z", "method_41926(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_243;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_638;method_8320(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2680;"
       )}
@@ -66,7 +66,7 @@ public abstract class ClientWorldMixin {
 
    @Inject(
       method = {"method_41928(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;I)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void B(class_2338 arg1, class_2680 arg2, int arg3, CallbackInfo arg4) {
       FakeSpawnerController fakespawnercontroller = FakeSpawnerController.ZAsMa();
@@ -77,7 +77,7 @@ public abstract class ClientWorldMixin {
 
    @ModifyVariable(
       method = {"method_31595(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       argsOnly = true,
       ordinal = 0
    )
@@ -87,7 +87,7 @@ public abstract class ClientWorldMixin {
 
    @Redirect(
       method = {"method_74254(Lnet/minecraft/class_2338;Lnet/minecraft/class_2350;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_638;method_8320(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2680;"
       )}
@@ -98,7 +98,7 @@ public abstract class ClientWorldMixin {
 
    @Inject(
       method = {"method_8465(Lnet/minecraft/class_1297;DDDLnet/minecraft/class_6880;Lnet/minecraft/class_3419;FFJ)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void G(

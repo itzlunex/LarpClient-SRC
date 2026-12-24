@@ -22,7 +22,7 @@ public abstract class ChunkRendererRegionMixin {
 
    @Inject(
       method = {"method_8320(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2680;"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private void y(class_2338 arg1, CallbackInfoReturnable<class_2680> arg2) {
@@ -33,7 +33,7 @@ public abstract class ChunkRendererRegionMixin {
 
    @Inject(
       method = {"method_8321(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2586;"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void K(class_2338 arg1, CallbackInfoReturnable<class_2586> arg2) {

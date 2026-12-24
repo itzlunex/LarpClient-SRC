@@ -1,9 +1,11 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.HudRenderer;
 import lol.lunexsolutions.RoundedShapePipeline;
-import lol.lunexsolutions.AutoCloseableResource;
+import lol.lunexsolutions.bd;
 import java.util.ArrayDeque;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.class_1297;
@@ -30,7 +32,7 @@ public final class ClickPulse extends Module {
       this.s.visibleWhen(() -> !this.m.getValue());
       this.g.onChanged(arg1 -> {
          this.H.clear();
-         ClientLog.GenericVoidOps("ClickPulse", "Trigger selected: {}", arg1);
+         ClientLog.GAsVoid("ClickPulse", "Trigger selected: {}", arg1);
       });
       HudElementRegistry.addLast(
          class_2960.method_60655("lunexsolutions", "clickpulse"),
@@ -72,8 +74,8 @@ public final class ClickPulse extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(323) != 462077959) {
+         throw new AuthorizationChangedException();
       } else {
          this.H.clear();
       }
@@ -85,25 +87,25 @@ public final class ClickPulse extends Module {
    }
 
    public static void HAsVoid(int arg0) {
-      if (q != null && q.isEnabled() && true) {
+      if (q != null && q.isEnabled() && RecoveredRuntimeOperations.m2(324) == 1711405336) {
          ClickPulse clickpulse = q;
          if (clickpulse != null
             && arg0 <= 1
             && !clickpulse.g.pAsBoolean("On Hit")
             && (!clickpulse.g.pAsBoolean("Left") || arg0 == 0)
             && (!clickpulse.g.pAsBoolean("Right") || arg0 == 1)) {
-            clickpulse.TextStyleHelper();
+            clickpulse.SAsVoid();
          }
       }
    }
 
    public void hAsVoid(class_1297 arg1) {
-      if (this.isEnabled() && true && arg1 != null && this.g.pAsBoolean("On Hit")) {
-         this.TextStyleHelper();
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(325) == 951024774 && arg1 != null && this.g.pAsBoolean("On Hit")) {
+         this.SAsVoid();
       }
    }
 
-   private void TextStyleHelper() {
+   private void SAsVoid() {
       if (this.isOperational() && getMc().field_1724 != null && getMc().field_1755 == null) {
          if (this.H.size() >= 12) {
             this.H.removeFirst();
@@ -114,7 +116,7 @@ public final class ClickPulse extends Module {
    }
 
    private int tAsInt() {
-      return this.m.getValue() ? AutoCloseableResource.w | 0xFF000000 : this.s.getValue();
+      return this.m.getValue() ? bd.w | 0xFF000000 : this.s.getValue();
    }
 
    private void fAsVoid(class_332 arg1, double arg2, double arg4) {
@@ -128,23 +130,23 @@ public final class ClickPulse extends Module {
       int j = this.tAsInt();
       int k = j >>> 24;
       if (!this.H.isEmpty() && k != 0) {
-         double PDoubleOps = Math.hypot(arg1.method_51448().m00(), arg1.method_51448().m01()) * getMc().method_22683().method_4495();
+         double d1 = Math.hypot(arg1.method_51448().m00(), arg1.method_51448().m01()) * getMc().method_22683().method_4495();
          int l = Math.max(1, this.E.getValue().intValue() / 2);
-         double d2 = 3.0 * PDoubleOps;
-         double d3 = this.V.getValue() * PDoubleOps;
+         double d2 = 3.0 * d1;
+         double d3 = this.V.getValue() * d1;
          arg1.method_51448().pushMatrix();
 
          try {
             arg1.method_51448().translate((float)arg2, (float)arg4);
-            arg1.method_51448().scale((float)(1.0 / PDoubleOps));
+            arg1.method_51448().scale((float)(1.0 / d1));
 
             for (long i1 : this.H) {
-               double VoidPredicate3 = Math.clamp((i - i1) / d0, 0.0, 1.0);
-               double Obf_37bd83b7 = 1.0 - Math.pow(1.0 - VoidPredicate3, 3.0);
-               int j1 = (int)Math.round(k * (1.0 - VoidPredicate3) * (1.0 - VoidPredicate3));
+               double d4 = Math.clamp((i - i1) / d0, 0.0, 1.0);
+               double d5 = 1.0 - Math.pow(1.0 - d4, 3.0);
+               int j1 = (int)Math.round(k * (1.0 - d4) * (1.0 - d4));
                if (j1 > 0) {
                   int k1 = j1 << 24 | j & 16777215;
-                  int l1 = (int)Math.round(d2 + (d3 - d2) * Obf_37bd83b7);
+                  int l1 = (int)Math.round(d2 + (d3 - d2) * d5);
 
                   for (int i2 = 0; i2 < l; i2++) {
                      int j2 = l1 - i2 * 2;

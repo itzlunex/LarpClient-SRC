@@ -14,7 +14,7 @@ import java.util.Map.Entry;
 import java.util.stream.Stream;
 
 public final class ClientPreferences {
-   public NEBULA Jf = NEBULA.NEBULA;
+   public b4 Jf = b4.NEBULA;
    public boolean Z = true;
    public boolean S = true;
    public String J = "";
@@ -70,9 +70,9 @@ public final class ClientPreferences {
    public boolean H;
    private final Map<String, Long> g = new LinkedHashMap<>();
    public static int j;
-   private static final String[] TextStyleHelper = new String[]{
+   private static final String[] ab = new String[]{
       "clickGuiAnimation",
-      "preset",
+      "larpPreset",
       "updateSeenReceipt",
       "skySource",
       "legacyClickGui",
@@ -116,8 +116,8 @@ public final class ClientPreferences {
       "favorites"
    };
 
-   public AutoCloseableResource.Type_p pAsBd_Type_p() {
-      return new AutoCloseableResource.Type_p(this.r, this.T, this.d, this.R, this.X, this.B, this.z, this.I);
+   public bd.Type_p pAsBd_Type_p() {
+      return new bd.Type_p(this.r, this.T, this.d, this.R, this.X, this.B, this.z, this.I);
    }
 
    public boolean VAsBoolean(String arg1) {
@@ -188,10 +188,10 @@ public final class ClientPreferences {
       this.g.remove(arg1);
    }
 
-   public void QuaternionDoubleMath(String arg1, String arg2) {
+   public void BAsVoid(String arg1, String arg2) {
       ProfileCodec.IAsString(arg2);
       this.v.HAsVoid(arg1, arg2);
-      this.E.JDoubleOps(arg1, arg2);
+      this.E.JAsVoid(arg1, arg2);
       if (this.e.remove(arg1)) {
          this.e.add(arg2);
       }
@@ -218,7 +218,7 @@ public final class ClientPreferences {
 
    public JsonObject tAsJsonObject() {
       JsonObject jsonobject = new JsonObject();
-      String[] astring = TextStyleHelper;
+      String[] astring = ab;
       jsonobject.addProperty(astring[5], this.Jf.x);
       jsonobject.addProperty(astring[27], this.Z);
       jsonobject.addProperty(astring[26], this.S);
@@ -331,7 +331,7 @@ public final class ClientPreferences {
       }
 
       try {
-         ProfileCodec.Obf_5819aee9(arg0.get("menuTime"), 0.0, 1.0, false);
+         ProfileCodec.YAsVoid(arg0.get("menuTime"), 0.0, 1.0, false);
          clientpreferences.t = arg0.get("menuTime").getAsDouble();
       } catch (RuntimeException runtimeexception34) {
       }
@@ -366,7 +366,7 @@ public final class ClientPreferences {
 
       try {
          String s3 = ProfileCodec.MAsString(arg0, "clickGuiAnimation", 16);
-         if (Xb.L.contains(s3)) {
+         if (xb.L.contains(s3)) {
             clientpreferences.A = s3;
          }
       } catch (RuntimeException runtimeexception29) {
@@ -381,20 +381,20 @@ public final class ClientPreferences {
       }
 
       try {
-         ProfileCodec.Obf_5819aee9(arg0.get("clickGuiDuration"), 100.0, 1000.0, true);
+         ProfileCodec.YAsVoid(arg0.get("clickGuiDuration"), 100.0, 1000.0, true);
          clientpreferences.n = arg0.get("clickGuiDuration").getAsInt();
       } catch (RuntimeException runtimeexception27) {
       }
 
       try {
-         ProfileCodec.Obf_5819aee9(arg0.get("clickGuiOpacity"), 0.0, 1.0, false);
+         ProfileCodec.YAsVoid(arg0.get("clickGuiOpacity"), 0.0, 1.0, false);
          clientpreferences.G = arg0.get("clickGuiOpacity").getAsDouble();
       } catch (RuntimeException runtimeexception26) {
       }
 
       try {
          if (arg0.has("clickGuiScale")) {
-            ProfileCodec.Obf_5819aee9(arg0.get("clickGuiScale"), 0.5, 2.0, false);
+            ProfileCodec.YAsVoid(arg0.get("clickGuiScale"), 0.5, 2.0, false);
             clientpreferences.JD = arg0.get("clickGuiScale").getAsDouble();
          }
       } catch (RuntimeException runtimeexception25) {
@@ -402,15 +402,15 @@ public final class ClientPreferences {
 
       try {
          String s5 = ProfileCodec.MAsString(arg0, "clickGuiBackdrop", 16);
-         byte AuraEffectDispatcher = 0;
+         byte b0 = 0;
 
          try {
-            AuraEffectDispatcher = (byte)(arg0.get("clickGuiBackdropRevision").getAsInt() >= 2 ? 1 : 0);
+            b0 = (byte)(arg0.get("clickGuiBackdropRevision").getAsInt() >= 2 ? 1 : 0);
          } catch (RuntimeException runtimeexception24) {
          }
 
-         if (s5.equals("Aurora") && AuraEffectDispatcher == 0) {
-            ClientLog.XVoidOps("GUI", "Moved the former default Aurora backdrop to None");
+         if (s5.equals("Aurora") && b0 == 0) {
+            ClientLog.XAsVoid("GUI", "Moved the former default Aurora backdrop to None");
          } else if (Q.contains(s5)) {
             clientpreferences.D = s5;
          }
@@ -419,7 +419,7 @@ public final class ClientPreferences {
 
       try {
          if (arg0.has("clickGuiDim")) {
-            ProfileCodec.Obf_5819aee9(arg0.get("clickGuiDim"), 0.0, 0.9, false);
+            ProfileCodec.YAsVoid(arg0.get("clickGuiDim"), 0.0, 0.9, false);
             clientpreferences.JE = arg0.get("clickGuiDim").getAsDouble();
          }
       } catch (RuntimeException runtimeexception23) {
@@ -427,7 +427,7 @@ public final class ClientPreferences {
 
       try {
          if (arg0.has("clickGuiBlur")) {
-            ProfileCodec.Obf_5819aee9(arg0.get("clickGuiBlur"), 0.0, 4.0, true);
+            ProfileCodec.YAsVoid(arg0.get("clickGuiBlur"), 0.0, 4.0, true);
             clientpreferences.o = arg0.get("clickGuiBlur").getAsInt();
          }
       } catch (RuntimeException runtimeexception22) {
@@ -475,7 +475,7 @@ public final class ClientPreferences {
 
       try {
          if (arg0.has("clickGuiRounding")) {
-            ProfileCodec.Obf_5819aee9(arg0.get("clickGuiRounding"), 0.0, 2.0, false);
+            ProfileCodec.YAsVoid(arg0.get("clickGuiRounding"), 0.0, 2.0, false);
             clientpreferences.X = arg0.get("clickGuiRounding").getAsDouble();
          }
       } catch (RuntimeException runtimeexception16) {
@@ -503,7 +503,7 @@ public final class ClientPreferences {
       }
 
       try {
-         clientpreferences.Jf = NEBULA.AAsB4(ProfileCodec.MAsString(arg0, "background", 32));
+         clientpreferences.Jf = b4.AAsB4(ProfileCodec.MAsString(arg0, "background", 32));
       } catch (RuntimeException runtimeexception12) {
       }
 
@@ -542,7 +542,7 @@ public final class ClientPreferences {
          if (jsonobject.size() <= 1000) {
             for (Entry entry : jsonobject.entrySet()) {
                try {
-                  ProfileCodec.Obf_5819aee9((JsonElement)entry.getValue(), 1.0, 9.223372036854776E18, true);
+                  ProfileCodec.YAsVoid((JsonElement)entry.getValue(), 1.0, 9.223372036854776E18, true);
                   clientpreferences.oAsVoid((String)entry.getKey(), ((JsonElement)entry.getValue()).getAsLong());
                } catch (RuntimeException runtimeexception7) {
                }
@@ -610,17 +610,17 @@ public final class ClientPreferences {
          ClientLog.oAsVoid("Israel mode", "Invalid local preference ignored: {}", runtimeexception1.toString());
       }
 
-      String s11 = arg0.has("preset") ? "preset" : "moonMode";
+      String s11 = arg0.has("larpPreset") ? "larpPreset" : "moonMode";
 
       try {
          if (arg0.has(s11)) {
             clientpreferences.E = ActiveProfileJournal.FAsAs(arg0.getAsJsonObject(s11));
-            if (!arg0.has("preset")) {
-               ClientLog.XVoidOps("lunex Preset", "Loaded legacy cosmetic preset journal; next preference save uses preset");
+            if (!arg0.has("larpPreset")) {
+               ClientLog.XAsVoid("Larp Preset", "Loaded legacy cosmetic preset journal; next preference save uses larpPreset");
             }
          }
       } catch (RuntimeException runtimeexception) {
-         ClientLog.oAsVoid("lunex Preset", "Invalid local preference ignored: {}", runtimeexception.toString());
+         ClientLog.oAsVoid("Larp Preset", "Invalid local preference ignored: {}", runtimeexception.toString());
       }
 
       return clientpreferences;

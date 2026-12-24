@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ShaderChunkRendererMixin {
    @Inject(
       method = {"compileProgram"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true,
       require = 0,
       remap = false
@@ -31,7 +31,7 @@ public abstract class ShaderChunkRendererMixin {
 
    @Inject(
       method = {"delete"},
-      AtEStateHelper = {@At("TAIL")},
+      at = {@At("TAIL")},
       require = 0,
       remap = false
    )

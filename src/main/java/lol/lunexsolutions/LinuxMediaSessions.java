@@ -60,7 +60,7 @@ public final class LinuxMediaSessions implements DesktopMediaPlatform {
             }
 
             if (!this.A) {
-               ClientLog.GenericVoidOps("WorldLyrics", "Direct Linux MPRIS reader ready on the D-Bus session bus");
+               ClientLog.GAsVoid("WorldLyrics", "Direct Linux MPRIS reader ready on the D-Bus session bus");
                this.A = true;
             }
 
@@ -70,7 +70,7 @@ public final class LinuxMediaSessions implements DesktopMediaPlatform {
          try {
             MediaSessionMetadata mediasessionmetadata = jAsX8(dbussession, i);
             if (mediasessionmetadata == null && !this.j && Files.exists(Path.of("/.flatpak-info"))) {
-               ClientLog.GenericVoidOps(
+               ClientLog.GAsVoid(
                   "WorldLyrics", "Flatpak launcher detected; if Spotify is playing, allow org.mpris.MediaPlayer2.spotify with flatpak override --talk-name"
                );
                this.j = true;
@@ -135,12 +135,12 @@ public final class LinuxMediaSessions implements DesktopMediaPlatform {
             String s2 = yAsString(map.get("mpris:trackid"));
             if (s3.length() <= 512 && s.length() <= 512 && s1.length() <= 512 && s2.length() <= 1024) {
                double d0 = Math.max(0.0, FAsDouble(map.get("mpris:length")));
-               double PDoubleOps = Math.max(0.0, FAsDouble(arg0.get("Position")));
+               double d1 = Math.max(0.0, FAsDouble(arg0.get("Position")));
                if (d0 > 0.0) {
-                  PDoubleOps = Math.min(d0, PDoubleOps);
+                  d1 = Math.min(d0, d1);
                }
 
-               return new MediaSessionMetadata(s2, s3, s, s1, d0, PDoubleOps, "Playing".equals(arg0.get("PlaybackStatus")), arg1);
+               return new MediaSessionMetadata(s2, s3, s, s1, d0, d1, "Playing".equals(arg0.get("PlaybackStatus")), arg1);
             } else {
                throw new IOException("Oversized Spotify media metadata");
             }

@@ -63,10 +63,10 @@ public final class RefractionPostEffect {
    }
 
    public static boolean HAsBoolean(String arg0, Runnable arg1, double arg2) {
-      if (!N && d < 2 && BooleanIntCounter.kAsBoolean() && !(arg2 <= 0.0) && !F.contains(arg0)) {
+      if (!N && d < 2 && x9.kAsBoolean() && !(arg2 <= 0.0) && !F.contains(arg0)) {
          GpuTextureView gputextureview = RenderSystem.outputColorTextureOverride;
          GpuTextureView gputextureview1 = RenderSystem.outputDepthTextureOverride;
-         long i = Obf_258fd3b6.RAsLong();
+         long i = op.RAsLong();
 
          boolean flag;
          try {
@@ -78,12 +78,12 @@ public final class RefractionPostEffect {
 
             if (M == null) {
                WorldLabelLayout.DAsVoid(B);
-               M = RenderSystem.getDevice().createBuffer(() -> "lunex refraction parameters", 136, 16L);
-               ClientLog.GenericVoidOps("Refraction", "Localized depth-aware pipeline ready; shared scene samples and mask");
+               M = RenderSystem.getDevice().createBuffer(() -> "Larp refraction parameters", 136, 16L);
+               ClientLog.GAsVoid("Refraction", "Localized depth-aware pipeline ready; shared scene samples and mask");
             }
 
             class_276 class_276 = class_310.method_1551().method_1522();
-            O.ItemStackHelper(class_276.field_1482, class_276.field_1481, 1, BloomFramebuffers.Type_b.LOCAL_MASK);
+            O.FAsVoid(class_276.field_1482, class_276.field_1481, 1, BloomFramebuffers.Type_b.LOCAL_MASK);
             j = true;
             CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
             commandencoder.clearColorTexture(O.u.method_30277(), 0);
@@ -101,7 +101,7 @@ public final class RefractionPostEffect {
                   .putFloat(0.0F)
                   .putFloat(0.0F)
                   .flip();
-               commandencoder.writeToBuffer(PetShadowBaker.slice(), bytebuffer);
+               commandencoder.writeToBuffer(M.slice(), bytebuffer);
             } catch (Throwable throwable3) {
                if (memorystack != null) {
                   try {
@@ -118,11 +118,11 @@ public final class RefractionPostEffect {
                memorystack.close();
             }
 
-            RenderPass renderpass = commandencoder.createRenderPass(() -> "lunex localized refraction " + arg0, class_276.method_71639(), OptionalInt.empty());
+            RenderPass renderpass = commandencoder.createRenderPass(() -> "Larp localized refraction " + arg0, class_276.method_71639(), OptionalInt.empty());
 
             try {
                renderpass.setPipeline(B);
-               renderpass.setUniform("Refraction", PetShadowBaker.slice());
+               renderpass.setUniform("Refraction", M.slice());
                class_12137 class_12137 = RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR);
                renderpass.bindTexture("Source", gputextureview2, class_12137);
                renderpass.bindTexture("Mask", O.u.method_71639(), class_12137);
@@ -146,7 +146,7 @@ public final class RefractionPostEffect {
 
             d++;
             SceneRenderResources.cAsVoid();
-            Obf_258fd3b6.ItemStackHelper("Localized refraction composites", 1L);
+            op.FAsVoid("Localized refraction composites", 1L);
             flag = true;
          } catch (RuntimeException runtimeexception) {
             F.add(arg0);
@@ -155,7 +155,7 @@ public final class RefractionPostEffect {
          } finally {
             RenderSystem.outputColorTextureOverride = gputextureview;
             RenderSystem.outputDepthTextureOverride = gputextureview1;
-            Obf_258fd3b6.aAsVoid(arg0 + " refraction CPU", i);
+            op.aAsVoid(arg0 + " refraction CPU", i);
          }
 
          return flag;
@@ -169,8 +169,8 @@ public final class RefractionPostEffect {
          EAsVoid();
       }
 
-      Obf_258fd3b6.Obf_5819aee9("Refraction mask bytes (estimate)", O.hAsLong());
-      Obf_258fd3b6.Obf_5819aee9("Refraction quarantined owners", F.size());
+      op.YAsVoid("Refraction mask bytes (estimate)", O.hAsLong());
+      op.YAsVoid("Refraction quarantined owners", F.size());
    }
 
    public static void EAsVoid() {

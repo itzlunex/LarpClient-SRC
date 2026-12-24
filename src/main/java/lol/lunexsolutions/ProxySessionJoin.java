@@ -79,7 +79,7 @@ final class ProxySessionJoin {
       }
 
       if (proxysessionjoin$type_x.status() / 100 == 2) {
-         ClientLog.GenericVoidOps("Proxy", "Mojang join check passed through {}", arg0.settings().label());
+         ClientLog.GAsVoid("Proxy", "Mojang join check passed through {}", arg0.settings().label());
       } else {
          ClientLog.oAsVoid("Proxy", "Mojang join check through {} returned HTTP {}", arg0.settings().label(), proxysessionjoin$type_x.status());
          throw NAsAuthenticationException(proxysessionjoin$type_x.status(), proxysessionjoin$type_x.body());
@@ -255,7 +255,7 @@ final class ProxySessionJoin {
       }
 
       protected void initChannel(Channel arg1) {
-         arg1.pipeline().addLast("lunex_proxy", new ProxyChannelHandler(this.a)).addLast("lunex_probe", new ProxySessionJoin.Type_u(this.D));
+         arg1.pipeline().addLast("larp_proxy", new ProxyChannelHandler(this.a)).addLast("larp_probe", new ProxySessionJoin.Type_u(this.D));
       }
    }
 
@@ -287,11 +287,11 @@ final class ProxySessionJoin {
 
       protected void initChannel(Channel arg1) throws Exception {
          arg1.pipeline()
-            .addLast("lunex_proxy", new ProxyChannelHandler(this.M))
+            .addLast("larp_proxy", new ProxyChannelHandler(this.M))
             .addLast("tls", ProxySessionJoin.OAsSslHandler(this.i))
             .addLast("http", new HttpClientCodec())
             .addLast("aggregate", new HttpObjectAggregator(65536))
-            .addLast("lunex_response", new ProxySessionJoin.Type_c(this.H, this.L));
+            .addLast("larp_response", new ProxySessionJoin.Type_c(this.H, this.L));
       }
    }
 

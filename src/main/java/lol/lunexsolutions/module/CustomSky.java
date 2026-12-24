@@ -1,8 +1,10 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.SkyEffectManager;
 import lol.lunexsolutions.ThemePreset;
-import lol.lunexsolutions.JDoubleOps;
+import lol.lunexsolutions.mb;
 import java.util.List;
 import net.minecraft.class_310;
 import net.minecraft.class_5636;
@@ -204,10 +206,10 @@ public class CustomSky extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(410) != 26562817) {
+         throw new AuthorizationChangedException();
       } else {
-         SkyEffectManager.RenderKStage();
+         SkyEffectManager.KAsVoid();
       }
    }
 
@@ -216,11 +218,11 @@ public class CustomSky extends Module {
    }
 
    public static boolean yAsBoolean() {
-      if (v != null && FontPreset.isEnabled() && true) {
+      if (v != null && v.isEnabled() && RecoveredRuntimeOperations.m2(411) == 2045643796) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          return v != null
-            && FontPreset.isOperational()
-            && SkyEffectManager.gAsBoolean(FontPreset.ZAsString())
+            && v.isOperational()
+            && SkyEffectManager.gAsBoolean(v.ZAsString())
             && class_310.field_1687 != null
             && class_310.field_1687.method_8597().comp_5220() == class_12326.field_64386
             && class_310.field_1773.method_19418().method_19334() == class_5636.field_27888;
@@ -259,7 +261,7 @@ public class CustomSky extends Module {
    }
 
    public float fAsFloat() {
-      return (float)(JDoubleOps.RDoubleOps() * this.N.getValue());
+      return (float)(mb.RAsDouble() * this.N.getValue());
    }
 
    public float KAsFloat() {

@@ -81,7 +81,7 @@ public class ModeSetting extends Setting<String> {
       this.setValue((String)list.get(j));
    }
 
-   public void Obf_5819aee9() {
+   public void YAsVoid() {
       List list = this.getVisibleModes();
       int i = list.indexOf(this.getValue());
       int j = (i - 1 + list.size()) % list.size();

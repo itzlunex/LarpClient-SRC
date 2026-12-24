@@ -3,8 +3,8 @@ package lol.lunexsolutions.module;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.GrowthClueSummary;
 import lol.lunexsolutions.ThemeSettings;
-import lol.lunexsolutions.Ae;
-import lol.lunexsolutions.MapUtils;
+import lol.lunexsolutions.ae;
+import lol.lunexsolutions.wl;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.class_1297;
@@ -20,7 +20,7 @@ import net.minecraft.class_2818;
 import net.minecraft.class_8961;
 import net.minecraft.class_8963;
 
-public final class SpawnerFinder extends ModuleNumberSeting {
+public final class SpawnerFinder extends sf {
    public static final int F = 64;
    public static final int T = 256;
    public static final int s = 24;
@@ -30,7 +30,7 @@ public final class SpawnerFinder extends ModuleNumberSeting {
    private final BooleanSetting e = this.addSetting(new BooleanSetting("Spawner Labels", "Received mob type, coordinates and distance", true));
    private final BooleanSetting V = this.addSetting(new BooleanSetting("Range Rings", "16-block reference ring; server activation ranges can differ", true));
    private final BooleanSetting J = this.addSetting(new BooleanSetting("Spawner Tracers", "Lines from the camera to exact spawner positions", false));
-   private final List<MapUtils.Type_g> Z = new ArrayList<>();
+   private final List<wl.Type_g> Z = new ArrayList<>();
    private int m;
    private int L;
    private int W;
@@ -104,29 +104,29 @@ public final class SpawnerFinder extends ModuleNumberSeting {
                ClientLog.hAsVoid("BaseFinding", "Spawner mob label unavailable; retaining generic name and exact position", runtimeexception);
             }
 
-            this.Z.add(new MapUtils.Type_g(arg3, arg4, arg5, flag, s));
+            this.Z.add(new wl.Type_g(arg3, arg4, arg5, flag, s));
          }
       }
    }
 
    @Override
-   protected MapUtils.Type_v evidence() {
-      MapUtils.Type_v MapUtils$type_v = super.evidence();
-      return new MapUtils.Type_v(0, 0, MapUtils$type_v.spawners(), MapUtils$type_v.sampleY(), Ae.EMPTY, GrowthClueSummary.EMPTY, this.Z);
+   protected wl.Type_v evidence() {
+      wl.Type_v wl$type_v = super.evidence();
+      return new wl.Type_v(0, 0, wl$type_v.spawners(), wl$type_v.sampleY(), ae.EMPTY, GrowthClueSummary.EMPTY, this.Z);
    }
 
    @Override
-   protected boolean qualifies(MapUtils.Type_v arg1) {
+   protected boolean qualifies(wl.Type_v arg1) {
       return arg1.spawners() > 0;
    }
 
    @Override
-   protected String describe(MapUtils.Type_v arg1) {
+   protected String describe(wl.Type_v arg1) {
       if (!arg1.hits().isEmpty()) {
-         MapUtils.Type_g MapUtils$type_g = arg1.hits().getFirst();
-         return MapUtils$type_g.name() + " · " + arg1.spawners() + " blocks · Y:" + MapUtils$type_g.y();
+         wl.Type_g wl$type_g = arg1.hits().getFirst();
+         return wl$type_g.name() + " · " + arg1.spawners() + " blocks · Y:" + wl$type_g.y();
       } else {
-         return arg1.spawners() + " spawner blocks; first AtEStateHelper Y:" + arg1.sampleY();
+         return arg1.spawners() + " spawner blocks; first at Y:" + arg1.sampleY();
       }
    }
 
@@ -136,15 +136,15 @@ public final class SpawnerFinder extends ModuleNumberSeting {
    }
 
    @Override
-   protected void drawEvidence(class_1923 arg1, MapUtils.Type_v arg2, ThemeSettings arg3, int arg4) {
-      for (MapUtils.Type_g MapUtils$type_g : arg2.hits()) {
+   protected void drawEvidence(class_1923 arg1, wl.Type_v arg2, ThemeSettings arg3, int arg4) {
+      for (wl.Type_g wl$type_g : arg2.hits()) {
          if (this.m >= 256) {
             break;
          }
 
-         class_2338 class_2338 = new class_2338(arg1.method_8326() + MapUtils$type_g.x(), MapUtils$type_g.y(), arg1.method_8328() + MapUtils$type_g.z());
+         class_2338 class_2338 = new class_2338(arg1.method_8326() + wl$type_g.x(), wl$type_g.y(), arg1.method_8328() + wl$type_g.z());
          class_2680 class_2680 = getMc().field_1687.method_8320(class_2338);
-         if (MapUtils$type_g.trial() ? this.i.getValue() && class_2680.method_27852(class_2246.field_47336) : FAsBoolean(class_2680)) {
+         if (wl$type_g.trial() ? this.i.getValue() && class_2680.method_27852(class_2246.field_47336) : FAsBoolean(class_2680)) {
             this.m++;
             class_243 class_243 = net.minecraft.class_243.method_24953(class_2338);
             if (this.D.getValue()) {
@@ -154,7 +154,7 @@ public final class SpawnerFinder extends ModuleNumberSeting {
             if (this.e.getValue() && this.L++ < 24) {
                arg3.NAsVoid(
                   class_243.method_1031(0.0, 1.0, 0.0),
-                  MapUtils$type_g.name()
+                  wl$type_g.name()
                      + " · "
                      + Math.round(class_243.method_1022(getMc().field_1724.method_73189()))
                      + "m · "
@@ -174,10 +174,10 @@ public final class SpawnerFinder extends ModuleNumberSeting {
             if (this.V.getValue() && this.W++ < 16) {
                for (int i = 0; i < 48; i++) {
                   double d0 = i * 3.141592653589793 * 2.0 / 48.0;
-                  double PDoubleOps = (i + 1) * 3.141592653589793 * 2.0 / 48.0;
+                  double d1 = (i + 1) * 3.141592653589793 * 2.0 / 48.0;
                   arg3.IAsVoid(
                      class_243.method_1031(Math.cos(d0) * 16.0, 0.0, Math.sin(d0) * 16.0),
-                     class_243.method_1031(Math.cos(PDoubleOps) * 16.0, 0.0, Math.sin(PDoubleOps) * 16.0),
+                     class_243.method_1031(Math.cos(d1) * 16.0, 0.0, Math.sin(d1) * 16.0),
                      arg4
                   );
                }

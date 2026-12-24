@@ -37,22 +37,22 @@ public final class UpdateScreen extends class_437 {
       this.parent = arg1;
    }
 
-   protected void method_25426() {
+   public void method_25426() {
       this.consentKeys.begin(var1x -> class_3675.method_15987(this.field_22787.method_22683(), var1x));
       this.layout = UpdateLayout.dialog(this.field_22789, this.field_22790);
       int i = this.layout.x() + 12;
       int j = this.layout.width() - 24;
       int k = this.layout.actionsY();
-      byte AuraEffectDispatcher = 6;
-      int l = Math.max(1, (j - AuraEffectDispatcher) / 2);
+      byte b0 = 6;
+      int l = Math.max(1, (j - b0) / 2);
       this.primary = this.button("Check for updates", i, k, l, 22, this::primary);
-      this.secondary = this.button("Official downloads", i + l + AuraEffectDispatcher, k, Math.max(1, j - l - AuraEffectDispatcher), 22, this::secondary);
+      this.secondary = this.button("Official downloads", i + l + b0, k, Math.max(1, j - l - b0), 22, this::secondary);
       this.skip = this.button("Skip this release", i, k + 24, l, 22, () -> {
          if (UpdateRuntime.skip()) {
             this.method_25419();
          }
       });
-      this.button("Later", i + l + AuraEffectDispatcher, k + 24, Math.max(1, j - l - AuraEffectDispatcher), 22, this::method_25419);
+      this.button("Later", i + l + b0, k + 24, Math.max(1, j - l - b0), 22, this::method_25419);
       this.automatic = this.button("Automatic checks", i, k + 48, Math.max(1, j), 20, () -> {
          ClientPreferences clientpreferences = LunexSolutions.CAsLunexSolutions().fAsBo().yAsN7();
          UpdateRuntime.automatic(!clientpreferences.S);
@@ -69,7 +69,7 @@ public final class UpdateScreen extends class_437 {
                }
             }
 
-            protected void method_75752(class_332 arg1, int var2x, int var3x, float var4x) {
+            public void method_75752(class_332 arg1, int var2x, int var3x, float var4x) {
                boolean flag = this.method_25367();
                int i = this.field_22763 ? (flag ? -13224394 : -14474461) : -15132391;
                RoundedShapePipeline.nAsVoid(arg1, this.method_46426(), this.method_46427(), this.method_25368(), this.method_25364(), 3.0F, i);
@@ -188,13 +188,13 @@ public final class UpdateScreen extends class_437 {
       String s = updateservice == null
          ? "LunexSolutions"
          : updateservice.identity().edition() + " / Minecraft " + updateservice.identity().minecraft() + " / " + updateservice.identity().channel();
-      TextDrawing.EmptyActionMarker(arg1, TextDrawing.LAsString(s, k - 28), i + 14, j + 29, -5592406);
+      TextDrawing.CAsVoid(arg1, TextDrawing.LAsString(s, k - 28), i + 14, j + 29, -5592406);
       String s1 = updateservice == null
          ? ""
          : "Installed "
             + updateservice.identity().version()
             + (updateservice$snapshot.release() == null ? "" : "  |  Release " + updateservice$snapshot.release().version());
-      TextDrawing.EmptyActionMarker(arg1, TextDrawing.LAsString(s1, k - 28), i + 14, j + 45, -3487030);
+      TextDrawing.CAsVoid(arg1, TextDrawing.LAsString(s1, k - 28), i + 14, j + 45, -3487030);
       String s2 = this.notes(updateservice, updateservice$snapshot);
       if (!s2.equals(this.renderedNotes)) {
          this.renderedNotes = s2;

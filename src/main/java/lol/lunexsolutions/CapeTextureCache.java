@@ -18,7 +18,7 @@ public final class CapeTextureCache {
    private static class_10538 b;
 
    public static CompletableFuture<class_12081> xAsCompletableFuture(CapeCatalog.Type_r arg0) {
-      CompletableFuture completablefuture = PetUniformBinder.get(arg0.hash());
+      CompletableFuture completablefuture = U.get(arg0.hash());
       if (completablefuture == null || completablefuture.isCompletedExceptionally() && MAsBoolean(arg0)) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          if (b == null) {
@@ -27,13 +27,13 @@ public final class CapeTextureCache {
 
          class_2960 class_2960 = net.minecraft.class_2960.method_60655("lunexsolutions", "capes/" + arg0.hash());
          Path path = class_310.field_1697.toPath().resolve("config/lunexsolutions/capes").resolve(arg0.hash() + ".png");
-         ClientLog.XVoidOps("Capes", "Loading {} from cache or {}", arg0.label(), arg0.url());
-         CompletableFuture completablefuture1 = PetGeometryBuilder.method_65861(class_2960, path, arg0.url(), false).whenCompleteAsync((var2x, var3x) -> {
+         ClientLog.XAsVoid("Capes", "Loading {} from cache or {}", arg0.label(), arg0.url());
+         CompletableFuture completablefuture1 = b.method_65861(class_2960, path, arg0.url(), false).whenCompleteAsync((var2x, var3x) -> {
             if (var3x != null) {
                iAsVoid(arg0, path, var3x);
             }
          }, class_310);
-         PetUniformBinder.put(arg0.hash(), completablefuture1);
+         U.put(arg0.hash(), completablefuture1);
          P.remove(arg0.hash());
          return completablefuture1;
       } else {
@@ -58,7 +58,7 @@ public final class CapeTextureCache {
             Files.deleteIfExists(arg1);
          } catch (Exception exception) {
          }
-      }, class_156.method_55473().method_64116("capeCache"));
+      }, class_156.method_55473().method_64116("larpCapeCache"));
       ClientLog.hAsVoid("Capes", "Download or decode failed for " + arg0.label() + "; retrying", arg2);
    }
 

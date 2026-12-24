@@ -94,7 +94,7 @@ public final class PearlCatchAttempt {
       return this.kAsBoolean() && arg1 - this.O >= 0L;
    }
 
-   public void Obf_863015af() {
+   public void TAsVoid() {
       this.L = PearlCatchAttempt.Type_w.IDLE;
       this.X = false;
       this.W = -1L;

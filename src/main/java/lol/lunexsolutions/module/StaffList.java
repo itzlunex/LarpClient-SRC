@@ -1,9 +1,11 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.LunexSolutions;
 import lol.lunexsolutions.NotificationHud;
-import lol.lunexsolutions.Lj;
+import lol.lunexsolutions.lj;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -48,7 +50,7 @@ public final class StaffList extends Module {
    }
 
    public static boolean yAsBoolean() {
-      if (false) {
+      if (RecoveredRuntimeOperations.m2(95) != 230233654) {
          return false;
       } else {
          StaffList stafflist = DAsStaffList();
@@ -126,7 +128,7 @@ public final class StaffList extends Module {
          return true;
       } else {
          class_268 class_268 = arg0.method_2955();
-         return class_268 != null && HudRenderer.cAsBoolean(class_268.method_1144().getString()) || HudRenderer.cAsBoolean(aAsString(arg0));
+         return class_268 != null && lj.cAsBoolean(class_268.method_1144().getString()) || lj.cAsBoolean(aAsString(arg0));
       }
    }
 
@@ -143,21 +145,21 @@ public final class StaffList extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(96) != 279645848) {
+         throw new AuthorizationChangedException();
       } else {
-         this.Z.QuaternionDoubleMath();
+         this.Z.BAsVoid();
          this.k = 0;
       }
    }
 
    @Override
    public void onDisable() {
-      this.Z.QuaternionDoubleMath();
+      this.Z.BAsVoid();
       this.k = 0;
    }
 
-   private void ItemStackHelper(List<StaffList.Type_u> arg1) {
+   private void FAsVoid(List<StaffList.Type_u> arg1) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       if (class_310.method_1562() != null && class_310.field_1687 != null) {
          LinkedHashSet<String> linkedhashset = new LinkedHashSet<>();
@@ -173,8 +175,8 @@ public final class StaffList extends Module {
          }
 
          linkedhashset.removeIf(String::isEmpty);
-         List list = linkedhashset.stream().limit(16L).map(arg0 -> (HudRenderer.cAsBoolean(arg0) ? "+" : "-") + "'" + arg0 + "'").toList();
-         ClientLog.GenericVoidOps(
+         List list = linkedhashset.stream().limit(16L).map(arg0 -> (lj.cAsBoolean(arg0) ? "+" : "-") + "'" + arg0 + "'").toList();
+         ClientLog.GAsVoid(
             "StaffList",
             "Detected {} staff ({} in Vanish) among {} players with {} Staff Names; rank labels seen ({} total, + counts as staff): {}",
             arg1.size(),
@@ -189,10 +191,10 @@ public final class StaffList extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(97) == 767058271) {
          List list = kAsList();
-         if (((this.k = ((this.k) + (1))) != (40) ? 1 : 0) == 0) {
-            this.ItemStackHelper(list);
+         if (RecoveredRuntimeOperations.m4(this.k = RecoveredRuntimeOperations.m4(this.k, 1, 1894105988), 40, 1742857490) == 0) {
+            this.FAsVoid(list);
          }
 
          LinkedHashMap linkedhashmap = new LinkedHashMap();
@@ -203,7 +205,7 @@ public final class StaffList extends Module {
          }
 
          StaffList.Type_a.Type_b stafflist$type_a$type_b = this.Z.jAsStaffList_Type_a_Type_b(linkedhashmap);
-         if (((this.d.getValue()) != 0 ? 1 : 0) != 0) {
+         if (RecoveredRuntimeOperations.m4(this.d.getValue(), 0, 746289559) != 0) {
             uAsVoid("Staff online", stafflist$type_a$type_b.online(), NotificationHud.Type_u.WARNING, 5000L);
             uAsVoid("Staff joined", stafflist$type_a$type_b.joined(), NotificationHud.Type_u.WARNING, 5000L);
             uAsVoid("Staff left", stafflist$type_a$type_b.left(), NotificationHud.Type_u.INFO, 4000L);
@@ -215,7 +217,7 @@ public final class StaffList extends Module {
    private static void uAsVoid(String arg0, List<String> arg1, NotificationHud.Type_u arg2, long arg3) {
       if (!arg1.isEmpty()) {
          String s = arg1.size() <= 3 ? String.join(", ", arg1) : String.join(", ", arg1.subList(0, 3)) + " +" + (arg1.size() - 3);
-         ClientLog.GenericVoidOps("StaffList", "{}: {}", arg0, String.join(", ", arg1));
+         ClientLog.GAsVoid("StaffList", "{}: {}", arg0, String.join(", ", arg1));
          NotificationHud.GAsW8().RAsVoid(arg0, s, arg2, arg3);
       }
    }
@@ -227,7 +229,7 @@ public final class StaffList extends Module {
       private final Map<String, Integer> R = new HashMap<>();
       private int P;
 
-      public void QuaternionDoubleMath() {
+      public void BAsVoid() {
          this.t.clear();
          this.R.clear();
          this.P = 0;

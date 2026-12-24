@@ -26,7 +26,7 @@ public abstract class PlayerSkinGuiElementRendererMixin extends class_11239<clas
 
    @Inject(
       method = {"method_70912(Lnet/minecraft/class_11255;Lnet/minecraft/class_4587;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void H(class_11255 arg1, class_4587 arg2, CallbackInfo arg3) {
       this.O.set(arg2.method_23760().method_23761());
@@ -34,13 +34,13 @@ public abstract class PlayerSkinGuiElementRendererMixin extends class_11239<clas
 
    @Inject(
       method = {"method_70912(Lnet/minecraft/class_11255;Lnet/minecraft/class_4587;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_4597$class_4598;method_22993()V",
          shift = Shift.AFTER
       )}
    )
    private void A(class_11255 arg1, class_4587 arg2, CallbackInfo arg3) {
-      AccountCosmeticsRenderer.Obf_863015af(arg1, this.O, arg2, super.field_59933);
+      AccountCosmeticsRenderer.TAsVoid(arg1, this.O, arg2, super.field_59933);
    }
 }

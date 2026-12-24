@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class WorldMixin {
    @Inject(
       method = {"method_8321(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2586;"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void q(class_2338 arg1, CallbackInfoReturnable<class_2586> arg2) {

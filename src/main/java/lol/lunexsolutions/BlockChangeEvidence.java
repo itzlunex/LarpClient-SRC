@@ -33,7 +33,7 @@ public final class BlockChangeEvidence {
       this.G = this.R = this.E = this.C = this.U = this.y = this.A = this.j = this.x = 0L;
    }
 
-   public void Obf_863015af() {
+   public void TAsVoid() {
       this.G++;
    }
 

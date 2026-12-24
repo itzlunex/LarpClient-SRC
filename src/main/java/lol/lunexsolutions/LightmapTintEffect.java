@@ -29,14 +29,14 @@ public final class LightmapTintEffect {
                RenderPipeline renderpipeline = WorldLabelLayout.GAsRenderPipeline_Builder(arg0)
                   .withLocation(class_2960.method_60655("lunexsolutions", "lightmap_tint"))
                   .withFragmentShader(class_2960.method_60655("lunexsolutions", "post/lightmap_tint"))
-                  .withUniform("LunexLightTint", class_10789.field_60031)
+                  .withUniform("LarpLightTint", class_10789.field_60031)
                   .build();
                WorldLabelLayout.DAsVoid(renderpipeline);
-               A = RenderSystem.getDevice().createBuffer(() -> "lunex complete lightmap tint", 136, 16L);
+               A = RenderSystem.getDevice().createBuffer(() -> "Larp complete lightmap tint", 136, 16L);
                k = renderpipeline;
                j = arg0;
                O = BloomQuality.J;
-               ClientLog.XVoidOps("WorldColor", "Native lightmap tint ready; sky, block, ambient and night vision");
+               ClientLog.XAsVoid("WorldColor", "Native lightmap tint ready; sky, block, ambient and night vision");
             }
 
             Vector3fc vector3fc = nAsVector3fc(new Vector3f(1.0F), arg1, arg2);
@@ -45,7 +45,7 @@ public final class LightmapTintEffect {
             try {
                ByteBuffer bytebuffer = memorystack.malloc(16);
                bytebuffer.putFloat(vector3fc.x()).putFloat(vector3fc.y()).putFloat(vector3fc.z()).putFloat(0.0F).flip();
-               RenderSystem.getDevice().createCommandEncoder().writeToBuffer(ModuleArmorHud.slice(), bytebuffer);
+               RenderSystem.getDevice().createCommandEncoder().writeToBuffer(A.slice(), bytebuffer);
             } catch (Throwable throwable1) {
                if (memorystack != null) {
                   try {
@@ -75,7 +75,7 @@ public final class LightmapTintEffect {
    public static void LAsVoid(RenderPass arg0, RenderPipeline arg1) {
       if (arg1 == k && A != null) {
          try {
-            arg0.setUniform("LunexLightTint", ModuleArmorHud.slice());
+            arg0.setUniform("LarpLightTint", A.slice());
          } catch (RuntimeException runtimeexception) {
             RenderPipeline renderpipeline = j;
             iAsVoid("uniform binding", runtimeexception);

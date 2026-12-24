@@ -1,14 +1,16 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.LyricsController;
 import lol.lunexsolutions.WorldTextRenderer;
-import lol.lunexsolutions.AutoCloseableResource;
-import lol.lunexsolutions.Obf_fb0f88b2;
-import lol.lunexsolutions.BlockRaycastHelper;
-import lol.lunexsolutions.N8CAsBolean;
-import lol.lunexsolutions.QuaternionDoubleMath;
-import lol.lunexsolutions.XVoidOps;
+import lol.lunexsolutions.bd;
+import lol.lunexsolutions.bg;
+import lol.lunexsolutions.lq;
+import lol.lunexsolutions.nb;
+import lol.lunexsolutions.rv;
+import lol.lunexsolutions.w3;
 import java.util.List;
 import net.minecraft.class_12075;
 import net.minecraft.class_243;
@@ -28,8 +30,8 @@ public final class WorldLyrics extends Module {
    private final BooleanSetting z = this.addSetting(new BooleanSetting("Gradient", "Flow the lyric tint into the client accent color", true));
    private final BooleanSetting R = this.addSetting(new BooleanSetting("Glow", "Soft text bloom", true));
    private final BooleanSetting d = this.addSetting(new BooleanSetting("Through Walls", "Keep lyrics visible behind blocks and entities", true));
-   private final N8CAsBolean w = new N8CAsBolean();
-   private final QuaternionDoubleMath f = new QuaternionDoubleMath();
+   private final nb w = new nb();
+   private final rv f = new rv();
    private final Quaterniond m = new Quaterniond();
    private LyricsController r;
    private WorldTextRenderer o;
@@ -66,12 +68,12 @@ public final class WorldLyrics extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(103) != 1948535230) {
+         throw new AuthorizationChangedException();
       } else {
          this.wAsVoid();
          this.r = LyricsController.oAsWk(this);
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "WorldLyrics",
             "Spotify World Lyrics enabled; motion="
                + this.P.getValue()
@@ -94,12 +96,12 @@ public final class WorldLyrics extends Module {
       }
 
       this.WAsVoid();
-      ClientLog.XVoidOps("WorldLyrics", "Stopped playback worker and released world text resources");
+      ClientLog.XAsVoid("WorldLyrics", "Stopped playback worker and released world text resources");
    }
 
    public void WAsVoid() {
       this.w.iAsVoid();
-      this.f.QuaternionDoubleMath();
+      this.f.BAsVoid();
       if (this.o != null) {
          this.o.close();
          this.o = null;
@@ -112,7 +114,7 @@ public final class WorldLyrics extends Module {
    }
 
    public void gAsVoid(class_12075 arg1) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(104) == 335654942) {
          this.I = this.Z = false;
          class_310 class_310 = getMc();
          if (this.isRuntimeActive() && this.isInGame() && this.getPlayer().method_5805()) {
@@ -120,7 +122,7 @@ public final class WorldLyrics extends Module {
                this.WAsVoid();
                this.g = class_310.field_1687;
                this.n = class_310.field_1724;
-               ClientLog.GenericVoidOps(
+               ClientLog.GAsVoid(
                   "WorldLyrics",
                   "Lyric planes initialized; player-following placement, per-letter motion, "
                      + (this.d.getValue() ? "drawn through blocks" : "native scene depth with surface-aware birth")
@@ -139,15 +141,15 @@ public final class WorldLyrics extends Module {
             if (!class_310.method_1493() && this.r != null) {
                boolean flag = this.w.CAsBoolean(this.r.kAsWk_Type_r(), i);
                if (this.w.fAsBoolean()) {
-                  this.f.QuaternionDoubleMath();
+                  this.f.BAsVoid();
                }
 
                if (flag || this.w.fAsBoolean()) {
-                  if (!this.w.BoxListHelper().isEmpty()) {
-                     this.f.XVoidOps(this.d.getValue() ? 8.0 : this.gAsDouble(arg1));
+                  if (!this.w.GAsList().isEmpty()) {
+                     this.f.XAsVoid(this.d.getValue() ? 8.0 : this.gAsDouble(arg1));
                   }
 
-                  this.f.Obf_863015af(this.w.BoxListHelper(), this.w.AAsInt());
+                  this.f.TAsVoid(this.w.GAsList(), this.w.AAsInt());
                }
             }
 
@@ -155,22 +157,22 @@ public final class WorldLyrics extends Module {
                this.o = new WorldTextRenderer();
             }
 
-            double PDoubleOps = this.W.pAsBoolean("Floating") ? 1.5 : (this.W.pAsBoolean("Dreamy") ? 2.2 : 0.65);
-            List<QuaternionDoubleMath.Type_x> list = this.f
-               .ModuleKeyList(
+            double d1 = this.W.pAsBoolean("Floating") ? 1.5 : (this.W.pAsBoolean("Dreamy") ? 2.2 : 0.65);
+            List<rv.Type_x> list = this.f
+               .KAsList(
                   arg1.field_63078.field_1352,
                   arg1.field_63078.field_1351,
                   arg1.field_63078.field_1350,
                   this.m.set(arg1.field_63081),
-                  1.0F / XVoidOps.CAsMatrix4fc().m00(),
-                  1.0F / XVoidOps.CAsMatrix4fc().m11(),
+                  1.0F / w3.CAsMatrix4fc().m00(),
+                  1.0F / w3.CAsMatrix4fc().m11(),
                   this.M.getValue(),
-                  PDoubleOps,
+                  d1,
                   d0,
                   this.o::mAsInt
                );
             int j = this.P.pAsBoolean("Pop") ? 1 : (this.P.pAsBoolean("Wave") ? 2 : 0);
-            int k = this.z.getValue() ? AutoCloseableResource.w | 0xFF000000 : 0;
+            int k = this.z.getValue() ? bd.w | 0xFF000000 : 0;
             List list1 = list.stream()
                .map(
                   var3x -> new WorldTextRenderer.Type_d(
@@ -179,9 +181,9 @@ public final class WorldLyrics extends Module {
                      var3x.y(),
                      var3x.z(),
                      var3x.scale(),
-                     Obf_fb0f88b2.pAsInt(this.e.getValue(), j == 0 ? var3x.opacity() : 1.0),
+                     bg.pAsInt(this.e.getValue(), j == 0 ? var3x.opacity() : 1.0),
                      (float)var3x.qx(),
-                     (float)var3x.MatrixStackHelper(),
+                     (float)var3x.qy(),
                      (float)var3x.qz(),
                      (float)var3x.qw(),
                      true,
@@ -199,31 +201,31 @@ public final class WorldLyrics extends Module {
    private double gAsDouble(class_12075 arg1) {
       Vector3d vector3d = new Vector3d(0.0, 0.0, -1.0).rotate(this.m.set(arg1.field_63081)).normalize();
       class_243 class_243 = arg1.field_63078.method_1031(vector3d.x * 7.99, vector3d.y * 7.99, vector3d.z * 7.99);
-      BlockRaycastHelper.Type_l BlockRaycastHelper$type_l = BlockRaycastHelper.AAsLq_Type_l(getMc().field_1687, arg1.field_63078, class_243);
-      return BlockRaycastHelper$type_l == null ? 8.0 : Math.max(0.6, arg1.field_63078.method_1022(BlockRaycastHelper$type_l.point()) - 0.35);
+      lq.Type_l lq$type_l = lq.AAsLq_Type_l(getMc().field_1687, arg1.field_63078, class_243);
+      return lq$type_l == null ? 8.0 : Math.max(0.6, arg1.field_63078.method_1022(lq$type_l.point()) - 0.35);
    }
 
    public boolean jAsBoolean() {
-      return this.isEnabled() && true
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(105) == 416643776
          ? this.isRuntimeActive() && this.Z && this.o != null && this.o.TAsBoolean()
          : false;
    }
 
    public void pAsVoid(class_4587 arg1, class_12075 arg2, boolean arg3) {
       if (this.isEnabled()
-         && true
+         && RecoveredRuntimeOperations.m2(106) == 1749706243
          && this.isRuntimeActive()
          && this.I
          && this.o != null
          && this.g == getMc().field_1687
          && (!arg3 || this.Z)) {
-         this.o.EmptyActionMarker(arg1, arg2, this.d.getValue(), !arg3, arg3 ? 0.3 : 1.0);
+         this.o.CAsVoid(arg1, arg2, this.d.getValue(), !arg3, arg3 ? 0.3 : 1.0);
       }
    }
 
-   public void PlayerActionHandler() {
+   public void OAsVoid() {
       if (this.o != null) {
-         this.o.GenericVoidOps();
+         this.o.GAsVoid();
       }
    }
 }

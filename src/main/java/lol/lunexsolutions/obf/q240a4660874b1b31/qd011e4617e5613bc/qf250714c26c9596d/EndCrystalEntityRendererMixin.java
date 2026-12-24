@@ -1,7 +1,7 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31.qd011e4617e5613bc.qf250714c26c9596d;
 
 import lol.lunexsolutions.CrystalChams;
-import lol.lunexsolutions.CrystalId;
+import lol.lunexsolutions.wj;
 import net.minecraft.class_10014;
 import net.minecraft.class_11659;
 import net.minecraft.class_12249;
@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class EndCrystalEntityRendererMixin {
    @Redirect(
       method = {"method_3908(Lnet/minecraft/class_10014;Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;Lnet/minecraft/class_12075;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_4587;method_22905(FFF)V"
       )}
@@ -36,7 +36,7 @@ public class EndCrystalEntityRendererMixin {
 
    @Redirect(
       method = {"method_3908(Lnet/minecraft/class_10014;Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;Lnet/minecraft/class_12075;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_11659;method_73489(Lnet/minecraft/class_3879;Ljava/lang/Object;Lnet/minecraft/class_4587;Lnet/minecraft/class_1921;IIILnet/minecraft/class_11683$class_11792;)V"
       )}
@@ -50,7 +50,7 @@ public class EndCrystalEntityRendererMixin {
                ? class_12249.method_76002(class_2960)
                : (crystalchams.JAsBoolean() ? class_12249.method_76000(class_2960) : arg2.method_23500(class_2960));
             int i = arg3 instanceof class_10014 class_10014 ? (int)(class_10014.field_53325 * 7.0 + class_10014.field_53327 * 13.0) : 0;
-            arg1.method_73490(arg2, arg3, arg4, class_1921, crystalchams.VAsBoolean() ? 15728880 : arg6, arg7, crystalchams.IntBitOperations(i), null, arg8, arg9);
+            arg1.method_73490(arg2, arg3, arg4, class_1921, crystalchams.VAsBoolean() ? 15728880 : arg6, arg7, crystalchams.CAsInt(i), null, arg8, arg9);
          } else {
             arg1.method_73489(arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
          }
@@ -59,7 +59,7 @@ public class EndCrystalEntityRendererMixin {
 
    @Inject(
       method = {"method_23155(F)F"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private static void l(float arg0, CallbackInfoReturnable<Float> arg1) {
@@ -71,10 +71,10 @@ public class EndCrystalEntityRendererMixin {
 
    @Inject(
       method = {"method_62417(Lnet/minecraft/class_1511;Lnet/minecraft/class_10014;F)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void b(class_1511 arg1, class_10014 arg2, float arg3, CallbackInfo arg4) {
-      ((CrystalId)arg2).crystalId(arg1.method_5628());
+      ((wj)arg2).lunexCrystalId(arg1.method_5628());
       CrystalChams crystalchams = CrystalChams.hAsCrystalChams();
       Boolean obool = crystalchams == null ? null : crystalchams.xAsBoolean2();
       if (obool != null) {

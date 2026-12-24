@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class AbstractBlockStateMixin {
    @Inject(
       method = {"method_26216()Z"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void I(CallbackInfoReturnable<Boolean> arg1) {
@@ -26,7 +26,7 @@ public class AbstractBlockStateMixin {
 
    @Inject(
       method = {"method_26225()Z"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void d(CallbackInfoReturnable<Boolean> arg1) {
@@ -40,7 +40,7 @@ public class AbstractBlockStateMixin {
 
    @Inject(
       method = {"method_26217()Lnet/minecraft/class_2464;"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void f(CallbackInfoReturnable<class_2464> arg1) {

@@ -15,16 +15,16 @@ public final class PlayerCosmeticsFeature extends class_3887<class_10055, class_
 
    @Override
    public void method_4199(class_4587 arg1, class_11659 arg2, int arg3, class_10055 arg4, float arg5, float arg6) {
-      La La = ((Lunexheadles)arg4).lunex$korblox();
-      if (La != null && !arg4.field_53333 && !arg4.field_53542) {
+      la la = ((mc)arg4).lunex$korblox();
+      if (la != null && !arg4.field_53333 && !arg4.field_53542) {
          int i = class_922.method_23622(arg4, 0.0F);
          class_591 class_591 = (class_591)this.method_17165();
-         if (La.right()) {
-            KorbloxLegRenderer.JDoubleOps(arg1, arg2, class_591.field_3392, La, arg3, i, false);
+         if (la.right()) {
+            KorbloxLegRenderer.JAsVoid(arg1, arg2, class_591.field_3392, la, arg3, i, false);
          }
 
-         if (La.left()) {
-            KorbloxLegRenderer.JDoubleOps(arg1, arg2, class_591.field_3397, La, arg3, i, true);
+         if (la.left()) {
+            KorbloxLegRenderer.JAsVoid(arg1, arg2, class_591.field_3397, la, arg3, i, true);
          }
       }
    }

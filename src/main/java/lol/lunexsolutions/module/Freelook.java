@@ -1,10 +1,12 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.KeybindNames;
 import lol.lunexsolutions.SessionManager;
-import lol.lunexsolutions.AuraCombatState;
-import lol.lunexsolutions.ModuleKeyBinding;
+import lol.lunexsolutions.p5;
+import lol.lunexsolutions.r6;
 import java.util.Set;
 import net.minecraft.class_310;
 
@@ -23,7 +25,7 @@ public class Freelook extends Module {
 
    @Override
    public Set<k> getNetworkImpacts() {
-      return Set.of(lol.lunexsolutions.module.ModuleKeystrokesHud.VANILLA_INPUT);
+      return Set.of(lol.lunexsolutions.module.k.VANILLA_INPUT);
    }
 
    public Freelook() {
@@ -50,7 +52,7 @@ public class Freelook extends Module {
    }
 
    public boolean zAsBoolean() {
-      if (!this.isEnabled() || false) {
+      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(316) != 1423451098) {
          return false;
       } else if (this.bAsBoolean() && this.EAsBoolean()) {
          this.W = true;
@@ -91,7 +93,7 @@ public class Freelook extends Module {
          int j = i != 0 && class_310.field_1755 == null && class_310.method_18506() == null && class_310.method_1569() ? 0 : 1;
          if (!HAsBoolean(i != 0, j != 0, SessionManager.HAsBoolean(), j == 0 && freelook.EAsBoolean())) {
             freelook.setEnabled(false);
-            ClientLog.XVoidOps("Freelook", "Hold ended by release, screen, focus or world change; camera returned");
+            ClientLog.XAsVoid("Freelook", "Hold ended by release, screen, focus or world change; camera returned");
          }
       }
    }
@@ -107,46 +109,46 @@ public class Freelook extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(317) != 388283668) {
+         throw new AuthorizationChangedException();
       } else {
-         this.PlayerActionHandler();
-         ClientLog.XVoidOps("Freelook", "Camera passes through blocks AtEStateHelper the selected orbit distance; activation={}", this.c.getValue());
+         this.OAsVoid();
+         ClientLog.XAsVoid("Freelook", "Camera passes through blocks at the selected orbit distance; activation={}", this.c.getValue());
       }
    }
 
    @Override
    public void onDisable() {
       this.W = false;
-      AuraCombatState.GenericVoidOps(AuraCombatState.Type_u.FREELOOK);
+      p5.GAsVoid(p5.Type_u.FREELOOK);
    }
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(318) == 1418736384) {
          lAsVoid();
          if (this.isRuntimeActive()) {
-            this.PlayerActionHandler();
+            this.OAsVoid();
          }
       }
    }
 
-   private void PlayerActionHandler() {
-      if (!ModuleKeyBinding.NAsBoolean("Freecam")) {
-         AuraCombatState.jAsVoid(AuraCombatState.Type_u.FREELOOK);
+   private void OAsVoid() {
+      if (!r6.NAsBoolean("Freecam")) {
+         p5.jAsVoid(p5.Type_u.FREELOOK);
       }
    }
 
    public static boolean HAsBoolean() {
-      return k != null && k.isEnabled() && true ? AuraCombatState.AuraCombatState() == AuraCombatState.Type_u.FREELOOK : false;
+      return k != null && k.isEnabled() && RecoveredRuntimeOperations.m2(319) == 1783371173 ? p5.NAsP5_Type_u() == p5.Type_u.FREELOOK : false;
    }
 
    public static float DAsFloat() {
-      return AuraCombatState.JAsFloat();
+      return p5.JAsFloat();
    }
 
    public static float LAsFloat() {
-      return AuraCombatState.mAsFloat();
+      return p5.mAsFloat();
    }
 
    public static float iAsFloat() {

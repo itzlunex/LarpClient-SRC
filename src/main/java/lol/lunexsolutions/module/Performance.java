@@ -1,11 +1,13 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.BloomQuality;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.LunexSolutions;
 import lol.lunexsolutions.ProfileManager;
 import lol.lunexsolutions.SoftParticlePipeline;
-import lol.lunexsolutions.BooleanIntCounter;
+import lol.lunexsolutions.x9;
 import java.util.List;
 import net.minecraft.class_6597;
 
@@ -46,7 +48,7 @@ public final class Performance extends Module {
       return List.of(this.q, this.w, this.X);
    }
 
-   public List<Setting<?>> BlockPosListUtils() {
+   public List<Setting<?>> CAsList() {
       ModeSetting modesetting = new ModeSetting(
          "Bloom", "Glow quality for effects that request bloom", BloomQuality.U.name(), "Off", "Low", "Medium", "High", "Ultra"
       );
@@ -55,7 +57,7 @@ public final class Performance extends Module {
          "Blur", "Blur quality behind the ClickGUI window and HUD panels", BloomQuality.v.name(), "Off", "Low", "Medium", "High", "Ultra"
       );
       modesetting1.onChanged(arg0 -> BloomQuality.v = BloomQuality.Type_w.valueOf(arg0));
-      BloomQuality.Type_w bloomquality$type_w = BooleanIntCounter.K;
+      BloomQuality.Type_w bloomquality$type_w = x9.K;
       ModeSetting modesetting2 = new ModeSetting(
          "Effects",
          "Particle detail, glow and refraction for trails, weather and After Dark",
@@ -85,7 +87,7 @@ public final class Performance extends Module {
    }
 
    public static class_6597 tAsChunkBuilderMode(class_6597 arg0) {
-      if (L != null && JumpFX.isEnabled() && true) {
+      if (L != null && L.isEnabled() && RecoveredRuntimeOperations.m2(412) == 405386002) {
          Performance performance = L;
          if (performance == null || !performance.isRuntimeActive()) {
             return arg0;
@@ -100,7 +102,7 @@ public final class Performance extends Module {
    }
 
    public static int QAsInt(int arg0) {
-      if (L != null && JumpFX.isEnabled() && true) {
+      if (L != null && L.isEnabled() && RecoveredRuntimeOperations.m2(413) == 669210412) {
          Performance performance = L;
          return performance != null && performance.isRuntimeActive() && performance.w.getValue() ? Math.min(arg0, performance.X.getValue().intValue()) : arg0;
       } else {
@@ -115,13 +117,13 @@ public final class Performance extends Module {
    }
 
    private void tAsVoid() {
-      ClientLog.GenericVoidOps("Performance", "Chunk updates={}; recording FPS limit={}", this.q.getValue(), this.w.getValue() ? this.X.getValue().intValue() : "off");
+      ClientLog.GAsVoid("Performance", "Chunk updates={}; recording FPS limit={}", this.q.getValue(), this.w.getValue() ? this.X.getValue().intValue() : "off");
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(414) != 1639417896) {
+         throw new AuthorizationChangedException();
       } else {
          this.tAsVoid();
       }
@@ -129,6 +131,6 @@ public final class Performance extends Module {
 
    @Override
    public void onDisable() {
-      ClientLog.GenericVoidOps("Performance", "Native render policy released; video preferences retained");
+      ClientLog.GAsVoid("Performance", "Native render policy released; video preferences retained");
    }
 }

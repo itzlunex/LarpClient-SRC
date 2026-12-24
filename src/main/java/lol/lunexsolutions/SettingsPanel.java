@@ -10,7 +10,7 @@ import net.minecraft.class_332;
 
 abstract class SettingsPanel extends GuiPanel {
    protected ClickGuiScreen i;
-   protected Xm P;
+   protected xm P;
    protected final List<GuiWidget> l = new ArrayList<>();
    protected final List<ActionButton> E = new ArrayList<>();
    protected int s;
@@ -32,10 +32,10 @@ abstract class SettingsPanel extends GuiPanel {
    private int c;
    private int B;
    private int x;
-   private final W2 d = new W2(1.0);
-   private final W2 z = new W2(0.0);
-   private final W2 q = new W2(0.0);
-   private final W2 g = new W2(0.0);
+   private final w2 d = new w2(1.0);
+   private final w2 z = new w2(0.0);
+   private final w2 q = new w2(0.0);
+   private final w2 g = new w2(0.0);
    private boolean D;
    private boolean v;
    private boolean h;
@@ -61,14 +61,14 @@ abstract class SettingsPanel extends GuiPanel {
       this.n.Y = false;
    }
 
-   final void AAsVoid(ClickGuiScreen arg1, Xm arg2) {
+   final void AAsVoid(ClickGuiScreen arg1, xm arg2) {
       this.i = arg1;
       this.P = arg2;
       this.method_25423(arg1.field_22789, arg1.field_22790);
       this.sAsVoid();
    }
 
-   void hAsVoid(Xm arg1) {
+   void hAsVoid(xm arg1) {
       if (this.P == null || this.P.width() != arg1.width() || this.P.height() != arg1.height()) {
          this.D = false;
       }
@@ -79,11 +79,11 @@ abstract class SettingsPanel extends GuiPanel {
 
    protected abstract void build();
 
-   protected void method_25426() {
+   public void method_25426() {
       this.build();
    }
 
-   protected void JDoubleOps() {
+   protected void JAsVoid() {
       this.yAsVoid();
       this.l.clear();
       this.E.clear();
@@ -115,7 +115,7 @@ abstract class SettingsPanel extends GuiPanel {
       return actionbutton;
    }
 
-   protected void PlayerActionHandler() {
+   protected void OAsVoid() {
       this.AAsVoid(new SettingsPanel.Type_q());
    }
 
@@ -196,7 +196,7 @@ abstract class SettingsPanel extends GuiPanel {
             14, this.J.size() * (TextDrawing.Type_s.TITLE.zAsInt() + 3) + (this.a.isEmpty() ? 0 : 1 + this.a.size() * (TextDrawing.Type_s.HELP.zAsInt() + 3))
          )
          + 8;
-      this.QuaternionDoubleMath();
+      this.BAsVoid();
       int j1 = Math.max(0, this.X - 4);
       int k1 = this.R.isEmpty() ? 10 : 46;
       this.x = Math.min(j, i1 + j1 + k1);
@@ -222,12 +222,12 @@ abstract class SettingsPanel extends GuiPanel {
 
    protected final void iAsVoid() {
       if (!this.layoutCustomContent()) {
-         this.QuaternionDoubleMath();
+         this.BAsVoid();
          this.nAsVoid((int)Math.round((1.0 - this.revealAmount()) * 6.0));
       }
    }
 
-   private void QuaternionDoubleMath() {
+   private void BAsVoid() {
       this.X = 0;
 
       for (GuiWidget guiwidget : this.l) {
@@ -271,10 +271,10 @@ abstract class SettingsPanel extends GuiPanel {
                }
             }
 
-            PetMaterialCache.Type_u j$type_u = PetMaterialCache.LAsJ_Type_u(Math.max(1, this.r - this.H - 20), arraylist.stream().map(SettingWidget::GAsInt).toList());
+            j.Type_u j$type_u = j.LAsJ_Type_u(Math.max(1, this.r - this.H - 20), arraylist.stream().map(SettingWidget::GAsInt).toList());
 
             for (int j = 0; j < arraylist.size(); j++) {
-               PetMaterialCache.Type_m j$type_m = j$type_u.cells().get(j);
+               j.Type_m j$type_m = j$type_u.cells().get(j);
                arraylist.get(j).bounds(this.H + 8 + j$type_m.x(), this.X + j$type_m.y(), j$type_m.width());
             }
 
@@ -359,9 +359,9 @@ abstract class SettingsPanel extends GuiPanel {
 
             int i = (int)Math.round(this.q.bAsDouble(actionbutton.k, 200));
             int j = (int)Math.round(this.g.bAsDouble(actionbutton.V, 200));
-            int k = AutoCloseableResource.hAsBoolean() ? AutoCloseableResource.WAsInt(i, AutoCloseableResource.m) : Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.u, 0.75);
-            GuiDrawing.HAsVoid(arg1, i + 7, actionbutton.x + actionbutton.F, Math.max(1, j - 14), 2.0F, 1.0F, 4.0F, Obf_fb0f88b2.Obf_fb0f88b2(k, 0.45));
-            GuiDrawing.EmptyActionMarker(arg1, i + 7, actionbutton.x + actionbutton.F, Math.max(1, j - 14), 2, 1, k);
+            int k = bd.hAsBoolean() ? bd.WAsInt(i, bd.m) : bg.XAsInt(bd.u, 0.75);
+            GuiDrawing.HAsVoid(arg1, i + 7, actionbutton.x + actionbutton.F, Math.max(1, j - 14), 2.0F, 1.0F, 4.0F, bg.XAsInt(k, 0.45));
+            GuiDrawing.CAsVoid(arg1, i + 7, actionbutton.x + actionbutton.F, Math.max(1, j - 14), 2, 1, k);
          }
       }
 
@@ -375,7 +375,7 @@ abstract class SettingsPanel extends GuiPanel {
             TextDrawing.zAsString(this.W, Math.max(1, this.r - this.titleX() - 32), TextDrawing.Type_s.TITLE),
             this.titleX(),
             this.titleY(),
-            AutoCloseableResource.u,
+            bd.u,
             TextDrawing.Type_s.TITLE
          );
       }
@@ -387,7 +387,7 @@ abstract class SettingsPanel extends GuiPanel {
 
       arg1.method_44379(this.H, this.k, this.r, this.S);
 
-      try (AutoCloseableQg AutoCloseableQg = lol.lunexsolutions.AutoCloseableQg.nAsQg(this.revealAmount())) {
+      try (qg qg = lol.lunexsolutions.qg.nAsQg(this.revealAmount())) {
          for (GuiWidget guiwidget : this.l) {
             if (this.aAsBoolean() && guiwidget.Y && !this.bAsBoolean(guiwidget) && guiwidget.x + guiwidget.F > this.k && guiwidget.x < this.S) {
                guiwidget.render(arg1, arg3 >= this.k && arg3 < this.S ? arg2 : -1, arg3);
@@ -403,14 +403,14 @@ abstract class SettingsPanel extends GuiPanel {
       }
 
       if (this.O) {
-         try (AutoCloseableQg AutoCloseableQg = lol.lunexsolutions.AutoCloseableQg.nAsQg(this.revealAmount())) {
+         try (qg qg = lol.lunexsolutions.qg.nAsQg(this.revealAmount())) {
             if (this.X - 4 > lx) {
-               int i1 = Obf_fb0f88b2.pAsInt(AutoCloseableResource.I, 1.2);
+               int i1 = bg.pAsInt(bd.I, 1.2);
                if (this.s > 0) {
-                  GuiDrawing.EmptyActionMarker(arg1, this.M + 14, this.k - 1, this.B - 28, 1, 0, i1);
+                  GuiDrawing.CAsVoid(arg1, this.M + 14, this.k - 1, this.B - 28, 1, 0, i1);
                }
 
-               GuiDrawing.EmptyActionMarker(arg1, this.M + 14, this.S, this.B - 28, 1, 0, i1);
+               GuiDrawing.CAsVoid(arg1, this.M + 14, this.S, this.B - 28, 1, 0, i1);
             }
 
             this.n.render(arg1, arg2, arg3);
@@ -422,30 +422,30 @@ abstract class SettingsPanel extends GuiPanel {
       }
 
       if (this.renderPopupInline()) {
-         this.ChunkRegionHelper(arg1, arg2, arg3);
+         this.MAsVoid(arg1, arg2, arg3);
       }
    }
 
    private void qAsVoid(class_332 arg1, int arg2, int arg3) {
       double d0 = this.revealAmount();
-      GuiDrawing.EmptyActionMarker(
-         arg1, this.P.contentX(), this.P.bodyTop(), this.P.right() - this.P.contentX(), this.P.bottom() - this.P.bodyTop(), AutoCloseableResource.l, Obf_fb0f88b2.pAsInt(-1728053248, d0)
+      GuiDrawing.CAsVoid(
+         arg1, this.P.contentX(), this.P.bodyTop(), this.P.right() - this.P.contentX(), this.P.bottom() - this.P.bodyTop(), bd.l, bg.pAsInt(-1728053248, d0)
       );
-      RoundedShapePipeline.EmptyActionMarker(arg1, this.M, this.c + 3, this.B, this.x, AutoCloseableResource.l, 16.0F, Obf_fb0f88b2.pAsInt(805306368, d0), Obf_fb0f88b2.pAsInt(1342177280, d0));
-      GuiDrawing.PAsVoid(arg1, this.M, this.c, this.B, this.x, AutoCloseableResource.l, Obf_fb0f88b2.pAsInt(AutoCloseableResource.V, d0), 0.0);
+      RoundedShapePipeline.CAsVoid(arg1, this.M, this.c + 3, this.B, this.x, bd.l, 16.0F, bg.pAsInt(805306368, d0), bg.pAsInt(1342177280, d0));
+      GuiDrawing.PAsVoid(arg1, this.M, this.c, this.B, this.x, bd.l, bg.pAsInt(bd.V, d0), 0.0);
 
-      try (AutoCloseableQg AutoCloseableQg = lol.lunexsolutions.AutoCloseableQg.nAsQg(d0)) {
+      try (qg qg = lol.lunexsolutions.qg.nAsQg(d0)) {
          int i = this.c + 14;
 
          for (String s : this.J) {
-            TextDrawing.NAsVoid(arg1, s, this.M + 14, i, AutoCloseableResource.u, TextDrawing.Type_s.TITLE);
+            TextDrawing.NAsVoid(arg1, s, this.M + 14, i, bd.u, TextDrawing.Type_s.TITLE);
             i += TextDrawing.Type_s.TITLE.zAsInt() + 3;
          }
 
          i++;
 
          for (String s1 : this.a) {
-            TextDrawing.NAsVoid(arg1, s1, this.M + 14, i, AutoCloseableResource.e, TextDrawing.Type_s.HELP);
+            TextDrawing.NAsVoid(arg1, s1, this.M + 14, i, bd.e, TextDrawing.Type_s.HELP);
             i += TextDrawing.Type_s.HELP.zAsInt() + 3;
          }
       }
@@ -464,7 +464,7 @@ abstract class SettingsPanel extends GuiPanel {
       return true;
    }
 
-   final void ChunkRegionHelper(class_332 arg1, int arg2, int arg3) {
+   final void MAsVoid(class_332 arg1, int arg2, int arg3) {
       SettingWidget settingwidget = this.AAsQf();
       if (settingwidget != null) {
          settingwidget.oAsVoid(arg1, this.horizontalInput(arg2) ? arg2 : -1, arg3);
@@ -515,7 +515,7 @@ abstract class SettingsPanel extends GuiPanel {
             settingwidget.oAsBoolean(arg1.comp_4798(), arg1.comp_4799(), arg1.method_74245());
             this.t = settingwidget;
          } else {
-            settingwidget.QuaternionDoubleMath();
+            settingwidget.BAsVoid();
          }
 
          return true;
@@ -526,7 +526,7 @@ abstract class SettingsPanel extends GuiPanel {
       SettingWidget settingwidget = this.AAsQf();
       if (settingwidget != null) {
          if (this.horizontalInput(arg1) && settingwidget.uAsBoolean(arg1, arg3)) {
-            settingwidget.PlayerActionHandler(arg7);
+            settingwidget.OAsVoid(arg7);
          }
 
          return true;
@@ -553,7 +553,7 @@ abstract class SettingsPanel extends GuiPanel {
       }
    }
 
-   protected void Obf_863015af(GuiWidget arg1) {
+   protected void TAsVoid(GuiWidget arg1) {
       this.b = arg1;
       arg1.y = arg1.Q = true;
    }
@@ -578,8 +578,8 @@ abstract class SettingsPanel extends GuiPanel {
       this.b = this.t = null;
    }
 
-   void ItemStackHelper(GuiWidget arg1) {
-      this.Obf_863015af(arg1);
+   void FAsVoid(GuiWidget arg1) {
+      this.TAsVoid(arg1);
       this.focusChanged(arg1);
    }
 
@@ -613,7 +613,7 @@ abstract class SettingsPanel extends GuiPanel {
    public boolean method_25404(class_11908 arg1) {
       SettingWidget settingwidget = this.AAsQf();
       if (arg1.comp_4795() == 256 && settingwidget != null) {
-         settingwidget.QuaternionDoubleMath();
+         settingwidget.BAsVoid();
          return true;
       } else if (arg1.comp_4795() == 258) {
          List list = this.qAsList();
@@ -621,7 +621,7 @@ abstract class SettingsPanel extends GuiPanel {
          int j = this.b == null ? (i > 0 ? -1 : 0) : list.indexOf(this.b);
          this.fAsVoid();
          if (!list.isEmpty()) {
-            this.ItemStackHelper((GuiWidget)list.get(Math.floorMod(j + i, list.size())));
+            this.FAsVoid((GuiWidget)list.get(Math.floorMod(j + i, list.size())));
          }
 
          return true;
@@ -690,7 +690,7 @@ abstract class SettingsPanel extends GuiPanel {
       @Override
       public void render(class_332 arg1, int arg2, int arg3) {
          for (int i = 0; i < this.c.size(); i++) {
-            TextDrawing.UAsVoid(arg1, this.c.get(i), this.k + 4, this.x + 4 + i * 12, AutoCloseableResource.e);
+            TextDrawing.UAsVoid(arg1, this.c.get(i), this.k + 4, this.x + 4 + i * 12, bd.e);
          }
       }
    }
@@ -703,7 +703,7 @@ abstract class SettingsPanel extends GuiPanel {
 
       @Override
       public void render(class_332 arg1, int arg2, int arg3) {
-         GuiDrawing.EmptyActionMarker(arg1, this.k, this.x + 2, Math.max(1, this.V), 1, 0, Obf_fb0f88b2.pAsInt(AutoCloseableResource.I, 1.2));
+         GuiDrawing.CAsVoid(arg1, this.k, this.x + 2, Math.max(1, this.V), 1, 0, bg.pAsInt(bd.I, 1.2));
       }
    }
 }

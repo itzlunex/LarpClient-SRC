@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MinecraftClientTickMixin {
    @Inject(
       method = {"method_1574()V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_329;method_39191(Z)V"
       )}
@@ -24,10 +24,10 @@ public abstract class MinecraftClientTickMixin {
    private void u(CallbackInfo arg1) {
       LunexSolutions lunexsolutions = LunexSolutions.CAsLunexSolutions();
       if (lunexsolutions != null && lunexsolutions.mAsF() != null) {
-         lunexsolutions.mAsF().PlayerActionHandler();
+         lunexsolutions.mAsF().OAsVoid();
          RodSwap rodswap = lunexsolutions.mAsF().EAsModule(RodSwap.class);
          if (rodswap != null && rodswap.isRuntimeActive()) {
-            C(rodswap, rodswap::EmptyActionMarker);
+            C(rodswap, rodswap::CAsVoid);
          }
 
          Mace mace = Mace.yAsMace();

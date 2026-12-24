@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin({class_630.class})
 public interface ModelPartAccessor {
    @Accessor("field_3661")
-   Map<String, class_630> walkChildren();
+   Map<String, class_630> lunexWalkChildren();
 
    @Accessor("field_3663")
-   List<class_628> walkCubes();
+   List<class_628> lunexWalkCubes();
 }

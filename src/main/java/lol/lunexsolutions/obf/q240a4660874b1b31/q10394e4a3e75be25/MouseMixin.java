@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class MouseMixin {
    @WrapOperation(
       method = {"method_1598(JDD)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1661;method_61496(I)V"
       )}
@@ -27,7 +27,7 @@ public abstract class MouseMixin {
 
    @WrapOperation(
       method = {"method_1598(JDD)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1661;method_67532()I"
       )}

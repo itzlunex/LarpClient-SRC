@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import java.util.Set;
 import net.minecraft.class_1297;
@@ -17,7 +19,7 @@ public final class IgnoreEntity extends Module {
    }
 
    public static boolean yAsBoolean(class_1297 arg0) {
-      if (f != null && f.isEnabled() && true) {
+      if (f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(195) == 693067176) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          return f != null
             && f.isRuntimeActive()
@@ -43,16 +45,16 @@ public final class IgnoreEntity extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(196) != 570274064) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.XVoidOps("IgnoreEntity", "Placement entity pick filter active");
+         ClientLog.XAsVoid("IgnoreEntity", "Placement entity pick filter active");
       }
    }
 
    @Override
    public void onDisable() {
-      ClientLog.XVoidOps("IgnoreEntity", "Placement entity pick filter released");
+      ClientLog.XAsVoid("IgnoreEntity", "Placement entity pick filter released");
    }
 
    @Override

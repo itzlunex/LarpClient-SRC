@@ -50,13 +50,13 @@ public final class HornsMeshRenderer {
             }
 
             U = yAsM5_Type_s(inputstream.readAllBytes());
-            ClientLog.GenericVoidOps(
+            ClientLog.GAsVoid(
                "ChinaHat",
                "Horns mesh loaded; {} triangles ({} glowing), {} vertices, {} blocks tall",
-               PetUniformBinder.triangles(),
-               PetUniformBinder.glowTriangles().length,
-               PetUniformBinder.vertices(),
-               String.format(Locale.ROOT, "%.3f", PetUniformBinder.rise())
+               U.triangles(),
+               U.glowTriangles().length,
+               U.vertices(),
+               String.format(Locale.ROOT, "%.3f", U.rise())
             );
          } catch (RuntimeException | IOException ioexception) {
             X = true;
@@ -110,7 +110,7 @@ public final class HornsMeshRenderer {
             int k1 = 0;
 
             for (int l1 = 0; l1 < j; l1++) {
-               byte AuraEffectDispatcher = 0;
+               byte b0 = 0;
 
                for (int i1 = 0; i1 < 3; i1++) {
                   int j1 = bytebuffer.getShort() & '\uffff';
@@ -119,10 +119,10 @@ public final class HornsMeshRenderer {
                   }
 
                   aint2[l1 * 3 + i1] = j1;
-                  AuraEffectDispatcher |= (byte)(aboolean[j1] ? 1 : 0);
+                  b0 |= (byte)(aboolean[j1] ? 1 : 0);
                }
 
-               if (AuraEffectDispatcher != 0) {
+               if (b0 != 0) {
                   k1++;
                }
             }
@@ -160,7 +160,7 @@ public final class HornsMeshRenderer {
    }
 
    public static int lAsInt(int arg0) {
-      return Obf_fb0f88b2.xAsInt(arg0, -1, 0.45);
+      return bg.xAsInt(arg0, -1, 0.45);
    }
 
    public static int ZAsInt(int arg0, int arg1, int arg2, int arg3) {
@@ -218,7 +218,7 @@ public final class HornsMeshRenderer {
                return false;
             } else {
                if (I == null || w != BloomQuality.J) {
-                  QuaternionDoubleMath();
+                  BAsVoid();
                   L = ~arg0;
                }
 
@@ -235,7 +235,7 @@ public final class HornsMeshRenderer {
                   L = arg0;
                   h = arg1;
                   A = arg2;
-                  ClientLog.XVoidOps(
+                  ClientLog.XAsVoid(
                      "ChinaHat",
                      "Horns recolored: horn #{}, fire #{}, core #{}",
                      Integer.toHexString(arg0),
@@ -255,7 +255,7 @@ public final class HornsMeshRenderer {
       }
    }
 
-   private static void QuaternionDoubleMath() throws IOException {
+   private static void BAsVoid() throws IOException {
       try (InputStream inputstream = HornsMeshRenderer.class.getResourceAsStream("/assets/lunexsolutions/models/hats/horns.png")) {
          if (inputstream == null) {
             throw new IOException("missing horns.png");
@@ -267,7 +267,7 @@ public final class HornsMeshRenderer {
          try {
             n = class_1011.method_61942();
             j = new int[n.length];
-            class_1043 = new class_1043(() -> "AppearanceSync China Hat horns", class_1011);
+            class_1043 = new class_1043(() -> "Lunex China Hat horns", class_1011);
          } catch (RuntimeException runtimeexception1) {
             class_1011.close();
             throw runtimeexception1;
@@ -301,7 +301,7 @@ public final class HornsMeshRenderer {
             .method_39415(arg2.colors[i]);
       }
 
-      Obf_258fd3b6.ItemStackHelper("China Hat horns triangles", arg2.triangles());
+      op.FAsVoid("China Hat horns triangles", arg2.triangles());
    }
 
    public static void vAsVoid(class_4588 arg0, Matrix4f arg1, HornsMeshRenderer.Type_s arg2, double arg3) {
@@ -335,7 +335,7 @@ public final class HornsMeshRenderer {
          .withCull(true)
          .build();
       static final class_1921 J = class_1921.method_75940(
-         "lunex_china_hat_horns", class_12247.method_75927(C).method_75934("Sampler0", HornsMeshRenderer.v).method_75938()
+         "larp_china_hat_horns", class_12247.method_75927(C).method_75934("Sampler0", HornsMeshRenderer.v).method_75938()
       );
    }
 

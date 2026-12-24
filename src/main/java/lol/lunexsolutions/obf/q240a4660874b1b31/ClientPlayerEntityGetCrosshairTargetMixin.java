@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class ClientPlayerEntityGetCrosshairTargetMixin {
    @ModifyExpressionValue(
       method = {"method_76763(Lnet/minecraft/class_1297;DDF)Lnet/minecraft/class_239;"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "FIELD",
          target = "Lnet/minecraft/class_1301;field_52443:Ljava/util/function/Predicate;"
       )}
@@ -27,7 +27,7 @@ public class ClientPlayerEntityGetCrosshairTargetMixin {
 
    @ModifyExpressionValue(
       method = {"method_76762(FLnet/minecraft/class_1297;)Lnet/minecraft/class_239;"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "FIELD",
          target = "Lnet/minecraft/class_1301;field_52443:Ljava/util/function/Predicate;"
       )}

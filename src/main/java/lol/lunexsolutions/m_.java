@@ -29,7 +29,7 @@ public final class m_ {
       arg0.method_22907(class_7833.field_40716.rotationDegrees(arg1 * -45));
    }
 
-   public static Wa BAsWa(int arg0, float arg1, float arg2) {
+   public static wa BAsWa(int arg0, float arg1, float arg2) {
       class_4587 class_4587 = new class_4587();
       yAsVoid(class_4587, arg0, arg1, arg2);
       class_4587.method_46416(arg0 * -0.25F, 0.35F, -0.18F);
@@ -39,10 +39,10 @@ public final class m_ {
       class_4587x.method_34425(class_4587.method_23760().method_23761());
       class_4587x.method_22905(0.72F, 0.72F, 0.72F);
       class_4587x.method_22907(class_7833.field_40718.rotation(arg0 * 0.1F));
-      return new Wa(new Matrix4f(class_4587x.method_23760().method_23761()), new Matrix4f(class_4587.method_23760().method_23761()));
+      return new wa(new Matrix4f(class_4587x.method_23760().method_23761()), new Matrix4f(class_4587.method_23760().method_23761()));
    }
 
-   public static Wa lAsWa(int arg0, float arg1, float arg2, float arg3) {
+   public static wa lAsWa(int arg0, float arg1, float arg2, float arg3) {
       Matrix4f matrix4f = BAsWa(arg0, arg1, arg2).arm();
       class_4587 class_4587 = new class_4587();
       yAsVoid(class_4587, arg0, arg1, arg2);
@@ -50,7 +50,7 @@ public final class m_ {
       Quaternionf quaternionf = new Quaternionf().rotationXYZ((float)Math.toRadians(15.0), (float)Math.toRadians(-20.0), (float)Math.toRadians(15.0));
       class_4587.method_22907(new Quaternionf(quaternionf.x, arg0 * quaternionf.y, arg0 * quaternionf.z, quaternionf.w));
       class_4587.method_22905(0.72F * arg3, 0.72F * arg3, 0.72F * arg3);
-      return new Wa(new Matrix4f(class_4587.method_23760().method_23761()), new Matrix4f(matrix4f));
+      return new wa(new Matrix4f(class_4587.method_23760().method_23761()), new Matrix4f(matrix4f));
    }
 
    public static float eAsFloat(float arg0) {
@@ -60,7 +60,7 @@ public final class m_ {
       return f1 * f2;
    }
 
-   public static Wa YAsWa(Wa arg0, int arg1, float arg2, float arg3) {
+   public static wa YAsWa(wa arg0, int arg1, float arg2, float arg3) {
       float f = Float.isFinite(arg3) ? Math.clamp(arg3, 0.0F, 1.0F) : 0.0F;
       if (f <= 0.0F) {
          return arg0;
@@ -83,7 +83,7 @@ public final class m_ {
          float f4 = 0.012F * (float)Math.sin(f2 * 3.141592653589793) * f;
          Vector3f vector3f4 = new Vector3f(vector3f).lerp(vector3f1, f).add(0.0F, f4, 0.0F);
          Matrix4f matrix4f1 = new Matrix4f().translation(vector3f4).rotate(quaternionf1).translate(-vector3f.x, -vector3f.y, -vector3f.z);
-         return new Wa(new Matrix4f(matrix4f1).mul(arg0.weapon()), new Matrix4f(matrix4f1).mul(arg0.arm()));
+         return new wa(new Matrix4f(matrix4f1).mul(arg0.weapon()), new Matrix4f(matrix4f1).mul(arg0.arm()));
       }
    }
 

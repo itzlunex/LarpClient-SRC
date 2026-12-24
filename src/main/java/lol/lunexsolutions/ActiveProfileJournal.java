@@ -35,7 +35,7 @@ public final class ActiveProfileJournal {
       return this.o && this.J;
    }
 
-   public void JDoubleOps(String arg1, String arg2) {
+   public void JAsVoid(String arg1, String arg2) {
       if (this.o && this.A.equals(arg1)) {
          this.A = ProfileCodec.IAsString(arg2);
       }
@@ -64,7 +64,7 @@ public final class ActiveProfileJournal {
          String s = ProfileCodec.IAsString(ProfileCodec.MAsString(arg0, "profile", 128));
          JsonObject jsonobject = arg0.getAsJsonObject("previous");
          if (arg0.has("version")) {
-            ProfileCodec.Obf_5819aee9(arg0.get("version"), 1.0, 3.0, true);
+            ProfileCodec.YAsVoid(arg0.get("version"), 1.0, 3.0, true);
          }
 
          int i = arg0.has("version") ? arg0.get("version").getAsInt() : 1;
@@ -77,7 +77,7 @@ public final class ActiveProfileJournal {
          activeprofilejournal.A = s;
          activeprofilejournal.n = jsonobject.deepCopy();
       } catch (RuntimeException runtimeexception) {
-         ClientLog.oAsVoid("lunex Preset", "Invalid local restore journal ignored; profile values retained: {}", runtimeexception.toString());
+         ClientLog.oAsVoid("Larp Preset", "Invalid local restore journal ignored; profile values retained: {}", runtimeexception.toString());
       }
 
       return activeprofilejournal;
@@ -102,7 +102,7 @@ public final class ActiveProfileJournal {
             .filter(var1x -> var1x.getName().equals(s))
             .findFirst()
             .orElseThrow(() -> new IllegalStateException("Missing preset field: " + module.getName() + "/" + s));
-         Object object = SettingValueCodec.jAsObject(setting, Aura.toJsonTree(arg2[i + 1]), true);
+         Object object = SettingValueCodec.jAsObject(setting, N.toJsonTree(arg2[i + 1]), true);
          linkedhashmap.put(setting, object);
       }
 
@@ -321,7 +321,7 @@ public final class ActiveProfileJournal {
          JsonObject jsonobject1 = new JsonObject();
          jsonobject1.addProperty("enabled", activeprofilejournal$type_p.module.isEnabled());
          JsonObject jsonobject2 = new JsonObject();
-         activeprofilejournal$type_p.values.keySet().forEach(var1x -> jsonobject2.add(var1x.getName(), Aura.toJsonTree(var1x.getValue())));
+         activeprofilejournal$type_p.values.keySet().forEach(var1x -> jsonobject2.add(var1x.getName(), N.toJsonTree(var1x.getValue())));
          jsonobject1.add("settings", jsonobject2);
          jsonobject.add(activeprofilejournal$type_p.module.getName(), jsonobject1);
       }
@@ -374,7 +374,7 @@ public final class ActiveProfileJournal {
    private static void uAsVoid(BooleanSupplier arg0, RuntimeException arg1) {
       try {
          if (!arg0.getAsBoolean()) {
-            ClientLog.oAsVoid("lunex Preset", "Recovery preference save failed; in-memory state retained for retry");
+            ClientLog.oAsVoid("Larp Preset", "Recovery preference save failed; in-memory state retained for retry");
          }
       } catch (RuntimeException runtimeexception) {
          arg1.addSuppressed(runtimeexception);
@@ -455,10 +455,10 @@ public final class ActiveProfileJournal {
                }
             }
 
-            ClientLog.GenericVoidOps("lunex Preset", arg1 ? "Enabled eight cosmetics; previous choices saved locally" : "Disabled; previous cosmetic choices restored");
+            ClientLog.GAsVoid("Larp Preset", arg1 ? "Enabled eight cosmetics; previous choices saved locally" : "Disabled; previous cosmetic choices restored");
             return true;
          } catch (RuntimeException runtimeexception6) {
-            ClientLog.lAsVoid("lunex Preset", "Could not change cosmetic preset; restore journal retained where needed", runtimeexception6);
+            ClientLog.lAsVoid("Larp Preset", "Could not change cosmetic preset; restore journal retained where needed", runtimeexception6);
             return false;
          }
       }
@@ -485,14 +485,14 @@ public final class ActiveProfileJournal {
                      } catch (RuntimeException runtimeexception) {
                         runtimeexception1.addSuppressed(runtimeexception);
                         this.J = true;
-                        ClientLog.lAsVoid("lunex Preset", "Preset recovery failed; local restore journal retained for Off retry", runtimeexception1);
+                        ClientLog.lAsVoid("Larp Preset", "Preset recovery failed; local restore journal retained for Off retry", runtimeexception1);
                         return false;
                      }
 
                      throw runtimeexception1;
                   }
 
-                  ClientLog.GenericVoidOps("lunex Preset", "Resumed local cosmetic preset for {}", this.A);
+                  ClientLog.GAsVoid("Larp Preset", "Resumed local cosmetic preset for {}", this.A);
                   return true;
                }
             }
@@ -501,7 +501,7 @@ public final class ActiveProfileJournal {
             this.n = null;
             this.A = "";
             uAsVoid(arg3, runtimeexception2);
-            ClientLog.lAsVoid("lunex Preset", "Could not resume preset; loaded profile retained", runtimeexception2);
+            ClientLog.lAsVoid("Larp Preset", "Could not resume preset; loaded profile retained", runtimeexception2);
             return false;
          }
       } else {
@@ -559,7 +559,7 @@ public final class ActiveProfileJournal {
                return true;
             }
          } catch (RuntimeException runtimeexception) {
-            ClientLog.oAsVoid("lunex Preset", "Preset journal upgrade save failed; loaded profile retained: {}", runtimeexception.toString());
+            ClientLog.oAsVoid("Larp Preset", "Preset journal upgrade save failed; loaded profile retained: {}", runtimeexception.toString());
          }
 
          this.n = jsonobject4;
@@ -570,7 +570,7 @@ public final class ActiveProfileJournal {
 
    public void uAsVoid(List<Module> arg1, BooleanSupplier arg2) {
       if (this.RAsBoolean() && !this.WAsBoolean(false, arg1, this.A, arg2)) {
-         throw new IllegalStateException("lunex Preset restore/save failed; configuration load cancelled");
+         throw new IllegalStateException("Larp Preset restore/save failed; configuration load cancelled");
       }
    }
 

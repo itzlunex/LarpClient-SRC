@@ -31,7 +31,7 @@ public final class CandidateGroup {
       this.x = 0;
    }
 
-   public void EmptyActionMarker(long arg1) {
+   public void CAsVoid(long arg1) {
       this.z.remove(arg1);
       this.P.remove(arg1);
       this.I.remove(arg1);
@@ -61,7 +61,7 @@ public final class CandidateGroup {
          long i = class_1923.method_8331(arg1, arg2);
          int j = !this.z.containsKey(i) && this.z.size() >= 8192 ? 1 : 0;
          if (j != 0) {
-            this.EmptyActionMarker(this.z.keySet().iterator().next());
+            this.CAsVoid(this.z.keySet().iterator().next());
          }
 
          CandidateGroup.Type_n[] acandidategroup$type_n = this.z.computeIfAbsent(i, var1x -> {
@@ -101,18 +101,18 @@ public final class CandidateGroup {
 
    public static CandidateGroup.Type_n eAsX0_Type_n(byte[] arg0) {
       if (arg0 != null && arg0.length == 2048) {
-         byte AuraEffectDispatcher = 1;
+         byte b0 = 1;
          byte b1 = 1;
 
-         for (byte RestoreWalkRig : arg0) {
-            AuraEffectDispatcher = (byte)(AuraEffectDispatcher & (RestoreWalkRig == 0 ? 1 : 0));
-            b1 = (byte)(b1 & (RestoreWalkRig == -1 ? 1 : 0));
-            if (AuraEffectDispatcher == 0 && b1 == 0) {
+         for (byte b2 : arg0) {
+            b0 = (byte)(b0 & (b2 == 0 ? 1 : 0));
+            b1 = (byte)(b1 & (b2 == -1 ? 1 : 0));
+            if (b0 == 0 && b1 == 0) {
                return CandidateGroup.Type_n.NORMAL;
             }
          }
 
-         return AuraEffectDispatcher != 0 ? CandidateGroup.Type_n.ZEROED_PRESENT : CandidateGroup.Type_n.UNIFORM_MAX;
+         return b0 != 0 ? CandidateGroup.Type_n.ZEROED_PRESENT : CandidateGroup.Type_n.UNIFORM_MAX;
       } else {
          return CandidateGroup.Type_n.UNKNOWN;
       }
@@ -159,8 +159,8 @@ public final class CandidateGroup {
          return arg0.stream().min(Comparator.<Long>comparingDouble(var2xx -> {
             class_1923 class_1923 = new class_1923(var2xx);
             double d0 = (double)class_1923.field_9181 - arg1;
-            double PDoubleOps = (double)class_1923.field_9180 - arg2;
-            return d0 * d0 + PDoubleOps * PDoubleOps;
+            double d1 = (double)class_1923.field_9180 - arg2;
+            return d0 * d0 + d1 * d1;
          }).thenComparingLong(Long::longValue)).orElseThrow();
       }
    }
@@ -185,16 +185,16 @@ public final class CandidateGroup {
    }
 
    public boolean TAsBoolean(LongPredicate arg1) {
-      byte AuraEffectDispatcher = 0;
+      byte b0 = 0;
 
       for (long i : List.copyOf(this.z.keySet())) {
          if (!arg1.test(i)) {
-            this.EmptyActionMarker(i);
-            AuraEffectDispatcher = 1;
+            this.CAsVoid(i);
+            b0 = 1;
          }
       }
 
-      return AuraEffectDispatcher != 0;
+      return b0 != 0;
    }
 
    public static enum Type_n {

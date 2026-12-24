@@ -4,7 +4,7 @@ import net.minecraft.class_243;
 import org.joml.Matrix4f;
 
 public interface o_ {
-   void blend(ParticleEmitterConfig.Type_g arg1);
+   void blend(x4.Type_g arg1);
 
    default void solid(boolean arg1) {
    }

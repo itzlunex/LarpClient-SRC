@@ -89,21 +89,21 @@ public final class HandEffectRenderer {
 
    public static void hAsVoid() {
       if (!TAsBoolean()) {
-         RenderKStage();
+         KAsVoid();
       } else if (i != null && (i != class_310.method_1551().field_1687 || z != class_310.method_1551().field_1724)) {
-         RenderKStage();
+         KAsVoid();
       }
    }
 
    public static boolean fAsBoolean() {
       if (o != BloomQuality.J) {
-         RenderKStage();
+         KAsVoid();
          o = BloomQuality.J;
          V = false;
       }
 
       if (!TAsBoolean()) {
-         RenderKStage();
+         KAsVoid();
          return false;
       } else if (V) {
          return false;
@@ -126,7 +126,7 @@ public final class HandEffectRenderer {
                   ? 0
                   : 1;
                if (i != 0) {
-                  RenderKStage();
+                  KAsVoid();
                   mAsVoid(class_276.field_1482, class_276.field_1481);
                   HandEffectRenderer.i = class_310.field_1687;
                   z = class_310.field_1724;
@@ -137,7 +137,7 @@ public final class HandEffectRenderer {
                W = class_310.field_1724.method_23318();
                p = class_310.field_1724.method_23321();
                if (!class_310.method_1493()) {
-                  PetAnimationController.ChunkRegionHelper(
+                  E.MAsVoid(
                      class_310.field_1724.method_36454(),
                      class_310.field_1724.method_36455(),
                      echohand.oAsBoolean() ? 1.0F : echohand.R.getValue().floatValue()
@@ -149,11 +149,11 @@ public final class HandEffectRenderer {
                m = true;
                return true;
             } else {
-               RenderKStage();
+               KAsVoid();
                return false;
             }
          } catch (RuntimeException runtimeexception) {
-            Obf_5819aee9("capture", runtimeexception);
+            YAsVoid("capture", runtimeexception);
             return false;
          }
       }
@@ -167,24 +167,24 @@ public final class HandEffectRenderer {
             EchoHand echohand = EchoHand.OAsEchoHand();
             class_276 class_276 = class_310.method_1551().method_1522();
             BloomQuality.aAsVoid(WorldLabelLayout.u, class_276, d);
-            PetParticleEmitter.method_29329(class_276);
+            d.method_29329(class_276);
             if (!class_310.method_1551().method_1493()) {
-               GenericVoidOps(echohand.oAsBoolean() ? v : f, F, echohand, 0.0F);
+               GAsVoid(echohand.oAsBoolean() ? v : f, F, echohand, 0.0F);
                class_6367 class_6367 = t;
                t = F;
                F = class_6367;
             }
 
-            GenericVoidOps(echohand.oAsBoolean() ? G : S, class_276, echohand, 1.0F);
+            GAsVoid(echohand.oAsBoolean() ? G : S, class_276, echohand, 1.0F);
          } catch (RuntimeException runtimeexception) {
-            Obf_5819aee9("history/composite", runtimeexception);
+            YAsVoid("history/composite", runtimeexception);
          }
       }
    }
 
    public static void lAsVoid() {
       m = false;
-      RenderKStage();
+      KAsVoid();
    }
 
    private static void mAsVoid(int arg0, int arg1) {
@@ -193,22 +193,22 @@ public final class HandEffectRenderer {
          WorldLabelLayout.DAsVoid(S);
          WorldLabelLayout.DAsVoid(v);
          WorldLabelLayout.DAsVoid(G);
-         I = new class_6367("lunex EchoHand before", arg0, arg1, true);
-         d = new class_6367("lunex EchoHand after", arg0, arg1, true);
-         t = new class_6367("lunex EchoHand history", arg0, arg1, false);
-         F = new class_6367("lunex EchoHand next", arg0, arg1, false);
-         w = RenderSystem.getDevice().createBuffer(() -> "lunex EchoHand material", 136, 96L);
+         I = new class_6367("Larp EchoHand before", arg0, arg1, true);
+         d = new class_6367("Larp EchoHand after", arg0, arg1, true);
+         t = new class_6367("Larp EchoHand history", arg0, arg1, false);
+         F = new class_6367("Larp EchoHand next", arg0, arg1, false);
+         w = RenderSystem.getDevice().createBuffer(() -> "Larp EchoHand material", 136, 96L);
          CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
          commandencoder.clearColorTexture(t.method_30277(), 0);
          commandencoder.clearColorTexture(F.method_30277(), 0);
-         ClientLog.GenericVoidOps("EchoHand", "History initialized {}x{}; four targets, both hands/items", arg0, arg1);
+         ClientLog.GAsVoid("EchoHand", "History initialized {}x{}; four targets, both hands/items", arg0, arg1);
       } catch (RuntimeException runtimeexception) {
-         RenderKStage();
+         KAsVoid();
          throw runtimeexception;
       }
    }
 
-   private static void GenericVoidOps(RenderPipeline arg0, class_276 arg1, EchoHand arg2, float arg3) {
+   private static void GAsVoid(RenderPipeline arg0, class_276 arg1, EchoHand arg2, float arg3) {
       CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
       MemoryStack memorystack = MemoryStack.stackPush();
 
@@ -218,7 +218,7 @@ public final class HandEffectRenderer {
             .putFloat(I.field_1481)
             .putFloat((arg2.oAsBoolean() ? arg2.k : arg2.a).getValue().floatValue())
             .putFloat(arg2.K.getValue().floatValue());
-         bytebuffer.putFloat(arg2.E.getValue().floatValue()).putFloat(arg2.R.getValue().floatValue()).putFloat(arg3).putFloat((float)JDoubleOps.RDoubleOps());
+         bytebuffer.putFloat(arg2.E.getValue().floatValue()).putFloat(arg2.R.getValue().floatValue()).putFloat(arg3).putFloat((float)mb.RAsDouble());
          bytebuffer.putFloat(E.z).putFloat(E.h).putFloat(arg2.U.getValue() ? 1.0F : 0.0F).putFloat(0.0F);
          int i = arg2.LAsInt();
          bytebuffer.putFloat((i >> 16 & 0xFF) / 255.0F).putFloat((i >> 8 & 0xFF) / 255.0F).putFloat((i & 0xFF) / 255.0F).putFloat((i >>> 24) / 255.0F);
@@ -231,7 +231,7 @@ public final class HandEffectRenderer {
             .putFloat(arg2.S.getValue().floatValue())
             .putFloat(0.0F)
             .flip();
-         commandencoder.writeToBuffer(StartupPresentation.slice(), bytebuffer);
+         commandencoder.writeToBuffer(w.slice(), bytebuffer);
       } catch (Throwable throwable3) {
          if (memorystack != null) {
             try {
@@ -248,17 +248,17 @@ public final class HandEffectRenderer {
          memorystack.close();
       }
 
-      RenderPass renderpass = commandencoder.createRenderPass(() -> "lunex EchoHand history/composite", arg1.method_71639(), OptionalInt.empty());
+      RenderPass renderpass = commandencoder.createRenderPass(() -> "Larp EchoHand history/composite", arg1.method_71639(), OptionalInt.empty());
 
       try {
          renderpass.setPipeline(arg0);
-         renderpass.setUniform("EchoParameters", StartupPresentation.slice());
+         renderpass.setUniform("EchoParameters", w.slice());
          class_12137 class_12137 = RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR);
-         renderpass.bindTexture("Sampler0", PetParticleEmitter.method_71639(), class_12137);
+         renderpass.bindTexture("Sampler0", d.method_71639(), class_12137);
          renderpass.bindTexture("Sampler1", I.method_71639(), class_12137);
          renderpass.bindTexture("Sampler2", t.method_71639(), class_12137);
          class_12137 class_12137x = RenderSystem.getSamplerCache().method_75294(FilterMode.NEAREST);
-         renderpass.bindTexture("Sampler3", PetParticleEmitter.method_71640(), class_12137x);
+         renderpass.bindTexture("Sampler3", d.method_71640(), class_12137x);
          renderpass.bindTexture("Sampler4", I.method_71640(), class_12137x);
          renderpass.draw(0, 3);
       } catch (Throwable throwable2) {
@@ -278,13 +278,13 @@ public final class HandEffectRenderer {
       }
    }
 
-   private static void Obf_5819aee9(String arg0, RuntimeException arg1) {
+   private static void YAsVoid(String arg0, RuntimeException arg1) {
       V = true;
-      RenderKStage();
+      KAsVoid();
       ClientLog.lAsVoid("EchoHand", "stage=" + arg0 + "; history disabled until resource reload", arg1);
    }
 
-   public static void RenderKStage() {
+   public static void KAsVoid() {
       class_6367[] aclass_6367 = new class_6367[]{I, d, t, F};
       F = null;
       t = null;
@@ -296,7 +296,7 @@ public final class HandEffectRenderer {
       z = null;
       i = null;
       b = null;
-      PetAnimationController.DAsVoid();
+      E.DAsVoid();
       RuntimeException runtimeexception = null;
 
       for (class_6367 class_6367 : aclass_6367) {
@@ -332,9 +332,9 @@ public final class HandEffectRenderer {
 
    public static double FAsDouble(double arg0, double arg2, double arg4, double arg6, double arg8, double arg10) {
       double d0 = arg0 - arg6;
-      double PDoubleOps = arg2 - arg8;
+      double d1 = arg2 - arg8;
       double d2 = arg4 - arg10;
-      return d0 * d0 + PDoubleOps * PDoubleOps + d2 * d2;
+      return d0 * d0 + d1 * d1 + d2 * d2;
    }
 
    private static class_2960 eAsIdentifier(String arg0) {
@@ -350,7 +350,7 @@ public final class HandEffectRenderer {
       private float H;
       private boolean q;
 
-      public void ChunkRegionHelper(float arg1, float arg2, float arg3) {
+      public void MAsVoid(float arg1, float arg2, float arg3) {
          if (!this.q) {
             this.N = arg1;
             this.U = arg2;

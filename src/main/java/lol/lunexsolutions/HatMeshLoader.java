@@ -51,7 +51,7 @@ public final class HatMeshLoader {
    }
 
    public static HatMeshLoader.Type_y tAsNu_Type_y(HatMeshLoader.Type_l arg0) {
-      HatMeshLoader.Type_y hatmeshloader$type_y = ModuleArmorHud.get(arg0);
+      HatMeshLoader.Type_y hatmeshloader$type_y = A.get(arg0);
       if (hatmeshloader$type_y == null && !k.containsKey(arg0)) {
          try (InputStream inputstream = HatMeshLoader.class.getResourceAsStream("/assets/lunexsolutions/models/hats/" + arg0.v + ".bin")) {
             if (inputstream == null) {
@@ -59,8 +59,8 @@ public final class HatMeshLoader {
             }
 
             hatmeshloader$type_y = bAsNu_Type_y(inputstream.readAllBytes(), arg0);
-            ModuleArmorHud.put(arg0, hatmeshloader$type_y);
-            ClientLog.GenericVoidOps(
+            A.put(arg0, hatmeshloader$type_y);
+            ClientLog.GAsVoid(
                "ChinaHat",
                "{} mesh loaded; {} triangles, {} blocks tall",
                arg0.m,
@@ -139,7 +139,7 @@ public final class HatMeshLoader {
                float f7 = bytebuffer.getFloat();
                int l = bytebuffer.getInt() & 16777215;
                aboolean[j] = bytebuffer.getInt() != 0;
-               aint[j] = aboolean[j] ? l : MatrixOpsBasic.wAsInt(0xFF000000 | l, kAsDouble(f5, f6, f7)) & 16777215;
+               aint[j] = aboolean[j] ? l : mo.wAsInt(0xFF000000 | l, kAsDouble(f5, f6, f7)) & 16777215;
             }
 
             return new HatMeshLoader.Type_y(afloat, aint, aboolean, f);
@@ -156,10 +156,10 @@ public final class HatMeshLoader {
       if (!(d0 > 1.0E-6)) {
          return 0.8;
       } else {
-         double PDoubleOps = arg0 / d0;
+         double d1 = arg0 / d0;
          double d2 = arg1 / d0;
          double d3 = arg2 / d0;
-         return Math.clamp(PDoubleOps * PDoubleOps * 0.6 + d3 * d3 * 0.8 + d2 * d2 * (d2 > 0.0 ? 1.0 : 0.5), 0.5, 1.0);
+         return Math.clamp(d1 * d1 * 0.6 + d3 * d3 * 0.8 + d2 * d2 * (d2 > 0.0 ? 1.0 : 0.5), 0.5, 1.0);
       }
    }
 
@@ -174,7 +174,7 @@ public final class HatMeshLoader {
          float f = (float)arg3;
          int i = (int)(Math.clamp(arg5, 0.0, 1.0) * 255.0) << 24;
          float[] afloat = hatmeshloader$type_y.points;
-         arg0.blend(ParticleEmitterConfig.Type_g.ALPHA);
+         arg0.blend(x4.Type_g.ALPHA);
          arg0.solid(arg5 >= 0.995);
 
          try {

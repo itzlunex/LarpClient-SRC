@@ -1,16 +1,18 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.EffectGeometryRenderer;
 import lol.lunexsolutions.JumpRingRenderer;
 import lol.lunexsolutions.LunexSolutions;
 import lol.lunexsolutions.ParticleEffectPreset;
-import lol.lunexsolutions.AutoCloseableResource;
-import lol.lunexsolutions.Obf_fb0f88b2;
-import lol.lunexsolutions.BoxListHelper;
-import lol.lunexsolutions.JDoubleOps;
-import lol.lunexsolutions.MdStateHelper;
-import lol.lunexsolutions.ParticleEmitterConfig;
+import lol.lunexsolutions.bd;
+import lol.lunexsolutions.bg;
+import lol.lunexsolutions.lc;
+import lol.lunexsolutions.mb;
+import lol.lunexsolutions.md;
+import lol.lunexsolutions.x4;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -74,8 +76,8 @@ public final class JumpFX extends Module {
    private final ParticleEffectPreset.Type_o K = new ParticleEffectPreset.Type_o();
    private final ArrayList<class_703> c = new ArrayList<>();
    private JumpFX.Type_j H;
-   private final MdStateHelper d = new MdStateHelper();
-   private final lol.lunexsolutions.PetTextureAtlas B = new lol.lunexsolutions.PetTextureAtlas();
+   private final md d = new md();
+   private final lol.lunexsolutions.l B = new lol.lunexsolutions.l();
    private Object W;
    private Object N;
 
@@ -101,7 +103,7 @@ public final class JumpFX extends Module {
       this.C.visibleWhen(() -> this.Z.pAsBoolean("Terrain"));
       this.Z.onChanged(arg1 -> {
          this.oAsVoid();
-         ClientLog.GenericVoidOps("JumpFX", "Mode changed: {}; active pulses cleared", arg1);
+         ClientLog.GAsVoid("JumpFX", "Mode changed: {}; active pulses cleared", arg1);
       });
    }
 
@@ -127,17 +129,17 @@ public final class JumpFX extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(258) != 1748449215) {
+         throw new AuthorizationChangedException();
       } else {
-         this.TextStyleHelper();
-         ClientLog.GenericVoidOps("JumpFX", "Enabled; mode={}, trigger={}, bounded world effects and native particles", this.Z.getValue(), this.e.getValue());
+         this.SAsVoid();
+         ClientLog.GAsVoid("JumpFX", "Enabled; mode={}, trigger={}, bounded world effects and native particles", this.Z.getValue(), this.e.getValue());
       }
    }
 
    @Override
    public void onDisable() {
-      this.TextStyleHelper();
+      this.SAsVoid();
    }
 
    private boolean AAsBoolean() {
@@ -157,21 +159,21 @@ public final class JumpFX extends Module {
       JumpRingRenderer.HAsVoid();
    }
 
-   public void TextStyleHelper() {
+   public void SAsVoid() {
       this.d.xAsVoid();
       this.oAsVoid();
       this.W = this.N = null;
    }
 
    public void QAsVoid() {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(259) == 1706559953) {
          this.H = null;
          int i = ParticleEffectPreset.JAsInt(this.Z.getValue());
          if (this.isRuntimeActive() && i >= 0 && !this.K.lAsList().isEmpty()) {
             this.H = new JumpFX.Type_j(
-               i, this.h.getValue(), this.i.getValue(), this.m.getValue(), this.v.getValue(), this.J.getValue().floatValue(), JDoubleOps.RDoubleOps()
+               i, this.h.getValue(), this.i.getValue(), this.m.getValue(), this.v.getValue(), this.J.getValue().floatValue(), mb.RAsDouble()
             );
-            JumpRingRenderer.Obf_863015af(this.q.getValue());
+            JumpRingRenderer.TAsVoid(this.q.getValue());
          }
       }
    }
@@ -193,43 +195,43 @@ public final class JumpFX extends Module {
          && (module1 == null || !module1.isOperational());
    }
 
-   private MdStateHelper.Type_a qAsMd_Type_a() {
+   private md.Type_a qAsMd_Type_a() {
       class_746 class_746 = this.getPlayer();
       if (this.W != getMc().field_1687 || this.N != class_746) {
-         this.TextStyleHelper();
+         this.SAsVoid();
          this.W = getMc().field_1687;
          this.N = class_746;
       }
 
-      return new MdStateHelper.Type_a(this.W, class_746, class_746.method_73189(), class_746.method_24828(), this.MAsBoolean());
+      return new md.Type_a(this.W, class_746, class_746.method_73189(), class_746.method_24828(), this.MAsBoolean());
    }
 
-   public void PlayerActionHandler() {
-      if (this.isEnabled() && true && this.isRuntimeActive() && this.isInGame()) {
-         this.qAsVoid(this.d.MdStateHelper(this.qAsMd_Type_a()));
+   public void OAsVoid() {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(260) == 973763318 && this.isRuntimeActive() && this.isInGame()) {
+         this.qAsVoid(this.d.IAsMd_Type_u(this.qAsMd_Type_a()));
       }
    }
 
-   public void ItemStackHelper() {
-      if (this.isEnabled() && true) {
+   public void FAsVoid() {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(261) == 1844159939) {
          if (this.isRuntimeActive() && this.isInGame()) {
-            this.B.gAsVoid(JDoubleOps.dAsDouble());
-            this.K.nAsVoid(JDoubleOps.dAsDouble(), this.m.getValue());
+            this.B.gAsVoid(mb.dAsDouble());
+            this.K.nAsVoid(mb.dAsDouble(), this.m.getValue());
             this.c.removeIf(arg0 -> !arg0.method_3086());
             this.qAsVoid(this.d.MAsMd_Type_u(this.qAsMd_Type_a()));
          } else {
-            this.TextStyleHelper();
+            this.SAsVoid();
          }
       }
    }
 
-   private void qAsVoid(MdStateHelper.Type_u arg1) {
-      if (MdStateHelper.vAsBoolean(this.e.getValue(), arg1.event())) {
+   private void qAsVoid(md.Type_u arg1) {
+      if (md.vAsBoolean(this.e.getValue(), arg1.event())) {
          if (!this.AAsBoolean()) {
             if (!this.y.getValue() || this.getPlayer().method_5624()) {
                int i = ParticleEffectPreset.JAsInt(this.Z.getValue());
                if (i >= 0) {
-                  this.K.AAsVoid(new ParticleEffectPreset.Type_z(arg1.source(), JDoubleOps.dAsDouble(), ThreadLocalRandom.current().nextFloat()));
+                  this.K.AAsVoid(new ParticleEffectPreset.Type_z(arg1.source(), mb.dAsDouble(), ThreadLocalRandom.current().nextFloat()));
                } else {
                   class_2394 class_2394 = ParticleEffectPreset.iAsParticleEffect(this.Z.getValue());
                   if (class_2394 == null) {
@@ -251,8 +253,8 @@ public final class JumpFX extends Module {
                }
             }
          } else {
-            lol.lunexsolutions.PetTextureAtlas.Type_t l$type_t = this.XAsL_Type_t(
-               arg1.source(), JDoubleOps.dAsDouble(), this.Z.pAsBoolean("Terrain") ? this.uAsLc_Type_x(arg1.source().field_1351) : null
+            lol.lunexsolutions.l.Type_t l$type_t = this.XAsL_Type_t(
+               arg1.source(), mb.dAsDouble(), this.Z.pAsBoolean("Terrain") ? this.uAsLc_Type_x(arg1.source().field_1351) : null
             );
             if (l$type_t != null) {
                this.B.NAsVoid(l$type_t);
@@ -261,20 +263,20 @@ public final class JumpFX extends Module {
       }
    }
 
-   public lol.lunexsolutions.PetTextureAtlas.Type_t XAsL_Type_t(class_243 arg1, double arg2, BoxListHelper.Type_x arg4) {
-      if (!this.isEnabled() || false) {
+   public lol.lunexsolutions.l.Type_t XAsL_Type_t(class_243 arg1, double arg2, lc.Type_x arg4) {
+      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(262) != 1477719906) {
          return null;
       } else if (!this.AAsBoolean()) {
          return null;
       } else {
          boolean flag = this.Z.pAsBoolean("Star of David");
-         List list = flag ? lol.lunexsolutions.PetTintBlender.d : BoxListHelper.BoxListHelper(arg1, this.s.getValue(), arg4);
+         List list = flag ? lol.lunexsolutions.p.d : lc.GAsList(arg1, this.s.getValue(), arg4);
          if (list.isEmpty()) {
             return null;
          } else {
-            int i = this.L.pAsBoolean("Theme") ? AutoCloseableResource.w : (this.L.pAsBoolean("White") ? -1 : this.O.getValue());
-            int j = this.L.pAsBoolean("Theme") ? AutoCloseableResource.Q : i;
-            return new lol.lunexsolutions.PetTextureAtlas.Type_t(
+            int i = this.L.pAsBoolean("Theme") ? bd.w : (this.L.pAsBoolean("White") ? -1 : this.O.getValue());
+            int j = this.L.pAsBoolean("Theme") ? bd.Q : i;
+            return new lol.lunexsolutions.l.Type_t(
                arg1,
                arg2,
                this.s.getValue(),
@@ -286,13 +288,13 @@ public final class JumpFX extends Module {
                this.D.getValue(),
                this.J.getValue(),
                list,
-               flag ? lol.lunexsolutions.PetTextureAtlas.Type_g.STAR_OF_DAVID : lol.lunexsolutions.PetTextureAtlas.Type_g.TERRAIN
+               flag ? lol.lunexsolutions.l.Type_g.STAR_OF_DAVID : lol.lunexsolutions.l.Type_g.TERRAIN
             );
          }
       }
    }
 
-   private BoxListHelper.Type_x uAsLc_Type_x(double arg1) {
+   private lc.Type_x uAsLc_Type_x(double arg1) {
       class_638 class_638 = getMc().field_1687;
       class_3726 class_3726 = net.minecraft.class_3726.method_16195(this.getPlayer());
       return (var4xx, arg5) -> {
@@ -319,13 +321,13 @@ public final class JumpFX extends Module {
    }
 
    public boolean NAsBoolean() {
-      return this.isEnabled() && true
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(263) == 878738978
          ? this.isRuntimeActive() && (this.H != null && this.H.glow() > 0.0F || this.B.zAsList().stream().anyMatch(arg0 -> arg0.glow() > 0.0))
          : false;
    }
 
    public void EAsVoid(EffectGeometryRenderer arg1, boolean arg2) {
-      if (this.isEnabled() && true && this.isRuntimeActive()) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(264) == 1982524374 && this.isRuntimeActive()) {
          if (this.H != null) {
             JumpFX.Type_j jumpfx$type_j = this.H;
             float f = arg2 ? Math.clamp(jumpfx$type_j.glow() * 0.2F, 0.0F, 1.0F) : 1.0F;
@@ -333,7 +335,7 @@ public final class JumpFX extends Module {
                for (ParticleEffectPreset.Type_z particleeffectpreset$type_z : this.K.lAsList()) {
                   float f1 = (float)((jumpfx$type_j.now() - particleeffectpreset$type_z.born()) / jumpfx$type_j.duration());
                   if (f1 >= 0.0F && f1 < 1.0F) {
-                     arg1.PlayerActionHandler(
+                     arg1.OAsVoid(
                         particleeffectpreset$type_z.source(),
                         jumpfx$type_j.size(),
                         f1,
@@ -348,49 +350,49 @@ public final class JumpFX extends Module {
             }
          }
 
-         arg1.blend(ParticleEmitterConfig.Type_g.ADDITIVE);
-         double d8 = JDoubleOps.RDoubleOps();
+         arg1.blend(x4.Type_g.ADDITIVE);
+         double d8 = mb.RAsDouble();
 
-         for (lol.lunexsolutions.PetTextureAtlas.Type_t l$type_t : this.B.zAsList()) {
+         for (lol.lunexsolutions.l.Type_t l$type_t : this.B.zAsList()) {
             if (!arg2 || !(l$type_t.glow() <= 0.0)) {
                double d9 = Math.clamp((d8 - l$type_t.born()) / l$type_t.duration(), 0.0, 1.0);
-               int i = Obf_fb0f88b2.xAsInt(l$type_t.from(), l$type_t.to(), d9);
-               int j = l$type_t.style() == lol.lunexsolutions.PetTextureAtlas.Type_g.STAR_OF_DAVID ? 1 : 0;
-               double d0 = j != 0 ? lol.lunexsolutions.PetTextureAtlas.zAsDouble(l$type_t, d8) : 1.0;
+               int i = bg.xAsInt(l$type_t.from(), l$type_t.to(), d9);
+               int j = l$type_t.style() == lol.lunexsolutions.l.Type_g.STAR_OF_DAVID ? 1 : 0;
+               double d0 = j != 0 ? lol.lunexsolutions.l.zAsDouble(l$type_t, d8) : 1.0;
 
-               for (BoxListHelper.Type_w BoxListHelper$type_w : l$type_t.edges()) {
-                  double PDoubleOps = (j != 0 ? lol.lunexsolutions.PetTextureAtlas.lAsDouble(l$type_t, d8) : lol.lunexsolutions.PetTextureAtlas.AAsDouble(l$type_t, BoxListHelper$type_w.distance(), d8))
+               for (lc.Type_w lc$type_w : l$type_t.edges()) {
+                  double d1 = (j != 0 ? lol.lunexsolutions.l.lAsDouble(l$type_t, d8) : lol.lunexsolutions.l.AAsDouble(l$type_t, lc$type_w.distance(), d8))
                      * l$type_t.opacity();
-                  if (!(PDoubleOps < 0.003)) {
-                     class_243 class_243 = BoxListHelper$type_w.from();
-                     class_243 class_243x = BoxListHelper$type_w.to();
+                  if (!(d1 < 0.003)) {
+                     class_243 class_243 = lc$type_w.from();
+                     class_243 class_243x = lc$type_w.to();
                      double d2 = class_243.field_1352;
                      double d3 = class_243.field_1351;
-                     double VoidPredicate3 = class_243.field_1350;
-                     double Obf_37bd83b7 = class_243x.field_1352;
+                     double d4 = class_243.field_1350;
+                     double d5 = class_243x.field_1352;
                      double d6 = class_243x.field_1351;
-                     double Obf_e9a65e8b = class_243x.field_1350;
+                     double d7 = class_243x.field_1350;
                      if (j != 0) {
-                        d2 = lol.lunexsolutions.PetTintBlender.kAsDouble(l$type_t.source().field_1352, d2, d0);
-                        VoidPredicate3 = lol.lunexsolutions.PetTintBlender.kAsDouble(l$type_t.source().field_1350, VoidPredicate3, d0);
-                        Obf_37bd83b7 = lol.lunexsolutions.PetTintBlender.kAsDouble(l$type_t.source().field_1352, Obf_37bd83b7, d0);
-                        Obf_e9a65e8b = lol.lunexsolutions.PetTintBlender.kAsDouble(l$type_t.source().field_1350, Obf_e9a65e8b, d0);
+                        d2 = lol.lunexsolutions.p.kAsDouble(l$type_t.source().field_1352, d2, d0);
+                        d4 = lol.lunexsolutions.p.kAsDouble(l$type_t.source().field_1350, d4, d0);
+                        d5 = lol.lunexsolutions.p.kAsDouble(l$type_t.source().field_1352, d5, d0);
+                        d7 = lol.lunexsolutions.p.kAsDouble(l$type_t.source().field_1350, d7, d0);
                         d3 = d6 = l$type_t.source().field_1351 + 0.012;
                      }
 
-                     fAsVoid(arg1, l$type_t, arg2, i, PDoubleOps, d2, d3, VoidPredicate3, Obf_37bd83b7, d6, Obf_e9a65e8b);
+                     fAsVoid(arg1, l$type_t, arg2, i, d1, d2, d3, d4, d5, d6, d7);
                   }
                }
             }
          }
 
-         arg1.blend(ParticleEmitterConfig.Type_g.ALPHA);
+         arg1.blend(x4.Type_g.ALPHA);
       }
    }
 
    private static void fAsVoid(
       EffectGeometryRenderer arg0,
-      lol.lunexsolutions.PetTextureAtlas.Type_t arg1,
+      lol.lunexsolutions.l.Type_t arg1,
       boolean arg2,
       int arg3,
       double arg4,
@@ -402,16 +404,16 @@ public final class JumpFX extends Module {
       double arg16
    ) {
       if (arg2) {
-         int i = Obf_fb0f88b2.pAsInt(arg3, arg4 * arg1.glow() * 0.2);
+         int i = bg.pAsInt(arg3, arg4 * arg1.glow() * 0.2);
          arg0.ZAsVoid(arg6, arg8, arg10, arg12, arg14, arg16, arg1.thickness() * 2.0, arg1.thickness() * 2.0, i, i);
       } else {
          for (int k = 0; k < 3 && arg1.glow() > 0.0; k++) {
             double d0 = arg1.thickness() * (2.0 + k * 1.5);
-            int j = Obf_fb0f88b2.pAsInt(arg3, arg4 * arg1.glow() * 0.065 / (k + 1));
+            int j = bg.pAsInt(arg3, arg4 * arg1.glow() * 0.065 / (k + 1));
             arg0.ZAsVoid(arg6, arg8, arg10, arg12, arg14, arg16, d0, d0, j, j);
          }
 
-         int l = Obf_fb0f88b2.pAsInt(Obf_fb0f88b2.xAsInt(arg3, arg3 & 0xFF000000 | 16777215, 0.4), arg4);
+         int l = bg.pAsInt(bg.xAsInt(arg3, arg3 & 0xFF000000 | 16777215, 0.4), arg4);
          arg0.ZAsVoid(arg6, arg8, arg10, arg12, arg14, arg16, arg1.thickness(), arg1.thickness(), l, l);
       }
    }

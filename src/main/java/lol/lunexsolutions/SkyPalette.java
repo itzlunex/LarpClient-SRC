@@ -38,18 +38,18 @@ public final class SkyPalette implements AutoCloseable {
       }
 
       Builder builder1 = builder.withLocation(class_2960.method_60655("lunexsolutions", "sky/" + arg0))
-         .withVertexShader(class_2960.method_60655("lunexsolutions", arg0.startsWith("lunex/") ? "lunex/fullscreen" : "sky/dome"))
-         .withFragmentShader(class_2960.method_60655("lunexsolutions", arg0.startsWith("lunex/") ? arg0 : "sky/" + arg0))
+         .withVertexShader(class_2960.method_60655("lunexsolutions", arg0.startsWith("larp/") ? "larp/fullscreen" : "sky/dome"))
+         .withFragmentShader(class_2960.method_60655("lunexsolutions", arg0.startsWith("larp/") ? arg0 : "sky/" + arg0))
          .withVertexFormat(class_290.field_1592, class_5596.field_27379)
          .withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
          .withDepthWrite(false)
          .withCull(false)
          .withoutBlend();
-      if (arg0.startsWith("lunex/")) {
+      if (arg0.startsWith("larp/")) {
          builder1.withBlend(BlendFunction.TRANSLUCENT);
       }
 
-      if (!arg0.startsWith("lunex/")) {
+      if (!arg0.startsWith("larp/")) {
          builder1.withUniform("DynamicTransforms", class_10789.field_60031).withUniform("Projection", class_10789.field_60031);
       }
 
@@ -58,7 +58,7 @@ public final class SkyPalette implements AutoCloseable {
 
    private void yAsVoid(boolean arg1) {
       if (!arg1 && this.R == null) {
-         ClientLog.GenericVoidOps("Sky", "Sky renderer initialized: camera-centered cube, no depth writes");
+         ClientLog.GAsVoid("Sky", "Sky renderer initialized: camera-centered cube, no depth writes");
          class_9799 class_9799 = net.minecraft.class_9799.method_72201(36 * class_290.field_1592.getVertexSize());
 
          try {
@@ -86,7 +86,7 @@ public final class SkyPalette implements AutoCloseable {
             class_9801 class_9801 = class_287.method_60800();
 
             try {
-               this.R = RenderSystem.getDevice().createBuffer(() -> "lunex sky cube", 32, class_9801.method_60818());
+               this.R = RenderSystem.getDevice().createBuffer(() -> "Larp sky cube", 32, class_9801.method_60818());
             } catch (Throwable throwable2) {
                if (class_9801 != null) {
                   try {
@@ -120,15 +120,15 @@ public final class SkyPalette implements AutoCloseable {
       }
 
       if (this.m == null) {
-         this.m = RenderSystem.getDevice().createBuffer(() -> "lunex sky uniforms", 136, 160L);
+         this.m = RenderSystem.getDevice().createBuffer(() -> "Larp sky uniforms", 136, 160L);
       }
    }
 
-   public void dAsVoid(Component_BL arg1, SkyShaderEffect arg2, ByteBuffer arg3) {
-      boolean flag = arg2.LAsRenderPipeline().getFragmentShader().method_12832().startsWith("lunex/");
+   public void dAsVoid(bl arg1, SkyShaderEffect arg2, ByteBuffer arg3) {
+      boolean flag = arg2.LAsRenderPipeline().getFragmentShader().method_12832().startsWith("larp/");
       this.yAsVoid(flag);
       if (flag && this.T == null) {
-         this.RenderKStage();
+         this.KAsVoid();
       }
 
       CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
@@ -137,7 +137,7 @@ public final class SkyPalette implements AutoCloseable {
          ? null
          : RenderSystem.getDynamicUniforms().method_71106(RenderSystem.getModelViewMatrix(), new Vector4f(1.0F), new Vector3f(), new Matrix4f());
       RenderPass renderpass = commandencoder.createRenderPass(
-         () -> "lunex world sky", arg1.L.method_71639(), OptionalInt.empty(), arg1.L.method_71640(), OptionalDouble.empty()
+         () -> "Larp world sky", arg1.L.method_71639(), OptionalInt.empty(), arg1.L.method_71640(), OptionalDouble.empty()
       );
 
       try {
@@ -168,7 +168,7 @@ public final class SkyPalette implements AutoCloseable {
       }
    }
 
-   private void RenderKStage() {
+   private void KAsVoid() {
       class_9799 class_9799 = net.minecraft.class_9799.method_72201(3 * class_290.field_1592.getVertexSize());
 
       try {
@@ -179,7 +179,7 @@ public final class SkyPalette implements AutoCloseable {
          class_9801 class_9801 = class_287.method_60800();
 
          try {
-            this.T = RenderSystem.getDevice().createBuffer(() -> "lunex full-screen sky", 32, class_9801.method_60818());
+            this.T = RenderSystem.getDevice().createBuffer(() -> "Larp full-screen sky", 32, class_9801.method_60818());
          } catch (Throwable throwable2) {
             if (class_9801 != null) {
                try {
@@ -211,7 +211,7 @@ public final class SkyPalette implements AutoCloseable {
          class_9799.close();
       }
 
-      ClientLog.GenericVoidOps("SkyShader", "Full-screen sky triangle initialized; one fragment per pixel, camera rays independent of native sky transforms");
+      ClientLog.GAsVoid("SkyShader", "Full-screen sky triangle initialized; one fragment per pixel, camera rays independent of native sky transforms");
    }
 
    @Override

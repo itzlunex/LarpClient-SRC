@@ -60,7 +60,7 @@ public final class AuthHttpExchange {
             .POST(BodyPublishers.ofString(arg1.toString(), StandardCharsets.UTF_8))
             .build();
          AuthHttpExchange.Type_l authhttpexchange$type_l = new AuthHttpExchange.Type_l();
-         CompletableFuture completablefuture = PetUniformBinder.sendAsync(httprequest, var1x -> authhttpexchange$type_l);
+         CompletableFuture completablefuture = u.sendAsync(httprequest, var1x -> authhttpexchange$type_l);
 
          try {
             long j = arg3.toNanos() - (System.nanoTime() - i);

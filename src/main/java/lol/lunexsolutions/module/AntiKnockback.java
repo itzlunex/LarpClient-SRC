@@ -1,5 +1,6 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import java.util.Set;
 
 public class AntiKnockback extends Module {
@@ -15,11 +16,11 @@ public class AntiKnockback extends Module {
       super("AntiKnockback", "Reduce knockback from hits and explosions", Category.COMBAT, -1);
    }
 
-   public double DoubleFormatter() {
-      return this.isEnabled() && true ? this.g.getValue() : 1.0;
+   public double CAsDouble() {
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(193) == 914701054 ? this.g.getValue() : 1.0;
    }
 
    public double nAsDouble() {
-      return this.isEnabled() && true ? this.h.getValue() : 1.0;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(194) == 1259666903 ? this.h.getValue() : 1.0;
    }
 }

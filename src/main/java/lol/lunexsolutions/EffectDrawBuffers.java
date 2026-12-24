@@ -9,8 +9,8 @@ import net.minecraft.class_1921;
 import net.minecraft.class_4588;
 
 public final class EffectDrawBuffers implements AutoCloseable {
-   private final AutoCloseableBk M = new AutoCloseableBk(() -> "lunex effects", 524288);
-   private final LinkedHashMap<class_1921, AutoCloseableBk.Type_v> V = new LinkedHashMap<>();
+   private final bk M = new bk(() -> "Larp effects", 524288);
+   private final LinkedHashMap<class_1921, bk.Type_v> V = new LinkedHashMap<>();
    private class_1921 X;
    private class_4588 J;
 
@@ -31,7 +31,7 @@ public final class EffectDrawBuffers implements AutoCloseable {
       }
    }
 
-   public void EmptyActionMarker() {
+   public void CAsVoid() {
       this.NAsVoid(UnaryOperator.identity());
    }
 
@@ -41,35 +41,35 @@ public final class EffectDrawBuffers implements AutoCloseable {
          this.J = null;
 
          try {
-            this.M.PlayerActionHandler();
+            this.M.OAsVoid();
 
             for (Entry entry : this.V.entrySet()) {
                if (!NAsBoolean((class_1921)entry.getKey())) {
-                  AutoCloseableBk.Type_c AutoCloseableBk$type_c = this.M.UAsBk_Type_c((AutoCloseableBk.Type_v)entry.getValue());
-                  if (AutoCloseableBk$type_c != null) {
+                  bk.Type_c bk$type_c = this.M.UAsBk_Type_c((bk.Type_v)entry.getValue());
+                  if (bk$type_c != null) {
                      ImmediateMaterialState immediatematerialstate = arg1.apply(ImmediateMaterialState.prepare((class_1921)entry.getKey()));
-                     if (!JumpRingRenderer.QAsBoolean(immediatematerialstate, AutoCloseableBk$type_c) && !SoftParticlePipeline.FAsBoolean(immediatematerialstate, AutoCloseableBk$type_c)
+                     if (!JumpRingRenderer.QAsBoolean(immediatematerialstate, bk$type_c) && !SoftParticlePipeline.FAsBoolean(immediatematerialstate, bk$type_c)
                         )
                       {
-                        immediatematerialstate.drawFromBuffer(AutoCloseableBk$type_c);
+                        immediatematerialstate.drawFromBuffer(bk$type_c);
                      }
 
-                     Obf_258fd3b6.ItemStackHelper("Effect draw groups", 1L);
+                     op.FAsVoid("Effect draw groups", 1L);
                   }
                }
             }
 
             for (Entry entry1 : this.V.entrySet()) {
                if (NAsBoolean((class_1921)entry1.getKey())) {
-                  AutoCloseableBk.Type_c AutoCloseableBk$type_c = this.M.UAsBk_Type_c((AutoCloseableBk.Type_v)entry1.getValue());
-                  if (AutoCloseableBk$type_c != null) {
+                  bk.Type_c bk$type_c = this.M.UAsBk_Type_c((bk.Type_v)entry1.getValue());
+                  if (bk$type_c != null) {
                      ImmediateMaterialState immediatematerialstate1 = arg1.apply(ImmediateMaterialState.prepare((class_1921)entry1.getKey()));
-                     if (!JumpRingRenderer.QAsBoolean(immediatematerialstate1, AutoCloseableBk$type_c)
-                        && !SoftParticlePipeline.FAsBoolean(immediatematerialstate1, AutoCloseableBk$type_c)) {
-                        immediatematerialstate1.drawFromBuffer(AutoCloseableBk$type_c);
+                     if (!JumpRingRenderer.QAsBoolean(immediatematerialstate1, bk$type_c)
+                        && !SoftParticlePipeline.FAsBoolean(immediatematerialstate1, bk$type_c)) {
+                        immediatematerialstate1.drawFromBuffer(bk$type_c);
                      }
 
-                     Obf_258fd3b6.ItemStackHelper("Effect draw groups", 1L);
+                     op.FAsVoid("Effect draw groups", 1L);
                   }
                }
             }
@@ -84,7 +84,7 @@ public final class EffectDrawBuffers implements AutoCloseable {
       return arg0.method_73243() == class_10799.field_56816;
    }
 
-   public void ItemStackHelper() {
+   public void FAsVoid() {
       this.X = null;
       this.J = null;
       this.V.clear();

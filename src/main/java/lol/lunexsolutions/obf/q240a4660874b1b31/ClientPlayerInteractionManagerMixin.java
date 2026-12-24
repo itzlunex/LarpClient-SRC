@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ClientPlayerInteractionManagerMixin {
    @Inject(
       method = {"method_2918(Lnet/minecraft/class_1657;Lnet/minecraft/class_1297;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void T(class_1657 arg1, class_1297 arg2, CallbackInfo arg3) {
       if (arg1 == class_310.method_1551().field_1724) {

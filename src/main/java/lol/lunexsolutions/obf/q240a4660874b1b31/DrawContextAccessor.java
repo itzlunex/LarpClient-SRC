@@ -8,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin({class_332.class})
 public interface DrawContextAccessor {
    @Accessor("field_59826")
-   class_11246 guiRenderState();
+   class_11246 lunexGuiRenderState();
 }

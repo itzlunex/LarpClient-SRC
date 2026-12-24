@@ -1,14 +1,16 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.obf.q240a4660874b1b31.ClientPlayerInteractionManagerAccessor;
 import lol.lunexsolutions.obf.q240a4660874b1b31.MinecraftClientAccessor;
 import lol.lunexsolutions.BlockPlacementController;
 import lol.lunexsolutions.ClientLog;
-import lol.lunexsolutions.Vec3dBuilder;
+import lol.lunexsolutions.b6;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.PlayerStateCheck;
-import lol.lunexsolutions.AuraCombatState;
-import lol.lunexsolutions.Pg;
+import lol.lunexsolutions.dq;
+import lol.lunexsolutions.p5;
+import lol.lunexsolutions.pg;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -52,13 +54,13 @@ public final class WindChargeHop extends Module {
       )
    );
    private final BooleanSetting G = this.addSetting(new BooleanSetting("Swap Back", "Return to your previous hotbar slot after the throw", true));
-   private final Pg i = new Pg(this);
+   private final pg i = new pg(this);
    private static final Map<String, Integer> n = new HashMap<>();
    private WindChargeHop.Type_y g = WindChargeHop.Type_y.IDLE;
    private boolean q;
    private class_746 J;
    private class_638 d;
-   private Vec3dBuilder.Type_y k;
+   private b6.Type_y k;
    private long w;
    private long R = -9223372036854775808L;
    private int X;
@@ -71,7 +73,7 @@ public final class WindChargeHop extends Module {
    private int E;
 
    public WindChargeHop() {
-      super("Wind Charge Hop", "Throw a wind charge AtEStateHelper the ground for a timed boost, with a silent turn", Category.MOVEMENT, -1);
+      super("Wind Charge Hop", "Throw a wind charge at the ground for a timed boost, with a silent turn", Category.MOVEMENT, -1);
       u = this;
       this.D.onChanged(arg1 -> this.jAsVoid("Direction changed"));
       this.o.onChanged(arg1 -> this.jAsVoid("Bind changed"));
@@ -88,7 +90,7 @@ public final class WindChargeHop extends Module {
 
    @Override
    public Set<k> getNetworkImpacts() {
-      return Set.of(lol.lunexsolutions.module.ModuleKeystrokesHud.VANILLA_INPUT, lol.lunexsolutions.module.ModuleKeystrokesHud.SERVER_STATE_MODIFYING);
+      return Set.of(lol.lunexsolutions.module.k.VANILLA_INPUT, lol.lunexsolutions.module.k.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -97,17 +99,17 @@ public final class WindChargeHop extends Module {
    }
 
    public boolean UAsBoolean() {
-      return this.isEnabled() && true
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(440) == 606310748
          ? this.isRuntimeActive()
             && this.J != null
-            && this.J == Lunexheadles.field_1724
-            && this.d == Lunexheadles.field_1687
+            && this.J == mc.field_1724
+            && this.d == mc.field_1687
             && (this.g == WindChargeHop.Type_y.THROW || this.w == this.R)
          : false;
    }
 
    public static void qAsVoid(int arg0) {
-      if (u != null && PetUniformBinder.isEnabled() && true) {
+      if (u != null && u.isEnabled() && RecoveredRuntimeOperations.m2(441) == 292329675) {
          WindChargeHop windchargehop = u;
          if (windchargehop != null && windchargehop.isRuntimeActive() && arg0 > 0 && arg0 == windchargehop.o.getValue()) {
             windchargehop.q = true;
@@ -117,19 +119,19 @@ public final class WindChargeHop extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(442) == 184305461) {
          if (!this.isInGame()) {
             this.jAsVoid("Waiting for a world");
          } else {
-            if (this.J != Lunexheadles.field_1724 || this.d != Lunexheadles.field_1687) {
+            if (this.J != mc.field_1724 || this.d != mc.field_1687) {
                this.jAsVoid("World changed");
-               this.J = Lunexheadles.field_1724;
-               this.d = Lunexheadles.field_1687;
+               this.J = mc.field_1724;
+               this.d = mc.field_1687;
                this.B = 0;
             }
 
             this.w++;
-            if (((this.B) <= 0 ? 1 : 0) == 0) {
+            if (RecoveredRuntimeOperations.m4(this.B, 0, 2062981592) == 0) {
                this.zAsVoid();
             }
 
@@ -138,7 +140,7 @@ public final class WindChargeHop extends Module {
             if (this.g == WindChargeHop.Type_y.IDLE) {
                if (flag) {
                   this.vAsVoid();
-               } else if (((this.o.getValue()) >= 0 ? 1 : 0) == 0) {
+               } else if (RecoveredRuntimeOperations.m4(this.o.getValue(), 0, 1493552046) == 0) {
                   this.Y = "Set a Hop Bind";
                }
             } else if (this.g == WindChargeHop.Type_y.JUMP) {
@@ -150,7 +152,7 @@ public final class WindChargeHop extends Module {
                } else {
                   this.AAsVoid();
                   b_.UAsVoid(this, this::jAsVoid, () -> this.g == WindChargeHop.Type_y.THROW && this.UAsString() == null && this.DAsBoolean());
-                  if (((this.E = ((this.E) + (1))) <= (10) ? 1 : 0) == 0) {
+                  if (RecoveredRuntimeOperations.m4(this.E = RecoveredRuntimeOperations.m4(this.E, 1, 982564315), 10, 146429131) == 0) {
                      this.jAsVoid("The throw could not go out");
                   }
                }
@@ -167,13 +169,13 @@ public final class WindChargeHop extends Module {
 
       if (s != null) {
          this.Y = s;
-         ClientLog.GenericVoidOps("WindHop", "Hop refused: {}", s);
+         ClientLog.GAsVoid("WindHop", "Hop refused: {}", s);
       } else {
          class_746 class_746 = this.J;
          float f = this.FAsFloatArray()[0];
          int i = !this.p.pAsBoolean("Off") && class_746.method_24828() ? 1 : 0;
          int j = this.p.pAsBoolean("With Throw") && i != 0 ? 1 : 0;
-         this.k = Vec3dBuilder.rAsB6_Type_y(
+         this.k = b6.rAsB6_Type_y(
             class_746.method_73189(),
             class_746.method_5751(),
             class_746.method_18798(),
@@ -185,13 +187,13 @@ public final class WindChargeHop extends Module {
          );
          if (this.k == null) {
             this.Y = "No ground close enough for a boost";
-            ClientLog.GenericVoidOps("WindHop", "Hop refused: no burst within {} blocks of you", 2.4);
+            ClientLog.GAsVoid("WindHop", "Hop refused: no burst within {} blocks of you", 2.4);
          } else {
             this.g = WindChargeHop.Type_y.THROW;
             this.E = 0;
-            ClientLog.GenericVoidOps(
+            ClientLog.GAsVoid(
                "WindHop",
-               "Hop: {}, throw yaw {} pitch {}, burst after {} ticks AtEStateHelper {}, predicted push {} up {} along ({} blocks/tick), jump {}",
+               "Hop: {}, throw yaw {} pitch {}, burst after {} ticks at {}, predicted push {} up {} along ({} blocks/tick), jump {}",
                this.D.getValue(),
                eAsString(this.k.yaw()),
                eAsString(this.k.pitch()),
@@ -208,18 +210,18 @@ public final class WindChargeHop extends Module {
       }
    }
 
-   private Vec3dBuilder.Type_k lAsB6_Type_k(class_243 arg1, class_243 arg2) {
+   private b6.Type_k lAsB6_Type_k(class_243 arg1, class_243 arg2) {
       class_3965 class_3965 = this.d.method_17742(new class_3959(arg1, arg2, class_3960.field_17558, class_242.field_1348, this.J));
       return class_3965.method_17783() == class_240.field_1333
          ? null
-         : new Vec3dBuilder.Type_k(class_3965.method_17784(), class_243.method_24954(class_3965.method_17780().method_62675()));
+         : new b6.Type_k(class_3965.method_17784(), class_243.method_24954(class_3965.method_17780().method_62675()));
    }
 
    private void AAsVoid() {
       if (b_.nAsBoolean(this)) {
-         AuraCombatState.jAsVoid(AuraCombatState.Type_u.WINDHOP);
-         if (AuraCombatState.AuraCombatState() == AuraCombatState.Type_u.WINDHOP) {
-            PlayerStateCheck.RAsVoid(this, PlayerStateCheck.Type_s.WINDHOP, this.k.yaw(), this.k.pitch(), 1.0);
+         p5.jAsVoid(p5.Type_u.WINDHOP);
+         if (p5.NAsP5_Type_u() == p5.Type_u.WINDHOP) {
+            dq.RAsVoid(this, dq.Type_s.WINDHOP, this.k.yaw(), this.k.pitch(), 1.0);
          }
       }
    }
@@ -238,7 +240,7 @@ public final class WindChargeHop extends Module {
          try {
             flag = this.IAsBoolean();
          } finally {
-            this.QuaternionDoubleMath();
+            this.BAsVoid();
          }
 
          if (!flag) {
@@ -250,8 +252,8 @@ public final class WindChargeHop extends Module {
             this.e = false;
             this.B = 40;
             String s = this.HAsString();
-            int j = Aura.getOrDefault(s, 0);
-            this.X = Vec3dBuilder.DAsInt(this.k.ticks(), this.aAsInt(), j);
+            int j = n.getOrDefault(s, 0);
+            this.X = b6.DAsInt(this.k.ticks(), this.aAsInt(), j);
             if (this.p.pAsBoolean("Timed") && i != 0 && this.X > 0) {
                this.g = WindChargeHop.Type_y.JUMP;
                this.Y = "Wind charge thrown; jump in " + this.X + " ticks";
@@ -264,9 +266,9 @@ public final class WindChargeHop extends Module {
                this.Y = "Wind charge thrown";
             }
 
-            ClientLog.GenericVoidOps(
+            ClientLog.GAsVoid(
                "WindHop",
-               "Thrown AtEStateHelper yaw {} pitch {}; jump {} ({} ticks from {}), round trip {} ticks",
+               "Thrown at yaw {} pitch {}; jump {} ({} ticks from {}), round trip {} ticks",
                eAsString(class_746.method_36454()),
                eAsString(class_746.method_36455()),
                i != 0 ? this.p.getValue() : "none",
@@ -296,14 +298,14 @@ public final class WindChargeHop extends Module {
       if (!this.e && d0 - this.A > 0.5) {
          this.e = true;
          int i = (int)(this.w - this.R);
-         Aura.put(this.HAsString(), i);
-         ClientLog.GenericVoidOps("WindHop", "Push arrived {} ticks after the throw: vertical speed {} to {}", i, eAsString(this.A), eAsString(d0));
+         n.put(this.HAsString(), i);
+         ClientLog.GAsVoid("WindHop", "Push arrived {} ticks after the throw: vertical speed {} to {}", i, eAsString(this.A), eAsString(d0));
       }
 
       this.A = d0;
       this.V = Math.max(this.V, class_746.method_23318());
       if (--this.B <= 0) {
-         ClientLog.GenericVoidOps("WindHop", "Hop result: rose {} blocks{}", eAsString(this.V - this.L), this.e ? "" : "; no push seen, so the burst missed you");
+         ClientLog.GAsVoid("WindHop", "Hop result: rose {} blocks{}", eAsString(this.V - this.L), this.e ? "" : "; no push seen, so the burst missed you");
          if (this.g == WindChargeHop.Type_y.IDLE) {
             this.Y = String.format(Locale.ROOT, "Hopped %.1f blocks", this.V - this.L);
          }
@@ -311,11 +313,11 @@ public final class WindChargeHop extends Module {
    }
 
    private String UAsString() {
-      if (!b_.jAsBoolean() || Lunexheadles.field_1755 != null) {
+      if (!b_.jAsBoolean() || mc.field_1755 != null) {
          return "Paused: a screen is open";
-      } else if (!Lunexheadles.method_1569()) {
+      } else if (!mc.method_1569()) {
          return "Paused: the window lost focus";
-      } else if (AuraCombatState.AuraCombatState() != AuraCombatState.Type_u.WINDHOP && !AuraCombatState.fAsBoolean(AuraCombatState.Type_u.WINDHOP)) {
+      } else if (p5.NAsP5_Type_u() != p5.Type_u.WINDHOP && !p5.fAsBoolean(p5.Type_u.WINDHOP)) {
          return "Paused: Freecam, Freelook or a pearl catch holds the view";
       } else if (this.J.method_5765()) {
          return "Not while riding";
@@ -345,7 +347,7 @@ public final class WindChargeHop extends Module {
                   class_10130 class_10130 = (class_10130)class_1799.method_58694(class_9334.field_53966);
                   return String.format(Locale.ROOT, "Wind charge cooling down (%.2f s)", f * (class_10130 == null ? 10 : class_10130.method_62860()) / 20.0);
                } else {
-                  return i >= 0 && i != this.J.method_31548().method_67532() && !Pg.yAsBoolean(this) ? "Hotbar busy" : null;
+                  return i >= 0 && i != this.J.method_31548().method_67532() && !pg.yAsBoolean(this) ? "Hotbar busy" : null;
                }
             }
          }
@@ -361,7 +363,7 @@ public final class WindChargeHop extends Module {
       return i != -1
          && !this.J.method_7357().method_7904(this.KAsItemStack(i))
          && !Aura.WAsBoolean()
-         && (i == -2 || i == this.J.method_31548().method_67532() || Pg.yAsBoolean(this));
+         && (i == -2 || i == this.J.method_31548().method_67532() || pg.yAsBoolean(this));
    }
 
    private boolean IAsBoolean() {
@@ -373,10 +375,10 @@ public final class WindChargeHop extends Module {
          if (i >= 0 && i != this.J.method_31548().method_67532() && !this.i.uAsBoolean(this.J, i)) {
             return false;
          } else {
-            boolean flag = Lunexheadles.field_1761.method_2919(this.J, class_1268).method_23665();
+            boolean flag = mc.field_1761.method_2919(this.J, class_1268).method_23665();
             if (flag) {
                this.J.method_6104(class_1268);
-               ((MinecraftClientAccessor)Lunexheadles).useDelay(4);
+               ((MinecraftClientAccessor)mc).lunexUseDelay(4);
             }
 
             return flag;
@@ -384,42 +386,42 @@ public final class WindChargeHop extends Module {
       }
    }
 
-   private void QuaternionDoubleMath() {
+   private void BAsVoid() {
       if (this.i.FAsBoolean()) {
          int i = this.J == null ? -1 : this.J.method_31548().method_67532();
          this.i.vAsVoid(getMc(), this.G.getValue());
-         if (this.J != null && this.J == Lunexheadles.field_1724 && Lunexheadles.field_1761 != null && i != this.J.method_31548().method_67532()) {
-            ((ClientPlayerInteractionManagerAccessor)Lunexheadles.field_1761).syncCarriedItem();
+         if (this.J != null && this.J == mc.field_1724 && mc.field_1761 != null && i != this.J.method_31548().method_67532()) {
+            ((ClientPlayerInteractionManagerAccessor)mc.field_1761).lunexSyncCarriedItem();
          }
       }
    }
 
    private float[] FAsFloatArray() {
-      return !AuraCombatState.TAsBoolean()
+      return !p5.TAsBoolean()
          ? new float[]{this.J.method_36454(), this.J.method_36455()}
-         : AuraCombatState.sAsFloatArray(AuraCombatState.JAsFloat(), AuraCombatState.mAsFloat(), Lunexheadles.field_1690.method_31044().method_31035());
+         : p5.sAsFloatArray(p5.JAsFloat(), p5.mAsFloat(), mc.field_1690.method_31044().method_31035());
    }
 
    private int aAsInt() {
-      class_634 class_634 = Lunexheadles.method_1562();
+      class_634 class_634 = mc.method_1562();
       class_640 class_640 = class_634 != null && this.J != null ? class_634.method_2871(this.J.method_5667()) : null;
       return class_640 == null ? 0 : Math.max(0, Math.round(class_640.method_2959() / 50.0F));
    }
 
    private String HAsString() {
-      class_642 class_642 = Lunexheadles.method_1558();
-      return class_642 != null ? class_642.field_3761 : (Lunexheadles.method_1496() ? "singleplayer" : "this server");
+      class_642 class_642 = mc.method_1558();
+      return class_642 != null ? class_642.field_3761 : (mc.method_1496() ? "singleplayer" : "this server");
    }
 
    private void jAsVoid(String arg1) {
       int i = this.g != WindChargeHop.Type_y.IDLE ? 1 : 0;
-      b_.RenderKStage(this);
-      this.QuaternionDoubleMath();
+      b_.KAsVoid(this);
+      this.BAsVoid();
       this.g = WindChargeHop.Type_y.IDLE;
-      AuraCombatState.GenericVoidOps(AuraCombatState.Type_u.WINDHOP);
+      p5.GAsVoid(p5.Type_u.WINDHOP);
       if (i != 0) {
          this.Y = arg1;
-         ClientLog.GenericVoidOps("WindHop", "Hop cancelled: {}", arg1);
+         ClientLog.GAsVoid("WindHop", "Hop cancelled: {}", arg1);
       }
    }
 
@@ -433,8 +435,8 @@ public final class WindChargeHop extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(443) != 35407699) {
+         throw new AuthorizationChangedException();
       } else {
          this.J = null;
          this.d = null;
@@ -442,7 +444,7 @@ public final class WindChargeHop extends Module {
          this.R = -9223372036854775808L;
          this.B = 0;
          this.Y = this.o.getValue() < 0 ? "Set a Hop Bind" : "Ready";
-         ClientLog.GenericVoidOps("WindHop", "Enabled; direction={}, jump={}, swap back={}", this.D.getValue(), this.p.getValue(), this.G.getValue());
+         ClientLog.GAsVoid("WindHop", "Enabled; direction={}, jump={}, swap back={}", this.D.getValue(), this.p.getValue(), this.G.getValue());
       }
    }
 
@@ -451,7 +453,7 @@ public final class WindChargeHop extends Module {
       this.jAsVoid("Disabled");
       this.J = null;
       this.d = null;
-      ClientLog.GenericVoidOps("WindHop", "Disabled; pending throw and view released");
+      ClientLog.GAsVoid("WindHop", "Disabled; pending throw and view released");
    }
 
    private static enum Type_y {

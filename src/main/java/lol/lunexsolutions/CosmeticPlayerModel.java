@@ -29,7 +29,7 @@ public final class CosmeticPlayerModel extends class_591 {
       this.c = arg1.method_32086("left_leg");
    }
 
-   public void jAsVoid(W9.Type_w arg1) {
+   public void jAsVoid(w9.Type_w arg1) {
       this.C.field_53328 = arg1.ageInTicks();
       this.C.field_53450 = arg1.walkPosition();
       this.C.field_53451 = arg1.walkSpeed();
@@ -61,10 +61,10 @@ public final class CosmeticPlayerModel extends class_591 {
 
    void mAsVoid(AccountCosmeticsRenderer.Type_b arg1) {
       this.J = arg1;
-      La La = arg1 == null ? null : arg1.korblox();
+      la la = arg1 == null ? null : arg1.korblox();
       this.F.field_3665 = arg1 == null || !arg1.headless();
-      this.V.field_3665 = La == null || !La.right();
-      this.c.field_3665 = La == null || !La.left();
+      this.V.field_3665 = la == null || !la.right();
+      this.c.field_3665 = la == null || !la.left();
    }
 
    AccountCosmeticsRenderer.Type_b HAsB1_Type_b() {

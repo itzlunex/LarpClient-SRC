@@ -1,7 +1,8 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.AttributeReader;
+import lol.lunexsolutions.rf;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.class_1132;
@@ -22,13 +23,13 @@ public class Reach extends Module {
       new BooleanSetting("OnlySword", "Only while holding a supported weapon (includes axes, trident and mace)", false)
    );
    private static Reach i;
-   private final AttributeReader k = new AttributeReader();
-   private final AttributeReader t = new AttributeReader();
+   private final rf k = new rf();
+   private final rf t = new rf();
    private Reach.Type_u R;
 
    @Override
    public Set<k> getNetworkImpacts() {
-      return Set.of(lol.lunexsolutions.module.ModuleKeystrokesHud.SERVER_STATE_MODIFYING);
+      return Set.of(lol.lunexsolutions.module.k.SERVER_STATE_MODIFYING);
    }
 
    public Reach() {
@@ -78,26 +79,26 @@ public class Reach extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
-         if (((this.rAsBoolean()) != 0 ? 1 : 0) == 0) {
+      if (RecoveredRuntimeOperations.m2(248) == 46917571) {
+         if (RecoveredRuntimeOperations.m4(this.rAsBoolean(), 0, 88870042) == 0) {
             this.onDisable();
          } else {
             double d0 = this.O.getValue();
-            if (((this.E.pAsBoolean("Dynamic")) == 0 ? 1 : 0) == 0) {
-               double PDoubleOps = d0;
+            if (RecoveredRuntimeOperations.m4(this.E.pAsBoolean("Dynamic"), 0, 814145769) == 0) {
+               double d1 = d0;
 
-               for (class_1297 class_1297 : Lunexheadles.field_1687.method_18112()) {
-                  if (class_1297 != Lunexheadles.field_1724 && class_1297.method_5805() && class_1297.method_5863()) {
-                     PDoubleOps = Math.min(PDoubleOps, b_.HAsDouble(class_1297) + 0.5);
+               for (class_1297 class_1297 : mc.field_1687.method_18112()) {
+                  if (class_1297 != mc.field_1724 && class_1297.method_5805() && class_1297.method_5863()) {
+                     d1 = Math.min(d1, b_.HAsDouble(class_1297) + 0.5);
                   }
                }
 
-               d0 = Math.max(3.0, PDoubleOps);
+               d0 = Math.max(3.0, d1);
             }
 
-            this.k.dAsVoid(Lunexheadles.field_1724.method_5996(class_5134.field_47759), d0);
-            this.t.dAsVoid(Lunexheadles.field_1724.method_5996(class_5134.field_47758), this.P.getValue());
-            class_1132 class_1132 = Lunexheadles.method_1576();
+            this.k.dAsVoid(mc.field_1724.method_5996(class_5134.field_47759), d0);
+            this.t.dAsVoid(mc.field_1724.method_5996(class_5134.field_47758), this.P.getValue());
+            class_1132 class_1132 = mc.method_1576();
             if (class_1132 == null) {
                this.rAsVoid();
             } else {
@@ -107,7 +108,7 @@ public class Reach extends Module {
                }
 
                Reach.Type_u reach$type_u = this.R;
-               UUID uuid = Lunexheadles.field_1724.method_5667();
+               UUID uuid = mc.field_1724.method_5667();
                double d3 = d0;
                double d2 = this.P.getValue();
                class_1132.execute(() -> {
@@ -126,8 +127,8 @@ public class Reach extends Module {
 
    @Override
    public void onDisable() {
-      this.k.Obf_863015af();
-      this.t.Obf_863015af();
+      this.k.TAsVoid();
+      this.t.TAsVoid();
       this.rAsVoid();
    }
 
@@ -167,8 +168,8 @@ public class Reach extends Module {
 
    private static final class Type_u {
       final MinecraftServer K;
-      final AttributeReader Y = new AttributeReader();
-      final AttributeReader l = new AttributeReader();
+      final rf Y = new rf();
+      final rf l = new rf();
       volatile boolean z = true;
 
       Type_u(MinecraftServer arg1) {
@@ -176,8 +177,8 @@ public class Reach extends Module {
       }
 
       void aAsVoid() {
-         this.Y.Obf_863015af();
-         this.l.Obf_863015af();
+         this.Y.TAsVoid();
+         this.l.TAsVoid();
       }
    }
 }

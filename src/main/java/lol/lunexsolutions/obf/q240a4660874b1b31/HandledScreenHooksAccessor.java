@@ -7,14 +7,14 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin({class_465.class})
 public interface HandledScreenHooksAccessor {
    @Accessor("field_2776")
-   int leftPos();
+   int lunexLeftPos();
 
    @Accessor("field_2800")
-   int topPos();
+   int lunexTopPos();
 
    @Accessor("field_2792")
-   int imageWidth();
+   int lunexImageWidth();
 
    @Accessor("field_2779")
-   int imageHeight();
+   int lunexImageHeight();
 }

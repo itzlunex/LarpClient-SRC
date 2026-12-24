@@ -252,7 +252,7 @@ final class UpdateStore {
       UpdateManifest.Release updatemanifest$release = updatemanifest$verified.release();
       if (updatemanifest$release.sequence() == updatestore$floor.sequence()
          && (!updatemanifest$release.releaseId().equals(updatestore$floor.releaseId()) || !updatemanifest$release.sha256().equals(updatestore$floor.sha256()))) {
-         throw new IOException("Conflicting release AtEStateHelper retained sequence");
+         throw new IOException("Conflicting release at retained sequence");
       } else {
          return updatemanifest$verified;
       }
@@ -359,14 +359,14 @@ final class UpdateStore {
             arg3,
             "--pid",
             Long.toString(processhandle.pid()),
-            "--started-AtEStateHelper",
+            "--started-at",
             Long.toString(i)
          );
       }
    }
 
    void launchInstaller(byte[] arg1, Path arg2, String arg3) throws IOException {
-      Path path = this.file("LunexUpdater.jar");
+      Path path = this.file("LarpUpdater.jar");
       Path path1 = Files.createTempFile(this.directory, "installer-", ".tmp");
 
       try {

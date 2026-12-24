@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 public class GameRendererGetBasicProjectionMatrixMixin {
    @ModifyArg(
       method = {"method_22973(F)Lorg/joml/Matrix4f;"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lorg/joml/Matrix4f;perspective(FFFF)Lorg/joml/Matrix4f;"
       )},

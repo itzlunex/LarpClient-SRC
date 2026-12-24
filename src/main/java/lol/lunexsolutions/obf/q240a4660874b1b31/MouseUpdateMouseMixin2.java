@@ -1,6 +1,6 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.BoxIntersectResolve;
+import lol.lunexsolutions.w7;
 import lol.lunexsolutions.module.AimAssist;
 import net.minecraft.class_310;
 import net.minecraft.class_312;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 public abstract class MouseUpdateMouseMixin2 {
    @ModifyArgs(
       method = {"method_1606(D)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_746;method_5872(DD)V"
       )},
@@ -22,8 +22,8 @@ public abstract class MouseUpdateMouseMixin2 {
       allow = 1
    )
    private void q(Args arg1, double arg2) {
-      BoxIntersectResolve.Type_h BoxIntersectResolve$type_h = AimAssist.OAsW7_Type_h(class_310.method_1551().field_1724, (Double)arg1.get(0), (Double)arg1.get(1), arg2);
-      arg1.set(0, (Double)arg1.get(0) + BoxIntersectResolve$type_h.yaw());
-      arg1.set(1, (Double)arg1.get(1) + BoxIntersectResolve$type_h.pitch());
+      w7.Type_h w7$type_h = AimAssist.OAsW7_Type_h(class_310.method_1551().field_1724, (Double)arg1.get(0), (Double)arg1.get(1), arg2);
+      arg1.set(0, (Double)arg1.get(0) + w7$type_h.yaw());
+      arg1.set(1, (Double)arg1.get(1) + w7$type_h.pitch());
    }
 }

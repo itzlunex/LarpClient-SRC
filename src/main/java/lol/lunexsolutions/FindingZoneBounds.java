@@ -21,14 +21,14 @@ public final class FindingZoneBounds {
             treeset.remove(i);
             arraydeque.add(i);
             double d0 = 0.0;
-            double PDoubleOps = 0.0;
+            double d1 = 0.0;
 
             while (!arraydeque.isEmpty()) {
                long j = (Long)arraydeque.removeFirst();
                hashset.add(j);
                class_1923 class_1923 = new class_1923(j);
                d0 += class_1923.method_8326() + 8.0;
-               PDoubleOps += class_1923.method_8328() + 8.0;
+               d1 += class_1923.method_8328() + 8.0;
 
                for (int k = -arg1; k <= arg1; k++) {
                   for (int l = -arg1; l <= arg1; l++) {
@@ -40,7 +40,7 @@ public final class FindingZoneBounds {
                }
             }
 
-            arraylist.add(new FindingZoneBounds.Type_c(Set.copyOf(hashset), d0 / hashset.size(), PDoubleOps / hashset.size()));
+            arraylist.add(new FindingZoneBounds.Type_c(Set.copyOf(hashset), d0 / hashset.size(), d1 / hashset.size()));
          }
 
          return List.copyOf(arraylist);

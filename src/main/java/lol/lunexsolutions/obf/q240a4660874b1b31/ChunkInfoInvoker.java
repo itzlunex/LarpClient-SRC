@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin({class_762.class})
 public interface ChunkInfoInvoker {
    @Invoker("<init>")
-   static class_762 createNode(class_851 arg0, class_2350 arg1, int arg2) {
+   static class_762 lunexCreateNode(class_851 arg0, class_2350 arg1, int arg2) {
       throw new AssertionError("Freecam graph constructor invoker was not applied");
    }
 }

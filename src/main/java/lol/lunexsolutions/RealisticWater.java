@@ -1,5 +1,7 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.module.BooleanSetting;
 import lol.lunexsolutions.module.Category;
 import lol.lunexsolutions.module.Module;
@@ -21,8 +23,8 @@ public final class RealisticWater extends Module {
       super("Realistic Water", "Rolling waves, reflections, refraction, depth color and shoreline foam", Category.RENDER, -1);
       k = this;
       this.L.onChanged(arg0 -> {
-         VolumetricWaterEngine.Obf_5819aee9();
-         WetReflectionEffect.Obf_863015af();
+         VolumetricWaterEngine.YAsVoid();
+         WetReflectionEffect.TAsVoid();
       });
    }
 
@@ -37,22 +39,22 @@ public final class RealisticWater extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(532) != 916371732) {
+         throw new AuthorizationChangedException();
       } else {
-         WetReflectionEffect.Obf_863015af();
+         WetReflectionEffect.TAsVoid();
       }
    }
 
    @Override
    public void onDisable() {
-      VolumetricWaterEngine.Obf_5819aee9();
-      WetReflectionEffect.Obf_863015af();
-      WetReflectionEffect.PlayerActionHandler();
+      VolumetricWaterEngine.YAsVoid();
+      WetReflectionEffect.TAsVoid();
+      WetReflectionEffect.OAsVoid();
    }
 
    public static boolean wAsBoolean() {
-      if (k != null && k.isEnabled() && true) {
+      if (k != null && k.isEnabled() && RecoveredRuntimeOperations.m2(533) == 12818657) {
          RealisticWater realisticwater = k;
          return realisticwater != null && realisticwater.isRuntimeActive() && realisticwater.P.getValue() && WetReflectionEffect.gAsBoolean();
       } else {

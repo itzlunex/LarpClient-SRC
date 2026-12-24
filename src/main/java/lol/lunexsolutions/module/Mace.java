@@ -1,15 +1,17 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.obf.q240a4660874b1b31.ClientPlayerEntityAccessor;
 import lol.lunexsolutions.ActionOwnership;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.ServerBrandMatcher;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.PlayerStateCheck;
-import lol.lunexsolutions.BoxOptionalMath;
-import lol.lunexsolutions.AuraCombatState;
-import lol.lunexsolutions.Pg;
-import lol.lunexsolutions.PlayerActionHandler;
+import lol.lunexsolutions.dq;
+import lol.lunexsolutions.o5;
+import lol.lunexsolutions.p5;
+import lol.lunexsolutions.pg;
+import lol.lunexsolutions.pk;
 import it.unimi.dsi.fastutil.objects.Object2IntMap.Entry;
 import java.util.Locale;
 import java.util.Set;
@@ -67,7 +69,7 @@ public final class Mace extends Module {
       pAsBooleanSetting("silent-aim", "Silent Aim", "Turn toward a nearby enemy and smash it during a fall while your view stays free", false)
    );
    private final NumberSetting o = this.addSetting(
-      DAsNumberSetting("aim-range", "Aim Range", "Distance AtEStateHelper which Silent Aim starts turning toward an enemy", 6.0, 3.0, 10.0, 0.5)
+      DAsNumberSetting("aim-range", "Aim Range", "Distance at which Silent Aim starts turning toward an enemy", 6.0, 3.0, 10.0, 0.5)
    );
    private final NumberSetting c = this.addSetting(
       DAsNumberSetting("turn-speed", "Turn Speed", "Maximum Silent Aim turn in degrees per tick", 60.0, 10.0, 180.0, 5.0)
@@ -84,7 +86,7 @@ public final class Mace extends Module {
       QAsModeSetting(
          "stun-slam",
          "Stun Slam",
-         "When a smash target raises a shield, hit it with your best axe to disable the shield, then smash. Same Tick sends both hits AtEStateHelper once; Next Tick smashes a tick later, which Grim's experimental packet order check does not flag",
+         "When a smash target raises a shield, hit it with your best axe to disable the shield, then smash. Same Tick sends both hits at once; Next Tick smashes a tick later, which Grim's experimental packet order check does not flag",
          "Same Tick",
          "Same Tick",
          "Next Tick",
@@ -110,7 +112,7 @@ public final class Mace extends Module {
          true
       )
    );
-   private final Pg S = new Pg(this);
+   private final pg S = new pg(this);
    private final r f = new r();
    private final c N = new c();
    private final t g = new t();
@@ -174,7 +176,7 @@ public final class Mace extends Module {
 
    @Override
    public Set<k> getNetworkImpacts() {
-      return Set.of(lol.lunexsolutions.module.ModuleKeystrokesHud.VANILLA_INPUT);
+      return Set.of(lol.lunexsolutions.module.k.VANILLA_INPUT);
    }
 
    @Override
@@ -184,11 +186,11 @@ public final class Mace extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(162) != 1571060102) {
+         throw new AuthorizationChangedException();
       } else {
          this.uAsVoid();
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "Mace",
             "Active; autoSwap={}, smashAssist={}, silentAim={}, timing={}, minFall={}, stunSlam={}, leadTurn={}, rangeRing={}, targetMark={}",
             this.W.getValue(),
@@ -209,11 +211,11 @@ public final class Mace extends Module {
       this.uAsVoid();
       this.tAsVoid();
       this.S.vAsVoid(getMc(), this.m.getValue());
-      ClientLog.XVoidOps("Mace", "Disabled or context suspended; hotbar, view and sprint ownership released");
+      ClientLog.XAsVoid("Mace", "Disabled or context suspended; hotbar, view and sprint ownership released");
    }
 
    public static void eAsVoid() {
-      if (t != null && t.isEnabled() && true) {
+      if (t != null && t.isEnabled() && RecoveredRuntimeOperations.m2(163) == 885337453) {
          Mace mace = t;
          if (mace != null && mace.isRuntimeActive()) {
             class_310 class_310 = getMc();
@@ -221,7 +223,7 @@ public final class Mace extends Module {
             mace.h = null;
             mace.l = -2147483648;
             if (class_310.field_1724 != null && class_310.field_1724.method_24828()) {
-               mace.Obf_5819aee9();
+               mace.YAsVoid();
             }
 
             if (mace.T == null) {
@@ -231,9 +233,9 @@ public final class Mace extends Module {
       }
    }
 
-   private void Obf_5819aee9() {
+   private void YAsVoid() {
       if (this.E) {
-         ClientLog.GenericVoidOps("Mace", "Landed before the server confirmed the smash on {}", xAsString(this.a));
+         ClientLog.GAsVoid("Mace", "Landed before the server confirmed the smash on {}", xAsString(this.a));
       }
 
       this.e = this.E = false;
@@ -245,34 +247,34 @@ public final class Mace extends Module {
 
    public void LAsVoid(class_746 arg1, class_1297 arg2) {
       if (this.isEnabled()
-         && true
+         && RecoveredRuntimeOperations.m2(164) == 1853400570
          && this.isRuntimeActive()
          && arg1 == getMc().field_1724
          && arg2 instanceof class_1309 class_1309) {
          boolean flag = class_9362.method_58659(arg1);
          if (this.lAsBoolean(arg1, arg2)) {
-            int i = PlayerActionHandler.JAsInt(arg1);
+            int i = pk.JAsInt(arg1);
             if (this.S.uAsBoolean(arg1, i)) {
-               PlayerActionHandler.wAsVoid(class_1309);
+               pk.wAsVoid(class_1309);
                this.T = class_1309;
                this.n = arg1.field_6012;
                this.p = this.y.pAsBoolean("Same Tick");
                this.s = "Stun Slam";
-               ClientLog.GenericVoidOps(
+               ClientLog.GAsVoid(
                   "Mace", "Stun Slam on {}: axe slot {} for your hit, smash {}", xAsString(class_1309), i + 1, this.p ? "in the same tick" : "next tick"
                );
             }
          } else if (this.W.getValue()
-            && (!PlayerActionHandler.PAsBoolean(class_1309, arg1) || PlayerActionHandler.NAsBoolean(class_1309))
+            && (!pk.PAsBoolean(class_1309, arg1) || pk.NAsBoolean(class_1309))
             && (flag || this.K.getValue() && !this.FAsBoolean("Breach Swap"))) {
-            int k = this.IntBitOperations(arg1, class_1309, flag);
+            int k = this.CAsInt(arg1, class_1309, flag);
             if (k >= 0
                && ActionOwnership.uAsBoolean(
                   flag, EAsFloat(arg1, arg1.method_31548().method_5438(k), class_1309), EAsFloat(arg1, arg1.method_6047(), class_1309)
                )) {
                int j = arg1.method_31548().method_67532();
                if (this.S.uAsBoolean(arg1, k) && j != k) {
-                  ClientLog.XVoidOps("Mace", "Selected hotbar slot {} for {} hit", k + 1, flag ? "smash" : "Breach");
+                  ClientLog.XAsVoid("Mace", "Selected hotbar slot {} for {} hit", k + 1, flag ? "smash" : "Breach");
                }
 
                if (flag) {
@@ -288,7 +290,7 @@ public final class Mace extends Module {
          return false;
       } else {
          if (!arg1.equals(this.w)) {
-            ClientLog.GenericVoidOps("Mace", "{} skipped: {} resets the charge on a swap", arg1, ServerBrandMatcher.AAsString());
+            ClientLog.GAsVoid("Mace", "{} skipped: {} resets the charge on a swap", arg1, ServerBrandMatcher.AAsString());
          }
 
          this.w = arg1;
@@ -297,7 +299,7 @@ public final class Mace extends Module {
    }
 
    public boolean lAsBoolean(class_746 arg1, class_1297 arg2) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(165) == 193116965) {
          if (this.isRuntimeActive()
             && !this.y.pAsBoolean("Off")
             && arg1 == getMc().field_1724
@@ -305,7 +307,7 @@ public final class Mace extends Module {
             && !b_.pAsBoolean()
             && class_9362.method_58659(arg1)) {
             ActionOwnership.Type_s actionownership$type_s = ActionOwnership.iAsO3_Type_s(
-               this.y.getValue(), PlayerActionHandler.PAsBoolean(class_1657, arg1), PlayerActionHandler.NAsBoolean(class_1657), PlayerActionHandler.JAsInt(arg1) >= 0, this.fAsInt(arg1, class_1657) >= 0
+               this.y.getValue(), pk.PAsBoolean(class_1657, arg1), pk.NAsBoolean(class_1657), pk.JAsInt(arg1) >= 0, this.fAsInt(arg1, class_1657) >= 0
             );
             return actionownership$type_s == ActionOwnership.Type_s.SAME_TICK || actionownership$type_s == ActionOwnership.Type_s.NEXT_TICK;
          } else {
@@ -318,7 +320,7 @@ public final class Mace extends Module {
 
    public void wAsVoid(class_746 arg1, class_1297 arg2) {
       if (this.isEnabled()
-         && true
+         && RecoveredRuntimeOperations.m2(166) == 2057186826
          && this.isRuntimeActive()
          && arg2 == this.T
          && this.p
@@ -338,12 +340,12 @@ public final class Mace extends Module {
          });
          if (flag) {
             this.dAsVoid(arg2, arg3);
-            ClientLog.GenericVoidOps("Mace", "{}: fall {}, mace slot {}", arg4, IAsString(arg2.field_6017), i + 1);
+            ClientLog.GAsVoid("Mace", "{}: fall {}, mace slot {}", arg4, IAsString(arg2.field_6017), i + 1);
          }
 
          return flag;
       } else {
-         ClientLog.GenericVoidOps("Mace", "{} skipped: no usable mace", arg4);
+         ClientLog.GAsVoid("Mace", "{} skipped: no usable mace", arg4);
          return false;
       }
    }
@@ -352,11 +354,11 @@ public final class Mace extends Module {
       if (arg1.method_6047().method_31574(class_1802.field_49814) && !arg1.method_6047().method_63692()) {
          return arg1.method_31548().method_67532();
       } else {
-         return this.W.getValue() ? this.IntBitOperations(arg1, arg2, true) : -1;
+         return this.W.getValue() ? this.CAsInt(arg1, arg2, true) : -1;
       }
    }
 
-   private int IntBitOperations(class_746 arg1, class_1309 arg2, boolean arg3) {
+   private int CAsInt(class_746 arg1, class_1309 arg2, boolean arg3) {
       ActionOwnership.Type_g[] aactionownership$type_g = new ActionOwnership.Type_g[class_1661.method_7368()];
 
       for (int i = 0; i < aactionownership$type_g.length; i++) {
@@ -376,13 +378,13 @@ public final class Mace extends Module {
 
    private static float EAsFloat(class_746 arg0, class_1799 arg1, class_1309 arg2) {
       return ActionOwnership.AAsFloat(
-         PlayerActionHandler.DoubleFormatter(arg0.method_6047()),
-         PlayerActionHandler.jAsFloat(arg0),
+         pk.CAsDouble(arg0.method_6047()),
+         pk.jAsFloat(arg0),
          arg0.field_6017,
          arg1.method_31574(class_1802.field_49814),
          class_9362.method_58659(arg0),
          vAsInt(arg1, class_1893.field_50157),
-         PlayerActionHandler.CAsBoolean(arg0, arg2),
+         pk.CAsBoolean(arg0, arg2),
          vAsInt(arg1, class_1893.field_9118),
          arg2.method_6096(),
          (float)arg2.method_45325(class_5134.field_23725),
@@ -402,7 +404,7 @@ public final class Mace extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(167) == 448720773) {
          boolean flag = this.z;
          this.z = false;
          class_310 class_310 = getMc();
@@ -410,14 +412,14 @@ public final class Mace extends Module {
             this.bAsVoid(class_310.field_1724);
          }
 
-         this.s = (!(this.e) ? 1 : 0) == 0 ? (this.E ? "Waiting for the server" : "Smash used this fall") : "Waiting";
-         if (this.T != null && ((this.p) ? 1 : 0) == 0) {
-            this.JDoubleOps(class_310);
+         this.s = RecoveredRuntimeOperations.m4(this.e, 0, 569695336) == 0 ? (this.E ? "Waiting for the server" : "Smash used this fall") : "Waiting";
+         if (this.T != null && RecoveredRuntimeOperations.m4(this.p, 0, 322972053) == 0) {
+            this.JAsVoid(class_310);
          } else {
             this.T = this.p
                   && this.T != null
                   && class_310.field_1724 != null
-                  && ((this.n) != (class_310.field_1724.field_6012) ? 1 : 0) == 0
+                  && RecoveredRuntimeOperations.m4(this.n, class_310.field_1724.field_6012, 298847315) == 0
                ? this.T
                : null;
             if (!this.yAsBoolean()) {
@@ -428,17 +430,17 @@ public final class Mace extends Module {
                   this.tAsVoid();
                }
 
-               if (PlayerActionHandler.FAsBoolean(class_310, AuraCombatState.Type_u.MACE) && Pg.yAsBoolean(this)) {
+               if (pk.FAsBoolean(class_310, p5.Type_u.MACE) && pg.yAsBoolean(this)) {
                   class_746 class_746 = class_310.field_1724;
-                  class_3966 class_3966 = PlayerActionHandler.CAsEntityHitResult(class_310);
+                  class_3966 class_3966 = pk.CAsEntityHitResult(class_310);
                   class_1309 class_1309x = this.eAsLivingEntity(class_746, class_3966, class_1309);
                   int i = class_1309x == null && class_1309 == null ? 0 : 1;
                   String s = ActionOwnership.WAsString(
-                     PlayerActionHandler.BAsBoolean(class_746),
-                     PlayerActionHandler.BAsBoolean(class_310),
-                     PlayerActionHandler.IAsBoolean(class_310),
-                     class_1309 == null && PlayerStateCheck.YAsBoolean(),
-                     PlayerActionHandler.hAsBoolean(class_310, class_746),
+                     pk.BAsBoolean(class_746),
+                     pk.BAsBoolean(class_310),
+                     pk.IAsBoolean(class_310),
+                     class_1309 == null && dq.YAsBoolean(),
+                     pk.hAsBoolean(class_310, class_746),
                      class_746.method_18798().field_1351 < 0.0,
                      class_9362.method_58659(class_746),
                      class_746.field_6017,
@@ -454,9 +456,9 @@ public final class Mace extends Module {
                      this.pAsVoid(s, class_746, class_1309);
                   }
 
-                  if (class_1309 != null && (!((this.e) ? 1 : 0) != 0 || this.E)) {
-                     if (!PlayerActionHandler.BAsBoolean(class_746)) {
-                        this.EmptyActionMarker(class_310, class_1309);
+                  if (class_1309 != null && (RecoveredRuntimeOperations.m4(this.e, 0, 93661533) != 0 || this.E)) {
+                     if (!pk.BAsBoolean(class_746)) {
+                        this.CAsVoid(class_310, class_1309);
                      }
                   } else {
                      this.tAsVoid();
@@ -475,20 +477,20 @@ public final class Mace extends Module {
       } else if (!this.Q.getValue() && class_1309 != arg3) {
          return null;
       } else {
-         return PlayerActionHandler.FAsBoolean(arg1, class_1309) && (class_1309 instanceof class_1657 || this.H.getValue()) ? class_1309 : null;
+         return pk.FAsBoolean(arg1, class_1309) && (class_1309 instanceof class_1657 || this.H.getValue()) ? class_1309 : null;
       }
    }
 
    private void pAsVoid(String arg1, class_746 arg2, class_1309 arg3) {
       if (!arg1.equals(this.B)) {
          this.B = arg1;
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "Mace",
             "Smash held: {}; fall {}, speed {}{}",
             arg1,
             IAsString(arg2.field_6017),
             IAsString(arg2.method_18798().field_1351),
-            arg3 == null ? "" : ", Silent Aim target " + xAsString(arg3) + " AtEStateHelper " + IAsString(BoxOptionalMath.lAsDouble(arg2.method_33571(), arg3.method_5829()))
+            arg3 == null ? "" : ", Silent Aim target " + xAsString(arg3) + " at " + IAsString(o5.lAsDouble(arg2.method_33571(), arg3.method_5829()))
          );
       }
    }
@@ -496,11 +498,11 @@ public final class Mace extends Module {
    private void hAsVoid(class_310 arg1, class_746 arg2, class_3966 arg3, class_1309 arg4, class_1309 arg5, boolean arg6) {
       this.B = "";
       ActionOwnership.Type_s actionownership$type_s = ActionOwnership.iAsO3_Type_s(
-         this.y.getValue(), PlayerActionHandler.PAsBoolean(arg4, arg2), PlayerActionHandler.NAsBoolean(arg4), PlayerActionHandler.JAsInt(arg2) >= 0, this.fAsInt(arg2, arg4) >= 0
+         this.y.getValue(), pk.PAsBoolean(arg4, arg2), pk.NAsBoolean(arg4), pk.JAsInt(arg2) >= 0, this.fAsInt(arg2, arg4) >= 0
       );
       if ((actionownership$type_s != ActionOwnership.Type_s.NEXT_TICK || !PAsBoolean(arg2, arg4))
          && actionownership$type_s != ActionOwnership.Type_s.BREAK_ONLY) {
-         if (actionownership$type_s == ActionOwnership.Type_s.NONE && PlayerActionHandler.PAsBoolean(arg4, arg2) && !PlayerActionHandler.NAsBoolean(arg4)) {
+         if (actionownership$type_s == ActionOwnership.Type_s.NONE && pk.PAsBoolean(arg4, arg2) && !pk.NAsBoolean(arg4)) {
             this.pAsVoid("raised shield and no axe in the hotbar", arg2, arg5);
          } else if (this.jAsBoolean(arg2, arg4)) {
             this.z = true;
@@ -508,20 +510,20 @@ public final class Mace extends Module {
             this.h = arg1.field_1687;
             this.l = arg2.field_6012;
             arg2.method_5728(false);
-            PlayerActionHandler.uAsVoid(arg1, Math.max(PlayerActionHandler.kAsInt(arg1), 1));
+            pk.uAsVoid(arg1, Math.max(pk.kAsInt(arg1), 1));
             this.s = "Delaying smash";
             if (!arg6) {
-               ClientLog.XVoidOps("Mace", "Delaying smash while the predicted next step remains in reach");
+               ClientLog.XAsVoid("Mace", "Delaying smash while the predicted next step remains in reach");
             }
          } else if (actionownership$type_s != ActionOwnership.Type_s.NONE) {
-            this.TextStyleHelper(arg1, arg2, arg4, actionownership$type_s);
+            this.SAsVoid(arg1, arg2, arg4, actionownership$type_s);
          } else {
             int i = this.fAsInt(arg2, arg4);
             if (i == arg2.method_31548().method_67532() || this.S.uAsBoolean(arg2, i)) {
-               if (PlayerActionHandler.MAsBoolean(arg1, arg3)) {
+               if (pk.MAsBoolean(arg1, arg3)) {
                   this.dAsVoid(arg2, arg4);
-                  PlayerActionHandler.DAsVoid(arg1);
-                  ClientLog.GenericVoidOps(
+                  pk.DAsVoid(arg1);
+                  ClientLog.GAsVoid(
                      "Mace",
                      "Smash sent on {}: fall {}, speed {}, silent={}",
                      xAsString(arg4),
@@ -530,24 +532,24 @@ public final class Mace extends Module {
                      arg4 == arg5
                   );
                } else {
-                  ClientLog.GenericVoidOps("Mace", "Smash attack refused by the client gate on {}", xAsString(arg4));
+                  ClientLog.GAsVoid("Mace", "Smash attack refused by the client gate on {}", xAsString(arg4));
                }
             }
          }
       } else {
-         this.TextStyleHelper(arg1, arg2, arg4, actionownership$type_s);
+         this.SAsVoid(arg1, arg2, arg4, actionownership$type_s);
       }
    }
 
-   private void TextStyleHelper(class_310 arg1, class_746 arg2, class_1309 arg3, ActionOwnership.Type_s arg4) {
-      int i = PlayerActionHandler.JAsInt(arg2);
+   private void SAsVoid(class_310 arg1, class_746 arg2, class_1309 arg3, ActionOwnership.Type_s arg4) {
+      int i = pk.JAsInt(arg2);
       int j = this.fAsInt(arg2, arg3);
       if (this.S.uAsBoolean(arg2, i)) {
          int k = arg4 == ActionOwnership.Type_s.SAME_TICK ? 1 : 0;
          boolean flag = b_.WAsBoolean(this, arg3, () -> {
             arg1.field_1761.method_2918(arg2, arg3);
             arg2.method_6104(class_1268.field_5808);
-            PlayerActionHandler.wAsVoid(arg3);
+            pk.wAsVoid(arg3);
             if (k != 0 && this.S.uAsBoolean(arg2, j)) {
                arg1.field_1761.method_2918(arg2, arg3);
                arg2.method_6104(class_1268.field_5808);
@@ -555,13 +557,13 @@ public final class Mace extends Module {
          });
          if (!flag) {
             this.S.vAsVoid(arg1, true);
-            ClientLog.GenericVoidOps("Mace", "Stun Slam refused: this tick's attack belongs to another owner");
+            ClientLog.GAsVoid("Mace", "Stun Slam refused: this tick's attack belongs to another owner");
          } else {
-            PlayerActionHandler.DAsVoid(arg1);
+            pk.DAsVoid(arg1);
             if (k != 0) {
                this.dAsVoid(arg2, arg3);
                this.s = "Stun Slam";
-               ClientLog.GenericVoidOps(
+               ClientLog.GAsVoid(
                   "Mace", "Stun Slam on {}: axe slot {} then mace slot {} in one tick, fall {}", xAsString(arg3), i + 1, j + 1, IAsString(arg2.field_6017)
                );
             } else if (arg4 == ActionOwnership.Type_s.NEXT_TICK) {
@@ -569,21 +571,21 @@ public final class Mace extends Module {
                this.n = arg2.field_6012;
                this.p = false;
                this.s = "Stun Slam";
-               ClientLog.GenericVoidOps("Mace", "Stun Slam on {}: axe slot {} now, smash next tick", xAsString(arg3), i + 1);
+               ClientLog.GAsVoid("Mace", "Stun Slam on {}: axe slot {} now, smash next tick", xAsString(arg3), i + 1);
             } else {
                this.s = "Shield break hit";
-               ClientLog.GenericVoidOps("Mace", "Shield break hit on {} with axe slot {}; no mace for the smash", xAsString(arg3), i + 1);
+               ClientLog.GAsVoid("Mace", "Shield break hit on {} with axe slot {}; no mace for the smash", xAsString(arg3), i + 1);
             }
          }
       }
    }
 
-   private void JDoubleOps(class_310 arg1) {
+   private void JAsVoid(class_310 arg1) {
       class_746 class_746 = arg1.field_1724;
       class_1309 class_1309 = this.T;
       if (class_746 != null && class_746.field_6012 == this.n + 1) {
          this.T = null;
-         class_3966 class_3966 = PlayerActionHandler.CAsEntityHitResult(arg1);
+         class_3966 class_3966 = pk.CAsEntityHitResult(arg1);
          if (class_3966 != null && class_3966.method_17782() == class_1309 && class_9362.method_58659(class_746) && !class_746.method_24828()) {
             int i = this.fAsInt(class_746, class_1309);
             if (i >= 0 && this.S.uAsBoolean(class_746, i)) {
@@ -593,16 +595,16 @@ public final class Mace extends Module {
                });
                if (flag) {
                   this.dAsVoid(class_746, class_1309);
-                  PlayerActionHandler.DAsVoid(arg1);
-                  ClientLog.GenericVoidOps("Mace", "Stun Slam smash on {} one tick after the axe: fall {}", xAsString(class_1309), IAsString(class_746.field_6017));
+                  pk.DAsVoid(arg1);
+                  ClientLog.GAsVoid("Mace", "Stun Slam smash on {} one tick after the axe: fall {}", xAsString(class_1309), IAsString(class_746.field_6017));
                } else {
-                  ClientLog.GenericVoidOps("Mace", "Next Tick smash on {} refused: this tick's attack belongs to another owner", xAsString(class_1309));
+                  ClientLog.GAsVoid("Mace", "Next Tick smash on {} refused: this tick's attack belongs to another owner", xAsString(class_1309));
                }
             } else {
                this.S.vAsVoid(arg1, this.m.getValue());
             }
          } else {
-            ClientLog.GenericVoidOps(
+            ClientLog.GAsVoid(
                "Mace",
                "Next Tick smash on {} skipped: {}",
                xAsString(class_1309),
@@ -629,17 +631,17 @@ public final class Mace extends Module {
       if (this.E && this.a != null) {
          if (ActionOwnership.tAsBoolean(this.d, arg1.method_18798().field_1351, this.X, this.a.field_6235)) {
             this.E = false;
-            ClientLog.GenericVoidOps("Mace", "Smash confirmed on {} after {} ticks", xAsString(this.a), arg1.field_6012 - this.b);
-         } else if (arg1.field_6012 - this.b >= ActionOwnership.Obf_fb0f88b2(this.xAsInt(arg1))) {
+            ClientLog.GAsVoid("Mace", "Smash confirmed on {} after {} ticks", xAsString(this.a), arg1.field_6012 - this.b);
+         } else if (arg1.field_6012 - this.b >= ActionOwnership.XAsInt(this.xAsInt(arg1))) {
             this.E = false;
             if (this.j < 1 && !arg1.method_24828() && class_9362.method_58659(arg1)) {
                this.j++;
                this.e = false;
-               ClientLog.GenericVoidOps(
+               ClientLog.GAsVoid(
                   "Mace", "No server confirmation for the smash on {} after {} ticks; retrying once this fall", xAsString(this.a), arg1.field_6012 - this.b
                );
             } else {
-               ClientLog.GenericVoidOps(
+               ClientLog.GAsVoid(
                   "Mace", "No server confirmation for the smash on {}; not retrying ({})", xAsString(this.a), this.j >= 1 ? "already retried" : "fall ended"
                );
             }
@@ -660,22 +662,22 @@ public final class Mace extends Module {
          && (!this.e || this.E)
          && !class_746.method_24828()
          && !(class_746.method_18798().field_1351 >= 0.0)
-         && AuraCombatState.fAsBoolean(AuraCombatState.Type_u.MACE)) {
-         if (this.Z != null && this.nAsBoolean(class_746, this.Z, this.DoubleFormatter(class_746, this.Z))) {
+         && p5.fAsBoolean(p5.Type_u.MACE)) {
+         if (this.Z != null && this.nAsBoolean(class_746, this.Z, this.CAsDouble(class_746, this.Z))) {
             return this.Z;
          } else {
             class_243 class_243 = class_746.method_33571();
             double d0 = 16.0;
             class_1309 class_1309 = null;
-            double PDoubleOps = 1.7976931348623157E308;
+            double d1 = 1.7976931348623157E308;
 
             for (class_1297 class_1297 : arg1.field_1687
                .method_8333(class_746, class_746.method_5829().method_1014(Math.max(this.o.getValue(), d0)), arg0 -> arg0 instanceof class_1309)) {
                class_1309 class_1309x = (class_1309)class_1297;
-               double d2 = BoxOptionalMath.lAsDouble(class_243, class_1309x.method_5829());
-               if (d2 < PDoubleOps && this.nAsBoolean(class_746, class_1309x, this.DoubleFormatter(class_746, class_1309x))) {
+               double d2 = o5.lAsDouble(class_243, class_1309x.method_5829());
+               if (d2 < d1 && this.nAsBoolean(class_746, class_1309x, this.CAsDouble(class_746, class_1309x))) {
                   class_1309 = class_1309x;
-                  PDoubleOps = d2;
+                  d1 = d2;
                }
             }
 
@@ -686,14 +688,14 @@ public final class Mace extends Module {
       }
    }
 
-   private double DoubleFormatter(class_746 arg1, class_1309 arg2) {
+   private double CAsDouble(class_746 arg1, class_1309 arg2) {
       RotationAngles rotationangles = new RotationAngles(arg1.method_36454(), arg1.method_36455());
-      int i = this.nAsH().ticksToReach(rotationangles, Lk.XAsL6(eAsVec3d(arg1, arg2)));
+      int i = this.nAsH().ticksToReach(rotationangles, lk.XAsL6(eAsVec3d(arg1, arg2)));
       return ActionOwnership.lAsDouble(this.o.getValue(), this.x.getValue(), -arg1.method_18798().field_1351, i, arg1.method_55755());
    }
 
    public double YAsDouble(class_746 arg1) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(168) == 1319653764) {
          if (!this.isRuntimeActive() || !this.Y.getValue() || arg1 == null || this.D.pAsBoolean("Off") || this.D.pAsBoolean("In Air") && arg1.method_24828()) {
             return 0.0;
          } else {
@@ -707,7 +709,7 @@ public final class Mace extends Module {
    }
 
    public class_1309 JAsLivingEntity() {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(169) == 1639776255) {
          return this.G.getValue() && this.rAsBoolean() ? this.Z : null;
       } else {
          return null;
@@ -716,11 +718,11 @@ public final class Mace extends Module {
 
    private boolean nAsBoolean(class_746 arg1, class_1309 arg2, double arg3) {
       class_243 class_243 = arg1.method_33571();
-      return PlayerActionHandler.FAsBoolean(arg1, arg2)
+      return pk.FAsBoolean(arg1, arg2)
          && (arg2 instanceof class_1657 || this.H.getValue())
-         && BoxOptionalMath.lAsDouble(class_243, arg2.method_5829()) <= arg3
+         && o5.lAsDouble(class_243, arg2.method_5829()) <= arg3
          && this.aAsBoolean(arg1, arg2)
-         && PlayerActionHandler.WAsBoolean(arg1, class_243, eAsVec3d(arg1, arg2));
+         && pk.WAsBoolean(arg1, class_243, eAsVec3d(arg1, arg2));
    }
 
    private static class_243 eAsVec3d(class_746 arg0, class_1309 arg1) {
@@ -737,7 +739,7 @@ public final class Mace extends Module {
       class_243 class_243xx = new class_243(
          class_238.method_1005().field_1352, class_238.field_1322 + class_238.method_17940() * 0.6, class_238.method_1005().field_1350
       );
-      return b_.nAsOptional(arg1, arg0.method_55755(), class_243xx, lol.lunexsolutions.PetSpriteBatch.sAsVec3d(class_238, class_243x)).orElse(class_243xx);
+      return b_.nAsOptional(arg1, arg0.method_55755(), class_243xx, lol.lunexsolutions.c.sAsVec3d(class_238, class_243x)).orElse(class_243xx);
    }
 
    private h nAsH() {
@@ -752,7 +754,7 @@ public final class Mace extends Module {
       });
    }
 
-   private void EmptyActionMarker(class_310 arg1, class_1309 arg2) {
+   private void CAsVoid(class_310 arg1, class_1309 arg2) {
       class_746 class_746 = arg1.field_1724;
       if (!b_.nAsBoolean(this)) {
          this.tAsVoid();
@@ -769,40 +771,40 @@ public final class Mace extends Module {
          class_238 class_238 = arg2.method_5829();
          if (arg2 != this.Z) {
             this.I.targetChanged(arg2);
-            ClientLog.GenericVoidOps(
+            ClientLog.GAsVoid(
                "Mace",
-               "Silent Aim target {} AtEStateHelper {} blocks, falling {} blocks/tick, rotation={}",
+               "Silent Aim target {} at {} blocks, falling {} blocks/tick, rotation={}",
                xAsString(arg2),
-               IAsString(BoxOptionalMath.lAsDouble(class_746.method_33571(), class_238)),
+               IAsString(o5.lAsDouble(class_746.method_33571(), class_238)),
                IAsString(-class_746.method_18798().field_1351),
                this.V.getValue()
             );
          }
 
          this.Z = arg2;
-         AuraCombatState.jAsVoid(AuraCombatState.Type_u.MACE);
-         if (AuraCombatState.AuraCombatState() != AuraCombatState.Type_u.MACE) {
+         p5.jAsVoid(p5.Type_u.MACE);
+         if (p5.NAsP5_Type_u() != p5.Type_u.MACE) {
             this.Z = null;
          } else {
             RotationAngles rotationangles = new RotationAngles(class_746.method_36454(), class_746.method_36455());
             double d0 = class_746.method_55755();
-            int i = BoxOptionalMath.lAsDouble(class_746.method_33571(), class_238) <= d0 ? 1 : 0;
+            int i = o5.lAsDouble(class_746.method_33571(), class_238) <= d0 ? 1 : 0;
             ClientPlayerEntityAccessor clientplayerentityaccessor = (ClientPlayerEntityAccessor)class_746;
-            boolean flag = lol.lunexsolutions.module.ModuleYawLock.BAsBoolean(
+            boolean flag = lol.lunexsolutions.module.y.BAsBoolean(
                class_746,
                class_238.method_1014(arg2.method_5871()),
-               clientplayerentityaccessor.yRotLast(),
-               clientplayerentityaccessor.xRotLast(),
+               clientplayerentityaccessor.lunexYRotLast(),
+               clientplayerentityaccessor.lunexXRotLast(),
                d0 + 1.0,
                false
             );
-            RotationAngles rotationangles1 = this.I.rotate(rotationangles, Lk.XAsL6(eAsVec3d(class_746, arg2)), arg2, i != 0, flag);
-            float[] afloat = lol.lunexsolutions.PetTrailSpline.JAsFloatArray(rotationangles.n, rotationangles.m, rotationangles1.n, rotationangles1.m, this.c.getValue());
+            RotationAngles rotationangles1 = this.I.rotate(rotationangles, lk.XAsL6(eAsVec3d(class_746, arg2)), arg2, i != 0, flag);
+            float[] afloat = lol.lunexsolutions.t.JAsFloatArray(rotationangles.n, rotationangles.m, rotationangles1.n, rotationangles1.m, this.c.getValue());
             rotationangles1 = new RotationAngles(afloat[0], afloat[1]);
-            rotationangles1 = this.I == this.k ? this.k.vAsL6(rotationangles, rotationangles1) : Lk.UAsL6(rotationangles, rotationangles1);
-            PlayerStateCheck.RAsVoid(this, PlayerStateCheck.Type_s.MACE, rotationangles1.n, rotationangles1.m, 1.0);
-            if (!PlayerStateCheck.CAsBoolean(PlayerStateCheck.Type_s.MACE)) {
-               ClientLog.XVoidOps("Mace", "Silent Aim yielded to a higher rotation owner");
+            rotationangles1 = this.I == this.k ? this.k.vAsL6(rotationangles, rotationangles1) : lk.UAsL6(rotationangles, rotationangles1);
+            dq.RAsVoid(this, dq.Type_s.MACE, rotationangles1.n, rotationangles1.m, 1.0);
+            if (!dq.CAsBoolean(dq.Type_s.MACE)) {
+               ClientLog.XAsVoid("Mace", "Silent Aim yielded to a higher rotation owner");
                this.tAsVoid();
             } else if (!this.z) {
                this.s = "Silent aim";
@@ -817,11 +819,11 @@ public final class Mace extends Module {
       }
 
       this.Z = null;
-      AuraCombatState.GenericVoidOps(AuraCombatState.Type_u.MACE);
+      p5.GAsVoid(p5.Type_u.MACE);
    }
 
    public float UAsFloat(float arg1, float arg2) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(170) == 2060384715) {
          return this.rAsBoolean() ? Aura.WAsFloat(arg1, arg2, 35.0F, 0.25F) : arg1;
       } else {
          return arg1;
@@ -829,20 +831,20 @@ public final class Mace extends Module {
    }
 
    public boolean rAsBoolean() {
-      return this.isEnabled() && true
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(171) == 1508090939
          ? this.isRuntimeActive() && this.Y.getValue() && this.Z != null && this.Z.method_5805() && !this.Z.method_31481() && b_.fAsBoolean(this)
          : false;
    }
 
    public void jAsVoid() {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(172) == 827766954) {
          this.e = true;
          this.s = "Smash used this fall";
       }
    }
 
    public boolean aAsBoolean(class_746 arg1, class_1309 arg2) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(173) == 591736840) {
          boolean flag = arg1.method_6047().method_31574(class_1802.field_49814);
          int i = !flag
                && this.W.getValue()
@@ -850,7 +852,7 @@ public final class Mace extends Module {
                && !this.e
                && class_9362.method_58659(arg1)
                && arg1.field_6017 >= this.i.getValue()
-               && this.IntBitOperations(arg1, arg2, true) >= 0
+               && this.CAsInt(arg1, arg2, true) >= 0
             ? 1
             : 0;
          return ActionOwnership.TAsBoolean(
@@ -862,9 +864,9 @@ public final class Mace extends Module {
    }
 
    public boolean jAsBoolean(class_746 arg1, class_1309 arg2) {
-      return this.isEnabled() && true
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(174) == 1796211656
          ? ActionOwnership.wAsBoolean(
-            PAsBoolean(arg1, arg2), this.F.pAsBoolean("Delayed"), PlayerActionHandler.jAsFloat(arg1), arg1.method_7261(1.5F), arg2.field_6235, arg1.method_5624()
+            PAsBoolean(arg1, arg2), this.F.pAsBoolean("Delayed"), pk.jAsFloat(arg1), arg1.method_7261(1.5F), arg2.field_6235, arg1.method_5624()
          )
          : false;
    }
@@ -880,19 +882,19 @@ public final class Mace extends Module {
          arg1.method_73189().method_1023(arg1.field_6014, arg1.field_6036, arg1.field_5969),
          arg1.method_5871(),
          arg0.method_5828(1.0F),
-         (var1x, var2x) -> PlayerActionHandler.WAsBoolean(arg0, var1x, var2x)
+         (var1x, var2x) -> pk.WAsBoolean(arg0, var1x, var2x)
       );
    }
 
    public static boolean uAsBoolean() {
-      if (t != null && t.isEnabled() && true) {
+      if (t != null && t.isEnabled() && RecoveredRuntimeOperations.m2(175) == 1864536229) {
          Mace mace = t;
          if (mace != null && mace.isRuntimeActive() && mace.yAsBoolean()) {
             class_310 class_310 = getMc();
             if (class_310.field_1724 == null) {
                return false;
             } else {
-               return AuraCombatState.AuraCombatState() == AuraCombatState.Type_u.MACE
+               return p5.NAsP5_Type_u() == p5.Type_u.MACE
                   ? true
                   : class_310.field_1724 == mace.R
                      && class_310.field_1687 == mace.h
@@ -909,15 +911,15 @@ public final class Mace extends Module {
    }
 
    public static class_10185 TAsPlayerInput(class_746 arg0, class_10185 arg1) {
-      if (t != null && t.isEnabled() && true) {
+      if (t != null && t.isEnabled() && RecoveredRuntimeOperations.m2(176) == 1732561952) {
          Mace mace = t;
-         if (mace != null && mace.isRuntimeActive() && arg0 != null && arg0 == getMc().field_1724 && AuraCombatState.AuraCombatState() == AuraCombatState.Type_u.MACE) {
+         if (mace != null && mace.isRuntimeActive() && arg0 != null && arg0 == getMc().field_1724 && p5.NAsP5_Type_u() == p5.Type_u.MACE) {
             if (arg0.method_5624()) {
                arg0.method_5728(false);
-               ClientLog.XVoidOps("Mace", "Silent Aim lock released sprint");
+               ClientLog.XAsVoid("Mace", "Silent Aim lock released sprint");
             }
 
-            return PlayerActionHandler.cAsPlayerInput(arg1);
+            return pk.cAsPlayerInput(arg1);
          } else {
             return arg1;
          }

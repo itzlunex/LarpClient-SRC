@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 public class ClientPlayerEntitySendMovementPacketsMixin2 {
    @ModifyArg(
       method = {"method_3136()V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_2828$class_2830;<init>(Lnet/minecraft/class_243;FFZZ)V"
       )},
@@ -23,7 +23,7 @@ public class ClientPlayerEntitySendMovementPacketsMixin2 {
 
    @ModifyArg(
       method = {"method_3136()V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_2828$class_2829;<init>(Lnet/minecraft/class_243;ZZ)V"
       )},
@@ -36,7 +36,7 @@ public class ClientPlayerEntitySendMovementPacketsMixin2 {
 
    @ModifyArg(
       method = {"method_3136()V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_2828$class_2831;<init>(FFZZ)V"
       )},
@@ -49,7 +49,7 @@ public class ClientPlayerEntitySendMovementPacketsMixin2 {
 
    @ModifyArg(
       method = {"method_3136()V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_2828$class_5911;<init>(ZZ)V"
       )},

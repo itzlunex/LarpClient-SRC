@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ShaderLoaderMixin {
    @Inject(
       method = {"getShaderSource"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true,
       require = 0,
       remap = false

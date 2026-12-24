@@ -130,10 +130,10 @@ public final class ChamsOutlineEffect implements AutoCloseable {
                WorldLabelLayout.DAsVoid(k);
                WorldLabelLayout.DAsVoid(N);
                WorldLabelLayout.DAsVoid(C);
-               this.r.ItemStackHelper(class_276.field_1482, class_276.field_1481, 1, BloomFramebuffers.Type_b.MASK_AND_BLUR);
-               this.X = new class_6367("lunex " + this.i + " gradient", class_276.field_1482, class_276.field_1481, false);
-               this.H = RenderSystem.getDevice().createBuffer(() -> "lunex " + this.i + " gradient parameters", 136, 80L);
-               ClientLog.GenericVoidOps(this.i, "Gradient pass initialized {}x{}; four full-resolution targets", class_276.field_1482, class_276.field_1481);
+               this.r.FAsVoid(class_276.field_1482, class_276.field_1481, 1, BloomFramebuffers.Type_b.MASK_AND_BLUR);
+               this.X = new class_6367("Larp " + this.i + " gradient", class_276.field_1482, class_276.field_1481, false);
+               this.H = RenderSystem.getDevice().createBuffer(() -> "Larp " + this.i + " gradient parameters", 136, 80L);
+               ClientLog.GAsVoid(this.i, "Gradient pass initialized {}x{}; four full-resolution targets", class_276.field_1482, class_276.field_1481);
             }
 
             return true;
@@ -146,7 +146,7 @@ public final class ChamsOutlineEffect implements AutoCloseable {
       }
    }
 
-   public void GenericVoidOps(List<ChamsOutlineEffect.Type_a> arg1, class_4587 arg2, Bp.Type_e arg3, boolean arg4) {
+   public void GAsVoid(List<ChamsOutlineEffect.Type_a> arg1, class_4587 arg2, bp.Type_e arg3, boolean arg4) {
       if (arg1.isEmpty()) {
          this.close();
       } else if (this.wAsBoolean()) {
@@ -184,7 +184,7 @@ public final class ChamsOutlineEffect implements AutoCloseable {
                   );
                }
 
-               this.S.EmptyActionMarker();
+               this.S.CAsVoid();
             } finally {
                RenderSystem.outputColorTextureOverride = gputextureview;
                RenderSystem.outputDepthTextureOverride = gputextureview1;
@@ -226,7 +226,7 @@ public final class ChamsOutlineEffect implements AutoCloseable {
       }
    }
 
-   public void oAsVoid(Bp.Type_e arg1) {
+   public void oAsVoid(bp.Type_e arg1) {
       class_276 class_276 = this.kAsFramebuffer();
       if (class_276 != null) {
          try {
@@ -240,7 +240,7 @@ public final class ChamsOutlineEffect implements AutoCloseable {
    public void tAsVoid(List<ChamsOutlineEffect.Type_k> arg1) {
       class_276 class_276 = this.kAsFramebuffer();
       if (class_276 != null) {
-         long i = Obf_258fd3b6.RAsLong();
+         long i = op.RAsLong();
 
          try {
             for (ChamsOutlineEffect.Type_k chamsoutlineeffect$type_k : arg1) {
@@ -252,7 +252,7 @@ public final class ChamsOutlineEffect implements AutoCloseable {
          } catch (RuntimeException runtimeexception) {
             this.fAsVoid("hand region composite", runtimeexception);
          } finally {
-            Obf_258fd3b6.aAsVoid(this.i + " gradient post", i);
+            op.aAsVoid(this.i + " gradient post", i);
          }
       }
    }
@@ -270,7 +270,7 @@ public final class ChamsOutlineEffect implements AutoCloseable {
                class_276 class_276 = class_310.method_1551().method_1522();
                if (class_276.field_1482 == this.X.field_1482 && class_276.field_1481 == this.X.field_1481) {
                   CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
-                  RenderPass renderpass = commandencoder.createRenderPass(() -> "lunex " + this.i + " silhouette", this.r.u.method_71639(), OptionalInt.empty());
+                  RenderPass renderpass = commandencoder.createRenderPass(() -> "Larp " + this.i + " silhouette", this.r.u.method_71639(), OptionalInt.empty());
 
                   try {
                      renderpass.setPipeline(g);
@@ -308,8 +308,8 @@ public final class ChamsOutlineEffect implements AutoCloseable {
       }
    }
 
-   private void wAsVoid(Bp.Type_e arg1) {
-      long i = Obf_258fd3b6.RAsLong();
+   private void wAsVoid(bp.Type_e arg1) {
+      long i = op.RAsLong();
 
       try {
          if (this.T) {
@@ -325,15 +325,15 @@ public final class ChamsOutlineEffect implements AutoCloseable {
          this.oAsVoid(C, this.X, class_310.method_1551().method_1522(), arg1, 0.0F, 0.0F);
          SceneRenderResources.cAsVoid();
       } finally {
-         Obf_258fd3b6.aAsVoid(this.i + " gradient post", i);
+         op.aAsVoid(this.i + " gradient post", i);
       }
    }
 
-   private void oAsVoid(RenderPipeline arg1, class_276 arg2, class_276 arg3, Bp.Type_e arg4, float arg5, float arg6) {
+   private void oAsVoid(RenderPipeline arg1, class_276 arg2, class_276 arg3, bp.Type_e arg4, float arg5, float arg6) {
       this.DAsVoid(arg1, arg2, arg3, arg4, arg5, arg6, null);
    }
 
-   private void DAsVoid(RenderPipeline arg1, class_276 arg2, class_276 arg3, Bp.Type_e arg4, float arg5, float arg6, ChamsOutlineEffect.Type_k arg7) {
+   private void DAsVoid(RenderPipeline arg1, class_276 arg2, class_276 arg3, bp.Type_e arg4, float arg5, float arg6, ChamsOutlineEffect.Type_k arg7) {
       CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
       MemoryStack memorystack = MemoryStack.stackPush();
 
@@ -364,7 +364,7 @@ public final class ChamsOutlineEffect implements AutoCloseable {
          memorystack.close();
       }
 
-      RenderPass renderpass = commandencoder.createRenderPass(() -> "lunex " + this.i + " " + arg1.getLocation(), arg3.method_71639(), OptionalInt.empty());
+      RenderPass renderpass = commandencoder.createRenderPass(() -> "Larp " + this.i + " " + arg1.getLocation(), arg3.method_71639(), OptionalInt.empty());
 
       try {
          renderpass.setPipeline(arg1);
@@ -391,7 +391,7 @@ public final class ChamsOutlineEffect implements AutoCloseable {
          }
 
          renderpass.draw(0, 3);
-         Obf_258fd3b6.ItemStackHelper(this.i + " fullscreen draws", 1L);
+         op.FAsVoid(this.i + " fullscreen draws", 1L);
       } catch (Throwable throwable3) {
          if (renderpass != null) {
             try {
@@ -467,6 +467,6 @@ public final class ChamsOutlineEffect implements AutoCloseable {
    public record Type_a(class_10017 state, int color) {
    }
 
-   public record Type_k(int x, int y, int width, int height, Bp.Type_e frame) {
+   public record Type_k(int x, int y, int width, int height, bp.Type_e frame) {
    }
 }

@@ -141,7 +141,7 @@ public final class SelectionSettings {
             var0x -> eAsSet().contains(var0x) || var0x.startsWith("Selected Item ") || var0x.startsWith("Excluded Item ") || var0x.startsWith("Selection ")
          );
       if (flag) {
-         Obf_863015af(arg0, true, "");
+         TAsVoid(arg0, true, "");
       } else {
          try {
             if (arg0.keySet()
@@ -179,12 +179,12 @@ public final class SelectionSettings {
                throw new IllegalArgumentException(selectionsettings$type_r.error);
             }
          } catch (RuntimeException runtimeexception) {
-            Obf_863015af(arg0, false, "Invalid item selection. Open Choose items and save to repair.");
+            TAsVoid(arg0, false, "Invalid item selection. Open Choose items and save to repair.");
          }
       }
    }
 
-   private static void Obf_863015af(JsonObject arg0, boolean arg1, String arg2) {
+   private static void TAsVoid(JsonObject arg0, boolean arg1, String arg2) {
       arg0.addProperty("Selection Version", "1");
       arg0.addProperty("Selection Error", arg2);
       arg0.addProperty("Item Mode", arg1 ? F.get(2) : F.getFirst());

@@ -23,7 +23,7 @@ public class SkyRenderingMixin {
 
    @Inject(
       method = {"method_62302(I)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void Q(int arg1, CallbackInfo arg2) {
@@ -49,7 +49,7 @@ public class SkyRenderingMixin {
 
    @Inject(
       method = {"method_62307(Lnet/minecraft/class_4587;FFFLnet/minecraft/class_12131;FF)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void n(class_4587 arg1, float arg2, float arg3, float arg4, class_12131 arg5, float arg6, float arg7, CallbackInfo arg8) {
@@ -60,7 +60,7 @@ public class SkyRenderingMixin {
 
    @Inject(
       method = {"method_74926(Lnet/minecraft/class_638;FLnet/minecraft/class_4184;Lnet/minecraft/class_12076;)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void f(class_638 arg1, float arg2, class_4184 arg3, class_12076 arg4, CallbackInfo arg5) {
       if (CustomSky.yAsBoolean()) {
@@ -70,7 +70,7 @@ public class SkyRenderingMixin {
 
    @Inject(
       method = {"method_62303(FLnet/minecraft/class_4587;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void w(float arg1, class_4587 arg2, CallbackInfo arg3) {
@@ -81,7 +81,7 @@ public class SkyRenderingMixin {
 
    @Inject(
       method = {"method_62304(Lnet/minecraft/class_12131;FLnet/minecraft/class_4587;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void C(class_12131 arg1, float arg2, class_4587 arg3, CallbackInfo arg4) {
@@ -92,7 +92,7 @@ public class SkyRenderingMixin {
 
    @Inject(
       method = {"method_62305()V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void w(CallbackInfo arg1) {
@@ -103,7 +103,7 @@ public class SkyRenderingMixin {
 
    @Inject(
       method = {"method_62306(Lnet/minecraft/class_4587;FI)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void E(class_4587 arg1, float arg2, int arg3, CallbackInfo arg4) {
@@ -114,7 +114,7 @@ public class SkyRenderingMixin {
 
    @Inject(
       method = {"close"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void a(CallbackInfo arg1) {
       this.r.close();

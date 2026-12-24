@@ -52,7 +52,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
    private int J;
    private Set<String> G = Set.of();
    private Map<String, Integer> T = Map.of();
-   private final W2 L = new W2(0.0);
+   private final w2 L = new w2(0.0);
 
    public AuctionItemSelectionPanel(class_437 arg1, AutoSell arg2, boolean arg3) {
       super(arg3 ? "Never sell" : "Choose sell items");
@@ -80,7 +80,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
          .sort(Comparator.comparing(AuctionItemSelectionPanel.Type_n::name, String.CASE_INSENSITIVE_ORDER).thenComparing(AuctionItemSelectionPanel.Type_n::id));
       this.zAsVoid();
       this.L.bAsDouble(1.0, 200);
-      ClientLog.XVoidOps("AutoSell", "Opened {} item picker; draft size={}", arg3 ? "excluded" : "selected", this.n.size());
+      ClientLog.XAsVoid("AutoSell", "Opened {} item picker; draft size={}", arg3 ? "excluded" : "selected", this.n.size());
    }
 
    private void zAsVoid() {
@@ -97,7 +97,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
       this.G = Set.copyOf(hashset);
    }
 
-   protected void method_25426() {
+   public void method_25426() {
       this.yAsVoid();
       this.P.clear();
       this.E = Math.max(1, Math.min(700, this.field_22789 - 24));
@@ -111,7 +111,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
       this.j = new TextInputWidget("Search items or namespace:item...", var1x -> {
          this.c = var1x;
          this.J = 0;
-         this.Obf_863015af();
+         this.TAsVoid();
       }, 96);
       this.j.W = this.c;
       this.j.bounds(this.f + 12, this.I + 40, this.E - 24);
@@ -121,37 +121,37 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
          this.zAsVoid();
          this.S = !this.S;
          this.J = 0;
-         this.Obf_863015af();
+         this.TAsVoid();
       });
       this.q = this.XAsQo("Selected", () -> {
          this.d = !this.d;
          this.J = 0;
-         this.Obf_863015af();
+         this.TAsVoid();
       });
       this.X = this.XAsQo("Add held", () -> {
          if (this.field_22787.field_1724 != null && !this.field_22787.field_1724.method_6047().method_7960()) {
             String s = class_7923.field_41178.method_10221(this.field_22787.field_1724.method_6047().method_7909()).toString();
-            this.GenericVoidOps(() -> {
+            this.GAsVoid(() -> {
                LinkedHashSet linkedhashset = new LinkedHashSet<>(this.n);
                linkedhashset.add(s);
-               this.ChunkRegionHelper(linkedhashset);
+               this.MAsVoid(linkedhashset);
             });
          } else {
             this.k = "Hold an item first.";
          }
       });
-      this.u = this.XAsQo("Select results", () -> this.GenericVoidOps(() -> {
+      this.u = this.XAsQo("Select results", () -> this.GAsVoid(() -> {
          LinkedHashSet linkedhashset = new LinkedHashSet<>(this.n);
          this.x.forEach(var1xxx -> linkedhashset.add(var1xxx.id));
-         this.ChunkRegionHelper(linkedhashset);
+         this.MAsVoid(linkedhashset);
       }));
-      this.Y = this.XAsQo("Clear", () -> this.GenericVoidOps(this.n::clear));
+      this.Y = this.XAsQo("Clear", () -> this.GAsVoid(this.n::clear));
       this.N = this.XAsQo("Cancel", this::method_25419);
       this.V = this.XAsQo("Done", () -> {
          try {
-            this.R.RenderKStage(this.K, this.n);
-            this.R.Obf_863015af();
-            ClientLog.XVoidOps("AutoSell", "Saved {} item selection; size={}", this.K ? "excluded" : "selected", this.n.size());
+            this.R.KAsVoid(this.K, this.n);
+            this.R.TAsVoid();
+            ClientLog.XAsVoid("AutoSell", "Saved {} item selection; size={}", this.K ? "excluded" : "selected", this.n.size());
             this.field_22787.method_1507(this.g);
          } catch (IllegalArgumentException illegalargumentexception) {
             this.k = illegalargumentexception.getMessage();
@@ -168,7 +168,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
       this.Y.bounds(this.f + 16 + k, j, k);
       this.N.bounds(this.f + 20 + k * 2, j, k);
       this.V.bounds(this.f + 24 + k * 3, j, k);
-      this.Obf_863015af();
+      this.TAsVoid();
       this.b = this.j;
       this.j.y = true;
    }
@@ -179,23 +179,23 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
       return actionbutton;
    }
 
-   private void ChunkRegionHelper(Collection<String> arg1) {
+   private void MAsVoid(Collection<String> arg1) {
       List list = SelectionSettings.cAsList(arg1);
       this.n.clear();
       this.n.addAll(list);
    }
 
-   private void GenericVoidOps(Runnable arg1) {
+   private void GAsVoid(Runnable arg1) {
       try {
          arg1.run();
          this.k = "";
-         this.Obf_863015af();
+         this.TAsVoid();
       } catch (IllegalArgumentException illegalargumentexception) {
          this.k = illegalargumentexception.getMessage();
       }
    }
 
-   private void Obf_863015af() {
+   private void TAsVoid() {
       String[] astring = this.c.strip().toLowerCase(Locale.ROOT).replace('_', ' ').split("\\s+");
       this.x = this.W
          .stream()
@@ -207,11 +207,11 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
       this.J = Math.clamp((long)this.J, 0, Math.max(0, (this.x.size() + this.a - 1) / this.a - this.e));
       this.h.i = this.S;
       this.q.i = this.d;
-      this.RenderKStage();
-      this.ItemStackHelper();
+      this.KAsVoid();
+      this.FAsVoid();
    }
 
-   private void RenderKStage() {
+   private void KAsVoid() {
       SelectionSettings.Type_r selectionsettings$type_r = this.R.iAsP7_Type_r();
       int i = !selectionsettings$type_r.error().isEmpty() ? 1 : 0;
       SelectionSettings.Type_r selectionsettings$type_r1 = new SelectionSettings.Type_r(
@@ -237,7 +237,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
       this.T = Map.copyOf(hashmap);
    }
 
-   private void ItemStackHelper() {
+   private void FAsVoid() {
       if (this.b != null && this.P.contains(this.b)) {
          this.b.hAsVoid();
          this.b = null;
@@ -259,13 +259,13 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
 
    public void method_25394(class_332 arg1, int arg2, int arg3, float arg4) {
       double d0 = this.L.bAsDouble(1.0, 200);
-      GuiTextureDrawing.EmptyActionMarker(arg1, 0, 0, this.field_22789, this.field_22790, -1609560044);
+      GuiTextureDrawing.CAsVoid(arg1, 0, 0, this.field_22789, this.field_22790, -1609560044);
 
-      try (AutoCloseableQg AutoCloseableQg = lol.lunexsolutions.AutoCloseableQg.nAsQg(d0)) {
-         GuiDrawing.PlayerActionHandler(arg1, this.f, this.I, this.E, this.M, AutoCloseableResource.l, AutoCloseableResource.m, 0.6);
-         TextDrawing.NAsVoid(arg1, this.K ? "Never sell" : "Choose sell items", this.f + 12, this.I + 12, AutoCloseableResource.u, TextDrawing.Type_s.TITLE);
+      try (qg qg = lol.lunexsolutions.qg.nAsQg(d0)) {
+         GuiDrawing.OAsVoid(arg1, this.f, this.I, this.E, this.M, bd.l, bd.m, 0.6);
+         TextDrawing.NAsVoid(arg1, this.K ? "Never sell" : "Choose sell items", this.f + 12, this.I + 12, bd.u, TextDrawing.Type_s.TITLE);
          String s = this.n.size() + " / 32";
-         TextDrawing.UAsVoid(arg1, s, this.f + this.E - 12 - TextDrawing.UAsInt(s), this.I + 16, AutoCloseableResource.e);
+         TextDrawing.UAsVoid(arg1, s, this.f + this.E - 12 - TextDrawing.UAsInt(s), this.I + 16, bd.e);
 
          for (GuiWidget guiwidget : this.Q) {
             if (!this.P.contains(guiwidget)) {
@@ -284,7 +284,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
          }
 
          if (this.x.isEmpty()) {
-            TextDrawing.UAsVoid(arg1, "No matching items", this.f + 16, this.C + 12, AutoCloseableResource.e);
+            TextDrawing.UAsVoid(arg1, "No matching items", this.f + 16, this.C + 12, bd.e);
          }
 
          int i = (this.x.size() + this.a - 1) / this.a * 34;
@@ -297,7 +297,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
             TextDrawing.zAsString(s1, this.E - 24, TextDrawing.Type_s.HELP),
             this.f + 12,
             this.I + this.M - 50,
-            this.k.isEmpty() ? AutoCloseableResource.e : -24915,
+            this.k.isEmpty() ? bd.e : -24915,
             TextDrawing.Type_s.HELP
          );
       }
@@ -316,7 +316,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
    public boolean method_25401(double arg1, double arg3, double arg5, double arg7) {
       if (!(arg1 < this.f) && !(arg1 >= this.f + this.E) && !(arg3 < this.C) && !(arg3 >= this.z)) {
          this.J = this.J - (int)Math.signum(arg7) * 2;
-         this.Obf_863015af();
+         this.TAsVoid();
          return true;
       } else {
          return false;
@@ -330,7 +330,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
          return true;
       } else if (this.b != this.j && (arg1.comp_4795() == 266 || arg1.comp_4795() == 267 || arg1.comp_4795() == 264 || arg1.comp_4795() == 265)) {
          this.J = this.J + (arg1.comp_4795() == 266 ? -this.e : (arg1.comp_4795() == 267 ? this.e : (arg1.comp_4795() == 264 ? 1 : -1)));
-         this.Obf_863015af();
+         this.TAsVoid();
          return true;
       } else {
          return super.method_25404(arg1);
@@ -338,7 +338,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
    }
 
    public void method_25419() {
-      ClientLog.XVoidOps("AutoSell", "Item picker draft discarded");
+      ClientLog.XAsVoid("AutoSell", "Item picker draft discarded");
       this.field_22787.method_1507(this.g);
    }
 
@@ -347,7 +347,7 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
 
    private final class Type_u extends GuiWidget {
       private final AuctionItemSelectionPanel.Type_n L;
-      private final W2 X = new W2(0.0);
+      private final w2 X = new w2(0.0);
 
       Type_u(AuctionItemSelectionPanel.Type_n arg2) {
          this.L = arg2;
@@ -357,21 +357,21 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
       public void render(class_332 arg1, int arg2, int arg3) {
          boolean flag = AuctionItemSelectionPanel.this.n.contains(this.L.id);
          double d0 = this.X.bAsDouble(!this.contains(arg2, arg3) && !this.y ? 0.0 : 1.0, 160);
-         GuiDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.T, Obf_fb0f88b2.xAsInt(flag ? AutoCloseableResource.y : AutoCloseableResource._Z, AutoCloseableResource.h, d0 * 0.6));
+         GuiDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, bd.T, bg.xAsInt(flag ? bd.y : bd._Z, bd.h, d0 * 0.6));
          if (!this.L.icon.method_7960()) {
             arg1.method_51427(this.L.icon, this.k + 7, this.x + 7);
          }
 
-         TextDrawing.UAsVoid(arg1, TextDrawing.HAsString(this.L.name, this.V - 54), this.k + 29, this.x + 5, AutoCloseableResource.u);
+         TextDrawing.UAsVoid(arg1, TextDrawing.HAsString(this.L.name, this.V - 54), this.k + 29, this.x + 5, bd.u);
          TextDrawing.NAsVoid(
-            arg1, TextDrawing.zAsString(this.L.id, this.V - 54, TextDrawing.Type_s.HELP), this.k + 29, this.x + 18, AutoCloseableResource.e, TextDrawing.Type_s.HELP
+            arg1, TextDrawing.zAsString(this.L.id, this.V - 54, TextDrawing.Type_s.HELP), this.k + 29, this.x + 18, bd.e, TextDrawing.Type_s.HELP
          );
          if (flag) {
-            TextDrawing.UAsVoid(arg1, "+", this.k + this.V - 15, this.x + 10, AutoCloseableResource.tAsInt(this.k));
+            TextDrawing.UAsVoid(arg1, "+", this.k + this.V - 15, this.x + 10, bd.tAsInt(this.k));
          }
 
          if (this.y && this.Q) {
-            GuiDrawing.dAsVoid(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.T);
+            GuiDrawing.dAsVoid(arg1, this.k, this.x, this.V, this.F, bd.T);
          }
 
          if (this.contains(arg2, arg3)) {
@@ -392,13 +392,13 @@ public final class AuctionItemSelectionPanel extends GuiPanel {
 
       private void dAsVoid() {
          boolean flag = this.Q;
-         AuctionItemSelectionPanel.this.GenericVoidOps(() -> {
+         AuctionItemSelectionPanel.this.GAsVoid(() -> {
             LinkedHashSet linkedhashset = new LinkedHashSet<>(AuctionItemSelectionPanel.this.n);
             if (!linkedhashset.remove(this.L.id)) {
                linkedhashset.add(this.L.id);
             }
 
-            AuctionItemSelectionPanel.this.ChunkRegionHelper(linkedhashset);
+            AuctionItemSelectionPanel.this.MAsVoid(linkedhashset);
          });
 
          for (GuiWidget guiwidget : AuctionItemSelectionPanel.this.P) {

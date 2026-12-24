@@ -1,16 +1,18 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.CosmeticSubmissionHandler;
 import lol.lunexsolutions.DragonWingRenderer;
 import lol.lunexsolutions.EffectDrawBuffers;
 import lol.lunexsolutions.EffectGeometryRenderer;
 import lol.lunexsolutions.LunexSolutions;
-import lol.lunexsolutions.AutoCloseableResource;
-import lol.lunexsolutions.Obf_fb0f88b2;
-import lol.lunexsolutions.JDoubleOps;
-import lol.lunexsolutions.Obf_258fd3b6;
-import lol.lunexsolutions.YListOps;
+import lol.lunexsolutions.bd;
+import lol.lunexsolutions.bg;
+import lol.lunexsolutions.mb;
+import lol.lunexsolutions.op;
+import lol.lunexsolutions.ro;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -47,7 +49,7 @@ public final class Wings extends Module {
    public static final int p = 32;
    private List<Wings.Type_h> G = List.of();
    private List<Wings.Type_v> P = List.of();
-   private final IdentityHashMap<Object, YListOps.Type_j> L = new IdentityHashMap<>();
+   private final IdentityHashMap<Object, ro.Type_j> L = new IdentityHashMap<>();
    private class_638 I;
    private class_638 T;
    private DragonWingRenderer.Type_q u;
@@ -61,7 +63,7 @@ public final class Wings extends Module {
       this.o.visibleWhen(() -> this.M.pAsBoolean("Luminous") && this.X.getValue());
       this.R.visibleWhen(() -> this.M.pAsBoolean("Luminous") && this.X.getValue());
       this.r.visibleWhen(() -> this.M.pAsBoolean("Ender Dragon"));
-      this.M.onChanged(arg0 -> ClientLog.GenericVoidOps("Wings", "Style={}", arg0));
+      this.M.onChanged(arg0 -> ClientLog.GAsVoid("Wings", "Style={}", arg0));
    }
 
    public static Wings tAsWings() {
@@ -77,11 +79,11 @@ public final class Wings extends Module {
    }
 
    public boolean eAsBoolean() {
-      return this.isEnabled() && true ? this.M.pAsBoolean("Ender Dragon") : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(33) == 1687018417 ? this.M.pAsBoolean("Ender Dragon") : false;
    }
 
    public Wings.Type_n PAsWings_Type_n() {
-      if (!this.isEnabled() || false) {
+      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(34) != 383178513) {
          return null;
       } else if (!this.isOperational() || !this.B.getValue()) {
          return null;
@@ -89,25 +91,25 @@ public final class Wings extends Module {
          return this.r.getValue() >>> 24 == 0 ? null : new Wings.Type_n(true, this.k.getValue().floatValue(), 0, 0, this.r.getValue());
       } else {
          return new Wings.Type_n(
-            false, this.k.getValue().floatValue(), this.X.getValue() ? this.o.getValue() : AutoCloseableResource.w, this.X.getValue() ? this.R.getValue() : AutoCloseableResource.Q, 0
+            false, this.k.getValue().floatValue(), this.X.getValue() ? this.o.getValue() : bd.w, this.X.getValue() ? this.R.getValue() : bd.Q, 0
          );
       }
    }
 
    public static int OAsInt(int arg0, int arg1, double arg2) {
-      return Obf_fb0f88b2.xAsInt(arg0, arg1, (Math.sin(arg2 * 2.0) + 1.0) / 2.0);
+      return bg.xAsInt(arg0, arg1, (Math.sin(arg2 * 2.0) + 1.0) / 2.0);
    }
 
    public static int DAsInt(int arg0, int arg1, double arg2) {
-      return Obf_fb0f88b2.xAsInt(arg0, arg1, (Math.sin(arg2 * 2.0 + 2.1) + 1.0) / 2.0);
+      return bg.xAsInt(arg0, arg1, (Math.sin(arg2 * 2.0 + 2.1) + 1.0) / 2.0);
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(35) != 1197339318) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "Wings",
             this.eAsBoolean()
                ? "Ender Dragon wings enabled; vanilla dragon wing parts on the native torso, 48 quads per wearer, 32 nearby previews"
@@ -125,15 +127,15 @@ public final class Wings extends Module {
       this.T = null;
    }
 
-   public void JDoubleOps(float arg1) {
-      if (this.isEnabled() && true) {
+   public void JAsVoid(float arg1) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(36) == 947913580) {
          this.G = List.of();
          this.P = List.of();
          this.I = null;
          if (this.isOperational() && this.isInGame()) {
-            if (this.T != Lunexheadles.field_1687) {
+            if (this.T != mc.field_1687) {
                this.L.clear();
-               this.T = Lunexheadles.field_1687;
+               this.T = mc.field_1687;
             }
 
             MCFriend mcfriend = LunexSolutions.CAsLunexSolutions().mAsF().EAsModule(MCFriend.class);
@@ -144,14 +146,14 @@ public final class Wings extends Module {
             float f = this.k.getValue().floatValue();
             boolean flag = this.eAsBoolean();
             int j = this.r.getValue();
-            int k = this.X.getValue() ? this.o.getValue() : AutoCloseableResource.w;
-            int l = this.X.getValue() ? this.R.getValue() : AutoCloseableResource.Q;
-            int i1 = OAsInt(k, l, JDoubleOps.RDoubleOps());
-            int j1 = DAsInt(k, l, JDoubleOps.RDoubleOps());
+            int k = this.X.getValue() ? this.o.getValue() : bd.w;
+            int l = this.X.getValue() ? this.R.getValue() : bd.Q;
+            int i1 = OAsInt(k, l, mb.RAsDouble());
+            int j1 = DAsInt(k, l, mb.RAsDouble());
 
-            for (class_742 class_742 : Lunexheadles.field_1687.method_18456()) {
-               if (class_742 == Lunexheadles.field_1724) {
-                  if (!this.B.getValue() || Lunexheadles.field_1690.method_31044().method_31034()) {
+            for (class_742 class_742 : mc.field_1687.method_18456()) {
+               if (class_742 == mc.field_1724) {
+                  if (!this.B.getValue() || mc.field_1690.method_31044().method_31034()) {
                      continue;
                   }
                } else {
@@ -168,8 +170,8 @@ public final class Wings extends Module {
                   && !class_742.method_5799()
                   && !class_742.method_20448()
                   && !class_742.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)
-                  && !(class_742.method_5858(Lunexheadles.field_1724) > 9216.0)) {
-                  if (class_742 != Lunexheadles.field_1724) {
+                  && !(class_742.method_5858(mc.field_1724) > 9216.0)) {
+                  if (class_742 != mc.field_1724) {
                      i++;
                   }
 
@@ -177,18 +179,18 @@ public final class Wings extends Module {
                   float f1 = class_742.field_6012 + arg1;
                   float f2 = class_742.field_42108.method_48570(arg1);
                   class_243 class_243 = class_742.method_30950(arg1);
-                  YListOps.Type_j YListOps$type_j = this.L.computeIfAbsent(class_742, arg0 -> new YListOps.Type_j());
-                  YListOps$type_j.cAsVoid(f1, class_742.method_18276(), f2, class_742.method_6128(), FAsBoolean(class_742), class_243);
+                  ro.Type_j ro$type_j = this.L.computeIfAbsent(class_742, arg0 -> new ro.Type_j());
+                  ro$type_j.cAsVoid(f1, class_742.method_18276(), f2, class_742.method_6128(), FAsBoolean(class_742), class_243);
                   set.add(class_742);
                   if (flag) {
-                     float f4 = DragonWingRenderer.IAsFloat(YListOps$type_j.YAsFloat(), class_742.method_6128(), class_742.method_6003() + arg1);
-                     YListOps$type_j.PlayerActionHandler(DragonWingRenderer.MAsFloat(YListOps$type_j.aAsFloat(), YListOps$type_j.eAsFloat(), YListOps$type_j.vAsFloat(), f4));
+                     float f4 = DragonWingRenderer.IAsFloat(ro$type_j.YAsFloat(), class_742.method_6128(), class_742.method_6003() + arg1);
+                     ro$type_j.OAsVoid(DragonWingRenderer.MAsFloat(ro$type_j.aAsFloat(), ro$type_j.eAsFloat(), ro$type_j.vAsFloat(), f4));
                      if (j >>> 24 != 0) {
                         DragonWingRenderer.Type_n dragonwingrenderer$type_n = DragonWingRenderer.NAsMe_Type_n(
-                           YListOps$type_j.ZAsFloat() + DragonWingRenderer.XAsFloat(class_742.method_5628()),
-                           YListOps$type_j.aAsFloat(),
-                           YListOps$type_j.eAsFloat(),
-                           YListOps$type_j.vAsFloat(),
+                           ro$type_j.ZAsFloat() + DragonWingRenderer.XAsFloat(class_742.method_5628()),
+                           ro$type_j.aAsFloat(),
+                           ro$type_j.eAsFloat(),
+                           ro$type_j.vAsFloat(),
                            f4
                         );
                         arraylist1.add(new Wings.Type_v(CosmeticSubmissionHandler.oAsEntityRenderState(class_742, arg1), dragonwingrenderer$type_n, f, j));
@@ -198,20 +200,20 @@ public final class Wings extends Module {
                      class_4665 class_4665 = CosmeticSubmissionHandler.JAsMatrixStack_Entry(class_10017, this.C);
                      int l1 = class_10017 instanceof class_10034 class_10034 && class_10034.field_53410 ? 1 : 0;
                      float f5 = class_4665 == null
-                        ? YListOps$type_j.YAsFloat()
-                        : DragonWingRenderer.IAsFloat(YListOps$type_j.YAsFloat(), class_742.method_6128(), class_742.method_6003() + arg1);
-                     YListOps.Type_h YListOps$type_h = YListOps.rAsRo_Type_h(YListOps$type_j.eAsFloat(), f5, class_742.method_6003() + arg1, class_742.method_5695(arg1));
-                     YListOps.Type_v YListOps$type_v = YListOps.vAsRo_Type_v(f1, YListOps$type_j.aAsFloat(), YListOps$type_j.eAsFloat(), f5);
-                     class_243 class_243x = class_4665 == null ? class_243 : Lunexheadles.field_1773.method_19418().method_71156();
+                        ? ro$type_j.YAsFloat()
+                        : DragonWingRenderer.IAsFloat(ro$type_j.YAsFloat(), class_742.method_6128(), class_742.method_6003() + arg1);
+                     ro.Type_h ro$type_h = ro.rAsRo_Type_h(ro$type_j.eAsFloat(), f5, class_742.method_6003() + arg1, class_742.method_5695(arg1));
+                     ro.Type_v ro$type_v = ro.vAsRo_Type_v(f1, ro$type_j.aAsFloat(), ro$type_j.eAsFloat(), f5);
+                     class_243 class_243x = class_4665 == null ? class_243 : mc.field_1773.method_19418().method_71156();
                      Matrix4f matrix4f = class_4665 == null
-                        ? YListOps.lAsMatrix4f(YListOps$type_h, f3, f1, YListOps$type_j.aAsFloat(), f, -1)
-                        : new Matrix4f(class_4665.method_23761()).mul(YListOps.RAsMatrix4f(YListOps$type_h, f1, YListOps$type_j.aAsFloat(), f, -1, l1 != 0));
+                        ? ro.lAsMatrix4f(ro$type_h, f3, f1, ro$type_j.aAsFloat(), f, -1)
+                        : new Matrix4f(class_4665.method_23761()).mul(ro.RAsMatrix4f(ro$type_h, f1, ro$type_j.aAsFloat(), f, -1, l1 != 0));
                      Matrix4f matrix4f1 = class_4665 == null
-                        ? YListOps.lAsMatrix4f(YListOps$type_h, f3, f1, YListOps$type_j.aAsFloat(), f, 1)
-                        : new Matrix4f(class_4665.method_23761()).mul(YListOps.RAsMatrix4f(YListOps$type_h, f1, YListOps$type_j.aAsFloat(), f, 1, l1 != 0));
+                        ? ro.lAsMatrix4f(ro$type_h, f3, f1, ro$type_j.aAsFloat(), f, 1)
+                        : new Matrix4f(class_4665.method_23761()).mul(ro.RAsMatrix4f(ro$type_h, f1, ro$type_j.aAsFloat(), f, 1, l1 != 0));
                      arraylist.add(
                         new Wings.Type_h(
-                           YListOps.gAsRo_Type_r(class_243x, matrix4f, -1, YListOps$type_v, i1, j1, f), YListOps.gAsRo_Type_r(class_243x, matrix4f1, 1, YListOps$type_v, i1, j1, f)
+                           ro.gAsRo_Type_r(class_243x, matrix4f, -1, ro$type_v, i1, j1, f), ro.gAsRo_Type_r(class_243x, matrix4f1, 1, ro$type_v, i1, j1, f)
                         )
                      );
                   }
@@ -219,7 +221,7 @@ public final class Wings extends Module {
             }
 
             this.L.keySet().removeIf(var1x -> !set.contains(var1x));
-            this.I = Lunexheadles.field_1687;
+            this.I = mc.field_1687;
             this.G = List.copyOf(arraylist);
             this.P = List.copyOf(arraylist1);
          } else {
@@ -234,15 +236,15 @@ public final class Wings extends Module {
    }
 
    public boolean sAsBoolean(class_4587 arg1, EffectDrawBuffers arg2) {
-      if (this.isEnabled() && true) {
-         if (this.isOperational() && this.I == Lunexheadles.field_1687 && !this.P.isEmpty()) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(37) == 621711733) {
+         if (this.isOperational() && this.I == mc.field_1687 && !this.P.isEmpty()) {
             if (this.u == null) {
                this.u = DragonWingRenderer.Type_q.XAsMe_Type_q();
-               ClientLog.GenericVoidOps("Wings", "Ender Dragon wing parts ready from the vanilla layer definition; texture={}", DragonWingRenderer.C);
+               ClientLog.GAsVoid("Wings", "Ender Dragon wing parts ready from the vanilla layer definition; texture={}", DragonWingRenderer.C);
             }
 
-            long i = Obf_258fd3b6.RAsLong();
-            byte AuraEffectDispatcher = 0;
+            long i = op.RAsLong();
+            byte b0 = 0;
 
             for (Wings.Type_v wings$type_v : this.P) {
                class_4665 class_4665 = CosmeticSubmissionHandler.JAsMatrixStack_Entry(wings$type_v.state, arg1);
@@ -259,12 +261,12 @@ public final class Wings extends Module {
                         wings$type_v.state.field_61820,
                         wings$type_v.color
                      );
-                  AuraEffectDispatcher = 1;
+                  b0 = 1;
                }
             }
 
-            Obf_258fd3b6.aAsVoid("Wings Ender Dragon attachment and submission", i);
-            return AuraEffectDispatcher != 0;
+            op.aAsVoid("Wings Ender Dragon attachment and submission", i);
+            return b0 != 0;
          } else {
             return false;
          }
@@ -274,36 +276,36 @@ public final class Wings extends Module {
    }
 
    public void dAsVoid(EffectGeometryRenderer arg1, EffectDrawBuffers arg2) {
-      if (this.isEnabled() && true && this.isOperational() && this.I == Lunexheadles.field_1687) {
-         for (YListOps.Type_x YListOps$type_x : YListOps.Type_x.values()) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(38) == 288071763 && this.isOperational() && this.I == mc.field_1687) {
+         for (ro.Type_x ro$type_x : ro.Type_x.values()) {
             for (Wings.Type_h wings$type_h : this.G) {
-               YListOps.vAsVoid(arg1, wings$type_h.left, YListOps$type_x);
-               YListOps.vAsVoid(arg1, wings$type_h.right, YListOps$type_x);
+               ro.vAsVoid(arg1, wings$type_h.left, ro$type_x);
+               ro.vAsVoid(arg1, wings$type_h.right, ro$type_x);
             }
 
-            arg2.EmptyActionMarker();
+            arg2.CAsVoid();
          }
       }
    }
 
    public boolean kAsBoolean() {
-      return this.isEnabled() && true
-         ? this.isOperational() && this.I == Lunexheadles.field_1687 && this.G.stream().anyMatch(arg0 -> YListOps.UAsBoolean(arg0.left))
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(39) == 1842527754
+         ? this.isOperational() && this.I == mc.field_1687 && this.G.stream().anyMatch(arg0 -> ro.UAsBoolean(arg0.left))
          : false;
    }
 
-   public void GenericVoidOps(EffectGeometryRenderer arg1, EffectDrawBuffers arg2) {
-      if (this.isEnabled() && true && this.kAsBoolean()) {
+   public void GAsVoid(EffectGeometryRenderer arg1, EffectDrawBuffers arg2) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(40) == 1127296063 && this.kAsBoolean()) {
          for (Wings.Type_h wings$type_h : this.G) {
-            YListOps.ChunkRegionHelper(arg1, wings$type_h.left);
-            YListOps.ChunkRegionHelper(arg1, wings$type_h.right);
+            ro.MAsVoid(arg1, wings$type_h.left);
+            ro.MAsVoid(arg1, wings$type_h.right);
          }
 
-         arg2.EmptyActionMarker();
+         arg2.CAsVoid();
       }
    }
 
-   private record Type_h(YListOps.Type_r left, YListOps.Type_r right) {
+   private record Type_h(ro.Type_r left, ro.Type_r right) {
    }
 
    public record Type_n(boolean dragon, float size, int first, int second, int dragonColor) {

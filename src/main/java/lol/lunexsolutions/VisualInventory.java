@@ -50,13 +50,13 @@ public final class VisualInventory {
       return h;
    }
 
-   public static void XVoidOps() {
+   public static void XAsVoid() {
       A = null;
       z = null;
       B = null;
       G = null;
       c = null;
-      FontPreset.clear();
+      V.clear();
       x.clear();
       b = -1;
       t = -1;
@@ -70,7 +70,7 @@ public final class VisualInventory {
       return class_310.field_1724 != null && FakeSpawnerController.ZAsMa().XAsBoolean();
    }
 
-   public static void GenericVoidOps() {
+   public static void GAsVoid() {
       p = true;
       wAsVoid();
    }
@@ -93,7 +93,7 @@ public final class VisualInventory {
             P = t;
             F = false;
             p = true;
-            ClientLog.XVoidOps("FakeSpawner", "Visual inventory initialized; ordinary slot positions retained");
+            ClientLog.XAsVoid("FakeSpawner", "Visual inventory initialized; ordinary slot positions retained");
          }
 
          if (A != class_310.field_1724.field_7512) {
@@ -123,7 +123,7 @@ public final class VisualInventory {
             if (aint != B) {
                B = aint;
                h++;
-               ClientLog.XVoidOps("FakeSpawner", "Mapping snapshot {} occupancy={} reserved={}", h, Long.toHexString(i), Long.toHexString(j));
+               ClientLog.XAsVoid("FakeSpawner", "Mapping snapshot {} occupancy={} reserved={}", h, Long.toHexString(i), Long.toHexString(j));
             }
          }
       }
@@ -192,10 +192,10 @@ public final class VisualInventory {
 
    public static void AAsVoid(int arg0, class_1799 arg1, int arg2) {
       if (arg2 >= 0) {
-         X.RenderKStage(arg2, arg0);
+         X.KAsVoid(arg2, arg0);
       }
 
-      GenericVoidOps();
+      GAsVoid();
    }
 
    public static void oAsVoid(int arg0, class_1799 arg1) {
@@ -228,15 +228,15 @@ public final class VisualInventory {
          }
 
          if (c != arg0) {
-            FontPreset.clear();
+            V.clear();
             x.clear();
             c = arg0;
          }
 
-         VisualInventory.Type_m visualinventory$type_m = FontPreset.get(arg1);
+         VisualInventory.Type_m visualinventory$type_m = V.get(arg1);
          if (visualinventory$type_m == null || visualinventory$type_m.l != class_1735) {
             visualinventory$type_m = new VisualInventory.Type_m(arg1, class_1735);
-            FontPreset.put(arg1, visualinventory$type_m);
+            V.put(arg1, visualinventory$type_m);
          }
 
          return visualinventory$type_m;
@@ -318,7 +318,7 @@ public final class VisualInventory {
                      && class_1735x.method_7682()
                      && class_1735x.method_7676(arg0.method_34255()) >= 1
                      && !arg2.stream().anyMatch(var2x -> var2x.field_7871 == class_1661 && var2x.method_34266() == j)) {
-                     X.RenderKStage(visualinventory$type_m.D, j);
+                     X.KAsVoid(visualinventory$type_m.D, j);
                      vAsVoid();
                      wAsVoid();
                      if (!arg2.isEmpty()) {
@@ -345,7 +345,7 @@ public final class VisualInventory {
                         arg2.addAll(arraylist);
                      }
 
-                     ClientLog.XVoidOps("FakeSpawner", "Visual gap bound logical={} physical={} menu={}", visualinventory$type_m.D, j, arg0.field_7763);
+                     ClientLog.XAsVoid("FakeSpawner", "Visual gap bound logical={} physical={} menu={}", visualinventory$type_m.D, j, arg0.field_7763);
                      return eAsSlot(arg0, arg1);
                   }
                }
@@ -378,7 +378,7 @@ public final class VisualInventory {
             b = visualinventory$type_m.l.method_34266();
          }
 
-         X.RenderKStage(visualinventory$type_m.D, visualinventory$type_m.l.method_34266());
+         X.KAsVoid(visualinventory$type_m.D, visualinventory$type_m.l.method_34266());
          vAsVoid();
       }
    }
@@ -395,12 +395,12 @@ public final class VisualInventory {
          && (visualinventory$type_m.l == null || qAsBoolean(visualinventory$type_m.l.method_34266(), visualinventory$type_m.l.method_7677()));
    }
 
-   public static void Obf_5819aee9(int arg0, int arg1) {
-      X.RenderKStage(arg0, arg1);
-      GenericVoidOps();
+   public static void YAsVoid(int arg0, int arg1) {
+      X.KAsVoid(arg0, arg1);
+      GAsVoid();
    }
 
-   public static void PlayerActionHandler(class_1703 arg0, class_1735 arg1, int arg2) {
+   public static void OAsVoid(class_1703 arg0, class_1735 arg1, int arg2) {
       if (!DAsBoolean()) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          if (arg1 != null && !YAsBoolean(arg1) && class_310.field_1761 != null && arg0.method_34255().method_7960()) {
@@ -449,14 +449,14 @@ public final class VisualInventory {
                   }
                }
 
-               X.RenderKStage(arg2, i);
+               X.KAsVoid(arg2, i);
                if (arg1 instanceof VisualInventory.Type_m) {
                   ZAsVoid(arg1);
                } else if (arg1.field_7871 == class_310.field_1724.method_31548()) {
-                  X.RenderKStage(arg1.method_34266(), arg1.method_34266());
+                  X.KAsVoid(arg1.method_34266(), arg1.method_34266());
                }
 
-               GenericVoidOps();
+               GAsVoid();
             }
          }
       }
@@ -501,11 +501,11 @@ public final class VisualInventory {
 
                   if (FakeSpawnerController.ZAsMa().WAsBoolean(i, arg0)) {
                      X.NAsVoid(i, arg0);
-                     X.RenderKStage(arg0, arg0);
+                     X.KAsVoid(arg0, arg0);
                      class_310.field_1724.method_31548().method_61496(arg0);
                      t = arg0;
                      P = arg0;
-                     GenericVoidOps();
+                     GAsVoid();
                   }
                }
             } else {
@@ -539,7 +539,7 @@ public final class VisualInventory {
                      i1 = arg0;
                      if (FakeSpawnerController.ZAsMa().WAsBoolean(l, arg0)) {
                         X.NAsVoid(l, arg0);
-                        X.RenderKStage(arg0, arg0);
+                        X.KAsVoid(arg0, arg0);
                         vAsVoid();
                         break;
                      }

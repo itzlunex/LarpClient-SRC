@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import java.util.List;
 import net.minecraft.class_1268;
@@ -34,15 +36,15 @@ public final class ViewModel extends Module {
       return arg1 == class_1268.field_5810 ? this.W : this.b;
    }
 
-   public void GenericVoidOps(class_4587 arg1, class_1268 arg2, boolean arg3) {
-      if (this.isEnabled() && true) {
+   public void GAsVoid(class_4587 arg1, class_1268 arg2, boolean arg3) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(50) == 727168341) {
          ViewModel.Type_u viewmodel$type_u = this.jAsViewModel_Type_u(arg2);
          arg1.method_22904((arg3 ? -1 : 1) * viewmodel$type_u.x().getValue(), viewmodel$type_u.y().getValue(), viewmodel$type_u.z().getValue());
       }
    }
 
    public void yAsVoid(class_4587 arg1, class_1268 arg2, boolean arg3) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(51) == 1493546778) {
          ViewModel.Type_u viewmodel$type_u = this.jAsViewModel_Type_u(arg2);
          float f = arg3 ? -1.0F : 1.0F;
          arg1.method_22907(class_7833.field_40714.rotationDegrees(viewmodel$type_u.pitch().getValue().floatValue()));
@@ -54,7 +56,7 @@ public final class ViewModel extends Module {
    }
 
    public void nAsVoid(class_4587 arg1, class_1268 arg2, boolean arg3) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(52) == 170053680) {
          float f = (arg3 ? 6 : -6) / 16.0F;
          float f1 = 0.75F;
          arg1.method_46416(f, f1, 0.0F);
@@ -63,7 +65,7 @@ public final class ViewModel extends Module {
       }
    }
 
-   public double RDoubleOps(class_1268 arg1) {
+   public double RAsDouble(class_1268 arg1) {
       return this.jAsViewModel_Type_u(arg1).scale().getValue();
    }
 
@@ -96,16 +98,16 @@ public final class ViewModel extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(53) != 374668588) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.GenericVoidOps("ViewModel", "Active: main {}x, offhand {}x", this.b.scale().getValue(), this.W.scale().getValue());
+         ClientLog.GAsVoid("ViewModel", "Active: main {}x, offhand {}x", this.b.scale().getValue(), this.W.scale().getValue());
       }
    }
 
    @Override
    public void onDisable() {
-      ClientLog.GenericVoidOps("ViewModel", "Hands returned to vanilla placement");
+      ClientLog.GAsVoid("ViewModel", "Hands returned to vanilla placement");
    }
 
    private ViewModel.Type_u WAsViewModel_Type_u(String arg1, String arg2) {

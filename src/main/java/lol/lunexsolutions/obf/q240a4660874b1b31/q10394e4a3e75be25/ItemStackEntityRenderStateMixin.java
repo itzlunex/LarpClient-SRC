@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class ItemStackEntityRenderStateMixin {
    @ModifyVariable(
       method = {"method_65581(Lnet/minecraft/class_1297;Lnet/minecraft/class_1799;Lnet/minecraft/class_10442;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       argsOnly = true,
       ordinal = 0
    )

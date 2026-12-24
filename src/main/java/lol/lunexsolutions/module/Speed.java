@@ -1,6 +1,8 @@
 package lol.lunexsolutions.module;
 
-import lol.lunexsolutions.ModuleKeyBinding;
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
+import lol.lunexsolutions.r6;
 import java.util.Set;
 import net.minecraft.class_1297;
 import net.minecraft.class_1301;
@@ -54,8 +56,8 @@ public class Speed extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(460) != 42103132) {
+         throw new AuthorizationChangedException();
       } else {
          this.onDisable();
          this.Y = this.y.getValue();
@@ -64,13 +66,13 @@ public class Speed extends Module {
 
    @Override
    public void onDisable() {
-      this.JDoubleOps();
+      this.JAsVoid();
       this.Y = "";
       this.a = 0;
       this.x = 0;
    }
 
-   private void JDoubleOps() {
+   private void JAsVoid() {
       this.g = 0.0;
       this.B = "";
       this.h = 0;
@@ -87,27 +89,27 @@ public class Speed extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(461) == 564681875) {
          this.x = 0;
-         int i = ((this.a) <= 0 ? 1 : 0) == 0 ? 1 : 0;
+         int i = RecoveredRuntimeOperations.m4(this.a, 0, 1026252360) == 0 ? 1 : 0;
          if (i != 0) {
-            this.a = ((this.a) - (1));
+            this.a = RecoveredRuntimeOperations.m4(this.a, 1, 1999714785);
          }
 
          if (this.isInGame()) {
             if (!this.Y.equals(this.y.getValue())) {
-               this.JDoubleOps();
+               this.JAsVoid();
                this.Y = this.y.getValue();
             }
 
-            if (ModuleKeyBinding.VAsBoolean()
+            if (r6.VAsBoolean()
                && !TargetStrafe.HAsBoolean()
-               && Lunexheadles.field_1755 == null
-               && !Lunexheadles.field_1724.method_5799()
-               && !Lunexheadles.field_1724.method_5771()
-               && !Lunexheadles.field_1724.method_6101()) {
-               class_243 class_243 = ModuleKeyBinding.JAsVec3d();
-               boolean flag = Lunexheadles.field_1724.method_24828();
+               && mc.field_1755 == null
+               && !mc.field_1724.method_5799()
+               && !mc.field_1724.method_5771()
+               && !mc.field_1724.method_6101()) {
+               class_243 class_243 = r6.JAsVec3d();
+               boolean flag = mc.field_1724.method_24828();
                if (this.y.pAsBoolean("Entity Collision")) {
                   if (i == 0) {
                      this.bAsVoid(class_243);
@@ -118,7 +120,7 @@ public class Speed extends Module {
                      this.B = this.y.getValue();
                   }
 
-                  int j = Lunexheadles.field_1724.field_6235 > 0 ? 1 : 0;
+                  int j = mc.field_1724.field_6235 > 0 ? 1 : 0;
                   if (this.v.getValue() && j != 0 && !this.l) {
                      this.h = 10;
                   }
@@ -128,7 +130,7 @@ public class Speed extends Module {
                      this.l = j != 0;
                      if (this.v.getValue()) {
                         k = this.h;
-                        this.h = ((this.h) - (1));
+                        this.h = RecoveredRuntimeOperations.m4(this.h, 1, 1407476119);
                         if (k > 0) {
                            k = 1;
                            break label124;
@@ -139,7 +141,7 @@ public class Speed extends Module {
                   }
 
                   this.J = k != 0;
-                  if (((this.h) >= 0 ? 1 : 0) == 0) {
+                  if (RecoveredRuntimeOperations.m4(this.h, 0, 1422752049) == 0) {
                      this.h = 0;
                   }
 
@@ -154,17 +156,17 @@ public class Speed extends Module {
                      };
                      double d2 = d0 * this.L.getValue() * (this.J ? 1.15 : 1.0);
                      this.g = this.H.getValue() ? this.g + (d2 - this.g) * 0.3 : d2;
-                     class_243 class_243x = Lunexheadles.field_1724.method_18798();
+                     class_243 class_243x = mc.field_1724.method_18798();
                      class_243 class_243xx = class_243.method_1021(this.g);
                      class_243 class_243xxx = new class_243(class_243x.field_1352, 0.0, class_243x.field_1350);
-                     double PDoubleOps = (this.y.pAsBoolean("Strafe") && !flag ? 0.04 * this.n.getValue() : 0.08) * yAsDouble(this.L.getValue());
-                     class_243xxx = ModuleKeyBinding.PAsVec3d(class_243xxx, class_243xx, PDoubleOps);
-                     Lunexheadles.field_1724.method_18800(class_243xxx.field_1352, class_243x.field_1351, class_243xxx.field_1350);
+                     double d1 = (this.y.pAsBoolean("Strafe") && !flag ? 0.04 * this.n.getValue() : 0.08) * yAsDouble(this.L.getValue());
+                     class_243xxx = r6.PAsVec3d(class_243xxx, class_243xx, d1);
+                     mc.field_1724.method_18800(class_243xxx.field_1352, class_243x.field_1351, class_243xxx.field_1350);
                      if (flag && this.f.getValue() && !this.y.pAsBoolean("Vanilla") && class_243x.field_1351 <= 0.0) {
                         if (this.y.pAsBoolean("LowHop")) {
-                           Lunexheadles.field_1724.method_18800(class_243xxx.field_1352, 0.32, class_243xxx.field_1350);
+                           mc.field_1724.method_18800(class_243xxx.field_1352, 0.32, class_243xxx.field_1350);
                         } else {
-                           Lunexheadles.field_1724.method_6043();
+                           mc.field_1724.method_6043();
                         }
                      }
                   }
@@ -172,7 +174,7 @@ public class Speed extends Module {
                   this.g = 0.0;
                }
             } else {
-               this.JDoubleOps();
+               this.JAsVoid();
             }
          }
       }
@@ -183,7 +185,7 @@ public class Speed extends Module {
    }
 
    private void bAsVoid(class_243 arg1) {
-      class_746 class_746 = Lunexheadles.field_1724;
+      class_746 class_746 = mc.field_1724;
       if (arg1.method_1027() != 0.0
          && !class_746.method_5765()
          && !class_746.method_7325()
@@ -193,7 +195,7 @@ public class Speed extends Module {
          && class_746.field_6235 <= 0) {
          class_238 class_238 = class_746.method_5829().method_1014(0.19);
 
-         for (class_1297 class_1297 : Lunexheadles.field_1687
+         for (class_1297 class_1297 : mc.field_1687
             .method_8333(
                class_746,
                class_238,

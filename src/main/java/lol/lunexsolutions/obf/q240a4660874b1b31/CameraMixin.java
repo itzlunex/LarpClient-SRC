@@ -1,6 +1,6 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.AuraCombatState;
+import lol.lunexsolutions.p5;
 import lol.lunexsolutions.module.Freelook;
 import lol.lunexsolutions.module.GUIAnimation;
 import lol.lunexsolutions.module.Module3DUI;
@@ -35,20 +35,20 @@ public abstract class CameraMixin {
    private float field_18722;
 
    @Shadow
-   protected abstract void method_19325(float arg1, float arg2);
+   public abstract void method_19325(float arg1, float arg2);
 
    @Shadow
-   protected abstract void method_19324(float arg1, float arg2, float arg3);
+   public abstract void method_19324(float arg1, float arg2, float arg3);
 
    @Invoker("method_19318")
    protected abstract float invokeGetMaxZoom(float arg1);
 
    @Shadow
-   protected abstract void method_19327(double arg1, double arg3, double arg5);
+   public abstract void method_19327(double arg1, double arg3, double arg5);
 
    @Inject(
       method = {"method_19321(Lnet/minecraft/class_1937;Lnet/minecraft/class_1297;ZZF)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_4184;method_19327(DDD)V",
          shift = Shift.AFTER
@@ -59,7 +59,7 @@ public abstract class CameraMixin {
       )}
    )
    private void f(CallbackInfo arg1) {
-      if (!AuraCombatState.TAsBoolean()) {
+      if (!p5.TAsBoolean()) {
          SmoothCamera smoothcamera = SmoothCamera.XAsSmoothCamera();
          if (smoothcamera != null) {
             class_4184 class_4184 = (class_4184)(Object)this;
@@ -71,7 +71,7 @@ public abstract class CameraMixin {
 
    @ModifyArg(
       method = {"method_19321(Lnet/minecraft/class_1937;Lnet/minecraft/class_1297;ZZF)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_4184;method_19318(F)F"
       )},
@@ -85,16 +85,16 @@ public abstract class CameraMixin {
 
    @Inject(
       method = {"method_19321(Lnet/minecraft/class_1937;Lnet/minecraft/class_1297;ZZF)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void N(CallbackInfo arg1) {
-      class_310 Lunexheadles = net.minecraft.class_310.method_1551();
+      class_310 mc = net.minecraft.class_310.method_1551();
       GUIAnimation guianimation = GUIAnimation.kAsGUIAnimation();
       if (guianimation != null
          && guianimation.xAsBoolean()
-         && Lunexheadles.field_1690.method_31044().method_31034()
-         && Lunexheadles.field_1724 != null
-         && !Lunexheadles.field_1724.method_6113()) {
+         && mc.field_1690.method_31044().method_31034()
+         && mc.field_1724 != null
+         && !mc.field_1724.method_6113()) {
          float f = guianimation.LAsFloat(false);
          if (f > 0.001F) {
             this.method_19324(-this.invokeGetMaxZoom(this.R * f), 0.0F, 0.0F);
@@ -104,18 +104,18 @@ public abstract class CameraMixin {
 
    @Inject(
       method = {"method_19321(Lnet/minecraft/class_1937;Lnet/minecraft/class_1297;ZZF)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void m(class_1937 arg1, class_1297 arg2, boolean arg3, boolean arg4, float arg5, CallbackInfo arg6) {
       class_1297 class_1297 = ((class_4184)(Object)this).method_19331();
-      if (AuraCombatState.oAsBoolean()) {
-         class_243 class_243 = AuraCombatState.dAsVec3d(((class_4184)(Object)this).method_55437());
-         this.method_19325(AuraCombatState.JAsFloat(), AuraCombatState.mAsFloat());
+      if (p5.oAsBoolean()) {
+         class_243 class_243 = p5.dAsVec3d(((class_4184)(Object)this).method_55437());
+         this.method_19325(p5.JAsFloat(), p5.mAsFloat());
          this.method_19327(class_243.field_1352, class_243.field_1351, class_243.field_1350);
-      } else if (AuraCombatState.TAsBoolean() && class_1297 != null) {
-         class_310 Lunexheadles = net.minecraft.class_310.method_1551();
-         float f5 = AuraCombatState.JAsFloat();
-         float f6 = AuraCombatState.mAsFloat();
+      } else if (p5.TAsBoolean() && class_1297 != null) {
+         class_310 mc = net.minecraft.class_310.method_1551();
+         float f5 = p5.JAsFloat();
+         float f6 = p5.mAsFloat();
          this.method_19325(f5, f6);
          class_243 class_243 = class_1297.method_30950(arg5).method_1031(0.0, class_1297.method_5751(), 0.0);
          SmoothCamera smoothcamera = SmoothCamera.XAsSmoothCamera();
@@ -124,7 +124,7 @@ public abstract class CameraMixin {
          }
 
          this.method_19327(class_243.field_1352, class_243.field_1351, class_243.field_1350);
-         if (!Lunexheadles.field_1690.method_31044().method_31034()) {
+         if (!mc.field_1690.method_31044().method_31034()) {
             float f7 = 4.0F;
             float f3 = 1.0F;
             if (class_1297 instanceof class_1309 class_1309) {
@@ -149,7 +149,7 @@ public abstract class CameraMixin {
 
    @Inject(
       method = {"method_19321(Lnet/minecraft/class_1937;Lnet/minecraft/class_1297;ZZF)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void n(CallbackInfo arg1) {
       Module3DUI.xAsVoid();
@@ -157,7 +157,7 @@ public abstract class CameraMixin {
 
    @Inject(
       method = {"method_19321(Lnet/minecraft/class_1937;Lnet/minecraft/class_1297;ZZF)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void M(CallbackInfo arg1) {
       Module3DUI module3dui = Module3DUI.VAsModule3DUI();
@@ -181,7 +181,7 @@ public abstract class CameraMixin {
 
    @Inject(
       method = {"method_19318(F)F"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void q(float arg1, CallbackInfoReturnable<Float> arg2) {

@@ -42,7 +42,7 @@ public final class HudSdfAtlas {
       return class_2960.method_60655("lunexsolutions", arg0);
    }
 
-   public static void ItemStackHelper() {
+   public static void FAsVoid() {
       if (k && !z && !G) {
          try {
             WorldLabelLayout.DAsVoid(HudSdfAtlas.Type_t.J);
@@ -55,8 +55,8 @@ public final class HudSdfAtlas {
             }
 
             z = true;
-            TextDrawing.XVoidOps();
-            ClientLog.GenericVoidOps("HUD", "Distance-field HUD text and icons ready; native Inter remains the fallback");
+            TextDrawing.XAsVoid();
+            ClientLog.GAsVoid("HUD", "Distance-field HUD text and icons ready; native Inter remains the fallback");
          } catch (Exception exception) {
             G = true;
             L = null;
@@ -71,7 +71,7 @@ public final class HudSdfAtlas {
       z = false;
       L = null;
       if (flag) {
-         TextDrawing.XVoidOps();
+         TextDrawing.XAsVoid();
       }
    }
 
@@ -135,7 +135,7 @@ public final class HudSdfAtlas {
    }
 
    public static void DAsVoid(class_332 arg0, String arg1, double arg2, double arg4, double arg6, int arg8) {
-      final int color = AutoCloseableQg.iAsInt(arg8);
+      final int color = qg.iAsInt(arg8);
       if (color >>> 24 >= 4 && !arg1.isEmpty()) {
          HudSdfAtlas.Type_l hudsdfatlas$type_l = PAsOa_Type_l();
          if (hudsdfatlas$type_l == null) {
@@ -146,7 +146,7 @@ public final class HudSdfAtlas {
                dAsVoid(arg0, var6xx, arg7, arg4, arg6, color);
                return UAsFloat(var6xx) * (float)(arg6 / 11.0);
             });
-            EmptyActionMarker(arg0, afloat, i, color);
+            CAsVoid(arg0, afloat, i, color);
          }
       }
    }
@@ -210,12 +210,12 @@ public final class HudSdfAtlas {
       if (hudsdfatlas$type_a == null) {
          return false;
       } else {
-         arg8 = AutoCloseableQg.iAsInt(arg8);
+         arg8 = qg.iAsInt(arg8);
          if (arg8 >>> 24 < 4) {
             return true;
          } else {
             float[] afloat = new float[16];
-            EmptyActionMarker(arg0, afloat, QAsInt(hudsdfatlas$type_a, (float)arg2, (float)arg4, (float)arg6, afloat), arg8);
+            CAsVoid(arg0, afloat, QAsInt(hudsdfatlas$type_a, (float)arg2, (float)arg4, (float)arg6, afloat), arg8);
             return true;
          }
       }
@@ -246,7 +246,7 @@ public final class HudSdfAtlas {
       return arg1 + 1;
    }
 
-   private static void EmptyActionMarker(class_332 arg0, float[] arg1, int arg2, int arg3) {
+   private static void CAsVoid(class_332 arg0, float[] arg1, int arg2, int arg3) {
       if (arg2 != 0) {
          class_1044 class_1044 = class_310.method_1551().method_1531().method_4619(r);
          class_11231 class_11231 = net.minecraft.class_11231.method_70900(class_1044.method_71659(), RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR));

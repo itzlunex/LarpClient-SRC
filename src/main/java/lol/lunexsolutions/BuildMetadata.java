@@ -24,18 +24,18 @@ public final class BuildMetadata {
             throw new IllegalStateException("Missing build metadata");
          }
 
-         ModuleArmorHud.load(inputstream);
+         A.load(inputstream);
       } catch (IOException ioexception) {
          throw new ExceptionInInitializerError(ioexception);
       }
 
-      I = ModuleArmorHud.getProperty("version");
-      e = ModuleArmorHud.getProperty("minecraftVersion");
-      O = ModuleArmorHud.getProperty("product");
-      z = ModuleArmorHud.getProperty("edition");
-      D = ModuleArmorHud.getProperty("loader");
-      U = ModuleArmorHud.getProperty("channel");
-      Z = ModuleArmorHud.getProperty("flavor");
-      g = ModuleArmorHud.getProperty("buildId");
+      I = A.getProperty("larpVersion");
+      e = A.getProperty("minecraftVersion");
+      O = A.getProperty("product");
+      z = A.getProperty("edition");
+      D = A.getProperty("loader");
+      U = A.getProperty("channel");
+      Z = A.getProperty("flavor");
+      g = A.getProperty("buildId");
    }
 }

@@ -19,7 +19,7 @@ import java.util.Base64;
 import java.util.concurrent.TimeUnit;
 
 public final class ProxyChannelHandler extends ChannelDuplexHandler {
-   public static final String Y = "lunex_proxy";
+   public static final String Y = "larp_proxy";
    static final int f = 10;
    static final int A = 8192;
    private final ProxyValidation.Type_y v;
@@ -55,7 +55,7 @@ public final class ProxyChannelHandler extends ChannelDuplexHandler {
          ChannelPromise channelpromise = arg1.newPromise();
          channelpromise.addListener(var2x -> {
             if (!var2x.isSuccess() && !var2x.isCancelled()) {
-               this.RenderKStage(arg1, new ProxyChannelHandler.Type_r(this.MAsString() + "could not reach the proxy", var2x.cause()));
+               this.KAsVoid(arg1, new ProxyChannelHandler.Type_r(this.MAsString() + "could not reach the proxy", var2x.cause()));
             }
          });
          arg1.connect(this.v.address(), arg3, channelpromise);
@@ -66,12 +66,12 @@ public final class ProxyChannelHandler extends ChannelDuplexHandler {
 
    public void channelActive(ChannelHandlerContext arg1) {
       this.L = arg1.executor()
-         .schedule(() -> this.RenderKStage(arg1, new ProxyChannelHandler.Type_r(this.MAsString() + "the proxy did not answer in time")), 10L, TimeUnit.SECONDS);
+         .schedule(() -> this.KAsVoid(arg1, new ProxyChannelHandler.Type_r(this.MAsString() + "the proxy did not answer in time")), 10L, TimeUnit.SECONDS);
 
       try {
          this.mAsVoid(arg1);
       } catch (ProxyChannelHandler.Type_r proxychannelhandler$type_r) {
-         this.RenderKStage(arg1, proxychannelhandler$type_r);
+         this.KAsVoid(arg1, proxychannelhandler$type_r);
       }
    }
 
@@ -97,7 +97,7 @@ public final class ProxyChannelHandler extends ChannelDuplexHandler {
                while (!this.z && !this.x && this.mAsBoolean(arg1)) {
                }
             } catch (ProxyChannelHandler.Type_r proxychannelhandler$type_r) {
-               this.RenderKStage(arg1, proxychannelhandler$type_r);
+               this.KAsVoid(arg1, proxychannelhandler$type_r);
             }
          }
       } else {
@@ -109,7 +109,7 @@ public final class ProxyChannelHandler extends ChannelDuplexHandler {
       if (this.z) {
          super.channelInactive(arg1);
       } else {
-         this.RenderKStage(arg1, new ProxyChannelHandler.Type_r(this.MAsString() + "the proxy closed the connection"));
+         this.KAsVoid(arg1, new ProxyChannelHandler.Type_r(this.MAsString() + "the proxy closed the connection"));
       }
    }
 
@@ -117,7 +117,7 @@ public final class ProxyChannelHandler extends ChannelDuplexHandler {
       if (this.z) {
          arg1.fireExceptionCaught(arg2);
       } else {
-         this.RenderKStage(
+         this.KAsVoid(
             arg1,
             arg2 instanceof ProxyChannelHandler.Type_r proxychannelhandler$type_r
                ? proxychannelhandler$type_r
@@ -203,7 +203,7 @@ public final class ProxyChannelHandler extends ChannelDuplexHandler {
 
       arg1.writeAndFlush(bytebuf).addListener(var2x -> {
          if (!var2x.isSuccess()) {
-            this.RenderKStage(arg1, new ProxyChannelHandler.Type_r(this.MAsString() + "could not talk to the proxy", var2x.cause()));
+            this.KAsVoid(arg1, new ProxyChannelHandler.Type_r(this.MAsString() + "could not talk to the proxy", var2x.cause()));
          }
       });
    }
@@ -393,7 +393,7 @@ public final class ProxyChannelHandler extends ChannelDuplexHandler {
       }
    }
 
-   private void RenderKStage(ChannelHandlerContext arg1, Throwable arg2) {
+   private void KAsVoid(ChannelHandlerContext arg1, Throwable arg2) {
       if (!this.z && !this.x) {
          this.x = true;
          if (this.L != null) {

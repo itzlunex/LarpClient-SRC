@@ -11,9 +11,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class FontManagerMixin {
    @Inject(
       method = {"method_51614(Lnet/minecraft/class_378$class_8536;Lnet/minecraft/class_3695;)V", "method_57024(Lnet/minecraft/class_315;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void s(CallbackInfo arg1) {
-      TextDrawing.XVoidOps();
+      TextDrawing.XAsVoid();
    }
 }

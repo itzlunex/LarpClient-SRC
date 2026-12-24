@@ -70,7 +70,7 @@ public final class ShopPurchaseController {
          if (class_1799 == null) {
             return arg1;
          } else {
-            int i = ModuleArmorHud.getOrDefault(class_1799.method_7909(), 0);
+            int i = a.getOrDefault(class_1799.method_7909(), 0);
 
             for (Entry entry : h.entrySet()) {
                if (((class_1799)entry.getValue()).method_31574(class_1799.method_7909())) {
@@ -110,7 +110,7 @@ public final class ShopPurchaseController {
                if (class_1799 == null || class_1799.method_31574(arg0) && class_1799.method_7947() < 64) {
                   int k = Math.min(arg1, 64 - (class_1799 == null ? 0 : class_1799.method_7947()));
                   h.put(j, new class_1799(arg0, k + (class_1799 == null ? 0 : class_1799.method_7947())));
-                  VisualInventory.Obf_5819aee9(i, j);
+                  VisualInventory.YAsVoid(i, j);
                   return k;
                }
             }
@@ -130,14 +130,14 @@ public final class ShopPurchaseController {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       if (!h.isEmpty() && !l && class_310.field_1724 != null) {
          if (class_310.field_1724.field_7512 == class_310.field_1724.field_7498 && class_310.field_1724.field_7498.method_34255().method_7960()) {
-            PetParticleEmitter.clear();
+            D.clear();
             O = arg0 == null ? null : arg0.method_10062();
 
             for (class_1799 class_1799 : h.values()) {
-               PetParticleEmitter.merge(class_1799.method_7909(), class_1799.method_7947(), Integer::sum);
+               D.merge(class_1799.method_7909(), class_1799.method_7947(), Integer::sum);
             }
 
-            PetParticleEmitter.replaceAll((var0x, var1x) -> lol.lunexsolutions.PetShadowBaker.mAsInt(var1x));
+            D.replaceAll((var0x, var1x) -> lol.lunexsolutions.m.mAsInt(var1x));
             u = true;
             l = true;
             B = g + 120;
@@ -171,12 +171,12 @@ public final class ShopPurchaseController {
       }
    }
 
-   public static void Obf_5819aee9() {
+   public static void YAsVoid() {
       if (class_310.method_1551().method_18854()) {
          K++;
          if (l && v && !z) {
             z = true;
-            Al.UAsVoid(0L, () -> {
+            al.UAsVoid(0L, () -> {
                z = false;
                if (l && v) {
                   rAsVoid(class_310.method_1551());
@@ -244,21 +244,21 @@ public final class ShopPurchaseController {
                wAsVoid(e ? "Shop purchase stopped: cannot read the server price (details in latest.log)." : "Shop purchase timed out; no retry was sent.");
             } else if (!u) {
                if (V) {
-                  JDoubleOps(arg0);
+                  JAsVoid(arg0);
                } else if (E != null && arg0.field_1724.field_7512 == E) {
                   if (v) {
-                     if (K <= m || OAsInt(X) < s + 64 || !PetAnimationController.method_34255().method_7960()) {
+                     if (K <= m || OAsInt(X) < s + 64 || !E.method_34255().method_7960()) {
                         return;
                      }
 
-                     PetParticleEmitter.computeIfPresent(X, (var0x, arg1) -> arg1 - 1);
-                     ModuleArmorHud.merge(X, 64, Integer::sum);
+                     D.computeIfPresent(X, (var0x, arg1) -> arg1 - 1);
+                     a.merge(X, 64, Integer::sum);
                      B = g + 20;
                      v = false;
                      y = g + 100;
                   }
 
-                  X = PetParticleEmitter.entrySet().stream().filter(var0x -> var0x.getValue() > 0).map(Entry::getKey).findFirst().orElse(null);
+                  X = D.entrySet().stream().filter(var0x -> var0x.getValue() > 0).map(Entry::getKey).findFirst().orElse(null);
                   if (X == null) {
                      arg0.field_1724.method_7346();
                      E = null;
@@ -269,9 +269,9 @@ public final class ShopPurchaseController {
                         if (class_1735.field_7871 != arg0.field_1724.method_31548() && class_1735.method_7677().method_31574(X)) {
                            class_9290 class_9290 = (class_9290)class_1735.method_7677().method_58694(class_9334.field_49632);
                            List list = class_9290 == null ? List.of() : class_9290.comp_2400().stream().map(class_2561::getString).toList();
-                           PetShadowBaker.Type_i m$type_i = lol.lunexsolutions.PetShadowBaker.CAsM_Type_i(list);
-                           if (m$type_i == lol.lunexsolutions.PetShadowBaker.Type_i.SAFE) {
-                              if (PetAnimationController.method_34255().method_7960() && MAsInt(X) >= 64) {
+                           m.Type_i m$type_i = lol.lunexsolutions.m.CAsM_Type_i(list);
+                           if (m$type_i == lol.lunexsolutions.m.Type_i.SAFE) {
+                              if (E.method_34255().method_7960() && MAsInt(X) >= 64) {
                                  e = false;
                                  s = OAsInt(X);
                                  m = K;
@@ -286,11 +286,11 @@ public final class ShopPurchaseController {
                               return;
                            }
 
-                           if (m$type_i == lol.lunexsolutions.PetShadowBaker.Type_i.UNREADABLE && !e) {
+                           if (m$type_i == lol.lunexsolutions.m.Type_i.UNREADABLE && !e) {
                               ClientLog.oAsVoid("FakeSpawner", "Waiting for shop price for {}. Server lore: {}", class_7923.field_41178.method_10221(X), list);
                            }
 
-                           if (m$type_i != lol.lunexsolutions.PetShadowBaker.Type_i.UNREADABLE) {
+                           if (m$type_i != lol.lunexsolutions.m.Type_i.UNREADABLE) {
                               ClientLog.oAsVoid(
                                  "FakeSpawner", "Purchase blocked for {}: {}. Server lore: {}", class_7923.field_41178.method_10221(X), m$type_i, list
                               );
@@ -350,7 +350,7 @@ public final class ShopPurchaseController {
       return arg0 < 9 ? arg0 + 36 : arg0;
    }
 
-   private static void JDoubleOps(class_310 arg0) {
+   private static void JAsVoid(class_310 arg0) {
       if (arg0.field_1724.field_7512 != arg0.field_1724.field_7498) {
          wAsVoid("Inventory changed; purchased loot kept.");
       } else if (!FakeSpawnerTransaction.aAsBoolean()) {
@@ -412,7 +412,7 @@ public final class ShopPurchaseController {
             linkedhashmap.merge(class_1799.method_7909(), class_1799.method_7947(), Integer::sum);
          }
 
-         linkedhashmap.forEach((var0x, var1x) -> FakeSpawnerController.ZAsMa().oAsVoid(O, var0x, Math.min(var1x, ModuleArmorHud.getOrDefault(var0x, 0))));
+         linkedhashmap.forEach((var0x, var1x) -> FakeSpawnerController.ZAsMa().oAsVoid(O, var0x, Math.min(var1x, a.getOrDefault(var0x, 0))));
       }
 
       if (class_310.field_1724 == W && E != null && class_310.field_1724.field_7512 == E) {
@@ -437,8 +437,8 @@ public final class ShopPurchaseController {
 
    private static void aAsVoid() {
       h.clear();
-      PetParticleEmitter.clear();
-      ModuleArmorHud.clear();
+      D.clear();
+      a.clear();
       E = null;
       O = null;
       T = null;

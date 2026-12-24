@@ -33,7 +33,7 @@ public final class DropletSurfaceRenderer {
       .withLocation(SAsIdentifier("pipeline/temple/droplet_surface"))
       .withVertexShader(SAsIdentifier("temple/droplet_surface"))
       .withFragmentShader(SAsIdentifier("temple/droplet_surface"))
-      .withUniform("LunexMaterial", class_10789.field_60031)
+      .withUniform("LarpMaterial", class_10789.field_60031)
       .withUniform("DropletBatch", class_10789.field_60031)
       .withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST)
       .withDepthWrite(true)
@@ -44,7 +44,7 @@ public final class DropletSurfaceRenderer {
       .withLocation(SAsIdentifier("pipeline/temple/droplet_composite"))
       .withVertexShader(SAsIdentifier("post/fullscreen"))
       .withFragmentShader(SAsIdentifier("temple/droplet_composite"))
-      .withUniform("LunexMaterial", class_10789.field_60031)
+      .withUniform("LarpMaterial", class_10789.field_60031)
       .withSampler("SceneColor")
       .withSampler("SceneDepth")
       .withSampler("DropletMask")
@@ -64,26 +64,26 @@ public final class DropletSurfaceRenderer {
             class_276 class_276 = class_310.method_1551().method_1522();
             if (T == null || T.field_1482 != class_276.field_1482 || T.field_1481 != class_276.field_1481) {
                EAsVoid();
-               T = new class_6367("lunex volumetric water surface", class_276.field_1482, class_276.field_1481, true);
+               T = new class_6367("Larp volumetric water surface", class_276.field_1482, class_276.field_1481, true);
             }
 
             if (p == null) {
                WorldLabelLayout.DAsVoid(L);
                WorldLabelLayout.DAsVoid(h);
-               p = RenderSystem.getDevice().createBuffer(() -> "lunex volumetric droplet batch", 136, 8240L);
-               ClientLog.GenericVoidOps("TerrainMaterials", "Volumetric surface ready; {} droplets maximum, {} per draw", 4096, 512);
+               p = RenderSystem.getDevice().createBuffer(() -> "Larp volumetric droplet batch", 136, 8240L);
+               ClientLog.GAsVoid("TerrainMaterials", "Volumetric surface ready; {} droplets maximum, {} per draw", 4096, 512);
             }
 
-            WetReflectionEffect.ItemStackHelper();
+            WetReflectionEffect.FAsVoid();
             GpuDevice gpudevice = RenderSystem.getDevice();
             CommandEncoder commandencoder = gpudevice.createCommandEncoder();
             commandencoder.clearColorAndDepthTextures(T.method_30277(), 0, T.method_30278(), 1.0);
             commandencoder.copyTextureToTexture(class_276.method_30278(), T.method_30278(), 0, 0, 0, 0, 0, class_276.field_1482, class_276.field_1481);
             class_12075 class_12075 = class_11658.field_63082;
-            Matrix4f matrix4f = new Matrix4f(XVoidOps.VAsMatrix4fc()).invert();
+            Matrix4f matrix4f = new Matrix4f(w3.VAsMatrix4fc()).invert();
             Vector3f vector3f = matrix4f.transformDirection(new Vector3f(1.0F, 0.0F, 0.0F));
             Vector3f vector3f1 = matrix4f.transformDirection(new Vector3f(0.0F, 1.0F, 0.0F));
-            float f = JDoubleOps.LAsFloat();
+            float f = mb.LAsFloat();
 
             for (short short1 = 0; short1 < VolumetricWaterEngine.jAsInt(); short1 = (short)(short1 + 512)) {
                int i = Math.min(512, VolumetricWaterEngine.jAsInt() - short1);
@@ -95,7 +95,7 @@ public final class DropletSurfaceRenderer {
                   for (int j = 0; j < i; j++) {
                      int k = short1 + j;
                      bytebuffer.putFloat((float)(VolumetricWaterEngine.HAsDouble(k, f) - class_12075.field_63078.field_1352))
-                        .putFloat((float)(VolumetricWaterEngine.RDoubleOps(k, f) - class_12075.field_63078.field_1351))
+                        .putFloat((float)(VolumetricWaterEngine.RAsDouble(k, f) - class_12075.field_63078.field_1351))
                         .putFloat((float)(VolumetricWaterEngine.fAsDouble(k, f) - class_12075.field_63078.field_1350))
                         .putFloat((float)VolumetricWaterEngine.fAsDouble());
                   }
@@ -123,12 +123,12 @@ public final class DropletSurfaceRenderer {
                }
 
                RenderPass renderpass1 = commandencoder.createRenderPass(
-                  () -> "lunex volumetric surface", T.method_71639(), OptionalInt.empty(), T.method_71640(), OptionalDouble.empty()
+                  () -> "Larp volumetric surface", T.method_71639(), OptionalInt.empty(), T.method_71640(), OptionalDouble.empty()
                );
 
                try {
                   renderpass1.setPipeline(L);
-                  renderpass1.setUniform("LunexMaterial", WetReflectionEffect.MAsGpuBuffer().slice());
+                  renderpass1.setUniform("LarpMaterial", WetReflectionEffect.MAsGpuBuffer().slice());
                   renderpass1.setUniform("DropletBatch", p.slice());
                   renderpass1.draw(0, 6 * i);
                } catch (Throwable throwable4) {
@@ -148,11 +148,11 @@ public final class DropletSurfaceRenderer {
                }
             }
 
-            RenderPass renderpass = commandencoder.createRenderPass(() -> "lunex volumetric water composite", class_276.method_71639(), OptionalInt.empty());
+            RenderPass renderpass = commandencoder.createRenderPass(() -> "Larp volumetric water composite", class_276.method_71639(), OptionalInt.empty());
 
             try {
                renderpass.setPipeline(h);
-               renderpass.setUniform("LunexMaterial", WetReflectionEffect.MAsGpuBuffer().slice());
+               renderpass.setUniform("LarpMaterial", WetReflectionEffect.MAsGpuBuffer().slice());
                class_12137 class_12137 = RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR);
                class_12137 class_12137x = RenderSystem.getSamplerCache().method_75294(FilterMode.NEAREST);
                renderpass.bindTexture("SceneColor", WetReflectionEffect.SAsGpuTextureView(), class_12137);

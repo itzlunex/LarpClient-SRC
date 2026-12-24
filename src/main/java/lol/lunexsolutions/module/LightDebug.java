@@ -1,7 +1,9 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
-import lol.lunexsolutions.ListFilterState;
+import lol.lunexsolutions.bi;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -23,13 +25,13 @@ import net.minecraft.class_638;
 import net.minecraft.class_2338.class_2339;
 
 public final class LightDebug extends Module {
-   private final NumberSetting b = this.addSetting(new NumberSetting("Max Y", "Highest layer to inspect, starting AtEStateHelper Y -64", -50.0, -64.0, 16.0, 1.0));
+   private final NumberSetting b = this.addSetting(new NumberSetting("Max Y", "Highest layer to inspect, starting at Y -64", -50.0, -64.0, 16.0, 1.0));
    private final NumberSetting y = this.addSetting(new NumberSetting("Chunk Radius", "Loaded square radius around your current chunk", 8.0, 1.0, 12.0, 1.0));
    private final NumberSetting G = this.addSetting(new NumberSetting("Alpha", "Opacity of light-strength colored block volumes", 160.0, 0.0, 255.0, 1.0));
    private final NumberSetting Y = this.addSetting(
       new NumberSetting("Render Limit", "Nearest chunk light runs drawn per frame; all scan data is retained", 16384.0, 1024.0, 65536.0, 1024.0)
    );
-   private final Map<Long, List<ListFilterState.Type_p>> r = new HashMap<>();
+   private final Map<Long, List<bi.Type_p>> r = new HashMap<>();
    private List<LightDebug.Type_s> u = List.of();
    private class_638 q;
    private class_1923 U;
@@ -52,7 +54,7 @@ public final class LightDebug extends Module {
       ClientChunkEvents.CHUNK_UNLOAD.register((Unload)(arg1, arg2) -> {
          if (arg1 == this.q) {
             this.r.remove(arg2.method_12004().method_8324());
-            this.TextStyleHelper();
+            this.SAsVoid();
          }
       });
    }
@@ -77,18 +79,18 @@ public final class LightDebug extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(191) != 426802066) {
+         throw new AuthorizationChangedException();
       } else {
          this.IAsVoid();
          this.q = getMc().field_1687;
-         ClientLog.GenericVoidOps("BaseFinding", "Light Debug active: block light above sky, Y -64..{}, radius {}", this.b.getValue(), this.y.getValue());
+         ClientLog.GAsVoid("BaseFinding", "Light Debug active: block light above sky, Y -64..{}, radius {}", this.b.getValue(), this.y.getValue());
       }
    }
 
    @Override
    public void onDisable() {
-      ClientLog.XVoidOps("BaseFinding", "Light Debug cleanup: {} lit chunks", this.r.size());
+      ClientLog.XAsVoid("BaseFinding", "Light Debug cleanup: {} lit chunks", this.r.size());
       this.IAsVoid();
       this.q = null;
    }
@@ -129,19 +131,19 @@ public final class LightDebug extends Module {
       this.d = this.W = 0;
       this.Q = null;
       this.j = false;
-      this.TextStyleHelper();
+      this.SAsVoid();
    }
 
    @Override
    public void onTick() {
-      if (true && this.isInGame()) {
-         if (this.q != Lunexheadles.field_1687) {
+      if (RecoveredRuntimeOperations.m2(192) == 425456763 && this.isInGame()) {
+         if (this.q != mc.field_1687) {
             this.IAsVoid();
-            this.q = Lunexheadles.field_1687;
+            this.q = mc.field_1687;
          }
 
-         class_1923 class_1923 = Lunexheadles.field_1724.method_31476();
-         if (((++this.A % 16) != 0 ? 1 : 0) == 0) {
+         class_1923 class_1923 = mc.field_1724.method_31476();
+         if (RecoveredRuntimeOperations.m4(++this.A % 16, 0, 305984239) == 0) {
             this.j = true;
          }
 
@@ -149,11 +151,11 @@ public final class LightDebug extends Module {
             this.F = List.of();
             this.Q = null;
             this.ZAsVoid(class_1923);
-         } else if (((this.d) < (this.F.size()) ? 1 : 0) == 0 && (!(this.j) ? 1 : 0) == 0) {
+         } else if (RecoveredRuntimeOperations.m4(this.d, this.F.size(), 1708462506) == 0 && RecoveredRuntimeOperations.m4(this.j, 0, 1313874465) == 0) {
             this.ZAsVoid(class_1923);
          }
 
-         byte AuraEffectDispatcher = 0;
+         byte b0 = 0;
          int i = 32768;
 
          while (i > 0 && this.d < this.F.size()) {
@@ -168,13 +170,13 @@ public final class LightDebug extends Module {
                for (i -= j - this.W; this.W < j; this.W++) {
                   this.N.method_10103(class_1923x.method_8326() + (this.W & 15), this.a + (this.W >> 8), class_1923x.method_8328() + (this.W >> 4 & 15));
                   int k = this.q.method_8314(class_1944.field_9282, this.N);
-                  if (k > 0 && ListFilterState.tAsBoolean(k, this.q.method_8314(class_1944.field_9284, this.N))) {
+                  if (k > 0 && bi.tAsBoolean(k, this.q.method_8314(class_1944.field_9284, this.N))) {
                      this.Q[this.W] = (byte)k;
                   }
                }
 
                if (this.W == this.Q.length) {
-                  List list = ListFilterState.lAsList(this.Q, class_1923x.field_9181, class_1923x.field_9180, this.a);
+                  List list = bi.lAsList(this.Q, class_1923x.field_9181, class_1923x.field_9180, this.a);
                   if (list.isEmpty()) {
                      this.r.remove(class_1923x.method_8324());
                   } else {
@@ -184,38 +186,38 @@ public final class LightDebug extends Module {
                   this.d++;
                   this.W = 0;
                   this.Q = null;
-                  AuraEffectDispatcher = 1;
+                  b0 = 1;
                }
             } else {
                this.r.remove(class_1923x.method_8324());
                this.d++;
                this.W = 0;
                this.Q = null;
-               AuraEffectDispatcher = 1;
+               b0 = 1;
             }
          }
 
-         if (((AuraEffectDispatcher) == 0 ? 1 : 0) == 0) {
-            this.TextStyleHelper();
+         if (RecoveredRuntimeOperations.m4(b0, 0, 1703594243) == 0) {
+            this.SAsVoid();
          }
       }
    }
 
-   private void TextStyleHelper() {
+   private void SAsVoid() {
       if (this.U == null) {
          this.u = List.of();
       } else {
-         this.u = this.r.entrySet().stream().sorted(Comparator.<Entry<Long, List<ListFilterState.Type_p>>>comparingDouble(arg1 -> {
+         this.u = this.r.entrySet().stream().sorted(Comparator.<Entry<Long, List<bi.Type_p>>>comparingDouble(arg1 -> {
             class_1923 class_1923 = new class_1923(arg1.getKey());
             double d0 = (double)class_1923.field_9181 - this.U.field_9181;
-            double PDoubleOps = (double)class_1923.field_9180 - this.U.field_9180;
-            return d0 * d0 + PDoubleOps * PDoubleOps;
+            double d1 = (double)class_1923.field_9180 - this.U.field_9180;
+            return d0 * d0 + d1 * d1;
          }).thenComparingLong(Entry::getKey)).map(arg0 -> new LightDebug.Type_s(arg0.getKey(), arg0.getValue())).toList();
       }
    }
 
    private void iAsVoid() {
-      if (this.isRuntimeActive() && this.isInGame() && this.q == Lunexheadles.field_1687 && !(this.G.getValue() <= 0.0)) {
+      if (this.isRuntimeActive() && this.isInGame() && this.q == mc.field_1687 && !(this.G.getValue() <= 0.0)) {
          try {
             int i = 0;
             int j = this.Y.getValue().intValue();
@@ -223,14 +225,14 @@ public final class LightDebug extends Module {
             for (LightDebug.Type_s lightdebug$type_s : this.u) {
                class_1923 class_1923 = new class_1923(lightdebug$type_s.key());
                if (this.q.method_2935().method_21730(class_1923.field_9181, class_1923.field_9180) != null) {
-                  for (ListFilterState.Type_p ListFilterState$type_p : lightdebug$type_s.runs()) {
+                  for (bi.Type_p bi$type_p : lightdebug$type_s.runs()) {
                      if (i++ >= j) {
                         return;
                      }
 
-                     int k = ListFilterState.bAsInt(ListFilterState$type_p.light(), this.G.getValue().intValue());
+                     int k = bi.bAsInt(bi$type_p.light(), this.G.getValue().intValue());
                      class_12180.method_75541(
-                           new class_238(ListFilterState$type_p.x(), ListFilterState$type_p.y(), ListFilterState$type_p.z(), ListFilterState$type_p.x() + ListFilterState$type_p.length(), ListFilterState$type_p.y() + 1, ListFilterState$type_p.z() + 1),
+                           new class_238(bi$type_p.x(), bi$type_p.y(), bi$type_p.z(), bi$type_p.x() + bi$type_p.length(), bi$type_p.y() + 1, bi$type_p.z() + 1),
                            class_12179.method_75539(k)
                         )
                         .method_75533();
@@ -248,6 +250,6 @@ public final class LightDebug extends Module {
       return this.u.size() + " lit chunks";
    }
 
-   private record Type_s(long key, List<ListFilterState.Type_p> runs) {
+   private record Type_s(long key, List<bi.Type_p> runs) {
    }
 }

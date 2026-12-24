@@ -1,5 +1,6 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.ThemeSettings;
 import java.util.ArrayList;
@@ -30,16 +31,16 @@ public class Tracers extends Module {
    }
 
    private void lAsVoid() {
-      if (this.isEnabled() && true && this.isOperational() && this.isInGame()) {
-         class_4184 class_4184 = Lunexheadles.field_1773.method_19418();
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(12) == 2069607329 && this.isOperational() && this.isInGame()) {
+         class_4184 class_4184 = mc.field_1773.method_19418();
          Vector3f vector3f = new Vector3f(0.0F, 0.0F, -1.0F).rotate(class_4184.method_23767());
          class_243 class_243 = class_4184.method_71156().method_1031(vector3f.x * 0.5, vector3f.y * 0.5, vector3f.z * 0.5);
-         float f = Lunexheadles.method_61966().method_60637(false);
+         float f = mc.method_61966().method_60637(false);
 
          try {
             for (class_1297 class_1297 : ThemeSettings.jAsList(
-               Lunexheadles.field_1687.method_18112(),
-               Lunexheadles.field_1724,
+               mc.field_1687.method_18112(),
+               mc.field_1724,
                this.V.getValue(),
                this.S.getValue().intValue(),
                var1x -> var1x instanceof class_1309
@@ -52,7 +53,7 @@ public class Tracers extends Module {
                int i = class_1297 instanceof class_1657 ? -4221441 : (class_1297 instanceof class_1569 ? -943189 : -7677757);
                int j = this.T
                   .iAsInt(
-                     i, Lunexheadles.field_1724.method_5739(class_1297), this.V.getValue(), ThemeSettings.sAsDouble((class_1309)class_1297), class_1297.method_5628()
+                     i, mc.field_1724.method_5739(class_1297), this.V.getValue(), ThemeSettings.sAsDouble((class_1309)class_1297), class_1297.method_5628()
                   );
                this.T.IAsVoid(class_243, class_1297.method_30950(f).method_1031(0.0, class_1297.method_17682() * 0.5, 0.0), j);
             }

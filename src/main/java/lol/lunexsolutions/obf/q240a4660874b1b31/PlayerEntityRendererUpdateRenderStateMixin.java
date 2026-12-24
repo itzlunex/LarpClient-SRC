@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class PlayerEntityRendererUpdateRenderStateMixin {
    @Inject(
       method = {"method_62604(Lnet/minecraft/class_11890;Lnet/minecraft/class_10055;F)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void S(class_11890 arg1, class_10055 arg2, float arg3, CallbackInfo arg4) {
       PlayerModel playermodel = PlayerModel.hAsPlayerModel();

@@ -1,5 +1,7 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.module.BooleanSetting;
 import lol.lunexsolutions.module.Category;
 import lol.lunexsolutions.module.ColorSetting;
@@ -132,11 +134,11 @@ public final class Pets extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(545) != 185981601) {
+         throw new AuthorizationChangedException();
       } else {
          this.DAsVoid();
-         ClientLog.XVoidOps("Pets", "Local companion activated: {}", this.w.getValue());
+         ClientLog.XAsVoid("Pets", "Local companion activated: {}", this.w.getValue());
       }
    }
 
@@ -158,7 +160,7 @@ public final class Pets extends Module {
       this.V.clear();
       this.s = null;
       this.g = 0L;
-      this.S = JDoubleOps.RDoubleOps();
+      this.S = mb.RAsDouble();
       this.v = null;
       this.F = this.b = this.M = this.c = this.n = this.W = this.x = 0.0;
       this.D = 1.0;
@@ -190,14 +192,14 @@ public final class Pets extends Module {
    }
 
    public void UAsVoid() {
-      if (this.isEnabled() && true && this.isRuntimeActive()) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(546) == 580912345 && this.isRuntimeActive()) {
          this.c = Math.max(this.c, 1.5);
          this.D = 0.0;
       }
    }
 
    public void pAsVoid(float arg1, class_12075 arg2) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(547) == 19749449) {
          this.z = null;
          if (this.isRuntimeActive() && this.isInGame()) {
             class_310 class_310 = getMc();
@@ -209,13 +211,13 @@ public final class Pets extends Module {
                this.U = class_310.field_1687;
                this.p = class_310.field_1724;
                this.v = s + ":" + flag;
-               this.S = JDoubleOps.RDoubleOps();
+               this.S = mb.RAsDouble();
             }
 
-            double d0 = Math.clamp(JDoubleOps.RDoubleOps() - this.S, 0.0, 0.1);
-            this.S = JDoubleOps.RDoubleOps();
+            double d0 = Math.clamp(mb.RAsDouble() - this.S, 0.0, 0.1);
+            this.S = mb.RAsDouble();
             this.x += d0;
-            double PDoubleOps = qAsDouble(s, flag ? this.l.getValue() : this.N.getValue());
+            double d1 = qAsDouble(s, flag ? this.l.getValue() : this.N.getValue());
             class_243 class_243 = class_310.field_1724.method_5836(arg1);
             class_243 class_243x = class_310.field_1724.method_18798();
             float f = (float)Math.toRadians(class_310.field_1724.method_5705(arg1));
@@ -240,15 +242,15 @@ public final class Pets extends Module {
 
             class_243 class_243xx = switch (arg48) {
                case "Orbit" -> class_243.method_1031(
-                  Math.cos(this.x * 0.9) * 1.3 * PDoubleOps, -0.15 + Math.sin(this.x * 1.7) * 0.15, Math.sin(this.x * 0.9) * 1.3 * PDoubleOps
+                  Math.cos(this.x * 0.9) * 1.3 * d1, -0.15 + Math.sin(this.x * 1.7) * 0.15, Math.sin(this.x * 0.9) * 1.3 * d1
                );
-               case "Behind" -> class_243.method_1019(fwd.method_1021(-1.4 * PDoubleOps)).method_1019(right.method_1021(0.35)).method_1031(0.0, -0.95, 0.0);
-               default -> class_243.method_1019(fwd.method_1021(0.72 * PDoubleOps)).method_1019(right.method_1021(-0.35)).method_1031(0.0, 0.28 * PDoubleOps, 0.0);
+               case "Behind" -> class_243.method_1019(fwd.method_1021(-1.4 * d1)).method_1019(right.method_1021(0.35)).method_1031(0.0, -0.95, 0.0);
+               default -> class_243.method_1019(fwd.method_1021(0.72 * d1)).method_1019(right.method_1021(-0.35)).method_1031(0.0, 0.28 * d1, 0.0);
             };
             class_3965 class_3965 = class_310.field_1687
                .method_17742(new class_3959(class_243, class_243xx, class_3960.field_17558, class_242.field_1348, class_310.field_1724));
             if (class_3965.method_17783() == class_240.field_1332) {
-               class_243xx = class_3965.method_17784().method_1020(class_243xx.method_1020(class_243).method_1029().method_1021(0.3 * PDoubleOps));
+               class_243xx = class_3965.method_17784().method_1020(class_243xx.method_1020(class_243).method_1029().method_1021(0.3 * d1));
             }
 
             if (this.J == null || this.J.method_1025(class_243xx) > 400.0) {
@@ -280,20 +282,20 @@ public final class Pets extends Module {
             this.K = this.K + MAsFloat(f1 - this.K) * (float)Math.min(1.0, d0 * 6.0);
             this.Z = this.Z + ((float)Math.clamp(-this.T.field_1351 * 0.35, -0.6, 0.6) - this.Z) * (float)Math.min(1.0, d0 * 5.0);
             class_243 class_243xxx = this.J
-               .method_1031(0.0, Math.sin(this.x * 2.1) * 0.05 * PDoubleOps + (!flag1 && this.D < 1.0 ? Math.sin(this.D * 3.141592653589793) * 0.12 * PDoubleOps : 0.0), 0.0);
+               .method_1031(0.0, Math.sin(this.x * 2.1) * 0.05 * d1 + (!flag1 && this.D < 1.0 ? Math.sin(this.D * 3.141592653589793) * 0.12 * d1 : 0.0), 0.0);
             class_243 class_243xxxx = (class_310.field_1765 != null && class_310.field_1765.method_17783() != class_240.field_1333
                   ? class_310.field_1765.method_17784()
                   : class_243.method_1019(class_310.field_1724.method_5828(arg1).method_1021(6.0)))
                .method_1020(class_243xxx);
             double d3 = MAsFloat((float)(Math.atan2(-class_243xxxx.field_1352, class_243xxxx.field_1350) - this.K));
-            double VoidPredicate3 = -Math.atan2(class_243xxxx.field_1351, class_243xxxx.method_37267());
+            double d4 = -Math.atan2(class_243xxxx.field_1351, class_243xxxx.method_37267());
             int i = Math.abs(d3) < 1.6 ? 1 : 0;
             this.F = this.F + ((i != 0 ? Math.clamp(d3, -1.1, 1.1) : Math.sin(this.x * 0.6) * 0.35) - this.F) * (1.0 - Math.exp(-4.0 * d0));
-            this.b = this.b + ((i != 0 ? Math.clamp(VoidPredicate3, -0.6, 0.6) : 0.0) - this.b) * (1.0 - Math.exp(-4.0 * d0));
+            this.b = this.b + ((i != 0 ? Math.clamp(d4, -0.6, 0.6) : 0.0) - this.b) * (1.0 - Math.exp(-4.0 * d0));
             this.W = this.W + (Math.clamp((d2 - 2.5) / 3.0, 0.0, 1.0) - this.W) * Math.min(1.0, d0 * 3.0);
             this.e = this.e + (6.5 + Math.min(d2, 2.5) * 0.6 - this.W * 3.0 - this.e) * Math.min(1.0, d0 * 2.0);
             this.n = (this.n + d0 * this.e) % 6.283185307179586;
-            double Obf_37bd83b7 = Math.sin(this.n) * (1.0 - this.W * 0.75) + this.W * 0.15;
+            double d5 = Math.sin(this.n) * (1.0 - this.W * 0.75) + this.W * 0.15;
             int j = class_310.field_1690.method_31044().method_31034() && !this.a.getValue() ? 0 : 1;
             if (j != 0) {
                if (flag1) {
@@ -306,7 +308,7 @@ public final class Pets extends Module {
                double d6;
                if (flag1) {
                   k = -1;
-                  l = AutoCloseableResource.w;
+                  l = bd.w;
                   d6 = this.R.getValue() ? 0.5 : 0.0;
                } else if (flag) {
                   int i1 = switch (s) {
@@ -320,7 +322,7 @@ public final class Pets extends Module {
                   String arg53 = this.X.getValue();
 
                   l = switch (arg53) {
-                     case "Theme" -> AutoCloseableResource.w;
+                     case "Theme" -> bd.w;
                      case "Custom" -> this.u.getValue();
                      default -> i1;
                   };
@@ -338,7 +340,7 @@ public final class Pets extends Module {
                   while (this.r >= 1.0) {
                      this.r--;
                      class_243 class_243xxxxx = class_243xxx.method_1031(
-                        this.A.nextGaussian() * 0.06 * PDoubleOps, this.A.nextGaussian() * 0.06 * PDoubleOps, this.A.nextGaussian() * 0.06 * PDoubleOps
+                        this.A.nextGaussian() * 0.06 * d1, this.A.nextGaussian() * 0.06 * d1, this.A.nextGaussian() * 0.06 * d1
                      );
                      this.f.addLast(new Pets.Type_v(class_243xxxxx, this.x, 0.8 + this.A.nextDouble() * 0.8, 0.8 + this.A.nextDouble() * 0.8));
 
@@ -359,10 +361,10 @@ public final class Pets extends Module {
                   );
                class_243 class_243xxxxx = class_3965x.method_17783() == class_240.field_1332 ? class_3965x.method_17784().method_1031(0.0, 0.012, 0.0) : null;
                double d8 = class_243xxxxx == null ? 0.0 : Math.pow(Math.max(0.0, 1.0 - (class_243xxx.field_1351 - class_243xxxxx.field_1351) / 4.5), 2.0) * 0.4;
-               Matrix4f matrix4f = new Matrix4f(XVoidOps.CAsMatrix4fc()).mul(XVoidOps.VAsMatrix4fc());
+               Matrix4f matrix4f = new Matrix4f(w3.CAsMatrix4fc()).mul(w3.VAsMatrix4fc());
                Vector3f vector3f = new Quaternionf(arg2.field_63081).transform(new Vector3f(0.0F, 1.0F, 0.0F));
-               lol.lunexsolutions.Obf_37bd83b7.Type_e Obf_37bd83b7$type_e = lol.lunexsolutions.Obf_37bd83b7.vAsD5_Type_e(
-                  class_243xxx.method_1031(0.0, 0.32 * PDoubleOps, 0.0),
+               lol.lunexsolutions.d5.Type_e d5$type_e = lol.lunexsolutions.d5.vAsD5_Type_e(
+                  class_243xxx.method_1031(0.0, 0.32 * d1, 0.0),
                   arg2.field_63078,
                   matrix4f,
                   vector3f,
@@ -370,12 +372,12 @@ public final class Pets extends Module {
                   class_310.method_22683().method_4502(),
                   false
                );
-               if (Obf_37bd83b7$type_e != null) {
+               if (d5$type_e != null) {
                   this.g = System.nanoTime();
                }
 
-               double Obf_e9a65e8b = this.D < 1.0 ? (1.0 - Math.pow(1.0 - this.D, 3.0)) * 3.141592653589793 * 2.0 : 0.0;
-               Quaternionf quaternionf = flag1 ? new Quaternionf().rotationY(-this.K) : new Quaternionf().rotationY((float)(-this.K + Obf_e9a65e8b)).rotateX(this.Z);
+               double d7 = this.D < 1.0 ? (1.0 - Math.pow(1.0 - this.D, 3.0)) * 3.141592653589793 * 2.0 : 0.0;
+               Quaternionf quaternionf = flag1 ? new Quaternionf().rotationY(-this.K) : new Quaternionf().rotationY((float)(-this.K + d7)).rotateX(this.Z);
                this.z = new Pets.Type_w(
                   s,
                   pets$type_t.f.getValue(),
@@ -383,10 +385,10 @@ public final class Pets extends Module {
                   class_243xxx,
                   arg2.field_63078.method_1020(class_243xxx).method_1029(),
                   quaternionf,
-                  PDoubleOps,
+                  d1,
                   this.x,
                   d2,
-                  Obf_37bd83b7,
+                  d5,
                   this.F,
                   this.b,
                   Math.max(this.c, this.M),
@@ -396,7 +398,7 @@ public final class Pets extends Module {
                   class_243xxxxx,
                   d8,
                   List.copyOf(this.f),
-                  Obf_37bd83b7$type_e
+                  d5$type_e
                );
             }
          }
@@ -416,28 +418,28 @@ public final class Pets extends Module {
    }
 
    public boolean TAsBoolean() {
-      return this.isEnabled() && true ? this.z != null && this.z.glowStrength > 0.0 : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(548) == 1553580665 ? this.z != null && this.z.glowStrength > 0.0 : false;
    }
 
-   public void JDoubleOps(EffectGeometryRenderer arg1, boolean arg2) {
-      if (this.isEnabled() && true) {
+   public void JAsVoid(EffectGeometryRenderer arg1, boolean arg2) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(549) == 1256450761) {
          Pets.Type_w pets$type_w = this.z;
          if (pets$type_w != null && (!arg2 || !(pets$type_w.glowStrength <= 0.0))) {
             if (!arg2 && pets$type_w.shadow != null) {
-               arg1.oAsVoid(pets$type_w.shadow, 0.18 * pets$type_w.scale, 0.16 * pets$type_w.scale, Obf_fb0f88b2.Obf_fb0f88b2(-16777216, pets$type_w.shadowAlpha));
+               arg1.oAsVoid(pets$type_w.shadow, 0.18 * pets$type_w.scale, 0.16 * pets$type_w.scale, bg.XAsInt(-16777216, pets$type_w.shadowAlpha));
             }
 
-            lol.lunexsolutions.PetStyleRenderer.jAsVoid(arg1, pets$type_w, arg2);
+            lol.lunexsolutions.a.jAsVoid(arg1, pets$type_w, arg2);
 
             for (Pets.Type_v pets$type_v : pets$type_w.sparks) {
                double d0 = Math.clamp(1.0 - (pets$type_w.time - pets$type_v.birth) / pets$type_v.lifetime, 0.0, 1.0);
-               arg1.QuaternionDoubleMath(
+               arg1.BAsVoid(
                   pets$type_v.point.field_1352,
                   pets$type_v.point.field_1351 + 0.08 * (1.0 - d0),
                   pets$type_v.point.field_1350,
                   0.035 * pets$type_w.scale * d0 * pets$type_v.scale,
                   pets$type_w.time,
-                  Obf_fb0f88b2.Obf_fb0f88b2(pets$type_w.glow, d0 * d0 * pets$type_w.glowStrength)
+                  bg.XAsInt(pets$type_w.glow, d0 * d0 * pets$type_w.glowStrength)
                );
             }
          }
@@ -445,11 +447,11 @@ public final class Pets extends Module {
    }
 
    public boolean sAsBoolean(String arg1, String arg2, NotificationHud.Type_u arg3, long arg4) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(550) == 1589736692) {
          int i = switch (arg3) {
             case WARNING -> -996986;
             case DANGER -> -1415819;
-            default -> AutoCloseableResource.w;
+            default -> bd.w;
          };
          if (this.isRuntimeActive()
             && SharedRenderEffects.RAsBoolean()
@@ -487,8 +489,8 @@ public final class Pets extends Module {
       }
    }
 
-   public void XVoidOps(class_332 arg1) {
-      if (this.isEnabled() && true) {
+   public void XAsVoid(class_332 arg1) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(551) == 801848754) {
          Pets.Type_w pets$type_w = this.z;
          if (this.isRuntimeActive() && this.G.getValue() && pets$type_w != null && pets$type_w.label != null) {
             long i = System.nanoTime();
@@ -503,7 +505,7 @@ public final class Pets extends Module {
 
             if (this.s != null) {
                double d0 = (i - this.C) / 1000000.0;
-               double PDoubleOps = Math.clamp(d0 / 120.0, 0.0, 1.0) * (1.0 - Math.clamp((d0 - this.s.duration) / 220.0, 0.0, 1.0));
+               double d1 = Math.clamp(d0 / 120.0, 0.0, 1.0) * (1.0 - Math.clamp((d0 - this.s.duration) / 220.0, 0.0, 1.0));
                double d2 = Math.clamp(d0 / 220.0, 0.0, 1.0);
                double d3 = 1.0 + 2.70158 * Math.pow(d2 - 1.0, 3.0) + 1.70158 * Math.pow(d2 - 1.0, 2.0);
                String s = TextDrawing.sAsString(this.s.title, 220, TextDrawing.Type_x.MEDIUM);
@@ -517,16 +519,16 @@ public final class Pets extends Module {
                   arg1.method_51448().translate(pets$type_w.label.x(), pets$type_w.label.y());
                   arg1.method_51448().scale((float)d3, (float)d3);
                   arg1.method_51448().translate(-pets$type_w.label.x(), -pets$type_w.label.y());
-                  GuiTextureDrawing.AAsVoid(arg1, k, l, j, 34.0F, 7.0F, Obf_fb0f88b2.pAsInt(-185207568, PDoubleOps));
+                  GuiTextureDrawing.AAsVoid(arg1, k, l, j, 34.0F, 7.0F, bg.pAsInt(-185207568, d1));
                   int i1 = Math.clamp((long)Math.round(pets$type_w.label.x()), k + 10, k + j - 10);
 
                   for (int j1 = 0; j1 < 6; j1++) {
-                     arg1.method_25294(i1 - 5 + j1, l + 34 + j1, i1 + 5 - j1, l + 35 + j1, Obf_fb0f88b2.pAsInt(-185207568, PDoubleOps));
+                     arg1.method_25294(i1 - 5 + j1, l + 34 + j1, i1 + 5 - j1, l + 35 + j1, bg.pAsInt(-185207568, d1));
                   }
 
-                  GuiTextureDrawing.AAsVoid(arg1, k + 8, l + 9, 3.0F, 3.0F, 1.0F, Obf_fb0f88b2.pAsInt(this.s.color, PDoubleOps));
-                  TextDrawing.oAsVoid(arg1, s, k + 16, l + 5, Obf_fb0f88b2.pAsInt(-14539990, PDoubleOps), TextDrawing.Type_x.MEDIUM);
-                  TextDrawing.EmptyActionMarker(arg1, s1, k + 8, l + 19, Obf_fb0f88b2.pAsInt(-11381667, PDoubleOps));
+                  GuiTextureDrawing.AAsVoid(arg1, k + 8, l + 9, 3.0F, 3.0F, 1.0F, bg.pAsInt(this.s.color, d1));
+                  TextDrawing.oAsVoid(arg1, s, k + 16, l + 5, bg.pAsInt(-14539990, d1), TextDrawing.Type_x.MEDIUM);
+                  TextDrawing.CAsVoid(arg1, s1, k + 8, l + 19, bg.pAsInt(-11381667, d1));
                } finally {
                   arg1.method_51448().popMatrix();
                }
@@ -574,22 +576,22 @@ public final class Pets extends Module {
                default -> -5054483;
             };
          } else {
-            i = this.q.getValue().equals(this.q.getDefaultValue()) ? AutoCloseableResource.w : this.q.getValue();
+            i = this.q.getValue().equals(this.q.getDefaultValue()) ? bd.w : this.q.getValue();
          }
 
          String s1 = this.f.getValue();
 
          return switch (s1) {
-            case "Gold" -> Obf_fb0f88b2.xAsInt(i, -12168, 0.4);
-            case "Obsidian" -> Obf_fb0f88b2.xAsInt(i, -15724259, 0.65);
-            case "Crystal" -> Obf_fb0f88b2.xAsInt(i, -1639937, 0.25);
-            case "Silk" -> Obf_fb0f88b2.xAsInt(i, -1122056, 0.18);
+            case "Gold" -> bg.xAsInt(i, -12168, 0.4);
+            case "Obsidian" -> bg.xAsInt(i, -15724259, 0.65);
+            case "Crystal" -> bg.xAsInt(i, -1639937, 0.25);
+            case "Silk" -> bg.xAsInt(i, -1122056, 0.18);
             default -> i;
          };
       }
 
       int eAsInt() {
-         return this.s.getValue().equals(this.s.getDefaultValue()) ? AutoCloseableResource.w : this.s.getValue();
+         return this.s.getValue().equals(this.s.getDefaultValue()) ? bd.w : this.s.getValue();
       }
    }
 
@@ -616,7 +618,7 @@ public final class Pets extends Module {
       class_243 shadow,
       double shadowAlpha,
       List<Pets.Type_v> sparks,
-      Obf_37bd83b7.Type_e label
+      d5.Type_e label
    ) {
    }
 }

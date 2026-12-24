@@ -1,6 +1,6 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.SelfVisualsRenderer;
+import lol.lunexsolutions.ai;
 import lol.lunexsolutions.module.AimAssist;
 import lol.lunexsolutions.module.GrimSpeed;
 import lol.lunexsolutions.module.Speed;
@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class EntityMixin {
    @Inject(
       method = {"method_30634(DDD)V", "method_5808(DDDFF)V", "method_74862(Lnet/minecraft/class_10182;Lnet/minecraft/class_10182;Ljava/util/Set;)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void M(CallbackInfo arg1) {
       if (((Object)this) instanceof class_746 class_746) {
@@ -26,7 +26,7 @@ public class EntityMixin {
          GrimSpeed.PAsVoid(class_746);
          AimAssist.fAsVoid(class_746);
          WTap.RAsVoid(class_746);
-         SelfVisualsRenderer.uAsVoid();
+         ai.uAsVoid();
       }
    }
 }

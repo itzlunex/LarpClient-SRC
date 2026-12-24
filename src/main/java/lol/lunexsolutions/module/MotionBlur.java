@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.MotionBlurEffect;
 
@@ -25,10 +27,10 @@ public final class MotionBlur extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(380) != 1737686004) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.GenericVoidOps("MotionBlur", "Enabled; mode={}; strength={}; quality={}", this.n.getValue(), this.h.getValue(), this.G.getValue());
+         ClientLog.GAsVoid("MotionBlur", "Enabled; mode={}; strength={}; quality={}", this.n.getValue(), this.h.getValue(), this.G.getValue());
       }
    }
 

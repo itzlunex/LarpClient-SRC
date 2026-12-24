@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class InGameHudRenderScoreboardSidebarMixin {
    @Inject(
       method = {"method_55803(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void N(class_332 arg1, class_9779 arg2, CallbackInfo arg3) {
@@ -25,7 +25,7 @@ public class InGameHudRenderScoreboardSidebarMixin {
 
    @Inject(
       method = {"method_1746(Lnet/minecraft/class_332;F)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void c(class_332 arg1, float arg2, CallbackInfo arg3) {
@@ -36,7 +36,7 @@ public class InGameHudRenderScoreboardSidebarMixin {
 
    @Inject(
       method = {"method_61980(Lnet/minecraft/class_332;F)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void F(class_332 arg1, float arg2, CallbackInfo arg3) {
@@ -47,7 +47,7 @@ public class InGameHudRenderScoreboardSidebarMixin {
 
    @Inject(
       method = {"method_31977(Lnet/minecraft/class_332;Lnet/minecraft/class_2960;F)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void c(class_332 arg1, class_2960 arg2, float arg3, CallbackInfo arg4) {

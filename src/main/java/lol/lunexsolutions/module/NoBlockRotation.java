@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import net.minecraft.class_310;
 
@@ -14,13 +16,13 @@ public final class NoBlockRotation extends Module {
    }
 
    public static boolean EAsBoolean() {
-      return f != null && f.isEnabled() && true ? M : false;
+      return f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(320) == 178458259 ? M : false;
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(321) != 343449446) {
+         throw new AuthorizationChangedException();
       } else {
          M = true;
          this.lAsVoid();
@@ -37,7 +39,7 @@ public final class NoBlockRotation extends Module {
       class_310 class_310 = getMc();
       if (class_310 != null && class_310.field_1687 != null && class_310.field_1769 != null) {
          class_310.field_1769.method_3279();
-         ClientLog.XVoidOps("Terrain", "No Block Rotation: {} uniform seed; rebuilding chunk models", M ? "enabled" : "disabled");
+         ClientLog.XAsVoid("Terrain", "No Block Rotation: {} uniform seed; rebuilding chunk models", M ? "enabled" : "disabled");
       }
    }
 }

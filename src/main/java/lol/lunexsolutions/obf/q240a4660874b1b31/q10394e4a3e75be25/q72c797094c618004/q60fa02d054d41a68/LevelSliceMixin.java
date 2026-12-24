@@ -22,7 +22,7 @@ public abstract class LevelSliceMixin {
          ret = class_2680.class,
          value = "getBlockState"
       )},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true,
       remap = false
    )

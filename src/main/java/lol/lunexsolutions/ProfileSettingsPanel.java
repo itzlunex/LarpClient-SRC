@@ -14,16 +14,16 @@ import net.minecraft.class_310;
 import net.minecraft.class_332;
 
 public final class ProfileSettingsPanel extends SettingsPanel {
-   final PlatformService PlayerInputHelper = PlatformService.x;
+   final PlatformService wq = PlatformService.x;
    final ProfileManager wv = LunexSolutions.CAsLunexSolutions().fAsBo();
    final ProfileImportPreview wI = new ProfileImportPreview(this);
-   private final Bv p = new Bv(this);
+   private final bv p = new bv(this);
    String Z = "";
    String Y = "";
    String G = "";
-   boolean Wg;
+   boolean wg;
    boolean wf;
-   private boolean Ww;
+   private boolean ww;
    private boolean wU;
    private String wX = "";
    private String L = "";
@@ -31,7 +31,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
    private Runnable f;
    private String A = "";
    private String wo = "Confirm";
-   private String AnimationStateTracker = "";
+   private String wz = "";
    private String U = "Cancel";
    private boolean wO;
    private final List<ActionButton> w = new ArrayList<>();
@@ -43,8 +43,8 @@ public final class ProfileSettingsPanel extends SettingsPanel {
    private int u;
    private int j;
    private int y = 62;
-   private final W2 F = new W2(0.0);
-   private final Dr<JsonObject> I = new Dr<>(var1x -> this.JAsMinecraftClient().execute(var1x), this::fAsBoolean);
+   private final w2 F = new w2(0.0);
+   private final dr<JsonObject> I = new dr<>(var1x -> this.JAsMinecraftClient().execute(var1x), this::fAsBoolean);
 
    ProfileSettingsPanel(ClickGuiScreen arg1) {
       super("Configs");
@@ -73,7 +73,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
 
    ActionButton OAsQo(String arg1, Runnable arg2) {
       return this.MAsQo(arg1, () -> {
-         if (!this.Wg) {
+         if (!this.wg) {
             this.NAsVoid(arg2);
          }
       });
@@ -81,7 +81,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
 
    protected ActionButton option(String arg1, String arg2, Runnable arg3) {
       return super.tAsQo(arg1, arg2, () -> {
-         if (!this.Wg) {
+         if (!this.wg) {
             this.NAsVoid(arg3);
          }
       });
@@ -89,7 +89,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
 
    ActionButton rAsQo(String arg1, Runnable arg2) {
       return this.fAsQo(arg1, () -> {
-         if (!this.Wg) {
+         if (!this.wg) {
             this.NAsVoid(arg2);
          }
       });
@@ -107,9 +107,9 @@ public final class ProfileSettingsPanel extends SettingsPanel {
       return textinputwidget;
    }
 
-   void ItemStackHelper(String arg1, String arg2, boolean arg3, Runnable arg4) {
+   void FAsVoid(String arg1, String arg2, boolean arg3, Runnable arg4) {
       ActionButton actionbutton = new ActionButton(arg1, () -> {
-         if (!this.Wg) {
+         if (!this.wg) {
             this.Y = "";
             this.sAsVoid();
             this.NAsVoid(arg4);
@@ -127,7 +127,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
       if (!this.w.isEmpty()) {
          ActionButton actionbutton = this.w.getLast();
          ActionButton actionbutton1 = new ActionButton(arg1, () -> {
-            if (!this.Wg) {
+            if (!this.wg) {
                this.NAsVoid(arg2);
             }
          });
@@ -139,9 +139,9 @@ public final class ProfileSettingsPanel extends SettingsPanel {
       }
    }
 
-   private void JDoubleOps(String arg1, Runnable arg2) {
+   private void JAsVoid(String arg1, Runnable arg2) {
       ActionButton actionbutton = new ActionButton(arg1, () -> {
-         if (!this.Wg) {
+         if (!this.wg) {
             this.NAsVoid(arg2);
          }
       });
@@ -166,12 +166,12 @@ public final class ProfileSettingsPanel extends SettingsPanel {
 
    @Override
    protected void build() {
-      this.JDoubleOps();
+      this.JAsVoid();
       this.w.clear();
       this.e.clear();
       this.wT.clear();
       this.wA = this.wY = null;
-      this.O = this.Ww || this.wf || this.wI.m != null || this.o != null || !this.wX.isEmpty() || this.WAsBoolean();
+      this.O = this.ww || this.wf || this.wI.m != null || this.o != null || !this.wX.isEmpty() || this.WAsBoolean();
       this.pAsVoid("My Configs", !this.wU, () -> this.EAsVoid("My Configs"));
       this.pAsVoid("Discover", this.wU, () -> this.EAsVoid("Discover"));
       this.wB = new TextInputWidget(this.wU ? "Search this page of configs..." : "Search configs...", var1x -> {
@@ -186,46 +186,46 @@ public final class ProfileSettingsPanel extends SettingsPanel {
       this.wB.W = this.wU ? this.p.k : this.G;
       this.Q.add(this.wB);
       if (!this.wU) {
-         this.JDoubleOps("Save as new config", () -> this.WAsVoid("New", ""));
-         this.JDoubleOps("Import config", () -> {
+         this.JAsVoid("Save as new config", () -> this.WAsVoid("New", ""));
+         this.JAsVoid("Import config", () -> {
             this.wf = true;
             this.s = 0;
             this.build();
             if (this.wY != null) {
-               this.Obf_863015af(this.wY);
+               this.TAsVoid(this.wY);
             }
          });
          if (this.P != null && !this.P.columns()) {
-            this.JDoubleOps("More", () -> {
-               this.Ww = true;
+            this.JAsVoid("More", () -> {
+               this.ww = true;
                this.s = 0;
                this.build();
             });
          } else {
-            this.JDoubleOps("Refresh shared", () -> this.wI.Obf_863015af(false));
-            if (this.PlayerInputHelper.SAsBoolean()) {
-               this.JDoubleOps(this.wI.W ? "Regular storage" : "Experimental storage", this::WAsVoid);
+            this.JAsVoid("Refresh shared", () -> this.wI.TAsVoid(false));
+            if (this.wq.SAsBoolean()) {
+               this.JAsVoid(this.wI.W ? "Regular storage" : "Experimental storage", this::WAsVoid);
             }
          }
 
          if (!this.Y.isEmpty()) {
-            this.JDoubleOps("Copy share code", () -> {
+            this.JAsVoid("Copy share code", () -> {
                this.JAsMinecraftClient().field_1774.method_1455(this.Y);
                this.Z = "Share code copied to clipboard.";
             });
          }
       } else {
-         this.JDoubleOps("Refresh", this.p::ItemStackHelper);
-         this.JDoubleOps("Previous", () -> {
+         this.JAsVoid("Refresh", this.p::FAsVoid);
+         this.JAsVoid("Previous", () -> {
             if (this.p.y > 0) {
                this.p.y = Math.max(0, this.p.y - 30);
-               this.p.ItemStackHelper();
+               this.p.FAsVoid();
             }
          });
-         this.JDoubleOps("Next", () -> {
+         this.JAsVoid("Next", () -> {
             if (this.p.y + 30 < this.p.F) {
                this.p.y += 30;
-               this.p.ItemStackHelper();
+               this.p.FAsVoid();
             }
          });
          this.e.get(1).B = this.p.y > 0;
@@ -238,18 +238,18 @@ public final class ProfileSettingsPanel extends SettingsPanel {
          this.wI.yAsVoid();
       }
 
-      if (this.Ww) {
+      if (this.ww) {
          this.QAsVoid("Shared configs", "");
          this.option("Refresh shared", "Add your uploaded configs to this list", () -> {
-            this.Ww = false;
-            this.wI.Obf_863015af(false);
+            this.ww = false;
+            this.wI.TAsVoid(false);
          });
-         if (this.PlayerInputHelper.SAsBoolean()) {
+         if (this.wq.SAsBoolean()) {
             this.option(
                this.wI.W ? "Regular storage" : "Experimental storage",
                this.wI.W ? "Show your regular shared configs" : "Show configs in experimental storage",
                () -> {
-                  this.Ww = false;
+                  this.ww = false;
                   this.WAsVoid();
                }
             );
@@ -266,10 +266,10 @@ public final class ProfileSettingsPanel extends SettingsPanel {
             this.build();
          });
          if (this.f != null) {
-            this.rAsQo(this.AnimationStateTracker, () -> this.QuaternionDoubleMath(this.f));
+            this.rAsQo(this.wz, () -> this.BAsVoid(this.f));
          }
 
-         ActionButton actionbutton = this.rAsQo(this.wo, () -> this.QuaternionDoubleMath(this.o));
+         ActionButton actionbutton = this.rAsQo(this.wo, () -> this.BAsVoid(this.o));
          actionbutton.p = true;
          actionbutton.A = this.wO;
       } else if (this.wI.m != null) {
@@ -311,7 +311,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
 
       for (GuiWidget guiwidget : this.Q) {
          if (!(guiwidget instanceof SectionHeaderWidget)) {
-            guiwidget.B = guiwidget.B & !this.Wg;
+            guiwidget.B = guiwidget.B & !this.wg;
          }
       }
 
@@ -322,9 +322,9 @@ public final class ProfileSettingsPanel extends SettingsPanel {
 
    private void WAsVoid() {
       this.wI.W = !this.wI.W;
-      this.wI.XVoidOps();
+      this.wI.XAsVoid();
       this.wI.D = List.of();
-      this.wI.Obf_863015af(false);
+      this.wI.TAsVoid(false);
    }
 
    void EAsVoid() {
@@ -336,7 +336,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
       this.u = 0;
       this.build();
       if (i != 0) {
-         this.Obf_863015af(this.wB);
+         this.TAsVoid(this.wB);
       }
    }
 
@@ -346,7 +346,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
       this.s = 0;
       this.build();
       if (this.wA != null) {
-         this.Obf_863015af(this.wA);
+         this.TAsVoid(this.wA);
       }
    }
 
@@ -375,21 +375,21 @@ public final class ProfileSettingsPanel extends SettingsPanel {
    }
 
    void EAsVoid(String arg1) {
-      if (!this.Wg) {
+      if (!this.wg) {
          this.sAsVoid();
          this.wU = arg1.equals("Discover");
          this.wI.m = null;
          this.wf = false;
-         this.Ww = false;
+         this.ww = false;
          this.wX = "";
          this.o = null;
          this.p.bAsVoid();
          this.s = this.u = 0;
          this.Y = "";
          this.Z = "";
-         ClientLog.GenericVoidOps("GUI", "Configs switched to {}", this.wU ? "Discover" : "My Configs");
+         ClientLog.GAsVoid("GUI", "Configs switched to {}", this.wU ? "Discover" : "My Configs");
          if (this.wU && !this.p.n) {
-            this.p.ItemStackHelper();
+            this.p.FAsVoid();
          } else {
             this.build();
          }
@@ -404,7 +404,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
       this.hAsVoid(arg1, arg2, arg3, "", null);
    }
 
-   void RenderKStage(String arg1, String arg2, Runnable arg3) {
+   void KAsVoid(String arg1, String arg2, Runnable arg3) {
       this.hAsVoid(arg1, arg2, arg3, "", null);
       this.wO = true;
       this.build();
@@ -416,7 +416,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
       this.o = arg3;
       this.wO = false;
       this.U = "Cancel";
-      this.AnimationStateTracker = arg4;
+      this.wz = arg4;
       this.f = arg5;
       this.s = 0;
       this.build();
@@ -428,43 +428,43 @@ public final class ProfileSettingsPanel extends SettingsPanel {
       this.build();
    }
 
-   private void QuaternionDoubleMath(Runnable arg1) {
+   private void BAsVoid(Runnable arg1) {
       this.o = this.f = null;
       this.wf = false;
       arg1.run();
    }
 
    void iAsVoid(String arg1, CompletableFuture<JsonObject> arg2, Consumer<JsonObject> arg3) {
-      if (this.Wg) {
+      if (this.wg) {
          arg2.cancel(true);
       } else {
-         this.Wg = true;
+         this.wg = true;
          this.Z = arg1;
          this.build();
-         NotificationCategory.EmptyActionMarker("API", NotificationCategory.Type_o.REQUEST_STARTED);
+         NotificationCategory.CAsVoid("API", NotificationCategory.Type_o.REQUEST_STARTED);
          this.I.BAsBoolean(arg2, (var3xx, arg4) -> {
-            this.Wg = false;
+            this.wg = false;
             if (arg4 != null) {
-               NotificationCategory.EmptyActionMarker("API", NotificationCategory.Type_o.REQUEST_FAILED);
-               this.Z = this.PlayerInputHelper.SAsString(arg4);
+               NotificationCategory.CAsVoid("API", NotificationCategory.Type_o.REQUEST_FAILED);
+               this.Z = this.wq.SAsString(arg4);
                ClientLog.oAsVoid("API", "Config request failed: {}", this.Z);
                AuthException authexception = PlatformService.BAsAh(arg4);
                if (authexception.GAsString().equals("REVISION_CONFLICT") && !arg1.equals("Loading cloud items...")) {
-                  this.wI.Obf_863015af(true);
+                  this.wI.TAsVoid(true);
                   return;
                }
 
                if (authexception.vAsInt() == 403 && this.wI.W) {
-                  this.wI.JDoubleOps();
+                  this.wI.JAsVoid();
                }
 
                if (authexception.vAsInt() == 401 || authexception.vAsInt() == 503 || authexception.GAsString().equals("NETWORK")) {
-                  this.PlayerInputHelper.YAsCompletableFuture();
+                  this.wq.YAsCompletableFuture();
                }
             } else {
                try {
                   arg3.accept(var3xx);
-                  NotificationCategory.EmptyActionMarker("API", NotificationCategory.Type_o.REQUEST_SUCCEEDED);
+                  NotificationCategory.CAsVoid("API", NotificationCategory.Type_o.REQUEST_SUCCEEDED);
                } catch (RuntimeException runtimeexception) {
                   this.Z = "Invalid server response. Nothing was loaded locally.";
                   ClientLog.oAsVoid("API", "Invalid config response: {}", runtimeexception.toString());
@@ -505,27 +505,27 @@ public final class ProfileSettingsPanel extends SettingsPanel {
       int l = Math.min(180, Math.max(1, j - k));
       this.wB.bounds(i + k, this.P.bodyTop(), l);
       this.wB.F = 20;
-      PetMaterialCache.Type_u j$type_u = lol.lunexsolutions.PetMaterialCache.LAsJ_Type_u(j, this.e.stream().map(arg0 -> TextDrawing.jAsInt(arg0.X, TextDrawing.Type_s.HELP) + 12).toList());
+      j.Type_u j$type_u = lol.lunexsolutions.j.LAsJ_Type_u(j, this.e.stream().map(arg0 -> TextDrawing.jAsInt(arg0.X, TextDrawing.Type_s.HELP) + 12).toList());
       this.y = 27 + j$type_u.height() + 8;
 
       for (int i1 = 0; i1 < this.e.size(); i1++) {
          ActionButton actionbutton = this.e.get(i1);
-         PetMaterialCache.Type_m j$type_m = j$type_u.cells().get(i1);
+         j.Type_m j$type_m = j$type_u.cells().get(i1);
          actionbutton.l = true;
          actionbutton.bounds(i + j$type_m.x(), this.P.bodyTop() + 27 + j$type_m.y(), j$type_m.width());
          actionbutton.F = 24;
       }
 
       super.layout();
-      O1 O1 = lol.lunexsolutions.O1.calculate(j, this.w.size());
+      o1 o1 = lol.lunexsolutions.o1.calculate(j, this.w.size());
       int k1 = Math.max(1, this.P.bottom() - this.bodyTop());
-      this.j = O1.height();
+      this.j = o1.height();
       this.u = Math.clamp((long)this.u, 0, Math.max(0, this.j - k1));
       int l1 = (int)Math.round(this.F.bAsDouble(this.u, 150));
 
       for (int j1 = 0; j1 < this.w.size(); j1++) {
          ActionButton actionbutton1 = this.w.get(j1);
-         actionbutton1.bounds(i + O1.xAsInt(j1), this.bodyTop() + O1.yAsInt(j1) - l1, O1.cardWidth());
+         actionbutton1.bounds(i + o1.xAsInt(j1), this.bodyTop() + o1.yAsInt(j1) - l1, o1.cardWidth());
          actionbutton1.F = 48;
          List list = this.wT.getOrDefault(actionbutton1, List.of());
          rAsVoid(actionbutton1, list);
@@ -556,7 +556,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
          TextDrawing.zAsString("Configs", Math.max(1, this.wB.k - this.P.contentX() - 6), TextDrawing.Type_s.TITLE),
          this.P.contentX(),
          this.P.bodyTop() + 3,
-         AutoCloseableResource.u,
+         bd.u,
          TextDrawing.Type_s.TITLE
       );
       this.wB.render(arg1, arg2, arg3);
@@ -585,7 +585,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
 
       GuiDrawing.aAsVoid(arg1, this.UAsInt() - 3, this.bodyTop(), Math.max(1, this.P.bottom() - this.bodyTop()), this.j, (int)Math.round(this.F.yAsDouble()));
       if (this.w.isEmpty()) {
-         TextDrawing.UAsVoid(arg1, this.Wg ? "Loading..." : "No configs found", this.P.contentX() + 8, this.bodyTop() + 8, AutoCloseableResource.e);
+         TextDrawing.UAsVoid(arg1, this.wg ? "Loading..." : "No configs found", this.P.contentX() + 8, this.bodyTop() + 8, bd.e);
       }
    }
 
@@ -634,13 +634,13 @@ public final class ProfileSettingsPanel extends SettingsPanel {
 
    @Override
    protected void dismissDialog() {
-      if (this.O && !this.Wg) {
-         if (this.WAsBoolean() && !this.Ww && this.o == null && this.wI.m == null && !this.wf && this.wX.isEmpty()) {
+      if (this.O && !this.wg) {
+         if (this.WAsBoolean() && !this.ww && this.o == null && this.wI.m == null && !this.wf && this.wX.isEmpty()) {
             this.wI.b = null;
             this.wI.S = null;
             this.p.bAsVoid();
-         } else if (this.Ww) {
-            this.Ww = false;
+         } else if (this.ww) {
+            this.ww = false;
          } else if (this.o != null) {
             this.o = this.f = null;
          } else if (this.wI.m != null) {
@@ -656,7 +656,7 @@ public final class ProfileSettingsPanel extends SettingsPanel {
 
    @Override
    public boolean method_25404(class_11908 arg1) {
-      if (arg1.comp_4795() == 256 && this.O && !this.Wg) {
+      if (arg1.comp_4795() == 256 && this.O && !this.wg) {
          this.dismissDialog();
          return true;
       } else {
@@ -665,12 +665,12 @@ public final class ProfileSettingsPanel extends SettingsPanel {
    }
 
    public void method_25393() {
-      this.p.EmptyActionMarker();
+      this.p.CAsVoid();
    }
 
    @Override
    void suspend() {
-      this.Wg = false;
+      this.wg = false;
       this.I.dAsVoid();
       super.suspend();
    }

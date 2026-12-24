@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class AbstractBlockStateGetRenderingSeedMixin {
    @Inject(
       method = {"method_26190(Lnet/minecraft/class_2338;)J"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void c(class_2338 arg1, CallbackInfoReturnable<Long> arg2) {

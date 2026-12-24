@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ClientPlayerEntityAddCritParticlesMixin {
    @Inject(
       method = {"method_7277(Lnet/minecraft/class_1297;)V", "method_7304(Lnet/minecraft/class_1297;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void g(class_1297 arg1, CallbackInfo arg2) {

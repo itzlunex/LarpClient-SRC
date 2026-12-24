@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class InGameHudMethod_55439Mixin {
    @ModifyExpressionValue(
       method = {"method_55439(Lnet/minecraft/class_269;Lnet/minecraft/class_9022;Lnet/minecraft/class_9011;)Lnet/minecraft/class_329$class_9016;"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_268;method_1142(Lnet/minecraft/class_270;Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;"
       )}
@@ -31,7 +31,7 @@ public class InGameHudMethod_55439Mixin {
 
    @ModifyExpressionValue(
       method = {"method_55439(Lnet/minecraft/class_269;Lnet/minecraft/class_9022;Lnet/minecraft/class_9011;)Lnet/minecraft/class_329$class_9016;"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_9011;method_55386(Lnet/minecraft/class_9022;)Lnet/minecraft/class_5250;"
       )}
@@ -45,7 +45,7 @@ public class InGameHudMethod_55439Mixin {
 
    @Inject(
       method = {"method_1757(Lnet/minecraft/class_332;Lnet/minecraft/class_266;)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void z(class_332 arg1, class_266 arg2, CallbackInfo arg3) {
       FakePay.aAsVoid(arg2);

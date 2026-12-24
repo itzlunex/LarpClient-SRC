@@ -147,7 +147,7 @@ public final class UpdateRuntime {
          boolean flag = service.snapshot().state() == UpdateService.State.QUEUED;
          service.close();
          if (flag) {
-            try (InputStream inputstream = UpdateRuntime.class.getResourceAsStream("/assets/lunexsolutions/updates/LunexUpdater.jar")) {
+            try (InputStream inputstream = UpdateRuntime.class.getResourceAsStream("/assets/lunexsolutions/updates/LarpUpdater.jar")) {
                if (inputstream == null) {
                   throw new IOException("Bundled installer is missing");
                }
@@ -158,7 +158,7 @@ public final class UpdateRuntime {
                }
 
                service.launchInstaller(abyte, installerJava());
-               ClientLog.GenericVoidOps(
+               ClientLog.GAsVoid(
                   "Updates",
                   "Installer started; version {} installs after Minecraft exits (config/lunexsolutions/updates/installer.log)",
                   service.snapshot().release().version()

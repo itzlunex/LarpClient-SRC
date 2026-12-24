@@ -34,7 +34,7 @@ public abstract class SoundSystemMixin {
 
    @Inject(
       method = {"method_4857()V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void K(CallbackInfo arg1) {
       if (Removals.KAsRemovals() != null && (Removals.KAsRemovals().isRuntimeActive() || !this.e.isEmpty())) {
@@ -56,7 +56,7 @@ public abstract class SoundSystemMixin {
 
    @Inject(
       method = {"method_4854(Lnet/minecraft/class_1113;)Lnet/minecraft/class_1140$class_11518;"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void M(class_1113 arg1, CallbackInfoReturnable<class_11518> arg2) {
@@ -67,7 +67,7 @@ public abstract class SoundSystemMixin {
 
    @Inject(
       method = {"method_4853(Lnet/minecraft/class_1113;)F"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private void m(class_1113 arg1, CallbackInfoReturnable<Float> arg2) {

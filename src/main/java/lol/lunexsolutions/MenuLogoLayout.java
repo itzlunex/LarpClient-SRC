@@ -38,16 +38,16 @@ public final class MenuLogoLayout {
    }
 
    public static int mAsInt() {
-      return AutoCloseableResource.w;
+      return bd.w;
    }
 
    public static void aAsVoid(class_332 arg0, String arg1, int arg2, int arg3, int arg4, boolean arg5) {
       int i = xAsInt(arg2);
       int j = arg3 - i;
-      GuiTextureDrawing.EmptyActionMarker(arg0, j, arg4, i, 17, zAsInt());
+      GuiTextureDrawing.CAsVoid(arg0, j, arg4, i, 17, zAsInt());
       yAsVoid(arg0, j, arg4, i, 17, 0);
-      GuiTextureDrawing.mAsVoid(arg0, arg5 ? arg3 - 2 : j, arg4, 2, 17, AutoCloseableResource.w, Obf_fb0f88b2.xAsInt(AutoCloseableResource.w, -1, 0.45));
-      HudRenderer.aAsVoid(arg0, arg1, j + (arg5 ? 5 : 7), arg4 + 3, AutoCloseableResource.w);
+      GuiTextureDrawing.mAsVoid(arg0, arg5 ? arg3 - 2 : j, arg4, 2, 17, bd.w, bg.xAsInt(bd.w, -1, 0.45));
+      ww.aAsVoid(arg0, arg1, j + (arg5 ? 5 : 7), arg4 + 3, bd.w);
    }
 
    private static List<MenuLogoLayout.Type_z> OAsList(String arg0, String arg1, String arg2, String arg3) {
@@ -118,9 +118,9 @@ public final class MenuLogoLayout {
             }
 
             if (menulogolayout$type_z.kind() == MenuLogoLayout.Type_b.TIME) {
-               Obf_5819aee9(arg0, menulogolayout$type_z.label(), j1, k1, d0);
+               YAsVoid(arg0, menulogolayout$type_z.label(), j1, k1, d0);
             } else {
-               HudRenderer.fAsVoid(arg0, menulogolayout$type_z.label(), j1, k1, 13.0, -1);
+               ww.fAsVoid(arg0, menulogolayout$type_z.label(), j1, k1, 13.0, -1);
             }
 
             j1 = l1 + menulogolayout$type_z.width() + 14;
@@ -134,20 +134,20 @@ public final class MenuLogoLayout {
 
       for (int i = 0; i < 3; i++) {
          int j = 4 + (int)Math.round(10.0 * (0.5 + 0.5 * Math.sin(arg3 * adouble[i] + adouble1[i])));
-         RoundedShapePipeline.nAsVoid(arg0, arg1 + i * 4, arg2 + 14 - j, 3.0F, j, 1.0F, AutoCloseableResource.w);
+         RoundedShapePipeline.nAsVoid(arg0, arg1 + i * 4, arg2 + 14 - j, 3.0F, j, 1.0F, bd.w);
       }
    }
 
-   private static void Obf_5819aee9(class_332 arg0, String arg1, int arg2, int arg3, double arg4) {
+   private static void YAsVoid(class_332 arg0, String arg1, int arg2, int arg3, double arg4) {
       int i = arg1.indexOf(58);
       if (i < 0) {
-         HudRenderer.fAsVoid(arg0, arg1, arg2, arg3, 13.0, -1);
+         ww.fAsVoid(arg0, arg1, arg2, arg3, 13.0, -1);
       } else {
          String s = arg1.substring(0, i + 1);
          double d0 = 0.55 + 0.45 * Math.cos(arg4 * 3.141592653589793 * 2.0);
-         HudRenderer.fAsVoid(arg0, arg1.substring(0, i), arg2, arg3, 13.0, -1);
-         HudRenderer.fAsVoid(arg0, ":", arg2 + HudRenderer.WAsInt(arg1.substring(0, i), 13.0), arg3, 13.0, Obf_fb0f88b2.pAsInt(-1, d0));
-         HudRenderer.fAsVoid(arg0, arg1.substring(i + 1), arg2 + HudRenderer.WAsInt(s, 13.0), arg3, 13.0, -1);
+         ww.fAsVoid(arg0, arg1.substring(0, i), arg2, arg3, 13.0, -1);
+         ww.fAsVoid(arg0, ":", arg2 + ww.WAsInt(arg1.substring(0, i), 13.0), arg3, 13.0, bg.pAsInt(-1, d0));
+         ww.fAsVoid(arg0, arg1.substring(i + 1), arg2 + ww.WAsInt(s, 13.0), arg3, 13.0, -1);
       }
    }
 
@@ -161,15 +161,15 @@ public final class MenuLogoLayout {
          double d0 = System.nanoTime() / 1.0E9 % 6.0 / 4.0;
          float f = arg0.method_51448().m00();
          if (!(d0 >= 1.0) && !(f <= 0.0F)) {
-            double PDoubleOps = -22.0 + d0 * (arg0.method_51421() + 44.0);
-            double d2 = (PDoubleOps - arg0.method_51448().m20()) / f;
+            double d1 = -22.0 + d0 * (arg0.method_51421() + 44.0);
+            double d2 = (d1 - arg0.method_51448().m20()) / f;
             double d3 = 11.0 / f;
             int i = arg1 + arg5;
             int j = arg1 + arg3 - arg5;
             if (!(d2 + d3 <= i) && !(d2 - d3 >= j)) {
                int k = (int)Math.round(d2 - d3);
                int l = Math.max(1, (int)Math.round(d3));
-               int i1 = Obf_fb0f88b2.pAsInt(251658239, arg6);
+               int i1 = bg.pAsInt(251658239, arg6);
                arg0.method_44379(i, arg2, j, arg2 + arg4);
 
                try {
@@ -184,25 +184,25 @@ public final class MenuLogoLayout {
    }
 
    public static int OAsInt(String arg0) {
-      return 12 + HudRenderer.WAsInt("XYZ " + arg0, 15.0);
+      return 12 + ww.WAsInt("XYZ " + arg0, 15.0);
    }
 
-   public static void Obf_5819aee9(class_332 arg0, int arg1, int arg2, int arg3, String arg4) {
+   public static void YAsVoid(class_332 arg0, int arg1, int arg2, int arg3, String arg4) {
       GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, arg3, 27.0F, 6.0F, zAsInt());
       yAsVoid(arg0, arg1, arg2, arg3, 27, 6);
-      HudRenderer.fAsVoid(arg0, "XYZ", arg1 + 6, arg2 + 6, 15.0, AutoCloseableResource.w);
-      HudRenderer.fAsVoid(arg0, " " + arg4, arg1 + 6 + HudRenderer.WAsInt("XYZ", 15.0), arg2 + 6, 15.0, -1);
+      ww.fAsVoid(arg0, "XYZ", arg1 + 6, arg2 + 6, 15.0, bd.w);
+      ww.fAsVoid(arg0, " " + arg4, arg1 + 6 + ww.WAsInt("XYZ", 15.0), arg2 + 6, 15.0, -1);
    }
 
    public static String FAsString(double arg0) {
       return String.format(Locale.ROOT, "%.2f bps", arg0);
    }
 
-   public static void zAsVoid(class_332 arg0, int arg1, int arg2, SVoid3Ops arg3, boolean arg4) {
+   public static void zAsVoid(class_332 arg0, int arg1, int arg2, rb arg3, boolean arg4) {
       HUD hud = HUD.EAsHUD();
       int i = hud == null ? zAsInt() : hud.P.getValue();
       int j = hud == null ? -1374744817 : hud.b.getValue();
-      int k = hud == null ? AutoCloseableResource.w : hud.D.getValue();
+      int k = hud == null ? bd.w : hud.D.getValue();
       arg0.method_44379(arg1, arg2 + 32, arg1 + 172, arg2 + 72);
       GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, 172.0F, 72.0F, 12.0F, j);
       arg0.method_44380();
@@ -211,25 +211,25 @@ public final class MenuLogoLayout {
       arg0.method_44380();
       yAsVoid(arg0, arg1, arg2, 172, 72, 12);
       RoundedShapePipeline.nAsVoid(arg0, arg1 + 2, arg2 + 32, 168.0F, 1.0F, 0.5F, 184549375);
-      HudRenderer.fAsVoid(arg0, "Speed", arg1 + 12, FontPreset.vAsDouble(arg2, 32.0, 13.0), 13.0, SAsInt(i));
-      HudRenderer.aAsVoid(arg0, "gauge", arg1 + 172 - 26, arg2 + 9, 14, AutoCloseableResource.w);
-      HudRenderer.fAsVoid(arg0, FAsString(arg4 ? 4.3 : arg3.IAsDouble()), arg1 + 12, arg2 + 38, 12.8, SAsInt(j));
-      GuiTextureDrawing.EmptyActionMarker(arg0, arg1 + 10, arg2 + 50, 152, 1, Obf_fb0f88b2.pAsInt(k, 0.15));
-      GuiTextureDrawing.EmptyActionMarker(arg0, arg1 + 86, arg2 + 36, 1, 28, Obf_fb0f88b2.pAsInt(k, 0.15));
+      ww.fAsVoid(arg0, "Speed", arg1 + 12, FontPreset.vAsDouble(arg2, 32.0, 13.0), 13.0, SAsInt(i));
+      ww.aAsVoid(arg0, "gauge", arg1 + 172 - 26, arg2 + 9, 14, bd.w);
+      ww.fAsVoid(arg0, FAsString(arg4 ? 4.3 : arg3.IAsDouble()), arg1 + 12, arg2 + 38, 12.8, SAsInt(j));
+      GuiTextureDrawing.CAsVoid(arg0, arg1 + 10, arg2 + 50, 152, 1, bg.pAsInt(k, 0.15));
+      GuiTextureDrawing.CAsVoid(arg0, arg1 + 86, arg2 + 36, 1, 28, bg.pAsInt(k, 0.15));
       int l = arg4 ? 40 : Math.min(40, arg3.xAsInt());
       float f = arg1 + 10;
       float f1 = yAsFloat(arg2, KAsDouble(arg3, arg4, 0, l));
 
       for (int i1 = 0; i1 + 1 < l; i1++) {
          double d0 = KAsDouble(arg3, arg4, Math.max(0, i1 - 1), l);
-         double PDoubleOps = KAsDouble(arg3, arg4, i1, l);
+         double d1 = KAsDouble(arg3, arg4, i1, l);
          double d2 = KAsDouble(arg3, arg4, i1 + 1, l);
          double d3 = KAsDouble(arg3, arg4, Math.min(l - 1, i1 + 2), l);
 
          for (int j1 = 1; j1 <= 4; j1++) {
-            double VoidPredicate3 = j1 / 4.0;
-            float f2 = arg1 + 10 + (float)((i1 + VoidPredicate3) * 152.0 / (l - 1));
-            float f3 = yAsFloat(arg2, DoubleFormatter.SAsDouble(d0, PDoubleOps, d2, d3, VoidPredicate3));
+            double d4 = j1 / 4.0;
+            float f2 = arg1 + 10 + (float)((i1 + d4) * 152.0 / (l - 1));
+            float f3 = yAsFloat(arg2, o8.SAsDouble(d0, d1, d2, d3, d4));
             arg0.method_51448().pushMatrix();
             arg0.method_51448().translate(f, f1).rotate((float)Math.atan2(f3 - f1, f2 - f));
             RoundedShapePipeline.nAsVoid(arg0, 0.0F, 0.0F, (int)Math.ceil(Math.hypot(f2 - f, f3 - f1)), 1.0F, 0.5F, k);
@@ -240,11 +240,11 @@ public final class MenuLogoLayout {
       }
 
       if (l < 2) {
-         GuiTextureDrawing.EmptyActionMarker(arg0, arg1 + 10, arg2 + 62, 152, 1, k);
+         GuiTextureDrawing.CAsVoid(arg0, arg1 + 10, arg2 + 62, 152, 1, k);
       }
    }
 
-   private static double KAsDouble(SVoid3Ops arg0, boolean arg1, int arg2, int arg3) {
+   private static double KAsDouble(rb arg0, boolean arg1, int arg2, int arg3) {
       return arg1 ? (Math.sin(arg2 * 0.18) + 1.0) * 2.2 : (arg3 == 0 ? 0.0 : arg0.mAsDouble(arg0.xAsInt() - arg3 + arg2));
    }
 
@@ -266,7 +266,7 @@ public final class MenuLogoLayout {
 
    private record Type_z(String label, MenuLogoLayout.Type_b kind) {
       int width() {
-         int i = HudRenderer.WAsInt(this.label, 13.0);
+         int i = ww.WAsInt(this.label, 13.0);
 
          return switch (this.kind) {
             case USER -> 22 + i;

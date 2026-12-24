@@ -10,14 +10,14 @@ public final class HudWidgetSettings {
    private final List<GuiWidget> V = new ArrayList<>();
    private final Runnable y;
    private final Runnable b;
-   private Obf_e9a65e8b.Type_p x;
+   private d7.Type_p x;
    private HudRenderer.Type_m Z;
    private GuiWidget l;
    private boolean B;
    private double w;
    private double P;
    private int t;
-   private final W2 h = new W2(0.0);
+   private final w2 h = new w2(0.0);
 
    public HudWidgetSettings(Runnable arg1, Runnable arg2) {
       this.y = arg1;
@@ -28,11 +28,11 @@ public final class HudWidgetSettings {
       return this.x != null;
    }
 
-   public Obf_e9a65e8b.Type_p lAsD7_Type_p() {
+   public d7.Type_p lAsD7_Type_p() {
       return this.x;
    }
 
-   public void RenderKStage() {
+   public void KAsVoid() {
       this.V.clear();
       this.x = null;
       this.l = null;
@@ -40,7 +40,7 @@ public final class HudWidgetSettings {
       this.t = 0;
    }
 
-   public void Obf_5819aee9() {
+   public void YAsVoid() {
       if (this.rAsBoolean()) {
          for (GuiWidget guiwidget : this.V) {
             guiwidget.hAsVoid();
@@ -56,7 +56,7 @@ public final class HudWidgetSettings {
    }
 
    public void EAsVoid(int arg1, int arg2, int arg3, int arg4) {
-      this.Obf_5819aee9();
+      this.YAsVoid();
       this.Z = null;
 
       for (HudRenderer.Type_m hudrenderer$type_m : HudRenderer.S) {
@@ -72,13 +72,13 @@ public final class HudWidgetSettings {
          this.V.add(actionbutton);
       }
 
-      this.RenderKStage(arg1, arg2, 220, arg3, arg4);
+      this.KAsVoid(arg1, arg2, 220, arg3, arg4);
    }
 
    public void zAsVoid(HudRenderer.Type_m arg1, int arg2, int arg3, int arg4, int arg5) {
-      this.Obf_5819aee9();
+      this.YAsVoid();
       this.Z = arg1;
-      NumberSetting numbersetting = new NumberSetting("Widget Size", "Scale this HUD widget", arg1.BowChargeMath(), 0.5, 2.5, 0.02);
+      NumberSetting numbersetting = new NumberSetting("Widget Size", "Scale this HUD widget", arg1.BAsDouble(), 0.5, 2.5, 0.02);
       numbersetting.onChanged(var2x -> {
          arg1.iAsVoid(var2x);
          this.y.run();
@@ -92,7 +92,7 @@ public final class HudWidgetSettings {
       ActionButton actionbutton = new ActionButton("Hide widget", () -> {
          arg1.xAsVoid(true);
          this.y.run();
-         this.Obf_5819aee9();
+         this.YAsVoid();
       });
       ActionButton actionbutton1 = new ActionButton("Reset placement", () -> {
          arg1.AAsVoid();
@@ -101,20 +101,20 @@ public final class HudWidgetSettings {
       });
       this.V.add(actionbutton);
       this.V.add(actionbutton1);
-      this.RenderKStage(arg2, arg3, 252, arg4, arg5);
+      this.KAsVoid(arg2, arg3, 252, arg4, arg5);
       GuiSounds.rAsVoid(GuiSounds.Type_o.SETTINGS_OPEN);
    }
 
-   private void RenderKStage(int arg1, int arg2, int arg3, int arg4, int arg5) {
+   private void KAsVoid(int arg1, int arg2, int arg3, int arg4, int arg5) {
       int i = Math.min(arg5 - 10, 46 + this.V.stream().mapToInt(arg0 -> arg0.F + 2).sum());
-      this.x = new Obf_e9a65e8b.Type_p(Obf_e9a65e8b.LAsInt(arg1, Math.min(arg3, arg4 - 10), arg4), Obf_e9a65e8b.LAsInt(arg2, i, arg5), Math.max(1, Math.min(arg3, arg4 - 10)), Math.max(1, i));
+      this.x = new d7.Type_p(d7.LAsInt(arg1, Math.min(arg3, arg4 - 10), arg4), d7.LAsInt(arg2, i, arg5), Math.max(1, Math.min(arg3, arg4 - 10)), Math.max(1, i));
       this.t = 0;
       this.h.aAsVoid(0.0);
       this.h.bAsDouble(1.0, 300);
-      this.QuaternionDoubleMath();
+      this.BAsVoid();
    }
 
-   private void QuaternionDoubleMath() {
+   private void BAsVoid() {
       int i = this.x.y() + 39 - this.t;
 
       for (GuiWidget guiwidget : this.V) {
@@ -139,14 +139,14 @@ public final class HudWidgetSettings {
       if (!this.rAsBoolean()) {
          return false;
       } else {
-         this.QuaternionDoubleMath();
+         this.BAsVoid();
          if (!this.x.contains(arg1, arg3, 0)) {
-            this.Obf_5819aee9();
+            this.YAsVoid();
             return false;
          } else if (arg3 < this.x.y() + 34) {
             if (arg1 >= this.x.x() + this.x.width() - 24) {
                GuiSounds.rAsVoid(GuiSounds.Type_o.SETTINGS_CLOSE);
-               this.Obf_5819aee9();
+               this.YAsVoid();
             } else if (arg5 == 0) {
                this.B = true;
                this.w = arg1 - this.x.x();
@@ -164,7 +164,7 @@ public final class HudWidgetSettings {
                      return true;
                   }
 
-                  settingwidget.QuaternionDoubleMath();
+                  settingwidget.BAsVoid();
                }
             }
 
@@ -204,13 +204,13 @@ public final class HudWidgetSettings {
       if (!this.rAsBoolean()) {
          return false;
       } else if (this.B) {
-         this.x = new Obf_e9a65e8b.Type_p(
-            Obf_e9a65e8b.LAsInt((int)Math.round(arg1 - this.w), this.x.width(), arg5),
-            Obf_e9a65e8b.LAsInt((int)Math.round(arg3 - this.P), this.x.height(), arg6),
+         this.x = new d7.Type_p(
+            d7.LAsInt((int)Math.round(arg1 - this.w), this.x.width(), arg5),
+            d7.LAsInt((int)Math.round(arg3 - this.P), this.x.height(), arg6),
             this.x.width(),
             this.x.height()
          );
-         this.QuaternionDoubleMath();
+         this.BAsVoid();
          return true;
       } else if (this.l != null) {
          this.l.drag(arg1, arg3);
@@ -260,14 +260,14 @@ public final class HudWidgetSettings {
       if (this.rAsBoolean() && this.x.contains(arg1, arg3, 0)) {
          for (GuiWidget guiwidget : this.V) {
             if (guiwidget instanceof SettingWidget settingwidget && settingwidget.uAsBoolean(arg1, arg3)) {
-               settingwidget.PlayerActionHandler(arg5);
+               settingwidget.OAsVoid(arg5);
                return true;
             }
          }
 
          int i = this.V.stream().mapToInt(arg0 -> arg0.F + 2).sum();
          this.t = Math.clamp((long)(this.t - (int)Math.round(arg5 * 22.0)), 0, Math.max(0, i - this.x.height() + 46));
-         this.QuaternionDoubleMath();
+         this.BAsVoid();
          return true;
       } else {
          return false;
@@ -276,14 +276,14 @@ public final class HudWidgetSettings {
 
    public void rAsVoid(class_332 arg1, int arg2, int arg3) {
       if (this.rAsBoolean()) {
-         this.QuaternionDoubleMath();
+         this.BAsVoid();
 
-         try (AutoCloseableQg AutoCloseableQg = lol.lunexsolutions.AutoCloseableQg.nAsQg(this.h.yAsDouble())) {
+         try (qg qg = lol.lunexsolutions.qg.nAsQg(this.h.yAsDouble())) {
             GuiTextureDrawing.AAsVoid(arg1, this.x.x() - 3, this.x.y() - 3, this.x.width() + 6, this.x.height() + 6, 13.0F, 1593835520);
             GuiTextureDrawing.AAsVoid(arg1, this.x.x(), this.x.y(), this.x.width(), this.x.height(), 10.0F, -183957239);
-            HudRenderer.fAsVoid(arg1, this.Z == null ? "HUD Elements" : HudRenderer.XAsString(this.Z.a), this.x.x() + 12, this.x.y() + 11, 13.0, -1250068);
+            ww.fAsVoid(arg1, this.Z == null ? "HUD Elements" : HudRenderer.XAsString(this.Z.a), this.x.x() + 12, this.x.y() + 11, 13.0, -1250068);
             GuiIcons.aAsVoid(arg1, GuiIcons.PAsIdentifier("x"), this.x.x() + this.x.width() - 20, this.x.y() + 12, 12, -5592406);
-            GuiTextureDrawing.EmptyActionMarker(arg1, this.x.x() + 2, this.x.y() + 32, this.x.width() - 4, 1, 675036230);
+            GuiTextureDrawing.CAsVoid(arg1, this.x.x() + 2, this.x.y() + 32, this.x.width() - 4, 1, 675036230);
             arg1.method_44379(this.x.x(), this.x.y() + 39, this.x.x() + this.x.width(), this.x.y() + this.x.height() - 7);
 
             try {

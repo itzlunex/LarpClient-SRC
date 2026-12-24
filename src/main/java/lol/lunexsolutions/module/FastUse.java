@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.b_;
 import java.util.Set;
@@ -42,8 +44,8 @@ public final class FastUse extends Module {
       }
    }
 
-   public static int IntegerHelper(int arg0) {
-      if (G != null && PetOrbitPath.isEnabled() && true) {
+   public static int HAsInt(int arg0) {
+      if (G != null && G.isEnabled() && RecoveredRuntimeOperations.m2(430) == 737504052) {
          FastUse fastuse = G;
          if (fastuse != null && fastuse.isRuntimeActive() && !b_.EAsBoolean()) {
             class_746 class_746 = getMc().field_1724;
@@ -72,10 +74,10 @@ public final class FastUse extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(431) != 12340680) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.XVoidOps(
+         ClientLog.XAsVoid(
             "FastUse",
             "Enabled; use interval {} ticks (blocks {}, projectiles {}, other items {})",
             this.x.getValue().intValue(),

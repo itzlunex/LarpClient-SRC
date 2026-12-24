@@ -22,15 +22,15 @@ import org.joml.Quaternionfc;
 import org.joml.Vector3f;
 
 public final class EffectGeometryRenderer implements o_ {
-   public static final class_1921 x = class_1921.method_75940("lunex_effects", class_12247.method_75927(WorldLabelLayout.g).method_75937().method_75938());
-   private static final class_1921[][] I = new class_1921[ParticleEmitterConfig.Type_i.values().length][3];
-   private static final class_1921[][] j = new class_1921[ParticleEmitterConfig.Type_i.values().length][3];
+   public static final class_1921 x = class_1921.method_75940("larp_effects", class_12247.method_75927(WorldLabelLayout.g).method_75937().method_75938());
+   private static final class_1921[][] I = new class_1921[x4.Type_i.values().length][3];
+   private static final class_1921[][] j = new class_1921[x4.Type_i.values().length][3];
    private static final class_1921 m;
    private static final double[] c = new double[60];
    private final double[] Q = new double[18];
    private static final class_1921[] f = new class_1921[3];
    private static final class_1921 O = class_1921.method_75940(
-      "lunex_geometry_solid",
+      "larp_geometry_solid",
       class_12247.method_75927(
             RenderPipeline.builder(new Snippet[]{class_10799.field_56860})
                .withLocation(class_2960.method_60655("lunexsolutions", "geometry_solid"))
@@ -43,7 +43,7 @@ public final class EffectGeometryRenderer implements o_ {
          .method_75938()
    );
    private boolean C;
-   private ParticleEmitterConfig.Type_g B = ParticleEmitterConfig.Type_g.ALPHA;
+   private x4.Type_g B = x4.Type_g.ALPHA;
    private boolean W;
    private final EffectDrawBuffers u;
    private final class_4587 e;
@@ -54,7 +54,7 @@ public final class EffectGeometryRenderer implements o_ {
    private static final double[] E;
    private static final double[] i;
 
-   public void PlayerActionHandler(class_243 arg1, double arg2, float arg4, float arg5, int arg6, int arg7, boolean arg8, float arg9) {
+   public void OAsVoid(class_243 arg1, double arg2, float arg4, float arg5, int arg6, int arg7, boolean arg8, float arg9) {
       class_4588 class_4588 = this.u.XAsVertexConsumer(JumpRingRenderer.YAsRenderLayer(arg7, arg8));
       int i = Float.floatToRawIntBits(arg4);
       int j = Float.floatToRawIntBits(arg5);
@@ -81,12 +81,12 @@ public final class EffectGeometryRenderer implements o_ {
       this.C = arg1 && SoftParticlePipeline.UAsBoolean();
    }
 
-   public void EmptyActionMarker() {
-      this.u.EmptyActionMarker();
+   public void CAsVoid() {
+      this.u.CAsVoid();
    }
 
    @Override
-   public void blend(ParticleEmitterConfig.Type_g arg1) {
+   public void blend(x4.Type_g arg1) {
       this.B = arg1;
    }
 
@@ -95,7 +95,7 @@ public final class EffectGeometryRenderer implements o_ {
       this.W = arg1;
    }
 
-   public static class_1921 fAsRenderLayer(ParticleEmitterConfig.Type_g arg0) {
+   public static class_1921 fAsRenderLayer(x4.Type_g arg0) {
       return f[arg0.ordinal()];
    }
 
@@ -103,8 +103,8 @@ public final class EffectGeometryRenderer implements o_ {
       return O;
    }
 
-   public static void Obf_5819aee9() {
-      for (class_1921 class_1921 : I[ParticleEmitterConfig.Type_i.ParticleEmitterConfig.ordinal()]) {
+   public static void YAsVoid() {
+      for (class_1921 class_1921 : I[x4.Type_i.DEFAULT.ordinal()]) {
          WorldLabelLayout.DAsVoid(class_1921.method_73243());
       }
 
@@ -113,7 +113,7 @@ public final class EffectGeometryRenderer implements o_ {
       }
 
       WorldLabelLayout.DAsVoid(O.method_73243());
-      WorldLabelLayout.DAsVoid(PetShadowBaker.method_73243());
+      WorldLabelLayout.DAsVoid(m.method_73243());
    }
 
    static ImmediateMaterialState aAsPw(ImmediateMaterialState arg0) {
@@ -127,7 +127,7 @@ public final class EffectGeometryRenderer implements o_ {
    }
 
    public static void aAsVoid() {
-      for (class_1921 class_1921 : j[ParticleEmitterConfig.Type_i.ParticleEmitterConfig.ordinal()]) {
+      for (class_1921 class_1921 : j[x4.Type_i.DEFAULT.ordinal()]) {
          WorldLabelLayout.DAsVoid(class_1921.method_73243());
       }
    }
@@ -152,7 +152,7 @@ public final class EffectGeometryRenderer implements o_ {
    public void dAsVoid(class_10017 arg1, double arg2, double arg4, double arg6, int arg8, int arg9, boolean arg10) {
       Matrix4f matrix4f = CosmeticSubmissionHandler.dAsMatrix4f(arg1, this.e);
       if (matrix4f != null) {
-         Matrix4fTransformHelper.Obf_5819aee9(this, matrix4f, arg2, arg4, arg6, arg8, arg9, arg10);
+         xh.YAsVoid(this, matrix4f, arg2, arg4, arg6, arg8, arg9, arg10);
       }
    }
 
@@ -216,43 +216,43 @@ public final class EffectGeometryRenderer implements o_ {
             arg7
          );
          this.pAsVoid(arg1, arg9, arg10, 1.0);
-         Obf_258fd3b6.Obf_5819aee9("China Hat fire particles", arg1.aAsInt());
+         op.YAsVoid("China Hat fire particles", arg1.aAsInt());
       }
    }
 
    public void pAsVoid(ChinaHatFireRenderer arg1, int arg2, int arg3, double arg4) {
       class_1921 class_1921 = ChinaHatFireRenderer.UAsRenderLayer();
       arg1.RAsVoid(
-         (var2x, var4x, var6xx, arg8, arg10, arg12, arg14) -> this.Obf_863015af(class_1921, var2x, var4x, var6xx, arg8, arg10, arg12, arg14), arg2, arg3, arg4
+         (var2x, var4x, var6xx, arg8, arg10, arg12, arg14) -> this.TAsVoid(class_1921, var2x, var4x, var6xx, arg8, arg10, arg12, arg14), arg2, arg3, arg4
       );
    }
 
-   private void Obf_863015af(class_1921 arg1, double arg2, double arg4, double arg6, double arg8, double arg10, double arg12, int arg14) {
+   private void TAsVoid(class_1921 arg1, double arg2, double arg4, double arg6, double arg8, double arg10, double arg12, int arg14) {
       class_4588 class_4588 = this.u.XAsVertexConsumer(arg1);
       double d0 = Math.cos(arg12);
-      double PDoubleOps = Math.sin(arg12);
+      double d1 = Math.sin(arg12);
 
       for (int i = 0; i < 4; i++) {
          double d2 = i != 0 && i != 3 ? 1.0 : -1.0;
          double d3 = i < 2 ? -1.0 : 1.0;
-         double VoidPredicate3 = (d2 * d0 - d3 * arg10 * PDoubleOps) * arg8;
-         double Obf_37bd83b7 = (d2 * PDoubleOps + d3 * arg10 * d0) * arg8;
+         double d4 = (d2 * d0 - d3 * arg10 * d1) * arg8;
+         double d5 = (d2 * d1 + d3 * arg10 * d0) * arg8;
          class_4588.method_22918(
                this.H,
-               (float)(arg2 - this.K.field_1352 + this.D.x * VoidPredicate3 + this.h.x * Obf_37bd83b7),
-               (float)(arg4 - this.K.field_1351 + this.D.y * VoidPredicate3 + this.h.y * Obf_37bd83b7),
-               (float)(arg6 - this.K.field_1350 + this.D.z * VoidPredicate3 + this.h.z * Obf_37bd83b7)
+               (float)(arg2 - this.K.field_1352 + this.D.x * d4 + this.h.x * d5),
+               (float)(arg4 - this.K.field_1351 + this.D.y * d4 + this.h.y * d5),
+               (float)(arg6 - this.K.field_1350 + this.D.z * d4 + this.h.z * d5)
             )
             .method_22913((float)((d2 + 1.0) * 0.5), (float)((d3 + 1.0) * 0.5))
             .method_39415(arg14);
       }
    }
 
-   public void TextStyleHelper(class_1921 arg1, Matrix4f arg2, float[] arg3, int[] arg4) {
-      GenericVoidOps(this.u, arg1, arg2, arg3, arg4);
+   public void SAsVoid(class_1921 arg1, Matrix4f arg2, float[] arg3, int[] arg4) {
+      GAsVoid(this.u, arg1, arg2, arg3, arg4);
    }
 
-   public void TextStyleHelper(class_10017 arg1, CosmeticSubmissionHandler.Type_n arg2, int arg3, double arg4) {
+   public void SAsVoid(class_10017 arg1, CosmeticSubmissionHandler.Type_n arg2, int arg3, double arg4) {
       CosmeticSubmissionHandler.AAsVoid(arg1, this.e, this.u, arg2, arg3, arg4, false);
    }
 
@@ -266,10 +266,10 @@ public final class EffectGeometryRenderer implements o_ {
          .translate((float)(arg2.field_1352 - this.K.field_1352), (float)(arg2.field_1351 - this.K.field_1351), (float)(arg2.field_1350 - this.K.field_1350))
          .rotate(arg3)
          .scale(arg4);
-      GenericVoidOps(this.u, arg1, matrix4f, arg5, arg6);
+      GAsVoid(this.u, arg1, matrix4f, arg5, arg6);
    }
 
-   public static void GenericVoidOps(EffectDrawBuffers arg0, class_1921 arg1, Matrix4f arg2, float[] arg3, int[] arg4) {
+   public static void GAsVoid(EffectDrawBuffers arg0, class_1921 arg1, Matrix4f arg2, float[] arg3, int[] arg4) {
       class_4588 class_4588 = arg0.XAsVertexConsumer(arg1);
 
       for (int i = 0; i < arg4.length; i++) {
@@ -283,7 +283,7 @@ public final class EffectGeometryRenderer implements o_ {
       this.u
          .XAsVertexConsumer(f[this.B.ordinal()])
          .method_22918(this.H, (float)(arg1 - this.K.field_1352), (float)(arg3 - this.K.field_1351), (float)(arg5 - this.K.field_1350))
-         .method_39415(this.B == ParticleEmitterConfig.Type_g.PREMULTIPLIED_ALPHA ? JAsInt(arg7) : arg7);
+         .method_39415(this.B == x4.Type_g.PREMULTIPLIED_ALPHA ? JAsInt(arg7) : arg7);
    }
 
    private void DAsVoid(class_4588 arg1, double arg2, double arg4, double arg6, int arg8) {
@@ -297,36 +297,36 @@ public final class EffectGeometryRenderer implements o_ {
 
    public void ZAsVoid(double arg1, double arg3, double arg5, double arg7, double arg9, double arg11, double arg13, double arg15, int arg17, int arg18) {
       double d0 = arg7 - arg1;
-      double PDoubleOps = arg9 - arg3;
+      double d1 = arg9 - arg3;
       double d2 = arg11 - arg5;
-      if (!(d0 * d0 + PDoubleOps * PDoubleOps + d2 * d2 < 1.0E-10)) {
+      if (!(d0 * d0 + d1 * d1 + d2 * d2 < 1.0E-10)) {
          double d3 = this.K.field_1352 - arg1;
-         double VoidPredicate3 = this.K.field_1351 - arg3;
-         double Obf_37bd83b7 = this.K.field_1350 - arg5;
-         double d6 = PDoubleOps * Obf_37bd83b7 - d2 * VoidPredicate3;
-         double Obf_e9a65e8b = d2 * d3 - d0 * Obf_37bd83b7;
-         double d8 = d0 * VoidPredicate3 - PDoubleOps * d3;
-         double d9 = Math.sqrt(d6 * d6 + Obf_e9a65e8b * Obf_e9a65e8b + d8 * d8);
+         double d4 = this.K.field_1351 - arg3;
+         double d5 = this.K.field_1350 - arg5;
+         double d6 = d1 * d5 - d2 * d4;
+         double d7 = d2 * d3 - d0 * d5;
+         double d8 = d0 * d4 - d1 * d3;
+         double d9 = Math.sqrt(d6 * d6 + d7 * d7 + d8 * d8);
          if (d9 < 1.0E-8) {
             d6 = this.D.x;
-            Obf_e9a65e8b = this.D.y;
+            d7 = this.D.y;
             d8 = this.D.z;
             d9 = 1.0;
          }
 
          d6 /= d9 * 2.0;
-         Obf_e9a65e8b /= d9 * 2.0;
+         d7 /= d9 * 2.0;
          d8 /= d9 * 2.0;
-         this.vertex(arg1 + d6 * arg13, arg3 + Obf_e9a65e8b * arg13, arg5 + d8 * arg13, arg17);
-         this.vertex(arg7 + d6 * arg15, arg9 + Obf_e9a65e8b * arg15, arg11 + d8 * arg15, arg18);
-         this.vertex(arg7 - d6 * arg15, arg9 - Obf_e9a65e8b * arg15, arg11 - d8 * arg15, arg18);
-         this.vertex(arg1 - d6 * arg13, arg3 - Obf_e9a65e8b * arg13, arg5 - d8 * arg13, arg17);
+         this.vertex(arg1 + d6 * arg13, arg3 + d7 * arg13, arg5 + d8 * arg13, arg17);
+         this.vertex(arg7 + d6 * arg15, arg9 + d7 * arg15, arg11 + d8 * arg15, arg18);
+         this.vertex(arg7 - d6 * arg15, arg9 - d7 * arg15, arg11 - d8 * arg15, arg18);
+         this.vertex(arg1 - d6 * arg13, arg3 - d7 * arg13, arg5 - d8 * arg13, arg17);
       }
    }
 
    public void zAsVoid(double arg1, double arg3, double arg5, double arg7, double arg9, double arg11, double arg13, double arg15, int arg17, int arg18) {
-      this.ZAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, arg13 * 2.5, arg15 * 2.5, Obf_fb0f88b2.pAsInt(arg17, 0.07), Obf_fb0f88b2.pAsInt(arg18, 0.07));
-      this.ZAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, arg13 * 1.25, arg15 * 1.25, Obf_fb0f88b2.pAsInt(arg17, 0.3), Obf_fb0f88b2.pAsInt(arg18, 0.3));
+      this.ZAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, arg13 * 2.5, arg15 * 2.5, bg.pAsInt(arg17, 0.07), bg.pAsInt(arg18, 0.07));
+      this.ZAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, arg13 * 1.25, arg15 * 1.25, bg.pAsInt(arg17, 0.3), bg.pAsInt(arg18, 0.3));
       this.ZAsVoid(
          arg1,
          arg3,
@@ -336,8 +336,8 @@ public final class EffectGeometryRenderer implements o_ {
          arg11,
          arg13 * 0.23,
          arg15 * 0.23,
-         Obf_fb0f88b2.xAsInt(arg17, arg17 & 0xFF000000 | 16777215, 0.48),
-         Obf_fb0f88b2.xAsInt(arg18, arg18 & 0xFF000000 | 16777215, 0.48)
+         bg.xAsInt(arg17, arg17 & 0xFF000000 | 16777215, 0.48),
+         bg.xAsInt(arg18, arg18 & 0xFF000000 | 16777215, 0.48)
       );
    }
 
@@ -351,24 +351,24 @@ public final class EffectGeometryRenderer implements o_ {
             if (!(class_243.method_1025(this.K) > arg1.i) && !(class_243.method_1025(class_243x) < 1.0E-10)) {
                class_243 class_243xx = arg1.Q[j - 1];
                class_243 class_243xxx = arg1.Q[j];
-               double PDoubleOps = class_243xx.field_1352 * d0;
+               double d1 = class_243xx.field_1352 * d0;
                double d2 = class_243xx.field_1351 * d0;
                double d3 = class_243xx.field_1350 * d0;
-               double VoidPredicate3 = class_243xxx.field_1352 * d0;
-               double Obf_37bd83b7 = class_243xxx.field_1351 * d0;
+               double d4 = class_243xxx.field_1352 * d0;
+               double d5 = class_243xxx.field_1351 * d0;
                double d6 = class_243xxx.field_1350 * d0;
-               int k = IntBitOperations(arg1.O[j - 1], i, arg2);
-               int l = IntBitOperations(arg1.O[j], i, arg2);
-               this.vertex(class_243.field_1352 + PDoubleOps, class_243.field_1351 + d2, class_243.field_1350 + d3, k);
-               this.vertex(class_243x.field_1352 + VoidPredicate3, class_243x.field_1351 + Obf_37bd83b7, class_243x.field_1350 + d6, l);
-               this.vertex(class_243x.field_1352 - VoidPredicate3, class_243x.field_1351 - Obf_37bd83b7, class_243x.field_1350 - d6, l);
-               this.vertex(class_243.field_1352 - PDoubleOps, class_243.field_1351 - d2, class_243.field_1350 - d3, k);
+               int k = CAsInt(arg1.O[j - 1], i, arg2);
+               int l = CAsInt(arg1.O[j], i, arg2);
+               this.vertex(class_243.field_1352 + d1, class_243.field_1351 + d2, class_243.field_1350 + d3, k);
+               this.vertex(class_243x.field_1352 + d4, class_243x.field_1351 + d5, class_243x.field_1350 + d6, l);
+               this.vertex(class_243x.field_1352 - d4, class_243x.field_1351 - d5, class_243x.field_1350 - d6, l);
+               this.vertex(class_243.field_1352 - d1, class_243.field_1351 - d2, class_243.field_1350 - d3, k);
             }
          }
       }
    }
 
-   public void ChunkRegionHelper(RibbonCapacity.Type_v arg1, double arg2) {
+   public void MAsVoid(RibbonCapacity.Type_v arg1, double arg2) {
       arg2 = Math.clamp(arg2, 0.0, 0.95);
 
       for (int i = 1; i < arg1.B; i++) {
@@ -441,18 +441,18 @@ public final class EffectGeometryRenderer implements o_ {
       }
    }
 
-   private static int IntBitOperations(int arg0, int arg1, boolean arg2) {
+   private static int CAsInt(int arg0, int arg1, boolean arg2) {
       if (!arg2) {
          return arg0;
       } else {
-         return arg1 < 2 ? Obf_fb0f88b2.pAsInt(arg0, arg1 == 0 ? 0.07 : 0.3) : Obf_fb0f88b2.xAsInt(arg0, arg0 & 0xFF000000 | 16777215, 0.48);
+         return arg1 < 2 ? bg.pAsInt(arg0, arg1 == 0 ? 0.07 : 0.3) : bg.xAsInt(arg0, arg0 & 0xFF000000 | 16777215, 0.48);
       }
    }
 
    public void UAsVoid(class_10017 arg1, class_243 arg2, double arg3, double arg5, double arg7, int arg9, int arg10, boolean arg11) {
       Matrix4f matrix4f = CosmeticSubmissionHandler.dAsMatrix4f(arg1, this.e);
       if (matrix4f != null) {
-         MatrixOpsBasic.JDoubleOps(this, matrix4f, arg3, arg5, arg7, arg9, arg10, arg11);
+         mo.JAsVoid(this, matrix4f, arg3, arg5, arg7, arg9, arg10, arg11);
       } else {
          this.bAsVoid(arg2, arg3, arg5, arg9, arg10, arg11);
       }
@@ -467,7 +467,7 @@ public final class EffectGeometryRenderer implements o_ {
       }
 
       if (arg8) {
-         this.oAsVoid(arg1, arg2, 0.009, Obf_fb0f88b2.xAsInt(arg7, arg7 & 0xFF000000 | 16777215, 0.4));
+         this.oAsVoid(arg1, arg2, 0.009, bg.xAsInt(arg7, arg7 & 0xFF000000 | 16777215, 0.4));
       }
    }
 
@@ -476,10 +476,10 @@ public final class EffectGeometryRenderer implements o_ {
    }
 
    public void bAsVoid(double arg1, double arg3, double arg5, double arg7, double arg9, int arg11) {
-      this.TextStyleHelper(arg1, arg3, arg5, arg7, arg9, arg11, 0.0, 1.0, 0.0);
+      this.SAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, 0.0, 1.0, 0.0);
    }
 
-   public void TextStyleHelper(double arg1, double arg3, double arg5, double arg7, double arg9, int arg11, double arg12, double arg14, double arg16) {
+   public void SAsVoid(double arg1, double arg3, double arg5, double arg7, double arg9, int arg11, double arg12, double arg14, double arg16) {
       double d0 = Math.sqrt(arg12 * arg12 + arg14 * arg14 + arg16 * arg16);
       if (d0 < 1.0E-8) {
          arg12 = 0.0;
@@ -491,41 +491,41 @@ public final class EffectGeometryRenderer implements o_ {
          arg16 /= d0;
       }
 
-      double PDoubleOps = Math.abs(arg14) > 0.95 ? 1.0 : -arg16;
+      double d1 = Math.abs(arg14) > 0.95 ? 1.0 : -arg16;
       double d2 = 0.0;
       double d3 = Math.abs(arg14) > 0.95 ? 0.0 : arg12;
-      double VoidPredicate3 = PDoubleOps * arg12 + d2 * arg14 + d3 * arg16;
-      PDoubleOps -= arg12 * VoidPredicate3;
-      d2 -= arg14 * VoidPredicate3;
-      d3 -= arg16 * VoidPredicate3;
-      double Obf_37bd83b7 = Math.sqrt(PDoubleOps * PDoubleOps + d2 * d2 + d3 * d3);
-      PDoubleOps /= Obf_37bd83b7;
-      d2 /= Obf_37bd83b7;
-      d3 /= Obf_37bd83b7;
+      double d4 = d1 * arg12 + d2 * arg14 + d3 * arg16;
+      d1 -= arg12 * d4;
+      d2 -= arg14 * d4;
+      d3 -= arg16 * d4;
+      double d5 = Math.sqrt(d1 * d1 + d2 * d2 + d3 * d3);
+      d1 /= d5;
+      d2 /= d5;
+      d3 /= d5;
       double d6 = d2 * arg16 - d3 * arg14;
-      double Obf_e9a65e8b = d3 * arg12 - PDoubleOps * arg16;
-      double d8 = PDoubleOps * arg14 - d2 * arg12;
+      double d7 = d3 * arg12 - d1 * arg16;
+      double d8 = d1 * arg14 - d2 * arg12;
       class_4588 class_4588 = this.u.XAsVertexConsumer(f[this.B.ordinal()]);
-      int premul = this.B == ParticleEmitterConfig.Type_g.PREMULTIPLIED_ALPHA ? 1 : 0;
+      int premul = this.B == x4.Type_g.PREMULTIPLIED_ALPHA ? 1 : 0;
 
       for (int j = 0; j < 4; j++) {
          double d9 = Math.max(0.0, arg7 + (j / 2.0 - 1.0) * arg9);
          double d10 = Math.max(0.0, arg7 + ((j + 1) / 2.0 - 1.0) * arg9);
          double d11 = j == 0 ? 0.0 : (j == 2 ? 1.0 : 0.22);
          double d12 = j == 3 ? 0.0 : (j == 1 ? 1.0 : 0.22);
-         int k = Obf_fb0f88b2.pAsInt(arg11, d11);
-         int l = Obf_fb0f88b2.pAsInt(arg11, d12);
+         int k = bg.pAsInt(arg11, d11);
+         int l = bg.pAsInt(arg11, d12);
          if (premul != 0) {
             k = JAsInt(k);
             l = JAsInt(l);
          }
 
          for (int i1 = 0; i1 < 64; i1++) {
-            double d13 = PDoubleOps * E[i1] + d6 * i[i1];
-            double d14 = d2 * E[i1] + Obf_e9a65e8b * i[i1];
+            double d13 = d1 * E[i1] + d6 * i[i1];
+            double d14 = d2 * E[i1] + d7 * i[i1];
             double d15 = d3 * E[i1] + d8 * i[i1];
-            double d16 = PDoubleOps * E[i1 + 1] + d6 * i[i1 + 1];
-            double d17 = d2 * E[i1 + 1] + Obf_e9a65e8b * i[i1 + 1];
+            double d16 = d1 * E[i1 + 1] + d6 * i[i1 + 1];
+            double d17 = d2 * E[i1 + 1] + d7 * i[i1 + 1];
             double d18 = d3 * E[i1 + 1] + d8 * i[i1 + 1];
             this.DAsVoid(class_4588, arg1 + d13 * d9, arg3 + d14 * d9, arg5 + d15 * d9, k);
             this.DAsVoid(class_4588, arg1 + d16 * d9, arg3 + d17 * d9, arg5 + d18 * d9, k);
@@ -536,24 +536,24 @@ public final class EffectGeometryRenderer implements o_ {
    }
 
    public void IAsVoid(double arg1, double arg3, double arg5, double arg7, double arg9, double arg11, double arg13, int arg15) {
-      IntBitOperations.XVoidOps(this.Q, arg7, arg9, arg11, arg13);
+      bz.XAsVoid(this.Q, arg7, arg9, arg11, arg13);
 
-      for (int i = 0; i < IntBitOperations.uAsInt(); i++) {
-         int j = IntBitOperations.lAsInt(this.Q, i, arg15);
+      for (int i = 0; i < bz.uAsInt(); i++) {
+         int j = bz.lAsInt(this.Q, i, arg15);
 
          for (int k = 0; k < 4; k++) {
-            int l = IntBitOperations.IntBitOperations(i, k) * 3;
+            int l = bz.CAsInt(i, k) * 3;
             this.vertex(arg1 + this.Q[l], arg3 + this.Q[l + 1], arg5 + this.Q[l + 2], j);
          }
       }
    }
 
-   public void Obf_863015af(double arg1, double arg3, double arg5, double arg7, double arg9, int arg11, int arg12, boolean arg13) {
+   public void TAsVoid(double arg1, double arg3, double arg5, double arg7, double arg9, int arg11, int arg12, boolean arg13) {
       int i = arg13 ? arg12 * 2 : arg12;
 
       for (int j = 0; j < i; j++) {
          double d0 = arg9 + j * 3.141592653589793 * 2.0 / i;
-         double PDoubleOps = arg9 + (j + 1) * 3.141592653589793 * 2.0 / i;
+         double d1 = arg9 + (j + 1) * 3.141592653589793 * 2.0 / i;
          double d2 = arg7 * (arg13 && j % 2 == 1 ? 0.4 : 1.0);
          double d3 = arg7 * (arg13 && (j + 1) % 2 == 1 ? 0.4 : 1.0);
          this.vertex(arg1, arg3, arg5, arg11);
@@ -564,9 +564,9 @@ public final class EffectGeometryRenderer implements o_ {
             arg11
          );
          this.vertex(
-            arg1 + this.D.x * Math.cos(PDoubleOps) * d3 + this.h.x * Math.sin(PDoubleOps) * d3,
-            arg3 + this.D.y * Math.cos(PDoubleOps) * d3 + this.h.y * Math.sin(PDoubleOps) * d3,
-            arg5 + this.D.z * Math.cos(PDoubleOps) * d3 + this.h.z * Math.sin(PDoubleOps) * d3,
+            arg1 + this.D.x * Math.cos(d1) * d3 + this.h.x * Math.sin(d1) * d3,
+            arg3 + this.D.y * Math.cos(d1) * d3 + this.h.y * Math.sin(d1) * d3,
+            arg5 + this.D.z * Math.cos(d1) * d3 + this.h.z * Math.sin(d1) * d3,
             arg11
          );
          this.vertex(arg1, arg3, arg5, arg11);
@@ -581,32 +581,32 @@ public final class EffectGeometryRenderer implements o_ {
    public void NAsVoid(class_1921 arg1, double arg2, double arg4, double arg6, double arg8, double arg10, int arg12) {
       class_4588 class_4588 = this.u.XAsVertexConsumer(arg1);
       double d0 = Math.cos(arg10);
-      double PDoubleOps = Math.sin(arg10);
+      double d1 = Math.sin(arg10);
 
       for (int i = 0; i < 4; i++) {
          double d2 = i != 0 && i != 3 ? 1.0 : -1.0;
          double d3 = i < 2 ? -1.0 : 1.0;
-         double VoidPredicate3 = (d2 * d0 - d3 * PDoubleOps) * arg8;
-         double Obf_37bd83b7 = (d2 * PDoubleOps + d3 * d0) * arg8;
+         double d4 = (d2 * d0 - d3 * d1) * arg8;
+         double d5 = (d2 * d1 + d3 * d0) * arg8;
          class_4588.method_22918(
                this.H,
-               (float)(arg2 - this.K.field_1352 + this.D.x * VoidPredicate3 + this.h.x * Obf_37bd83b7),
-               (float)(arg4 - this.K.field_1351 + this.D.y * VoidPredicate3 + this.h.y * Obf_37bd83b7),
-               (float)(arg6 - this.K.field_1350 + this.D.z * VoidPredicate3 + this.h.z * Obf_37bd83b7)
+               (float)(arg2 - this.K.field_1352 + this.D.x * d4 + this.h.x * d5),
+               (float)(arg4 - this.K.field_1351 + this.D.y * d4 + this.h.y * d5),
+               (float)(arg6 - this.K.field_1350 + this.D.z * d4 + this.h.z * d5)
             )
             .method_22913((float)((d2 + 1.0) * 0.5), (float)((d3 + 1.0) * 0.5))
             .method_39415(arg12);
       }
    }
 
-   public void QuaternionDoubleMath(double arg1, double arg3, double arg5, double arg7, double arg9, int arg11) {
+   public void BAsVoid(double arg1, double arg3, double arg5, double arg7, double arg9, int arg11) {
       this.cAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, ParticleEmitterEngine.Type_a.Star, 0.0, 0.0, 0.0);
    }
 
    public void cAsVoid(
       double arg1, double arg3, double arg5, double arg7, double arg9, int arg11, ParticleEmitterEngine.Type_a arg12, double arg13, double arg15, double arg17
    ) {
-      this.hAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, arg12, arg13, arg15, arg17, ParticleEmitterConfig.Type_i.ParticleEmitterConfig);
+      this.hAsVoid(arg1, arg3, arg5, arg7, arg9, arg11, arg12, arg13, arg15, arg17, x4.Type_i.DEFAULT);
    }
 
    public void hAsVoid(
@@ -620,9 +620,9 @@ public final class EffectGeometryRenderer implements o_ {
       double arg13,
       double arg15,
       double arg17,
-      ParticleEmitterConfig.Type_i arg19
+      x4.Type_i arg19
    ) {
-      byte AuraEffectDispatcher = switch (arg12) {
+      byte b0 = switch (arg12) {
          case Glow -> 0;
          case Circle -> 1;
          case Spark -> 2;
@@ -640,38 +640,38 @@ public final class EffectGeometryRenderer implements o_ {
       }
 
       class_4588 class_4588 = this.u.XAsVertexConsumer((this.C ? j : I)[arg19.ordinal()][this.B.ordinal()]);
-      double PDoubleOps = Math.cos(arg9);
+      double d1 = Math.cos(arg9);
       double d2 = Math.sin(arg9);
 
       for (int i = 0; i < 4; i++) {
          double d3 = i != 0 && i != 3 ? 1.0 : -1.0;
-         double VoidPredicate3 = i < 2 ? -1.0 : 1.0;
-         double Obf_37bd83b7 = (d3 * d0 * PDoubleOps - VoidPredicate3 * d2) * arg7;
-         double d6 = (d3 * d0 * d2 + VoidPredicate3 * PDoubleOps) * arg7;
+         double d4 = i < 2 ? -1.0 : 1.0;
+         double d5 = (d3 * d0 * d1 - d4 * d2) * arg7;
+         double d6 = (d3 * d0 * d2 + d4 * d1) * arg7;
          class_4588.method_22918(
                this.H,
-               (float)(arg1 - this.K.field_1352 + this.D.x * Obf_37bd83b7 + this.h.x * d6),
-               (float)(arg3 - this.K.field_1351 + this.D.y * Obf_37bd83b7 + this.h.y * d6),
-               (float)(arg5 - this.K.field_1350 + this.D.z * Obf_37bd83b7 + this.h.z * d6)
+               (float)(arg1 - this.K.field_1352 + this.D.x * d5 + this.h.x * d6),
+               (float)(arg3 - this.K.field_1351 + this.D.y * d5 + this.h.y * d6),
+               (float)(arg5 - this.K.field_1350 + this.D.z * d5 + this.h.z * d6)
             )
-            .method_22913((float)((AuraEffectDispatcher + (d3 + 1.0) * 0.5) / 9.0), (float)((VoidPredicate3 + 1.0) * 0.5))
+            .method_22913((float)((b0 + (d3 + 1.0) * 0.5) / 9.0), (float)((d4 + 1.0) * 0.5))
             .method_39415(arg11);
       }
    }
 
    public void gAsVoid(double arg1, double arg3, double arg5, double arg7, double arg9, double arg11, double arg13, double arg15, int arg17) {
-      Ol.cAsVoid(c, arg7, arg9, arg11, arg13, arg15);
+      ol.cAsVoid(c, arg7, arg9, arg11, arg13, arg15);
       class_4588 class_4588 = this.u.XAsVertexConsumer(m);
 
       for (int i = 0; i < 18; i++) {
-         int j = Ol.UAsInt(c, i, arg17);
+         int j = ol.UAsInt(c, i, arg17);
 
          for (int k = 0; k < 4; k++) {
-            int l = Ol.LAsInt(i, k) * 3;
+            int l = ol.LAsInt(i, k) * 3;
             class_4588.method_22918(
                   this.H, (float)(arg1 - this.K.field_1352 + c[l]), (float)(arg3 - this.K.field_1351 + c[l + 1]), (float)(arg5 - this.K.field_1350 + c[l + 2])
                )
-               .method_22913((float)Ol.IAsDouble(i, k), (float)Ol.wAsDouble(i, k))
+               .method_22913((float)ol.IAsDouble(i, k), (float)ol.wAsDouble(i, k))
                .method_39415(j);
          }
       }
@@ -682,27 +682,27 @@ public final class EffectGeometryRenderer implements o_ {
 
       for (int j = 0; j < i; j++) {
          double d0 = (double)j / i;
-         double PDoubleOps = (double)(j + 1) / i;
+         double d1 = (double)(j + 1) / i;
          double d2 = arg6 + (arg8 - arg6) * d0;
-         double d3 = arg6 + (arg8 - arg6) * PDoubleOps;
-         int k = Obf_fb0f88b2.xAsInt(arg10, arg11, d0);
-         int l = Obf_fb0f88b2.xAsInt(arg10, arg11, PDoubleOps);
-         double VoidPredicate3 = arg1.field_1351 + Math.sin(d2 * 2.0) * arg12;
-         double Obf_37bd83b7 = arg1.field_1351 + Math.sin(d3 * 2.0) * arg12;
-         this.vertex(arg1.field_1352 + Math.cos(d2) * arg2, VoidPredicate3, arg1.field_1350 + Math.sin(d2) * arg2, k);
-         this.vertex(arg1.field_1352 + Math.cos(d3) * arg2, Obf_37bd83b7, arg1.field_1350 + Math.sin(d3) * arg2, l);
-         this.vertex(arg1.field_1352 + Math.cos(d3) * (arg2 + arg4), Obf_37bd83b7, arg1.field_1350 + Math.sin(d3) * (arg2 + arg4), Obf_fb0f88b2.pAsInt(l, 0.15));
-         this.vertex(arg1.field_1352 + Math.cos(d2) * (arg2 + arg4), VoidPredicate3, arg1.field_1350 + Math.sin(d2) * (arg2 + arg4), Obf_fb0f88b2.pAsInt(k, 0.15));
+         double d3 = arg6 + (arg8 - arg6) * d1;
+         int k = bg.xAsInt(arg10, arg11, d0);
+         int l = bg.xAsInt(arg10, arg11, d1);
+         double d4 = arg1.field_1351 + Math.sin(d2 * 2.0) * arg12;
+         double d5 = arg1.field_1351 + Math.sin(d3 * 2.0) * arg12;
+         this.vertex(arg1.field_1352 + Math.cos(d2) * arg2, d4, arg1.field_1350 + Math.sin(d2) * arg2, k);
+         this.vertex(arg1.field_1352 + Math.cos(d3) * arg2, d5, arg1.field_1350 + Math.sin(d3) * arg2, l);
+         this.vertex(arg1.field_1352 + Math.cos(d3) * (arg2 + arg4), d5, arg1.field_1350 + Math.sin(d3) * (arg2 + arg4), bg.pAsInt(l, 0.15));
+         this.vertex(arg1.field_1352 + Math.cos(d2) * (arg2 + arg4), d4, arg1.field_1350 + Math.sin(d2) * (arg2 + arg4), bg.pAsInt(k, 0.15));
       }
    }
 
-   public void RenderKStage(class_243 arg1, double arg2, double arg4, int arg6) {
+   public void KAsVoid(class_243 arg1, double arg2, double arg4, int arg6) {
       for (int i = 0; i < 40; i++) {
          double d0 = i * 3.141592653589793 / 20.0;
-         double PDoubleOps = (i + 1) * 3.141592653589793 / 20.0;
+         double d1 = (i + 1) * 3.141592653589793 / 20.0;
          this.vertex(arg1.field_1352 + Math.cos(d0) * arg2, arg1.field_1351, arg1.field_1350 + Math.sin(d0) * arg2, arg6);
-         this.vertex(arg1.field_1352 + Math.cos(PDoubleOps) * arg2, arg1.field_1351, arg1.field_1350 + Math.sin(PDoubleOps) * arg2, arg6);
-         this.vertex(arg1.field_1352 + Math.cos(PDoubleOps) * (arg2 + arg4), arg1.field_1351, arg1.field_1350 + Math.sin(PDoubleOps) * (arg2 + arg4), arg6);
+         this.vertex(arg1.field_1352 + Math.cos(d1) * arg2, arg1.field_1351, arg1.field_1350 + Math.sin(d1) * arg2, arg6);
+         this.vertex(arg1.field_1352 + Math.cos(d1) * (arg2 + arg4), arg1.field_1351, arg1.field_1350 + Math.sin(d1) * (arg2 + arg4), arg6);
          this.vertex(arg1.field_1352 + Math.cos(d0) * (arg2 + arg4), arg1.field_1351, arg1.field_1350 + Math.sin(d0) * (arg2 + arg4), arg6);
       }
    }
@@ -717,62 +717,62 @@ public final class EffectGeometryRenderer implements o_ {
          .withCull(true)
          .build();
       m = class_1921.method_75940(
-         "lunex_cash",
+         "larp_cash",
          class_12247.method_75927(renderpipeline)
             .method_75934("Sampler0", class_2960.method_60655("lunexsolutions", "textures/particles/cash.png"))
             .method_75937()
             .method_75938()
       );
 
-      for (ParticleEmitterConfig.Type_g ParticleEmitterConfig$type_g : ParticleEmitterConfig.Type_g.values()) {
-         BlendFunction blendfunction = switch (ParticleEmitterConfig$type_g) {
+      for (x4.Type_g x4$type_g : x4.Type_g.values()) {
+         BlendFunction blendfunction = switch (x4$type_g) {
             case ALPHA -> BlendFunction.TRANSLUCENT;
             case ADDITIVE -> BlendFunction.LIGHTNING;
             case PREMULTIPLIED_ALPHA -> BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA;
          };
          Builder builder = RenderPipeline.builder(new Snippet[]{class_10799.field_56864})
-            .withLocation(class_2960.method_60655("lunexsolutions", "sprites_" + ParticleEmitterConfig$type_g.name().toLowerCase(Locale.ROOT)))
+            .withLocation(class_2960.method_60655("lunexsolutions", "sprites_" + x4$type_g.name().toLowerCase(Locale.ROOT)))
             .withFragmentShader(class_2960.method_60655("lunexsolutions", "particle/sprite"))
             .withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST)
             .withDepthWrite(false)
             .withBlend(blendfunction)
             .withCull(false);
-         if (ParticleEmitterConfig$type_g == ParticleEmitterConfig.Type_g.PREMULTIPLIED_ALPHA) {
+         if (x4$type_g == x4.Type_g.PREMULTIPLIED_ALPHA) {
             builder.withShaderDefine("PREMULTIPLIED");
          }
 
          RenderPipeline renderpipeline1 = builder.build();
          SoftParticlePipeline.WAsVoid(builder);
          RenderPipeline renderpipeline2 = builder.withLocation(
-               class_2960.method_60655("lunexsolutions", "soft_sprites_" + ParticleEmitterConfig$type_g.name().toLowerCase(Locale.ROOT))
+               class_2960.method_60655("lunexsolutions", "soft_sprites_" + x4$type_g.name().toLowerCase(Locale.ROOT))
             )
             .build();
 
-         for (ParticleEmitterConfig.Type_i ParticleEmitterConfig$type_i : ParticleEmitterConfig.Type_i.values()) {
-            I[ParticleEmitterConfig$type_i.ordinal()][ParticleEmitterConfig$type_g.ordinal()] = class_1921.method_75940(
-               "lunex_sprites_" + ParticleEmitterConfig$type_i + "_" + ParticleEmitterConfig$type_g,
+         for (x4.Type_i x4$type_i : x4.Type_i.values()) {
+            I[x4$type_i.ordinal()][x4$type_g.ordinal()] = class_1921.method_75940(
+               "larp_sprites_" + x4$type_i + "_" + x4$type_g,
                class_12247.method_75927(renderpipeline1)
-                  .method_75934("Sampler0", class_2960.method_60655("lunexsolutions", "textures/particles/" + ParticleEmitterConfig$type_i.k))
+                  .method_75934("Sampler0", class_2960.method_60655("lunexsolutions", "textures/particles/" + x4$type_i.k))
                   .method_75937()
                   .method_75938()
             );
          }
 
-         for (ParticleEmitterConfig.Type_i ParticleEmitterConfig$type_i : ParticleEmitterConfig.Type_i.values()) {
-            j[ParticleEmitterConfig$type_i.ordinal()][ParticleEmitterConfig$type_g.ordinal()] = class_1921.method_75940(
-               "lunex_soft_sprites_" + ParticleEmitterConfig$type_i + "_" + ParticleEmitterConfig$type_g,
+         for (x4.Type_i x4$type_i : x4.Type_i.values()) {
+            j[x4$type_i.ordinal()][x4$type_g.ordinal()] = class_1921.method_75940(
+               "larp_soft_sprites_" + x4$type_i + "_" + x4$type_g,
                class_12247.method_75927(renderpipeline2)
-                  .method_75934("Sampler0", class_2960.method_60655("lunexsolutions", "textures/particles/" + ParticleEmitterConfig$type_i.k))
+                  .method_75934("Sampler0", class_2960.method_60655("lunexsolutions", "textures/particles/" + x4$type_i.k))
                   .method_75937()
                   .method_75938()
             );
          }
 
-         f[ParticleEmitterConfig$type_g.ordinal()] = class_1921.method_75940(
-            "lunex_geometry_" + ParticleEmitterConfig$type_g,
+         f[x4$type_g.ordinal()] = class_1921.method_75940(
+            "larp_geometry_" + x4$type_g,
             class_12247.method_75927(
                   RenderPipeline.builder(new Snippet[]{class_10799.field_56860})
-                     .withLocation(class_2960.method_60655("lunexsolutions", "geometry_" + ParticleEmitterConfig$type_g.name().toLowerCase(Locale.ROOT)))
+                     .withLocation(class_2960.method_60655("lunexsolutions", "geometry_" + x4$type_g.name().toLowerCase(Locale.ROOT)))
                      .withBlend(blendfunction)
                      .withCull(false)
                      .build()

@@ -1,6 +1,8 @@
 package lol.lunexsolutions.module;
 
 import com.google.gson.JsonObject;
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.CrosshairDrawingCodec;
 import lol.lunexsolutions.CrosshairPreview;
@@ -8,8 +10,8 @@ import lol.lunexsolutions.CrosshairSettings;
 import lol.lunexsolutions.CrosshairShape;
 import lol.lunexsolutions.HudEditorScreen;
 import lol.lunexsolutions.HudRenderer;
-import lol.lunexsolutions.AutoCloseableResource;
-import lol.lunexsolutions.Obf_e9a65e8b;
+import lol.lunexsolutions.bd;
+import lol.lunexsolutions.d7;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
@@ -66,11 +68,11 @@ public final class CustomCrosshair extends Module {
       this.V.visibleWhen(() -> CrosshairShape.AAsBoolean(this.B.getValue()));
       this.A.visibleWhen(() -> !this.B.pAsBoolean("Tung Tung"));
       this.c.visibleWhen(() -> false);
-      this.B.onChanged(arg0 -> ClientLog.GenericVoidOps("Crosshair", "Style selected: {}", arg0));
-      this.e.onChanged(arg0 -> ClientLog.GenericVoidOps("Crosshair", "Spin {}", arg0 ? "enabled" : "disabled"));
+      this.B.onChanged(arg0 -> ClientLog.GAsVoid("Crosshair", "Style selected: {}", arg0));
+      this.e.onChanged(arg0 -> ClientLog.GAsVoid("Crosshair", "Spin {}", arg0 ? "enabled" : "disabled"));
       this.L.onChanged(arg1 -> {
          this.gAsVoid();
-         ClientLog.GenericVoidOps("Crosshair", "Click Spin {}", arg1 ? "enabled" : "disabled");
+         ClientLog.GAsVoid("Crosshair", "Click Spin {}", arg1 ? "enabled" : "disabled");
       });
       HudElementRegistry.addLast(
          class_2960.method_60655("lunexsolutions", "customcrosshair"),
@@ -110,12 +112,12 @@ public final class CustomCrosshair extends Module {
 
    public static void yAsVoid(class_332 arg0, int arg1, int arg2) {
       if (m != null) {
-         PetShadowBaker.RenderKStage(arg0, arg1, arg2, true);
+         m.KAsVoid(arg0, arg1, arg2, true);
       }
    }
 
    public static int JAsInt() {
-      return m == null ? 10 : PetShadowBaker.qAsInt(m.B.pAsBoolean("Tung Tung") ? m.S : null);
+      return m == null ? 10 : m.qAsInt(m.B.pAsBoolean("Tung Tung") ? m.S : null);
    }
 
    private int qAsInt(CrosshairSettings.Type_i arg1) {
@@ -129,7 +131,7 @@ public final class CustomCrosshair extends Module {
       return List.of(this.B, this.c, this.G, this.V);
    }
 
-   public List<Setting<?>> BlockPosListUtils() {
+   public List<Setting<?>> CAsList() {
       return List.of(this.H, this.J, this.A, this.e, this.i, this.L, this.o);
    }
 
@@ -164,23 +166,23 @@ public final class CustomCrosshair extends Module {
       }
    }
 
-   public void Obf_863015af() {
+   public void TAsVoid() {
       this.c.dAsVoid(CrosshairDrawingCodec.g.eAsString());
-      ClientLog.GenericVoidOps("Crosshair", "Drawing cleared");
+      ClientLog.GAsVoid("Crosshair", "Drawing cleared");
    }
 
    public static void aAsVoid(JsonObject arg0) {
       if (!arg0.has("Theme Color") && arg0.has("Color")) {
          try {
             int i = (int)((long)arg0.get("Color").getAsDouble());
-            arg0.addProperty("Theme Color", i == -1381654 || i == AutoCloseableResource.w);
+            arg0.addProperty("Theme Color", i == -1381654 || i == bd.w);
          } catch (RuntimeException runtimeexception) {
          }
       }
    }
 
    private int gAsInt() {
-      return this.H.getValue() ? AutoCloseableResource.w | 0xFF000000 : this.J.getValue();
+      return this.H.getValue() ? bd.w | 0xFF000000 : this.J.getValue();
    }
 
    public int yAsInt() {
@@ -189,8 +191,8 @@ public final class CustomCrosshair extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(302) != 2128160373) {
+         throw new AuthorizationChangedException();
       } else {
          this.s = 0.0;
          this.gAsVoid();
@@ -205,8 +207,8 @@ public final class CustomCrosshair extends Module {
       CrosshairSettings.yAsVoid();
    }
 
-   public static void ChunkRegionHelper(int arg0) {
-      if (m != null && PetShadowBaker.isEnabled() && true) {
+   public static void MAsVoid(int arg0) {
+      if (m != null && m.isEnabled() && RecoveredRuntimeOperations.m2(303) == 1085234238) {
          CustomCrosshair customcrosshair = m;
          if (arg0 == 0
             && customcrosshair != null
@@ -226,27 +228,27 @@ public final class CustomCrosshair extends Module {
 
    private void qAsVoid(long arg1) {
       double d0 = this.o.getValue() / 1000.0;
-      double PDoubleOps = this.r == 0L ? 1.0 : Math.clamp((arg1 - this.r) / 1.0E9 / d0, 0.0, 1.0);
-      double d2 = this.TAsDouble(PDoubleOps);
-      double d3 = this.WAsDouble(PDoubleOps);
-      double VoidPredicate3 = Math.floor(d2 / 6.283185307179586) * 2.0 * 3.141592653589793;
-      this.P = d2 - VoidPredicate3;
-      this.u = this.u - VoidPredicate3 + 1.5707963267948966;
+      double d1 = this.r == 0L ? 1.0 : Math.clamp((arg1 - this.r) / 1.0E9 / d0, 0.0, 1.0);
+      double d2 = this.TAsDouble(d1);
+      double d3 = this.WAsDouble(d1);
+      double d4 = Math.floor(d2 / 6.283185307179586) * 2.0 * 3.141592653589793;
+      this.P = d2 - d4;
+      this.u = this.u - d4 + 1.5707963267948966;
       this.I = d3;
       this.r = arg1;
    }
 
    private double TAsDouble(double arg1) {
       double d0 = this.o.getValue() / 1000.0;
-      double PDoubleOps = arg1 * arg1;
-      double d2 = PDoubleOps * arg1;
-      return (2.0 * d2 - 3.0 * PDoubleOps + 1.0) * this.P + (d2 - 2.0 * PDoubleOps + arg1) * this.I * d0 + (3.0 * PDoubleOps - 2.0 * d2) * this.u;
+      double d1 = arg1 * arg1;
+      double d2 = d1 * arg1;
+      return (2.0 * d2 - 3.0 * d1 + 1.0) * this.P + (d2 - 2.0 * d1 + arg1) * this.I * d0 + (3.0 * d1 - 2.0 * d2) * this.u;
    }
 
    private double WAsDouble(double arg1) {
       double d0 = this.o.getValue() / 1000.0;
-      double PDoubleOps = arg1 * arg1;
-      return ((6.0 * PDoubleOps - 6.0 * arg1) * this.P + (3.0 * PDoubleOps - 4.0 * arg1 + 1.0) * this.I * d0 + (6.0 * arg1 - 6.0 * PDoubleOps) * this.u) / d0;
+      double d1 = arg1 * arg1;
+      return ((6.0 * d1 - 6.0 * arg1) * this.P + (3.0 * d1 - 4.0 * arg1 + 1.0) * this.I * d0 + (6.0 * arg1 - 6.0 * d1) * this.u) / d0;
    }
 
    private double sAsDouble() {
@@ -258,7 +260,7 @@ public final class CustomCrosshair extends Module {
       }
    }
 
-   private double ODoubleOps() {
+   private double OAsDouble() {
       long i = System.nanoTime();
       if (!this.e.getValue()) {
          this.s = 0.0;
@@ -273,10 +275,10 @@ public final class CustomCrosshair extends Module {
    }
 
    private void WAsVoid(class_332 arg1, int arg2, int arg3) {
-      this.RenderKStage(arg1, arg2, arg3, false);
+      this.KAsVoid(arg1, arg2, arg3, false);
    }
 
-   private void RenderKStage(class_332 arg1, int arg2, int arg3, boolean arg4) {
+   private void KAsVoid(class_332 arg1, int arg2, int arg3, boolean arg4) {
       class_310 class_310 = getMc();
       int i = this.G.getValue().intValue();
       int j = this.V.getValue().intValue();
@@ -296,7 +298,7 @@ public final class CustomCrosshair extends Module {
          int l = this.qAsInt(crosshairsettings$type_i);
          HudRenderer.xAsVoid(
             hudrenderer$type_m,
-            new Obf_e9a65e8b.Type_p(
+            new d7.Type_p(
                hudrenderer$type_m.PAsInt(class_310.method_22683().method_4486())
                   + (int)Math.floor((hudrenderer$type_m.v / 2.0 - l) * hudrenderer$type_m.vAsDouble()),
                hudrenderer$type_m.ZAsInt(class_310.method_22683().method_4502())
@@ -307,17 +309,17 @@ public final class CustomCrosshair extends Module {
          );
       }
 
-      double PDoubleOps = this.ODoubleOps() + this.sAsDouble();
+      double d1 = this.OAsDouble() + this.sAsDouble();
       if (crosshairsettings$type_i != null) {
-         CrosshairPreview.PAsVoid(arg1, arg2, arg3, crosshairsettings$type_i, i, k, PDoubleOps);
+         CrosshairPreview.PAsVoid(arg1, arg2, arg3, crosshairsettings$type_i, i, k, d1);
       } else {
          CrosshairPreview.EAsVoid(
-            arg1, arg2, arg3, this.B.pAsBoolean("Tung Tung") ? "Star of David" : this.B.getValue(), i, j, this.mAsXp(), k, this.A.getValue(), PDoubleOps, arg4
+            arg1, arg2, arg3, this.B.pAsBoolean("Tung Tung") ? "Star of David" : this.B.getValue(), i, j, this.mAsXp(), k, this.A.getValue(), d1, arg4
          );
       }
    }
 
    public static boolean qAsBoolean() {
-      return m != null && PetShadowBaker.isEnabled() && true ? m != null && PetShadowBaker.isOperational() : false;
+      return m != null && m.isEnabled() && RecoveredRuntimeOperations.m2(304) == 1801552998 ? m != null && m.isOperational() : false;
    }
 }

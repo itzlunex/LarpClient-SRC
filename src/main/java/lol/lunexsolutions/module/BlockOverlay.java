@@ -1,15 +1,17 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.BloomQuality;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.EffectGeometryRenderer;
 import lol.lunexsolutions.SharedRenderEffects;
-import lol.lunexsolutions.AutoCloseableResource;
-import lol.lunexsolutions.Dz;
-import lol.lunexsolutions.JDoubleOps;
-import lol.lunexsolutions.Obf_258fd3b6;
-import lol.lunexsolutions.BoxAxisProject;
-import lol.lunexsolutions.BoxXzHelper;
+import lol.lunexsolutions.bd;
+import lol.lunexsolutions.dz;
+import lol.lunexsolutions.mb;
+import lol.lunexsolutions.op;
+import lol.lunexsolutions.rh;
+import lol.lunexsolutions.xz;
 import java.util.List;
 import java.util.Locale;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
@@ -41,20 +43,20 @@ public final class BlockOverlay extends Module {
    private final BooleanSetting q = this.addSetting(new BooleanSetting("Fill", "Subtle tint over the selected shape", true));
    private final NumberSetting H = this.addSetting(vAsNumberSetting("Fill Opacity", "Keep the block texture visible", 0.15, 0.01, 0.3, 0.01));
    private final NumberSetting A = this.addSetting(vAsNumberSetting("Glow", "Soft edge halo and shared quality-controlled bloom", 1.5, 0.0, 1.5, 0.05));
-   private final BoxXzHelper u = new BoxXzHelper();
+   private final xz u = new xz();
    private Object E;
    private Object g;
    private class_243 d;
    private class_265 V;
-   private Dz D;
+   private dz D;
    private class_2338 K;
    private int v = -1;
    private boolean y;
    private boolean e;
-   private static final RenderStateDataKey<BlockOverlay.Type_d> c = RenderStateDataKey.create(() -> "lunex block overlay");
+   private static final RenderStateDataKey<BlockOverlay.Type_d> c = RenderStateDataKey.create(() -> "Larp block overlay");
 
    public BlockOverlay() {
-      super("Block Overlay", "Highlight the block you aim AtEStateHelper", Category.VISUALS, -1);
+      super("Block Overlay", "Highlight the block you aim at", Category.VISUALS, -1);
       m = this;
       this.w.visibleWhen(() -> this.O.pAsBoolean("Custom"));
       this.H.visibleWhen(this.q::getValue);
@@ -93,11 +95,11 @@ public final class BlockOverlay extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(349) != 1337270666) {
+         throw new AuthorizationChangedException();
       } else {
          this.pAsVoid();
-         ClientLog.GenericVoidOps("BlockOverlay", "Selection overlay enabled; cached native shapes, interruptible {} KorbloxLegRenderer transition, shared glow", this.b.getValue());
+         ClientLog.GAsVoid("BlockOverlay", "Selection overlay enabled; cached native shapes, interruptible {} ms transition, shared glow", this.b.getValue());
       }
    }
 
@@ -117,9 +119,9 @@ public final class BlockOverlay extends Module {
    }
 
    public void EAsVoid(WorldExtractionContext arg1, class_239 arg2) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(350) == 404510236) {
          class_11658 class_11658 = arg1.worldState();
-         class_11658.setData(c, null);
+         /* setData disabled */
          if (!this.isRuntimeActive()) {
             this.pAsVoid();
          } else {
@@ -154,25 +156,25 @@ public final class BlockOverlay extends Module {
                            class_238 = this.D.bounds().method_996(this.K);
                         } else if (!this.e) {
                            this.e = true;
-                           ClientLog.GenericVoidOps("BlockOverlay", "Empty or complex selection shape; keeping native outline (limits: {} edges, {} boxes)", 128, 32);
+                           ClientLog.GAsVoid("BlockOverlay", "Empty or complex selection shape; keeping native outline (limits: {} edges, {} boxes)", 128, 32);
                         }
                      }
 
-                     BoxXzHelper.Type_n BoxXzHelper$type_n = this.u.wAsXz_Type_n(class_238, JDoubleOps.RDoubleOps(), this.b.getValue() / 1000.0);
-                     BlockOverlay.Type_d blockoverlay$type_d = this.D != null && BoxXzHelper$type_n.bounds() != null
+                     xz.Type_n xz$type_n = this.u.wAsXz_Type_n(class_238, mb.RAsDouble(), this.b.getValue() / 1000.0);
+                     BlockOverlay.Type_d blockoverlay$type_d = this.D != null && xz$type_n.bounds() != null
                         ? new BlockOverlay.Type_d(
                            this.K,
                            this.D,
-                           BoxXzHelper$type_n.bounds().method_1014(0.002),
-                           BoxXzHelper$type_n.alpha(),
-                           this.O.pAsBoolean("Theme") ? AutoCloseableResource.w : this.w.getValue(),
+                           xz$type_n.bounds().method_1014(0.002),
+                           xz$type_n.alpha(),
+                           this.O.pAsBoolean("Theme") ? bd.w : this.w.getValue(),
                            this.M.getValue(),
                            this.f.getValue(),
                            this.q.getValue() ? this.H.getValue() : 0.0,
                            this.A.getValue()
                         )
                         : null;
-                     class_11658.setData(c, blockoverlay$type_d);
+                     /* setData disabled */
                   } catch (RuntimeException runtimeexception) {
                      this.y = true;
                      this.K = null;
@@ -186,9 +188,9 @@ public final class BlockOverlay extends Module {
       }
    }
 
-   private Dz SAsDz(class_265 arg1) {
+   private dz SAsDz(class_265 arg1) {
       if (arg1 != this.V) {
-         this.D = Dz.build(arg1);
+         this.D = dz.build(arg1);
          this.V = arg1;
       }
 
@@ -196,11 +198,11 @@ public final class BlockOverlay extends Module {
    }
 
    private static BlockOverlay.Type_d VAsBlockOverlay_Type_d(class_11658 arg0) {
-      return (BlockOverlay.Type_d)arg0.getData(c);
+      return ((BlockOverlay.Type_d)null);
    }
 
    public boolean BAsBoolean(class_2338 arg1, class_11658 arg2) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(351) == 1500967405) {
          BlockOverlay.Type_d blockoverlay$type_d = VAsBlockOverlay_Type_d(arg2);
          return this.isRuntimeActive()
             && !this.y
@@ -213,7 +215,7 @@ public final class BlockOverlay extends Module {
    }
 
    public boolean QAsBoolean(class_11658 arg1) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(352) == 1779055486) {
          BlockOverlay.Type_d blockoverlay$type_d = VAsBlockOverlay_Type_d(arg1);
          return this.isRuntimeActive() && blockoverlay$type_d != null && blockoverlay$type_d.alpha > 0.001 && blockoverlay$type_d.glow > 0.0;
       } else {
@@ -222,11 +224,11 @@ public final class BlockOverlay extends Module {
    }
 
    public void zAsVoid(EffectGeometryRenderer arg1, boolean arg2, class_11658 arg3) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(353) == 515795725) {
          BlockOverlay.Type_d blockoverlay$type_d = VAsBlockOverlay_Type_d(arg3);
          if (this.isRuntimeActive() && blockoverlay$type_d != null && !(blockoverlay$type_d.alpha < 0.001) && (!arg2 || !(blockoverlay$type_d.glow <= 0.0))) {
-            long i = Obf_258fd3b6.RAsLong();
-            BoxAxisProject.lAsVoid(
+            long i = op.RAsLong();
+            rh.lAsVoid(
                arg1,
                arg2,
                blockoverlay$type_d.geometry,
@@ -238,13 +240,13 @@ public final class BlockOverlay extends Module {
                blockoverlay$type_d.fillOpacity,
                blockoverlay$type_d.glow
             );
-            Obf_258fd3b6.aAsVoid(arg2 ? "BlockOverlay glow" : "BlockOverlay base", i);
+            op.aAsVoid(arg2 ? "BlockOverlay glow" : "BlockOverlay base", i);
          }
       }
    }
 
    private record Type_d(
-      class_2338 selected, Dz geometry, class_238 bounds, double alpha, int color, double opacity, double width, double fillOpacity, double glow
+      class_2338 selected, dz geometry, class_238 bounds, double alpha, int color, double opacity, double width, double fillOpacity, double glow
    ) {
    }
 }

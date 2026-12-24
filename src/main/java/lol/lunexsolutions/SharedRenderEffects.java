@@ -1,5 +1,6 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.module.AmbientParticles;
 import lol.lunexsolutions.module.AttackRaycast;
 import lol.lunexsolutions.module.BlockOverlay;
@@ -49,7 +50,7 @@ public final class SharedRenderEffects {
    public static final ParticleEmitterEngine B = new ParticleEmitterEngine();
    public static final RibbonTrailEngine p = new RibbonTrailEngine();
    public static final BodyTrailEngine Z = new BodyTrailEngine();
-   public static final RenderKStage H = new RenderKStage();
+   public static final ok H = new ok();
    private static List<PlacementPreview> x = List.of();
    private static EffectDrawBuffers L;
    private static class_638 f;
@@ -117,14 +118,14 @@ public final class SharedRenderEffects {
             if (arg0.equals("PlayerModel")) {
                PlayerModel playermodel = PlayerModel.hAsPlayerModel();
                if (playermodel != null) {
-                  playermodel.TextStyleHelper();
+                  playermodel.SAsVoid();
                }
             }
 
             if (arg0.equals("SnowGround")) {
                SnowGround snowground = SnowGround.vAsSnowGround();
                if (snowground != null) {
-                  snowground.ChunkRegionHelper();
+                  snowground.MAsVoid();
                }
             }
 
@@ -136,7 +137,7 @@ public final class SharedRenderEffects {
             }
 
             if (L != null) {
-               JumpFX.ItemStackHelper();
+               L.FAsVoid();
             }
 
             ClientLog.lAsVoid("Render", "Cosmetic stage=" + arg0 + "; isolated until resource reload", runtimeexception);
@@ -158,14 +159,14 @@ public final class SharedRenderEffects {
             arg2.run();
          } finally {
             arg1.QAsVoid(false);
-            arg1.blend(ParticleEmitterConfig.Type_g.ALPHA);
+            arg1.blend(x4.Type_g.ALPHA);
          }
       });
    }
 
-   private static void EmptyActionMarker(WorldExtractionContext arg0) {
-      if (true) {
-         XVoidOps.bAsVoid(arg0.frustum());
+   private static void CAsVoid(WorldExtractionContext arg0) {
+      if (RecoveredRuntimeOperations.m2(562) == 998915942) {
+         w3.bAsVoid(arg0.frustum());
          k = arg0.worldState();
          X = false;
 
@@ -213,20 +214,20 @@ public final class SharedRenderEffects {
             EAsVoid("SnowGround", () -> snowground.EAsVoid(V, class_12075));
          }
 
-         EAsVoid("Trails", () -> p.Obf_863015af(class_12075.field_63078, V));
+         EAsVoid("Trails", () -> p.TAsVoid(class_12075.field_63078, V));
          EAsVoid("Body Trails", () -> Z.ZAsVoid(class_12075.field_63078, V));
-         EAsVoid("GhostEcho", () -> H.RenderKStage(class_12075.field_63078));
-         EAsVoid("Comets", () -> SelfVisualsRenderer.AAsVoid(V));
+         EAsVoid("GhostEcho", () -> H.KAsVoid(class_12075.field_63078));
+         EAsVoid("Comets", () -> ai.AAsVoid(V));
          EAsVoid("HitZone", AttackRaycast::ZAsVoid);
          TargetAura targetaura = TargetAura.mAsTargetAura();
          if (targetaura != null) {
             EAsVoid("TargetAura", () -> targetaura.LAsVoid(V));
          }
 
-         EAsVoid("Particles", () -> PetGeometryBuilder.fAsVoid(class_12075.field_63078, V, arg0.frustum()));
+         EAsVoid("Particles", () -> B.fAsVoid(class_12075.field_63078, V, arg0.frustum()));
          AmbientParticles ambientparticles = AmbientParticles.CAsAmbientParticles();
          if (ambientparticles != null && ambientparticles.isOperational()) {
-            EAsVoid("Ambient Particles", () -> ambientparticles.OAsB9().QuaternionDoubleMath(class_12075.field_63078, V, arg0.frustum()));
+            EAsVoid("Ambient Particles", () -> ambientparticles.OAsB9().BAsVoid(class_12075.field_63078, V, arg0.frustum()));
          }
 
          Chams chams = Chams.mAsChams();
@@ -236,12 +237,12 @@ public final class SharedRenderEffects {
 
          ChinaHat chinahat = ChinaHat.uAsChinaHat();
          if (chinahat != null) {
-            EAsVoid("ChinaHat", () -> chinahat.PlayerActionHandler(V));
+            EAsVoid("ChinaHat", () -> chinahat.OAsVoid(V));
          }
 
          Wings wings = Wings.tAsWings();
          if (wings != null) {
-            EAsVoid("Wings", () -> wings.JDoubleOps(V));
+            EAsVoid("Wings", () -> wings.JAsVoid(V));
          }
 
          DamageMarkers damagemarkers = DamageMarkers.DAsDamageMarkers();
@@ -264,9 +265,9 @@ public final class SharedRenderEffects {
                G = CosmeticSubmissionHandler.oAsEntityRenderState(class_310.method_1551().field_1724, V);
                n = !selfvisuals.VAsBoolean() ? null : (selfvisuals.rAsO0_Type_n() == null ? CosmeticSubmissionHandler.Type_n.TINT : selfvisuals.rAsO0_Type_n());
                v = selfvisuals.hAsDouble();
-               K = AutoCloseableResource.w;
+               K = bd.w;
                o = selfvisuals.YAsBoolean() && selfvisuals.i.getValue() ? selfvisuals.W.getValue() : 0.0;
-               l = selfvisuals.VAsBoolean() && selfvisuals.I.getValue() && (!selfvisuals.YAsBoolean() || BooleanIntCounter.K != BloomQuality.Type_w.Off);
+               l = selfvisuals.VAsBoolean() && selfvisuals.I.getValue() && (!selfvisuals.YAsBoolean() || x9.K != BloomQuality.Type_w.Off);
             });
          }
       }
@@ -277,11 +278,11 @@ public final class SharedRenderEffects {
    }
 
    public static boolean BAsBoolean(class_10017 arg0) {
-      return false ? false : G != null && n != null && k != null && k.field_61735.contains(arg0);
+      return RecoveredRuntimeOperations.m2(563) != 1096515932 ? false : G != null && n != null && k != null && k.field_61735.contains(arg0);
    }
 
    public static void sAsVoid() {
-      RenderPerformanceStats.QuaternionDoubleMath(LunexSolutions.CAsLunexSolutions().mAsF().NAsList());
+      RenderPerformanceStats.BAsVoid(LunexSolutions.CAsLunexSolutions().mAsF().NAsList());
       x = LunexSolutions.CAsLunexSolutions()
          .mAsF()
          .NAsList()
@@ -292,7 +293,7 @@ public final class SharedRenderEffects {
       ClientTickEvents.END_CLIENT_TICK.register((EndTick)arg0 -> {
          JumpFX jumpfx = JumpFX.JAsJumpFX();
          if (jumpfx != null && !arg0.method_1493()) {
-            jumpfx.ItemStackHelper();
+            jumpfx.FAsVoid();
          }
 
          if (!arg0.method_1493()) {
@@ -303,10 +304,10 @@ public final class SharedRenderEffects {
          FlameParticles.bAsVoid();
          if (arg0.field_1687 != f) {
             RenderPerformanceStats.nAsVoid();
-            EAsVoid("Scene resource cleanup", SceneRenderResources::QuaternionDoubleMath);
+            EAsVoid("Scene resource cleanup", SceneRenderResources::BAsVoid);
             EAsVoid("Refraction cleanup", RefractionPostEffect::EAsVoid);
-            HandEffectRenderer.RenderKStage();
-            HandChamsGate.lAsVoid();
+            HandEffectRenderer.KAsVoid();
+            b8.lAsVoid();
             FlameParticles.UAsVoid();
             CrystalChams crystalchams = CrystalChams.hAsCrystalChams();
             if (crystalchams != null) {
@@ -342,11 +343,11 @@ public final class SharedRenderEffects {
             f = arg0.field_1687;
             k = null;
             G = null;
-            PetGeometryBuilder.JDoubleOps();
-            p.ItemStackHelper();
+            B.JAsVoid();
+            p.FAsVoid();
             Z.WAsVoid();
             H.rAsVoid();
-            SelfVisualsRenderer.uAsVoid();
+            ai.uAsVoid();
             AmbientParticles ambientparticles = AmbientParticles.CAsAmbientParticles();
             if (ambientparticles != null) {
                ambientparticles.pAsVoid();
@@ -354,7 +355,7 @@ public final class SharedRenderEffects {
 
             JumpFX jumpfx = JumpFX.JAsJumpFX();
             if (jumpfx != null) {
-               jumpfx.TextStyleHelper();
+               jumpfx.SAsVoid();
             }
 
             BlockOverlay blockoverlay = BlockOverlay.jAsBlockOverlay();
@@ -367,7 +368,7 @@ public final class SharedRenderEffects {
             EntityHaloEffect.aAsVoid();
             LightmapTintEffect.jAsVoid();
             SoftParticlePipeline.yAsVoid();
-            CosmeticSubmissionHandler.XVoidOps();
+            CosmeticSubmissionHandler.XAsVoid();
             Chams chams = Chams.mAsChams();
             if (chams != null) {
                chams.jAsVoid();
@@ -381,13 +382,13 @@ public final class SharedRenderEffects {
             Q = null;
             HudRenderer.UAsVoid();
             HudRenderer.QAsVoid();
-            ClientLog.XVoidOps("Render", "World changed; transient effects cleared");
+            ClientLog.XAsVoid("Render", "World changed; transient effects cleared");
          }
 
          if (!arg0.method_1493()) {
-            JDoubleOps.JDoubleOps();
+            mb.JAsVoid();
             H.xAsVoid();
-            PetGeometryBuilder.eAsVoid(1.0, (var1x, var2x) -> BlockRaycastHelper.AAsLq_Type_l(arg0.field_1687, var1x, var2x));
+            B.eAsVoid(1.0, (var1x, var2x) -> lq.AAsLq_Type_l(arg0.field_1687, var1x, var2x));
             p.DAsVoid();
             Z.bAsVoid();
             KillFX killfx1 = KillFX.aAsKillFX();
@@ -406,14 +407,14 @@ public final class SharedRenderEffects {
          BlockOverlay blockoverlay = BlockOverlay.jAsBlockOverlay();
          return blockoverlay == null || !blockoverlay.BAsBoolean(arg1.comp_4932(), arg0.worldState());
       });
-      WorldRenderEvents.END_EXTRACTION.register(SharedRenderEffects::EmptyActionMarker);
+      WorldRenderEvents.END_EXTRACTION.register(SharedRenderEffects::CAsVoid);
       WorldRenderEvents.BEFORE_TRANSLUCENT.register(SharedRenderEffects::HAsVoid);
       WorldRenderEvents.END_MAIN.register(SharedRenderEffects::dAsVoid);
       ClientLifecycleEvents.CLIENT_STOPPING.register((ClientStopping)arg0 -> {
          RenderPerformanceStats.nAsVoid();
-         EAsVoid("Scene resource cleanup", SceneRenderResources::QuaternionDoubleMath);
+         EAsVoid("Scene resource cleanup", SceneRenderResources::BAsVoid);
          EAsVoid("Refraction cleanup", RefractionPostEffect::EAsVoid);
-         HandEffectRenderer.RenderKStage();
+         HandEffectRenderer.KAsVoid();
          FlameParticles.UAsVoid();
          DamageMarkers damagemarkers = DamageMarkers.DAsDamageMarkers();
          if (damagemarkers != null) {
@@ -441,7 +442,7 @@ public final class SharedRenderEffects {
          }
 
          H.rAsVoid();
-         SelfVisualsRenderer.uAsVoid();
+         ai.uAsVoid();
          AmbientParticles ambientparticles = AmbientParticles.CAsAmbientParticles();
          if (ambientparticles != null) {
             ambientparticles.pAsVoid();
@@ -449,7 +450,7 @@ public final class SharedRenderEffects {
 
          JumpFX jumpfx = JumpFX.JAsJumpFX();
          if (jumpfx != null) {
-            jumpfx.TextStyleHelper();
+            jumpfx.SAsVoid();
          }
 
          BlockOverlay blockoverlay = BlockOverlay.jAsBlockOverlay();
@@ -464,12 +465,12 @@ public final class SharedRenderEffects {
 
          PearlParticles pearlparticles = PearlParticles.iAsPearlParticles();
          if (pearlparticles != null) {
-            pearlparticles.XVoidOps();
+            pearlparticles.XAsVoid();
          }
 
          SkyShader skyshader = SkyShader.EAsSkyShader();
          if (skyshader != null) {
-            skyshader.Obf_5819aee9();
+            skyshader.YAsVoid();
          }
 
          SnowGround snowground = SnowGround.vAsSnowGround();
@@ -482,14 +483,14 @@ public final class SharedRenderEffects {
          ClickGuiTextRenderer.uAsVoid();
          ColoredGeometryPipeline.IAsVoid();
          if (L != null) {
-            JumpFX.close();
+            L.close();
          }
       });
-      ClientLog.GenericVoidOps("Render", "Shared effects initialized; depth-tested ribbons, particle pool, bloom and blur");
+      ClientLog.GAsVoid("Render", "Shared effects initialized; depth-tested ribbons, particle pool, bloom and blur");
    }
 
    public static void dAsVoid(class_1309 arg0) {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(564) == 1755069979) {
          UAsVoid(arg0);
          HitFX hitfx = HitFX.tAsHitFX();
          if (hitfx != null && hitfx.isOperational()) {
@@ -500,11 +501,11 @@ public final class SharedRenderEffects {
 
    public static void UAsVoid(class_1309 arg0) {
       Q = arg0;
-      d = JDoubleOps.dAsDouble();
+      d = mb.dAsDouble();
    }
 
    public static class_1309 HAsLivingEntity() {
-      return Q != null && Q.method_5805() && Q.method_73183() == class_310.method_1551().field_1687 && JDoubleOps.dAsDouble() - d < 3.0 ? Q : null;
+      return Q != null && Q.method_5805() && Q.method_73183() == class_310.method_1551().field_1687 && mb.dAsDouble() - d < 3.0 ? Q : null;
    }
 
    private static void vAsVoid() {
@@ -513,7 +514,7 @@ public final class SharedRenderEffects {
       if (A != BloomQuality.J) {
          A = BloomQuality.J;
          WorldLabelLayout.DAsVoid(WorldLabelLayout.g);
-         EffectGeometryRenderer.Obf_5819aee9();
+         EffectGeometryRenderer.YAsVoid();
       }
    }
 
@@ -540,12 +541,12 @@ public final class SharedRenderEffects {
             s = "Comets before translucent terrain";
             EffectGeometryRenderer effectgeometryrenderer = new EffectGeometryRenderer(arg0.matrices(), L, arg0.worldState().field_63082);
             bAsVoid("Comets", effectgeometryrenderer, () -> {
-               SelfVisualsRenderer.iAsVoid(effectgeometryrenderer, false);
-               JumpFX.EmptyActionMarker();
+               ai.iAsVoid(effectgeometryrenderer, false);
+               L.CAsVoid();
             });
             SceneRenderResources.cAsVoid();
-            SceneRenderResources.Obf_5819aee9();
-            if (class_10017 != null && l || SelfVisualsRenderer.zAsBoolean()) {
+            SceneRenderResources.YAsVoid();
+            if (class_10017 != null && l || ai.zAsBoolean()) {
                SceneRenderResources.xAsVoid();
             }
          } catch (RuntimeException runtimeexception) {
@@ -562,9 +563,9 @@ public final class SharedRenderEffects {
       if (arg1 != null && !Boolean.valueOf(X).equals(s)) {
          s = X;
          if (X) {
-            ClientLog.GenericVoidOps("SelfVisuals", "Drawing before translucent terrain; glass, water and ice blend over the player");
+            ClientLog.GAsVoid("SelfVisuals", "Drawing before translucent terrain; glass, water and ice blend over the player");
          } else {
-            ClientLog.oAsVoid("SelfVisuals", "Hook before translucent terrain did not run; drawing AtEStateHelper END_MAIN, where glass hides the player");
+            ClientLog.oAsVoid("SelfVisuals", "Hook before translucent terrain did not run; drawing at END_MAIN, where glass hides the player");
          }
       }
 
@@ -573,27 +574,27 @@ public final class SharedRenderEffects {
          EAsVoid("Liquid Glass refraction", () -> RefractionPostEffect.HAsBoolean("Liquid Glass", () -> {
             try {
                CosmeticSubmissionHandler.xAsVoid(arg1, arg0.matrices(), L, CosmeticSubmissionHandler.Type_n.GLASS_MASK, -1, v, true, false);
-               JumpFX.EmptyActionMarker();
+               L.CAsVoid();
             } finally {
-               JumpFX.ItemStackHelper();
+               L.FAsVoid();
             }
          }, o));
       }
 
       if (arg1 != null && n != null && (n != CosmeticSubmissionHandler.Type_n.GLASS || EntityMaterialRenderer.YAsBoolean())) {
          EAsVoid("SelfVisuals", () -> {
-            long i = Obf_258fd3b6.RAsLong();
+            long i = op.RAsLong();
             CosmeticSubmissionHandler.AAsVoid(arg1, arg0.matrices(), L, n, K, v, true);
-            JumpFX.EmptyActionMarker();
+            L.CAsVoid();
             SceneRenderResources.cAsVoid();
-            SceneRenderResources.Obf_5819aee9();
-            Obf_258fd3b6.aAsVoid("SelfVisuals body material", i);
+            SceneRenderResources.YAsVoid();
+            op.aAsVoid("SelfVisuals body material", i);
          });
       }
    }
 
    private static void dAsVoid(WorldRenderContext arg0) {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(565) == 1696243124) {
          if (A != BloomQuality.J) {
             q = false;
          }
@@ -612,7 +613,7 @@ public final class SharedRenderEffects {
                try {
                   if (X) {
                      SceneRenderResources.cAsVoid();
-                     SceneRenderResources.Obf_5819aee9();
+                     SceneRenderResources.YAsVoid();
                   } else {
                      vAsVoid();
                   }
@@ -624,32 +625,32 @@ public final class SharedRenderEffects {
                   if (wings != null && wings.isOperational() && wings.eAsBoolean()) {
                      EAsVoid("Wings", () -> {
                         if (wings.sAsBoolean(arg0.matrices(), L)) {
-                           JumpFX.EmptyActionMarker();
+                           L.CAsVoid();
                            SceneRenderResources.cAsVoid();
-                           SceneRenderResources.Obf_5819aee9();
+                           SceneRenderResources.YAsVoid();
                         }
                      });
                   }
 
                   AmbientParticles ambientparticles = AmbientParticles.CAsAmbientParticles();
                   int i = ambientparticles != null && ambientparticles.isOperational() && !R.contains("Ambient Particles") ? 1 : 0;
-                  SoftParticlePipeline.Obf_863015af(
-                     !R.contains("Particles") && PetGeometryBuilder.oAsBoolean() || i != 0 && ambientparticles.OAsB9().vAsBoolean() || RenderPerformanceStats.AAsBoolean()
+                  SoftParticlePipeline.TAsVoid(
+                     !R.contains("Particles") && B.oAsBoolean() || i != 0 && ambientparticles.OAsB9().vAsBoolean() || RenderPerformanceStats.AAsBoolean()
                   );
                   s = "Particles/Trails/Body Trails/TargetAura/GhostEcho/Comets/HitZone/BlockOverlay base geometry";
                   oAsVoid(arg0, effectgeometryrenderer, f, false);
                   PlayerModel playermodel = PlayerModel.hAsPlayerModel();
                   if (playermodel != null) {
-                     EAsVoid("PlayerModel", () -> playermodel.ChunkRegionHelper(arg0.matrices(), L));
+                     EAsVoid("PlayerModel", () -> playermodel.MAsVoid(arg0.matrices(), L));
                   }
 
-                  JumpFX.EmptyActionMarker();
+                  L.CAsVoid();
                   SceneRenderResources.cAsVoid();
-                  SceneRenderResources.Obf_5819aee9();
+                  SceneRenderResources.YAsVoid();
                   s = "Chams nearest-surface gradient silhouette";
                   Chams chams = Chams.mAsChams();
                   if (chams != null) {
-                     EAsVoid("Chams", () -> chams.ItemStackHelper(arg0.matrices(), L, f));
+                     EAsVoid("Chams", () -> chams.FAsVoid(arg0.matrices(), L, f));
                   }
 
                   class_10017 class_10017 = G;
@@ -677,7 +678,7 @@ public final class SharedRenderEffects {
                   if (chinahat != null) {
                      EAsVoid("ChinaHat", () -> {
                         chinahat.LAsVoid(effectgeometryrenderer, f);
-                        JumpFX.EmptyActionMarker();
+                        L.CAsVoid();
                      });
                   }
 
@@ -687,14 +688,14 @@ public final class SharedRenderEffects {
                   }
 
                   class_276 class_276 = RenderPerformanceStats.ZAsBoolean()
-                        || LAsBoolean(JDoubleOps.RDoubleOps())
-                        || !R.contains("Particles") && PetGeometryBuilder.yAsBoolean()
+                        || LAsBoolean(mb.RAsDouble())
+                        || !R.contains("Particles") && B.yAsBoolean()
                         || i != 0 && ambientparticles.OAsB9().qAsBoolean()
                         || !R.contains("Trails") && p.lAsBoolean()
                         || !R.contains("Body Trails") && Z.QAsBoolean()
                         || !R.contains("BlockOverlay") && blockoverlay != null && blockoverlay.QAsBoolean(arg0.worldState())
                         || x.stream().anyMatch(var1x -> !R.contains(var1x.tAsString()) && var1x.EAsBoolean(arg0.worldState()))
-                        || !R.contains("Comets") && SelfVisualsRenderer.zAsBoolean()
+                        || !R.contains("Comets") && ai.zAsBoolean()
                         || !R.contains("JumpFX") && jumpfx != null && jumpfx.NAsBoolean()
                         || !R.contains("KillFX") && killfx != null && killfx.oAsBoolean()
                         || !R.contains("HitZone") && AttackRaycast.YAsBoolean()
@@ -716,7 +717,7 @@ public final class SharedRenderEffects {
                      }
 
                      if (wings != null && wings.kAsBoolean()) {
-                        bAsVoid("Wings", effectgeometryrenderer, () -> wings.GenericVoidOps(effectgeometryrenderer, L));
+                        bAsVoid("Wings", effectgeometryrenderer, () -> wings.GAsVoid(effectgeometryrenderer, L));
                      }
 
                      if (chinahat != null && !R.contains("ChinaHat") && chinahat.jAsBoolean()) {
@@ -730,8 +731,8 @@ public final class SharedRenderEffects {
 
                      if (X) {
                         bAsVoid("Comets", effectgeometryrenderer, () -> {
-                           SelfVisualsRenderer.iAsVoid(effectgeometryrenderer, true);
-                           JumpFX.EmptyActionMarker();
+                           ai.iAsVoid(effectgeometryrenderer, true);
+                           L.CAsVoid();
                         });
                      }
 
@@ -749,7 +750,7 @@ public final class SharedRenderEffects {
                                  true,
                                  false
                               );
-                              JumpFX.EmptyActionMarker();
+                              L.CAsVoid();
                            }
                         );
                      }
@@ -766,16 +767,16 @@ public final class SharedRenderEffects {
                   RenderSystem.outputDepthTextureOverride = gputextureview1;
                   DamageMarkers damagemarkers1 = DamageMarkers.DAsDamageMarkers();
                   if (damagemarkers1 != null) {
-                     damagemarkers1.ChunkRegionHelper();
+                     damagemarkers1.MAsVoid();
                   }
 
                   WorldLyrics worldlyrics1 = WorldLyrics.TAsWorldLyrics();
                   if (worldlyrics1 != null) {
-                     worldlyrics1.PlayerActionHandler();
+                     worldlyrics1.OAsVoid();
                   }
 
                   if (L != null) {
-                     JumpFX.hAsVoid();
+                     L.hAsVoid();
                   }
 
                   EAsVoid("Refraction cleanup", RefractionPostEffect::aAsVoid);
@@ -787,10 +788,10 @@ public final class SharedRenderEffects {
    }
 
    public static void HAsVoid(class_332 arg0) {
-      if (true && RAsBoolean()) {
+      if (RecoveredRuntimeOperations.m2(566) == 1812701044 && RAsBoolean()) {
          Pets pets = Pets.VAsPets();
          if (pets != null) {
-            EAsVoid("Pets", () -> pets.XVoidOps(arg0));
+            EAsVoid("Pets", () -> pets.XAsVoid(arg0));
          }
       }
    }
@@ -823,12 +824,12 @@ public final class SharedRenderEffects {
 
       CrystalChams crystalchams = CrystalChams.hAsCrystalChams();
       if (crystalchams != null) {
-         bAsVoid("CrystalChams", arg1, () -> crystalchams.Obf_863015af(arg1, arg3));
+         bAsVoid("CrystalChams", arg1, () -> crystalchams.TAsVoid(arg1, arg3));
       }
 
       Pets pets = Pets.VAsPets();
       if (pets != null) {
-         bAsVoid("Pets", arg1, () -> pets.JDoubleOps(arg1, arg3));
+         bAsVoid("Pets", arg1, () -> pets.JAsVoid(arg1, arg3));
       }
 
       CryptoPets cryptopets = CryptoPets.IAsCryptoPets();
@@ -837,11 +838,11 @@ public final class SharedRenderEffects {
       }
 
       bAsVoid("EmoteProps", arg1, () -> EmotePropRenderer.AAsVoid(arg1, arg3));
-      bAsVoid("Particles", arg1, () -> PetGeometryBuilder.ChunkRegionHelper(arg1, arg0.worldState().field_63082.field_63078, arg2, arg3));
+      bAsVoid("Particles", arg1, () -> B.MAsVoid(arg1, arg0.worldState().field_63082.field_63078, arg2, arg3));
       bAsVoid("Trails", arg1, () -> p.RAsVoid(arg1, arg2, arg3));
       bAsVoid("Body Trails", arg1, () -> Z.EAsVoid(arg1, arg3));
       if (!X) {
-         bAsVoid("Comets", arg1, () -> SelfVisualsRenderer.iAsVoid(arg1, arg3));
+         bAsVoid("Comets", arg1, () -> ai.iAsVoid(arg1, arg3));
       }
 
       AmbientParticles ambientparticles = AmbientParticles.CAsAmbientParticles();
@@ -856,7 +857,7 @@ public final class SharedRenderEffects {
 
       KillFX killfx = KillFX.aAsKillFX();
       if (killfx != null) {
-         bAsVoid("KillFX", arg1, () -> killfx.EmptyActionMarker(arg1, arg0.matrices(), effectdrawbuffers, arg3));
+         bAsVoid("KillFX", arg1, () -> killfx.CAsVoid(arg1, arg0.matrices(), effectdrawbuffers, arg3));
       }
 
       BlockOverlay blockoverlay = BlockOverlay.jAsBlockOverlay();
@@ -867,20 +868,20 @@ public final class SharedRenderEffects {
       bAsVoid("HitZone", arg1, () -> AttackRaycast.yAsVoid(arg1, arg3));
       TargetAura targetaura = TargetAura.mAsTargetAura();
       if (targetaura != null) {
-         bAsVoid("TargetAura", arg1, () -> targetaura.XVoidOps(arg1, arg2, arg3));
+         bAsVoid("TargetAura", arg1, () -> targetaura.XAsVoid(arg1, arg2, arg3));
       }
 
-      bAsVoid("GhostEcho", arg1, () -> H.QuaternionDoubleMath(arg0.matrices(), effectdrawbuffers, arg3));
+      bAsVoid("GhostEcho", arg1, () -> H.BAsVoid(arg0.matrices(), effectdrawbuffers, arg3));
       LineGlyphs lineglyphs = LineGlyphs.LAsLineGlyphs();
       if (lineglyphs != null) {
-         EAsVoid("LineGlyphs", () -> lineglyphs.EmptyActionMarker(arg0.matrices(), effectdrawbuffers, arg0.worldState().field_63082, JDoubleOps.RDoubleOps(), arg3));
+         EAsVoid("LineGlyphs", () -> lineglyphs.CAsVoid(arg0.matrices(), effectdrawbuffers, arg0.worldState().field_63082, mb.RAsDouble(), arg3));
       }
 
       PearlParticles pearlparticles = PearlParticles.iAsPearlParticles();
       if (pearlparticles != null) {
-         EAsVoid("PearlParticles", () -> pearlparticles.aAsVoid(arg0.matrices(), effectdrawbuffers, arg0.worldState().field_63082, JDoubleOps.RDoubleOps(), arg3));
+         EAsVoid("PearlParticles", () -> pearlparticles.aAsVoid(arg0.matrices(), effectdrawbuffers, arg0.worldState().field_63082, mb.RAsDouble(), arg3));
       }
 
-      EAsVoid("Shared geometry", effectdrawbuffers::EmptyActionMarker);
+      EAsVoid("Shared geometry", effectdrawbuffers::CAsVoid);
    }
 }

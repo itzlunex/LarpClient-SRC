@@ -83,15 +83,15 @@ public final class ThemeSettings {
       int i = switch (s) {
          case "Category" -> arg1;
          case "Custom" -> this.w.getValue();
-         case "Distance" -> AutoCloseableResource.NAsInt(Math.clamp(arg2 / arg4, 0.0, 1.0));
-         case "Health" -> Obf_fb0f88b2.xAsInt(-1017711, -7347266, arg6);
-         case "Rainbow" -> Obf_fb0f88b2.sAsInt((float)(System.currentTimeMillis() % 6000L) / 6000.0F + arg8 * 0.037F, 0.45F, 1.0F);
-         default -> AutoCloseableResource.NAsInt(0.25);
+         case "Distance" -> bd.NAsInt(Math.clamp(arg2 / arg4, 0.0, 1.0));
+         case "Health" -> bg.xAsInt(-1017711, -7347266, arg6);
+         case "Rainbow" -> bg.sAsInt((float)(System.currentTimeMillis() % 6000L) / 6000.0F + arg8 * 0.037F, 0.45F, 1.0F);
+         default -> bd.NAsInt(0.25);
       };
-      return Obf_fb0f88b2.pAsInt(i, RDoubleOps(arg2, arg4));
+      return bg.pAsInt(i, RAsDouble(arg2, arg4));
    }
 
-   public static double RDoubleOps(double arg0, double arg2) {
+   public static double RAsDouble(double arg0, double arg2) {
       if (!(arg2 <= 0.0) && !(arg0 >= arg2)) {
          double d0 = Math.clamp((arg0 / arg2 - 0.65) / 0.35, 0.0, 1.0);
          return 1.0 - d0 * d0 * (3.0 - 2.0 * d0);
@@ -127,7 +127,7 @@ public final class ThemeSettings {
       if (arg3 >>> 24 != 0) {
          if (arg2.equals("Corners")) {
             double d0 = arg1.method_17939() * 0.25;
-            double PDoubleOps = arg1.method_17940() * 0.18;
+            double d1 = arg1.method_17940() * 0.18;
             double d2 = arg1.method_17941() * 0.25;
 
             for (int i = 0; i < 2; i++) {
@@ -137,13 +137,13 @@ public final class ThemeSettings {
                         i == 0 ? arg1.field_1323 : arg1.field_1320, j == 0 ? arg1.field_1322 : arg1.field_1325, k == 0 ? arg1.field_1321 : arg1.field_1324
                      );
                      this.IAsVoid(class_243, class_243.method_1031(i == 0 ? d0 : -d0, 0.0, 0.0), arg3);
-                     this.IAsVoid(class_243, class_243.method_1031(0.0, j == 0 ? PDoubleOps : -PDoubleOps, 0.0), arg3);
+                     this.IAsVoid(class_243, class_243.method_1031(0.0, j == 0 ? d1 : -d1, 0.0), arg3);
                      this.IAsVoid(class_243, class_243.method_1031(0.0, 0.0, k == 0 ? d2 : -d2), arg3);
                   }
                }
             }
          } else {
-            int l = arg2.equals("Filled") ? Obf_fb0f88b2.pAsInt(arg3, this.R.getValue()) : 0;
+            int l = arg2.equals("Filled") ? bg.pAsInt(arg3, this.R.getValue()) : 0;
             this.ZAsVoid(class_12180.method_75541(arg1, class_12179.method_75537(arg3, this.iAsFloat(), l)));
          }
       }
@@ -153,11 +153,11 @@ public final class ThemeSettings {
       class_243 class_243 = new class_243(arg1.field_1323 - 0.08, arg1.field_1322, arg1.field_1321);
       this.ZAsVoid(
          class_12180.method_75546(
-            class_243, class_243.method_1031(0.0, arg1.method_17940(), 0.0), Obf_fb0f88b2.pAsInt(AutoCloseableResource.A, (arg4 >>> 24) / 255.0), this.iAsFloat() + 1.0F
+            class_243, class_243.method_1031(0.0, arg1.method_17940(), 0.0), bg.pAsInt(bd.A, (arg4 >>> 24) / 255.0), this.iAsFloat() + 1.0F
          )
       );
-      int i = Obf_fb0f88b2.xAsInt(-1017711, -7347266, arg2);
-      this.IAsVoid(class_243, class_243.method_1031(0.0, arg1.method_17940() * Math.clamp(arg2, 0.0, 1.0), 0.0), Obf_fb0f88b2.Obf_fb0f88b2(i, (arg4 >>> 24) / 255.0));
+      int i = bg.xAsInt(-1017711, -7347266, arg2);
+      this.IAsVoid(class_243, class_243.method_1031(0.0, arg1.method_17940() * Math.clamp(arg2, 0.0, 1.0), 0.0), bg.XAsInt(i, (arg4 >>> 24) / 255.0));
    }
 
    public void NAsVoid(class_243 arg1, String arg2, int arg3) {

@@ -5,7 +5,7 @@ import lol.lunexsolutions.module.FakeSpawner;
 import lol.lunexsolutions.module.Module;
 import lol.lunexsolutions.module.Performance;
 import lol.lunexsolutions.module.StorageESP;
-import lol.lunexsolutions.module.ModuleNumberSeting;
+import lol.lunexsolutions.module.sf;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
@@ -89,17 +89,17 @@ public enum GuiCategory {
    }
 
    public static GuiCategory SAsAk(Module arg0) {
-      if (arg0.getName().equals("lunex") || arg0.getName().equals("Name Changer") || arg0 instanceof Performance) {
+      if (arg0.getName().equals("Lunex") || arg0.getName().equals("Name Changer") || arg0 instanceof Performance) {
          return MISC;
-      } else if (FontPreset.contains(arg0.getName())) {
+      } else if (v.contains(arg0.getName())) {
          return COMBAT;
       } else if (X.contains(arg0.getName())) {
          return PLAYER;
-      } else if (PetUniformBinder.contains(arg0.getName())) {
+      } else if (u.contains(arg0.getName())) {
          return VISUALS;
       } else if (S.contains(arg0.getName())) {
          return COSMETICS;
-      } else if (FontPreset.contains(arg0.getName()) || arg0 instanceof ModuleNumberSeting || arg0 instanceof StorageESP) {
+      } else if (V.contains(arg0.getName()) || arg0 instanceof sf || arg0 instanceof StorageESP) {
          return BASE_FINDING;
       } else if (!(arg0 instanceof FakeSpawner) && !(arg0 instanceof FakePay)) {
          return switch (arg0.getCategory()) {
@@ -122,7 +122,7 @@ public enum GuiCategory {
    }
 
    public List<Module> nAsList(List<Module> arg1, String arg2, ClientPreferences arg3) {
-      return ModuleNk.sAsList(arg1, arg3)
+      return nk.sAsList(arg1, arg3)
          .stream()
          .filter(var3xx -> this.GAsBoolean(var3xx, arg2, arg3))
          .sorted(

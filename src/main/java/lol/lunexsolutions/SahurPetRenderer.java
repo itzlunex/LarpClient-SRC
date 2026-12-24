@@ -42,7 +42,7 @@ public final class SahurPetRenderer {
       }
 
       return class_1921.method_75940(
-         arg0 ? "lunex_sahur_strike" : "lunex_sahur_pet",
+         arg0 ? "larp_sahur_strike" : "larp_sahur_pet",
          class_12247.method_75927(builder.build())
             .method_75934("Sampler0", class_2960.method_60655("lunexsolutions", "models/pets/sahur/albedo.png"))
             .method_75938()
@@ -70,41 +70,41 @@ public final class SahurPetRenderer {
             WorldLabelLayout.DAsVoid(K.method_73243());
             g = sahurmeshreader$type_u;
             t = BloomQuality.J;
-            ClientLog.XVoidOps("Sahur", "Static mesh ready: {} triangles, resource generation {}", PetOrbitPath.triangles(), t);
+            ClientLog.XAsVoid("Sahur", "Static mesh ready: {} triangles, resource generation {}", g.triangles(), t);
          } catch (IOException ioexception) {
             throw new IllegalStateException("Sahur asset load failed; reload resources to retry", ioexception);
          }
       }
    }
 
-   public static void PlayerActionHandler() {
+   public static void OAsVoid() {
       bAsVoid();
       if (N != BloomQuality.J) {
-         WorldLabelLayout.DAsVoid(PetShadowBaker.method_73243());
+         WorldLabelLayout.DAsVoid(m.method_73243());
          N = BloomQuality.J;
       }
    }
 
    public static void AAsVoid(EffectGeometryRenderer arg0, class_243 arg1, Quaternionfc arg2, float arg3) {
       if (SAsBoolean()) {
-         arg0.oAsVoid(K, arg1, arg2, arg3, PetOrbitPath.vertices(), PetOrbitPath.colors());
-         Obf_258fd3b6.ItemStackHelper("Sahur triangles", PetOrbitPath.triangles());
+         arg0.oAsVoid(K, arg1, arg2, arg3, g.vertices(), g.colors());
+         op.FAsVoid("Sahur triangles", g.triangles());
       }
    }
 
-   public static void JDoubleOps(class_4587 arg0, EffectDrawBuffers arg1, Matrix4f arg2) {
+   public static void JAsVoid(class_4587 arg0, EffectDrawBuffers arg1, Matrix4f arg2) {
       if (SAsBoolean()) {
          Matrix4f matrix4f = new Matrix4f(arg0.method_23760().method_23761()).mul(arg2);
-         EffectGeometryRenderer.GenericVoidOps(arg1, K, matrix4f, PetOrbitPath.vertices(), PetOrbitPath.colors());
-         Obf_258fd3b6.ItemStackHelper("Sahur triangles", PetOrbitPath.triangles());
+         EffectGeometryRenderer.GAsVoid(arg1, K, matrix4f, g.vertices(), g.colors());
+         op.FAsVoid("Sahur triangles", g.triangles());
       }
    }
 
    public static void qAsVoid(class_4587 arg0, EffectDrawBuffers arg1, Matrix4f arg2, float[] arg3, int[] arg4) {
       if (SAsBoolean()) {
          Matrix4f matrix4f = new Matrix4f(arg0.method_23760().method_23761()).mul(arg2);
-         EffectGeometryRenderer.GenericVoidOps(arg1, K, matrix4f, arg3, arg4);
-         Obf_258fd3b6.ItemStackHelper("Sahur triangles", arg4.length / 3);
+         EffectGeometryRenderer.GAsVoid(arg1, K, matrix4f, arg3, arg4);
+         op.FAsVoid("Sahur triangles", arg4.length / 3);
       }
    }
 
@@ -115,10 +115,10 @@ public final class SahurPetRenderer {
 
          for (int i = 0; i < arg4.length; i++) {
             int j = i * 5;
-            class_4588.method_22918(matrix4f, arg3[j], arg3[j + 1], arg3[j + 2]).method_22913(arg3[j + 3], arg3[j + 4]).method_39415(Obf_fb0f88b2.pAsInt(arg4[i], arg5));
+            class_4588.method_22918(matrix4f, arg3[j], arg3[j + 1], arg3[j + 2]).method_22913(arg3[j + 3], arg3[j + 4]).method_39415(bg.pAsInt(arg4[i], arg5));
          }
 
-         Obf_258fd3b6.ItemStackHelper("Sahur triangles", arg4.length / 3);
+         op.FAsVoid("Sahur triangles", arg4.length / 3);
       }
    }
 

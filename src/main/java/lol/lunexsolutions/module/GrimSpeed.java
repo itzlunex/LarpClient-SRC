@@ -1,8 +1,10 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.AutoTunnel;
 import lol.lunexsolutions.ClientLog;
-import lol.lunexsolutions.ModuleKeyBinding;
+import lol.lunexsolutions.r6;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.class_10185;
@@ -78,7 +80,7 @@ public final class GrimSpeed extends Module {
    public static void PAsVoid(class_746 arg0) {
       if (f != null && f.isRuntimeActive() && arg0 == getMc().field_1724) {
          if (f.k == 0) {
-            ClientLog.XVoidOps("GrimSpeed", "Position correction: suspending sprint assistance and collision boost for 20 ticks");
+            ClientLog.XAsVoid("GrimSpeed", "Position correction: suspending sprint assistance and collision boost for 20 ticks");
          }
 
          f.k = 20;
@@ -89,11 +91,11 @@ public final class GrimSpeed extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(434) != 1435734200) {
+         throw new AuthorizationChangedException();
       } else {
          this.onDisable();
-         ClientLog.XVoidOps(
+         ClientLog.XAsVoid(
             "GrimSpeed",
             "Enabled: sprint jump={}, collision boost={}, limit={}, total collision cap=0.08",
             this.Q.getValue(),
@@ -113,7 +115,7 @@ public final class GrimSpeed extends Module {
 
    @Override
    public Set<k> getNetworkImpacts() {
-      return Set.of(lol.lunexsolutions.module.ModuleKeystrokesHud.SERVER_STATE_MODIFYING);
+      return Set.of(lol.lunexsolutions.module.k.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -123,19 +125,19 @@ public final class GrimSpeed extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(435) == 376862620) {
          this.x = false;
          this.AAsVoid();
-         if (((this.k) <= 0 ? 1 : 0) == 0) {
-            if (((this.k = ((this.k) - (1))) != 0 ? 1 : 0) == 0) {
-               ClientLog.XVoidOps("GrimSpeed", "Correction recovery complete; checking contact next tick");
+         if (RecoveredRuntimeOperations.m4(this.k, 0, 1034421624) == 0) {
+            if (RecoveredRuntimeOperations.m4(this.k = RecoveredRuntimeOperations.m4(this.k, 1, 892400873), 0, 1450349454) == 0) {
+               ClientLog.XAsVoid("GrimSpeed", "Correction recovery complete; checking contact next tick");
             }
 
             this.B = "Recovering after correction";
-         } else if (((this.yAsBoolean()) != 0 ? 1 : 0) != 0) {
+         } else if (RecoveredRuntimeOperations.m4(this.yAsBoolean(), 0, 250152683) != 0) {
             this.B = "Waiting for collision";
-            this.h = Lunexheadles.field_1724;
-            this.w = Lunexheadles.field_1687;
+            this.h = mc.field_1724;
+            this.w = mc.field_1687;
             this.z = this.h.field_6012;
             this.M = this.h.method_5829();
          }
@@ -150,13 +152,13 @@ public final class GrimSpeed extends Module {
    }
 
    private boolean yAsBoolean() {
-      if (!this.isInGame() || !ModuleKeyBinding.VAsBoolean()) {
+      if (!this.isInGame() || !r6.VAsBoolean()) {
          this.B = "Movement unavailable";
          return false;
       } else if (TargetStrafe.HAsBoolean()) {
          this.B = "Pause: Target Strafe is orbiting";
          return false;
-      } else if (ModuleKeyBinding.NAsBoolean("Speed")) {
+      } else if (r6.NAsBoolean("Speed")) {
          this.B = "Pause: Speed is enabled";
          return false;
       } else {
@@ -175,8 +177,8 @@ public final class GrimSpeed extends Module {
                   this.B = "Pause: ElytraMotion is holding";
                   return false;
                } else {
-                  class_746 class_746 = Lunexheadles.field_1724;
-                  if (Lunexheadles.field_1755 != null
+                  class_746 class_746 = mc.field_1724;
+                  if (mc.field_1755 != null
                      || class_746.method_5799()
                      || class_746.method_5771()
                      || class_746.method_6101()
@@ -205,7 +207,7 @@ public final class GrimSpeed extends Module {
    }
 
    public static class_10185 xAsPlayerInput(class_746 arg0, class_10185 arg1) {
-      if (f != null && f.isEnabled() && true) {
+      if (f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(436) == 1275004671) {
          GrimSpeed grimspeed = f;
          if (arg0 != null
             && grimspeed != null
@@ -213,7 +215,7 @@ public final class GrimSpeed extends Module {
             && grimspeed.Q.getValue()
             && grimspeed.h == arg0
             && arg0 == getMc().field_1724
-            && grimspeed.w == Lunexheadles.field_1687
+            && grimspeed.w == mc.field_1687
             && grimspeed.z == arg0.field_6012) {
             try {
                if (!grimspeed.yAsBoolean()
@@ -231,7 +233,7 @@ public final class GrimSpeed extends Module {
                         && !arg0.field_5976
                         && !arg0.method_31549().field_7478
                         && arg0.method_18798().field_1351 <= 0.0
-                        && Lunexheadles.field_1687.method_8587(arg0, arg0.method_5829().method_1012(0.0, 1.3, 0.0))
+                        && mc.field_1687.method_8587(arg0, arg0.method_5829().method_1012(0.0, 1.3, 0.0))
                      ? 1
                      : 0;
                   grimspeed.x = true;
@@ -253,7 +255,7 @@ public final class GrimSpeed extends Module {
    }
 
    public static void yAsVoid(class_746 arg0) {
-      if (f != null && f.isEnabled() && true) {
+      if (f != null && f.isEnabled() && RecoveredRuntimeOperations.m2(437) == 2661436) {
          GrimSpeed grimspeed = f;
          if (arg0 != null && grimspeed != null && grimspeed.isRuntimeActive() && grimspeed.h == arg0) {
             try {
@@ -268,7 +270,7 @@ public final class GrimSpeed extends Module {
 
    private void mAsVoid(class_746 arg1) {
       class_238 class_238 = this.M;
-      int i = arg1 == Lunexheadles.field_1724 && this.w == Lunexheadles.field_1687 && this.z == arg1.field_6012 ? 1 : 0;
+      int i = arg1 == mc.field_1724 && this.w == mc.field_1687 && this.z == arg1.field_6012 ? 1 : 0;
       this.AAsVoid();
       if (i == 0 || class_238 == null) {
          this.B = "Movement unavailable";
@@ -279,7 +281,7 @@ public final class GrimSpeed extends Module {
          } else {
             int j = 0;
 
-            for (class_1297 class_1297 : Lunexheadles.field_1687.method_8333(arg1, yAsBox(class_238, arg1.method_5829()), GrimSpeed::zAsBoolean)) {
+            for (class_1297 class_1297 : mc.field_1687.method_8333(arg1, yAsBox(class_238, arg1.method_5829()), GrimSpeed::zAsBoolean)) {
                if (class_1301.method_5911(class_1297).test(arg1)) {
                   if (++j >= this.O.getValue().intValue()) {
                      break;

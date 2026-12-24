@@ -13,16 +13,16 @@ public final class ParticleEffectPreset {
    );
 
    public static int JAsInt(String arg0) {
-      int i = ModuleArmorHud.indexOf(arg0);
+      int i = a.indexOf(arg0);
       return i >= 0 && i < 7 ? i : -1;
    }
 
    public static boolean hAsBoolean(String arg0) {
-      return ModuleArmorHud.indexOf(arg0) >= 7;
+      return a.indexOf(arg0) >= 7;
    }
 
    public static boolean MAsBoolean(String arg0) {
-      return ModuleArmorHud.contains(arg0);
+      return a.contains(arg0);
    }
 
    public static class_2394 iAsParticleEffect(String arg0) {

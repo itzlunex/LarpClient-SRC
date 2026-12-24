@@ -1,5 +1,7 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.module.AntiTrap;
 import lol.lunexsolutions.module.AutoAnchor;
 import lol.lunexsolutions.module.AutoTrap;
@@ -63,33 +65,33 @@ public final class BlockPlacementController {
       return O.getOrDefault(arg0, "No supported face within native reach");
    }
 
-   private static void Obf_5819aee9(Module arg0, String arg1) {
+   private static void YAsVoid(Module arg0, String arg1) {
       O.put(arg0, arg1);
    }
 
    private static void uAsVoid(Module arg0, String arg1) {
-      Obf_5819aee9(arg0, arg1);
+      YAsVoid(arg0, arg1);
       long i = System.nanoTime();
       long j = T.getOrDefault(arg0, -9223372036854775808L);
       if (j == -9223372036854775808L || i - j >= 2000000000L) {
          T.put(arg0, i);
-         ClientLog.GenericVoidOps(arg0.getName(), "Placement paused: {}", arg1);
+         ClientLog.GAsVoid(arg0.getName(), "Placement paused: {}", arg1);
       }
    }
 
    public static void WAsVoid(Module arg0) {
-      PetGeometryBuilder.remove(arg0);
-      b_.RenderKStage(arg0);
+      b.remove(arg0);
+      b_.KAsVoid(arg0);
    }
 
    public static void dAsVoid() {
-      PetGeometryBuilder.clear();
+      b.clear();
       O.clear();
       T.clear();
    }
 
    public static boolean tAsBoolean(Module arg0) {
-      BlockPlacementController.Type_e blockplacementcontroller$type_e = PetGeometryBuilder.get(arg0);
+      BlockPlacementController.Type_e blockplacementcontroller$type_e = b.get(arg0);
       class_310 class_310 = net.minecraft.class_310.method_1551();
       return blockplacementcontroller$type_e != null
          && class_310.field_1724 != null
@@ -162,7 +164,7 @@ public final class BlockPlacementController {
                      && !class_1297.method_7325()
                      && !AntiTrap.TAsBoolean(class_1297)
                      && !IgnoreEntity.yAsBoolean(class_1297)
-                     && BoxOptionalMath.EAsBoolean(class_243, class_3965.method_17784(), class_1297.method_5829())) {
+                     && o5.EAsBoolean(class_243, class_3965.method_17784(), class_1297.method_5829())) {
                      return null;
                   }
                }
@@ -207,11 +209,11 @@ public final class BlockPlacementController {
       ArrayList arraylist = new ArrayList(9);
 
       for (double d0 : new double[]{0.0, -0.42, 0.42}) {
-         for (double PDoubleOps : new double[]{0.0, -0.42, 0.42}) {
+         for (double d1 : new double[]{0.0, -0.42, 0.42}) {
             arraylist.add(switch (arg1.method_10166()) {
-               case field_11048 -> class_243.method_1031(0.0, d0, PDoubleOps);
-               case field_11052 -> class_243.method_1031(d0, 0.0, PDoubleOps);
-               case field_11051 -> class_243.method_1031(d0, PDoubleOps, 0.0);
+               case field_11048 -> class_243.method_1031(0.0, d0, d1);
+               case field_11052 -> class_243.method_1031(d0, 0.0, d1);
+               case field_11051 -> class_243.method_1031(d0, d1, 0.0);
                default -> throw new MatchException(null, null);
             });
          }
@@ -331,12 +333,12 @@ public final class BlockPlacementController {
       Consumer<Boolean> arg9
    ) {
       if (qAsInt(arg2, arg6) == -1) {
-         Obf_5819aee9(arg0, "Required item missing from held hands or hotbar");
+         YAsVoid(arg0, "Required item missing from held hands or hotbar");
          return false;
       } else {
          class_3965 class_3965 = HAsBlockHitResult(arg1, arg2, arg3, arg5, arg6);
          if (class_3965 == null) {
-            Obf_5819aee9(arg0, "No valid supported face, collision-free position or aim within native reach");
+            YAsVoid(arg0, "No valid supported face, collision-free position or aim within native reach");
             return false;
          } else {
             return nAsBoolean(arg0, arg1, class_3965, arg2, arg3, true, arg5, arg6, arg7, arg8, arg9);
@@ -408,7 +410,7 @@ public final class BlockPlacementController {
          class_310.field_1724,
          class_310.field_1724.field_6012
       );
-      PetGeometryBuilder.put(arg0, blockplacementcontroller$type_e);
+      b.put(arg0, blockplacementcontroller$type_e);
       b_.UAsVoid(
          arg0,
          () -> tAsVoid(blockplacementcontroller$type_e, arg8),
@@ -422,7 +424,7 @@ public final class BlockPlacementController {
 
    private static boolean JAsBoolean(BlockPlacementController.Type_e arg0) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
-      return PetGeometryBuilder.get(arg0.source) == arg0
+      return b.get(arg0.source) == arg0
          && rAsBoolean(
             arg0.world, class_310.field_1687, arg0.player, class_310.field_1724, arg0.tick, class_310.field_1724 == null ? 0 : class_310.field_1724.field_6012
          )
@@ -460,7 +462,7 @@ public final class BlockPlacementController {
    }
 
    public static void wAsVoid() {
-      PetGeometryBuilder.values().removeIf(var0x -> {
+      b.values().removeIf(var0x -> {
          if (JAsBoolean(var0x)) {
             return false;
          } else {
@@ -468,37 +470,37 @@ public final class BlockPlacementController {
             return true;
          }
       });
-      Optional optional = PetGeometryBuilder.values()
+      Optional optional = b.values()
          .stream()
          .filter(var0x -> var0x.visible && JAsBoolean(var0x) && b_.nAsBoolean(var0x.source))
          .max(Comparator.comparingInt(var0x -> b_.bAsInt(var0x.source.getName())));
       if (optional.isEmpty() || !(((BlockPlacementController.Type_e)optional.get()).source instanceof AutoTrap)) {
-         AuraCombatState.GenericVoidOps(AuraCombatState.Type_u.AUTOTRAP);
+         p5.GAsVoid(p5.Type_u.AUTOTRAP);
       }
 
       if (optional.isEmpty() || !(((BlockPlacementController.Type_e)optional.get()).source instanceof AutoWeb)) {
-         AuraCombatState.GenericVoidOps(AuraCombatState.Type_u.AUTOWEB);
+         p5.GAsVoid(p5.Type_u.AUTOWEB);
       }
 
       if (optional.isEmpty() || !(((BlockPlacementController.Type_e)optional.get()).source instanceof AutoAnchor)) {
-         AuraCombatState.GenericVoidOps(AuraCombatState.Type_u.AUTOANCHOR);
+         p5.GAsVoid(p5.Type_u.AUTOANCHOR);
       }
 
       if (optional.isPresent() && !(((BlockPlacementController.Type_e)optional.get()).source instanceof Scaffold)) {
-         AuraCombatState.GenericVoidOps(AuraCombatState.Type_u.SCAFFOLD);
+         p5.GAsVoid(p5.Type_u.SCAFFOLD);
       }
 
       if (!optional.isEmpty()) {
          BlockPlacementController.Type_e blockplacementcontroller$type_e = (BlockPlacementController.Type_e)optional.get();
          class_310 class_310 = net.minecraft.class_310.method_1551();
-         float[] afloat = PlayerStateCheck.QAsFloatArray(class_310.field_1724.method_33571(), blockplacementcontroller$type_e.hit.method_17784());
+         float[] afloat = dq.QAsFloatArray(class_310.field_1724.method_33571(), blockplacementcontroller$type_e.hit.method_17784());
          if (blockplacementcontroller$type_e.source instanceof BlockPlacementController.Type_n blockplacementcontroller$type_n) {
             blockplacementcontroller$type_n.aimPlacement(afloat[0], afloat[1]);
          } else {
-            PlayerStateCheck.yAsVoid(PlayerStateCheck.Type_s.PLACEMENT, afloat[0], afloat[1], 1.0);
+            dq.yAsVoid(dq.Type_s.PLACEMENT, afloat[0], afloat[1], 1.0);
          }
 
-         PlayerStateCheck.aAsVoid();
+         dq.aAsVoid();
       }
    }
 
@@ -524,7 +526,7 @@ public final class BlockPlacementController {
                arg0.completed.accept(flag);
             } finally {
                class_310.field_1724.method_31548().method_61496(j);
-               PetGeometryBuilder.remove(arg0.source, arg0);
+               b.remove(arg0.source, arg0);
             }
          } else {
             uAsVoid(arg0.source, "Execution lost its valid support ray or inventory item");
@@ -574,27 +576,27 @@ public final class BlockPlacementController {
          super(arg1, arg2, Category.COMBAT, -1);
          this.d = this.KAsNumberSetting("Delay Per Action", "Ticks between native placement attempts", arg3, 0.0, 20.0, 1.0);
          this.Z = this.addSetting(new ModeSetting("Rotation", "Visible turns the player; Crosshair waits for your aim", "Visible", "Visible", "Crosshair"));
-         this.J = this.UAsBooleanSetting("Auto AuraEffectDispatcher", "Use hotbar blocks and restore the selected slot", true);
+         this.J = this.UAsBooleanSetting("Auto Switch", "Use hotbar blocks and restore the selected slot", true);
          this.Q = this.UAsBooleanSetting("Pause Using Item", "Pause while eating or using an item", true);
          this.j = this.UAsBooleanSetting("Pause Mining", "Pause while the attack key is held", true);
       }
 
       protected void aim(float arg1, float arg2) {
-         if (this.isEnabled() && true) {
-            PlayerStateCheck.yAsVoid(PlayerStateCheck.Type_s.PLACEMENT, arg1, arg2, 1.0);
+         if (this.isEnabled() && RecoveredRuntimeOperations.m2(567) == 1160208790) {
+            dq.yAsVoid(dq.Type_s.PLACEMENT, arg1, arg2, 1.0);
          }
       }
 
       @Override
       public final void aimPlacement(float arg1, float arg2) {
-         if (this.isEnabled() && true) {
+         if (this.isEnabled() && RecoveredRuntimeOperations.m2(568) == 1088387025) {
             this.aim(arg1, arg2);
          }
       }
 
       protected final void WAsVoid(boolean arg1) {
-         this.k = Lunexheadles.field_1687.method_75260() + Math.max(1, this.d.getValue().intValue());
-         this.RenderKStage(arg1 ? "Waiting for world update" : "Placement rejected; retrying");
+         this.k = mc.field_1687.method_75260() + Math.max(1, this.d.getValue().intValue());
+         this.KAsVoid(arg1 ? "Waiting for world update" : "Placement rejected; retrying");
       }
 
       protected final NumberSetting KAsNumberSetting(String arg1, String arg2, double arg3, double arg5, double arg7, double arg9) {
@@ -611,11 +613,11 @@ public final class BlockPlacementController {
       }
 
       @Override
-      public Set<lol.lunexsolutions.module.ModuleKeystrokesHud> getNetworkImpacts() {
-         return Set.of(lol.lunexsolutions.module.ModuleKeystrokesHud.SERVER_STATE_MODIFYING);
+      public Set<lol.lunexsolutions.module.k> getNetworkImpacts() {
+         return Set.of(lol.lunexsolutions.module.k.SERVER_STATE_MODIFYING);
       }
 
-      protected final void RenderKStage(String arg1) {
+      protected final void KAsVoid(String arg1) {
          if (!arg1.equals(this.B) && !arg1.startsWith("Preparing") && !arg1.equals("Waiting for world update")) {
             BlockPlacementController.uAsVoid(this, arg1);
          }
@@ -629,20 +631,20 @@ public final class BlockPlacementController {
       }
 
       protected final boolean rAsBoolean() {
-         return this.isEnabled() && true ? this.cAsBoolean() && Lunexheadles.field_1687.method_75260() >= this.k : false;
+         return this.isEnabled() && RecoveredRuntimeOperations.m2(569) == 1065650859 ? this.cAsBoolean() && mc.field_1687.method_75260() >= this.k : false;
       }
 
       protected final boolean cAsBoolean() {
-         return this.isEnabled() && true
+         return this.isEnabled() && RecoveredRuntimeOperations.m2(570) == 1974409394
             ? b_.jAsBoolean()
-               && Lunexheadles.method_1569()
-               && (!this.Q.getValue() || !Lunexheadles.field_1724.method_6115())
-               && (!this.j.getValue() || !Lunexheadles.field_1690.field_1886.method_1434())
+               && mc.method_1569()
+               && (!this.Q.getValue() || !mc.field_1724.method_6115())
+               && (!this.j.getValue() || !mc.field_1690.field_1886.method_1434())
             : false;
       }
 
       protected final boolean PAsBoolean(class_2338 arg1, class_1792 arg2) {
-         return this.isEnabled() && true
+         return this.isEnabled() && RecoveredRuntimeOperations.m2(571) == 2103246684
             ? BlockPlacementController.qAsInt(arg2, this.J.getValue()) != -1
                && BlockPlacementController.HAsBlockHitResult(arg1, arg2, this.h.getValue(), this.Z.pAsBoolean("Visible"), this.J.getValue()) != null
             : false;
@@ -650,13 +652,13 @@ public final class BlockPlacementController {
 
       protected final boolean oAsBoolean(class_1657 arg1) {
          if (arg1 != null
-            && arg1 != Lunexheadles.field_1724
-            && arg1.method_73183() == Lunexheadles.field_1687
+            && arg1 != mc.field_1724
+            && arg1.method_73183() == mc.field_1687
             && arg1.method_5805()
             && !arg1.method_7325()
             && !arg1.method_68878()
             && !arg1.method_31481()
-            && !(Lunexheadles.field_1724.method_5858(arg1) > this.p.getValue() * this.p.getValue())) {
+            && !(mc.field_1724.method_5858(arg1) > this.p.getValue() * this.p.getValue())) {
             MCFriend mcfriend = LunexSolutions.CAsLunexSolutions().mAsF().EAsModule(MCFriend.class);
             return mcfriend == null || !mcfriend.SAsBoolean(arg1.method_5477().getString());
          } else {
@@ -665,11 +667,11 @@ public final class BlockPlacementController {
       }
 
       protected final class_1657 qAsPlayerEntity() {
-         return Lunexheadles.field_1687.method_18456().stream().filter(this::oAsBoolean).min(Comparator.comparingDouble(Lunexheadles.field_1724::method_5858)).orElse(null);
+         return mc.field_1687.method_18456().stream().filter(this::oAsBoolean).min(Comparator.comparingDouble(mc.field_1724::method_5858)).orElse(null);
       }
 
       protected final boolean LAsBoolean(class_2338 arg1, class_1792 arg2, class_1657 arg3) {
-         return this.isEnabled() && true
+         return this.isEnabled() && RecoveredRuntimeOperations.m2(572) == 1330642030
             ? BlockPlacementController.sAsBoolean(
                this,
                arg1,
@@ -685,13 +687,13 @@ public final class BlockPlacementController {
 
       @Override
       public void onEnable() {
-         if (false) {
-            throw new IllegalStateException();
+         if (RecoveredRuntimeOperations.m2(573) != 1183717903) {
+            throw new AuthorizationChangedException();
          } else {
             this.k = 0L;
             BlockPlacementController.T.remove(this);
             BlockPlacementController.O.remove(this);
-            ClientLog.GenericVoidOps(
+            ClientLog.GAsVoid(
                this.getName(), "Native placement enabled; rotation={}, range={}, autoSwitch={}", this.Z.getValue(), this.h.getValue(), this.J.getValue()
             );
          }
@@ -702,7 +704,7 @@ public final class BlockPlacementController {
          BlockPlacementController.WAsVoid(this);
          this.k = 0L;
          this.B = "Waiting for a target";
-         ClientLog.XVoidOps(this.getName(), "Placement intents cleared");
+         ClientLog.XAsVoid(this.getName(), "Placement intents cleared");
       }
    }
 

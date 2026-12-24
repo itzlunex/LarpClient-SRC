@@ -34,7 +34,7 @@ public abstract class ChatHudMixin {
 
    @Inject(
       method = {"method_45584()V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void S(CallbackInfo arg1) {
       if (this.o != DisplayAliasManager.CAsLong()) {

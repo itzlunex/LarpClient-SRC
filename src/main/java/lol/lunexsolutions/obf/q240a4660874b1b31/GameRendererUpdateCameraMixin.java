@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GameRendererUpdateCameraMixin {
    @Inject(
       method = {"method_76295(Lnet/minecraft/class_9779;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void F(CallbackInfo arg1) {
       Module3DUI.xAsVoid();

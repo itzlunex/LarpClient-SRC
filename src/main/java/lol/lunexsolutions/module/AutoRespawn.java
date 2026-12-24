@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import net.minecraft.class_638;
 import net.minecraft.class_746;
@@ -19,11 +21,11 @@ public class AutoRespawn extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(427) != 137445645) {
+         throw new AuthorizationChangedException();
       } else {
          this.EAsVoid();
-         ClientLog.GenericVoidOps("AutoRespawn", "Active; waiting for death or respawn confirmation");
+         ClientLog.GAsVoid("AutoRespawn", "Active; waiting for death or respawn confirmation");
       }
    }
 
@@ -39,7 +41,7 @@ public class AutoRespawn extends Module {
    }
 
    private void EAsVoid() {
-      if (!this.isInGame() || Lunexheadles.field_1724 != this.S || Lunexheadles.field_1687 != this.c || Lunexheadles.field_1724.method_5805()) {
+      if (!this.isInGame() || mc.field_1724 != this.S || mc.field_1687 != this.c || mc.field_1724.method_5805()) {
          this.S = null;
          this.c = null;
       }
@@ -47,14 +49,14 @@ public class AutoRespawn extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(428) == 653821375) {
          this.EAsVoid();
-         if (this.isInGame() && ((Lunexheadles.field_1724.method_29504()) == 0 ? 1 : 0) == 0 && this.S == null) {
-            this.S = Lunexheadles.field_1724;
-            this.c = Lunexheadles.field_1687;
-            Lunexheadles.field_1724.method_7331();
-            Lunexheadles.method_1507(null);
-            ClientLog.GenericVoidOps("AutoRespawn", "Requested respawn; waiting for server confirmation");
+         if (this.isInGame() && RecoveredRuntimeOperations.m4(mc.field_1724.method_29504(), 0, 1731898090) == 0 && this.S == null) {
+            this.S = mc.field_1724;
+            this.c = mc.field_1687;
+            mc.field_1724.method_7331();
+            mc.method_1507(null);
+            ClientLog.GAsVoid("AutoRespawn", "Requested respawn; waiting for server confirmation");
          }
       }
    }

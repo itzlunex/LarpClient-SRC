@@ -1,12 +1,14 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ChamsOutlineEffect;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.CosmeticSubmissionHandler;
 import lol.lunexsolutions.EffectDrawBuffers;
 import lol.lunexsolutions.ThemeSettings;
-import lol.lunexsolutions.Obf_fb0f88b2;
-import lol.lunexsolutions.Bp;
+import lol.lunexsolutions.bg;
+import lol.lunexsolutions.bp;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.class_1297;
@@ -20,7 +22,7 @@ public class Chams extends Module {
    private final NumberSetting G = this.addSetting(new NumberSetting("Red", "Red color component", 1.0, 0.0, 1.0, 0.05));
    private final NumberSetting p = this.addSetting(new NumberSetting("Green", "Green color component", 0.3, 0.0, 1.0, 0.05));
    private final NumberSetting b = this.addSetting(new NumberSetting("Blue", "Blue color component", 0.3, 0.0, 1.0, 0.05));
-   private final BooleanSetting T = this.addSetting(new BooleanSetting("Theme Colors", "Use the live lunex accent instead of RGB", true));
+   private final BooleanSetting T = this.addSetting(new BooleanSetting("Theme Colors", "Use the live Larp accent instead of RGB", true));
    private final NumberSetting N = this.addSetting(new NumberSetting("Range", "Maximum material distance", 128.0, 16.0, 512.0, 16.0));
    private final NumberSetting e = this.addSetting(new NumberSetting("Visible Opacity", "Material strength on visible surfaces", 0.3, 0.0, 1.0, 0.05));
    private final NumberSetting r = this.addSetting(new NumberSetting("Hidden Opacity", "Material strength behind walls", 0.55, 0.0, 1.0, 0.05));
@@ -28,13 +30,13 @@ public class Chams extends Module {
    private final BooleanSetting x = this.addSetting(new BooleanSetting("Through Walls", "Draw the occluded material pass", true));
    private final BooleanSetting D = this.addSetting(new BooleanSetting("Outline", "Add a vanilla silhouette outline", false));
    private final NumberSetting t = this.addSetting(new NumberSetting("Max Entities", "Nearest models drawn", 32.0, 8.0, 128.0, 8.0));
-   public final HandChamsGate h = new HandChamsGate(var1x -> this.addSetting(var1x));
+   public final bp h = new bp(var1x -> this.addSetting(var1x));
    private final BooleanSetting u = this.addSetting(new BooleanSetting("Render Self", "Include your model in third person", false));
    private final BooleanSetting a = this.addSetting(new BooleanSetting("Team Colors", "Use entity team colors instead of the gradient", false));
    private final ChamsOutlineEffect H = new ChamsOutlineEffect("Chams");
    private static Chams v;
    private List<ChamsOutlineEffect.Type_a> E = List.of();
-   private Bp.Type_e R;
+   private bp.Type_e R;
    private Object V;
    private Object g;
    private boolean z;
@@ -57,10 +59,10 @@ public class Chams extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(342) != 1742463196) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.GenericVoidOps("Chams", "Echo gradient enabled; nearest model surfaces, stable wall visibility and native skin retained");
+         ClientLog.GAsVoid("Chams", "Echo gradient enabled; nearest model surfaces, stable wall visibility and native skin retained");
       }
    }
 
@@ -81,11 +83,11 @@ public class Chams extends Module {
    }
 
    public boolean VAsBoolean() {
-      return this.isEnabled() && true ? this.isOperational() && this.J.getValue() : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(343) == 70197496 ? this.isOperational() && this.J.getValue() : false;
    }
 
    public boolean NAsBoolean() {
-      return this.isEnabled() && true ? this.isOperational() && this.j.getValue() : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(344) == 499417734 ? this.isOperational() && this.j.getValue() : false;
    }
 
    public float TAsFloat() {
@@ -101,26 +103,26 @@ public class Chams extends Module {
    }
 
    public int uAsInt(class_1309 arg1) {
-      return this.isEnabled() && true ? 0 : 0;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(345) == 470232430 ? 0 : 0;
    }
 
    public void WAsVoid(float arg1) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(346) == 92552908) {
          this.E = List.of();
          this.R = null;
          if (this.isRuntimeActive() && this.isInGame()) {
-            this.V = Lunexheadles.field_1687;
-            this.g = Lunexheadles.field_1724;
+            this.V = mc.field_1687;
+            this.g = mc.field_1724;
             this.z = this.x.getValue();
             this.R = this.h.NAsBp_Type_e(this.a.getValue());
             ArrayList arraylist = new ArrayList();
-            if (this.u.getValue() && !Lunexheadles.field_1690.method_31044().method_31034() && Lunexheadles.field_1724.method_5805()) {
-               arraylist.add(new ChamsOutlineEffect.Type_a(CosmeticSubmissionHandler.oAsEntityRenderState(Lunexheadles.field_1724, arg1), this.iAsInt(Lunexheadles.field_1724)));
+            if (this.u.getValue() && !mc.field_1690.method_31044().method_31034() && mc.field_1724.method_5805()) {
+               arraylist.add(new ChamsOutlineEffect.Type_a(CosmeticSubmissionHandler.oAsEntityRenderState(mc.field_1724, arg1), this.iAsInt(mc.field_1724)));
             }
 
             for (class_1297 class_1297 : ThemeSettings.jAsList(
-               Lunexheadles.field_1687.method_18112(),
-               Lunexheadles.field_1724,
+               mc.field_1687.method_18112(),
+               mc.field_1724,
                this.N.getValue(),
                this.t.getValue().intValue() - arraylist.size(),
                var1x -> var1x instanceof class_1309 class_1309 && class_1309.method_5805() && var1x instanceof class_1657
@@ -130,7 +132,7 @@ public class Chams extends Module {
                arraylist.add(
                   new ChamsOutlineEffect.Type_a(
                      CosmeticSubmissionHandler.oAsEntityRenderState(class_1297, arg1),
-                     Obf_fb0f88b2.pAsInt(this.iAsInt(class_1297), ThemeSettings.RDoubleOps(Lunexheadles.field_1724.method_5739(class_1297), this.N.getValue()))
+                     bg.pAsInt(this.iAsInt(class_1297), ThemeSettings.RAsDouble(mc.field_1724.method_5739(class_1297), this.N.getValue()))
                   )
                );
             }
@@ -140,11 +142,11 @@ public class Chams extends Module {
       }
    }
 
-   public void ItemStackHelper(class_4587 arg1, EffectDrawBuffers arg2, float arg3) {
-      if (this.isEnabled() && true) {
-         if (this.isRuntimeActive() && this.isInGame() && this.V == Lunexheadles.field_1687 && this.g == Lunexheadles.field_1724 && this.R != null) {
-            arg2.EmptyActionMarker();
-            this.H.GenericVoidOps(this.E, arg1, this.R, this.z);
+   public void FAsVoid(class_4587 arg1, EffectDrawBuffers arg2, float arg3) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(347) == 346208330) {
+         if (this.isRuntimeActive() && this.isInGame() && this.V == mc.field_1687 && this.g == mc.field_1724 && this.R != null) {
+            arg2.CAsVoid();
+            this.H.GAsVoid(this.E, arg1, this.R, this.z);
          } else {
             this.jAsVoid();
          }
@@ -170,7 +172,7 @@ public class Chams extends Module {
 
    @Override
    public void onTick() {
-      if (true && (!this.isInGame() || this.V != null && (this.V != Lunexheadles.field_1687 || this.g != Lunexheadles.field_1724))) {
+      if (RecoveredRuntimeOperations.m2(348) == 830133079 && (!this.isInGame() || this.V != null && (this.V != mc.field_1687 || this.g != mc.field_1724))) {
          this.jAsVoid();
       }
    }

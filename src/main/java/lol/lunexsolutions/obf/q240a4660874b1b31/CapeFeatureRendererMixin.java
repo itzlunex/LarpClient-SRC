@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class CapeFeatureRendererMixin {
    @Inject(
       method = {"method_4177(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;ILnet/minecraft/class_10055;FF)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void T(class_4587 arg1, class_11659 arg2, int arg3, class_10055 arg4, float arg5, float arg6, CallbackInfo arg7) {

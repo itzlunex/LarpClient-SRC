@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.CapeCatalog;
 import lol.lunexsolutions.CapeTextureCache;
 import lol.lunexsolutions.ClientLog;
@@ -68,8 +70,8 @@ public final class Capes extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(328) != 737792276) {
+         throw new AuthorizationChangedException();
       } else {
          this.bAsVoid();
       }
@@ -79,9 +81,9 @@ public final class Capes extends Module {
    public void onTick() {
       long i;
       long j;
-      if (true
-         && (((i = this.f - 0L) == 0L ? 0 : (i < 0L ? -1 : 1)) == 0 ? 1 : 0) == 0
-         && (((j = System.nanoTime() - this.f) == 0L ? 0 : (j < 0L ? -1 : 1)) < 0 ? 1 : 0) == 0) {
+      if (RecoveredRuntimeOperations.m2(329) == 787735526
+         && RecoveredRuntimeOperations.m4((i = this.f - 0L) == 0L ? 0 : (i < 0L ? -1 : 1), 0, 1357293425) == 0
+         && RecoveredRuntimeOperations.m4((j = System.nanoTime() - this.f) == 0L ? 0 : (j < 0L ? -1 : 1), 0, 1126117693) == 0) {
          this.bAsVoid();
       }
    }
@@ -92,7 +94,7 @@ public final class Capes extends Module {
       this.R = null;
       this.f = 0L;
       this.s = "Original cape restored";
-      ClientLog.GenericVoidOps("Capes", "Disabled; original cape restored");
+      ClientLog.GAsVoid("Capes", "Disabled; original cape restored");
    }
 
    private void bAsVoid() {
@@ -117,7 +119,7 @@ public final class Capes extends Module {
                   } else {
                      this.R = (class_12081)var4x;
                      this.s = capecatalog$type_r.label();
-                     ClientLog.GenericVoidOps("Capes", "Wearing {}", capecatalog$type_r.label());
+                     ClientLog.GAsVoid("Capes", "Wearing {}", capecatalog$type_r.label());
                   }
                }
             }, getMc());
@@ -126,7 +128,7 @@ public final class Capes extends Module {
    }
 
    public class_8685 VAsSkinTextures(class_8685 arg1) {
-      if (!this.isEnabled() || false) {
+      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(330) != 410956704) {
          return arg1;
       } else if (arg1 != null && this.isOperational()) {
          CapeCatalog.Type_r capecatalog$type_r = CapeCatalog.TAsA__Type_r(this.g.getValue());
@@ -138,9 +140,9 @@ public final class Capes extends Module {
    }
 
    public class_8685 LAsSkinTextures(UUID arg1, class_8685 arg2) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(331) == 980797912) {
          class_12081 class_12081 = this.R;
-         return class_12081 != null && arg2 != null && this.isRuntimeActive() && Lunexheadles.field_1724 != null && arg1.equals(Lunexheadles.field_1724.method_5667())
+         return class_12081 != null && arg2 != null && this.isRuntimeActive() && mc.field_1724 != null && arg1.equals(mc.field_1724.method_5667())
             ? new class_8685(arg2.comp_1626(), class_12081, null, arg2.comp_1629(), arg2.comp_1630())
             : arg2;
       } else {

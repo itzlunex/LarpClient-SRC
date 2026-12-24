@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class GameRendererTiltViewWhenHurtMixin {
    @Inject(
       method = {"method_3198(Lnet/minecraft/class_4587;F)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void y(class_4587 arg1, float arg2, CallbackInfo arg3) {
@@ -34,7 +34,7 @@ public class GameRendererTiltViewWhenHurtMixin {
 
    @Redirect(
       method = {"method_3188(Lnet/minecraft/class_9779;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_3532;method_16439(FFF)F"
       )},
@@ -47,7 +47,7 @@ public class GameRendererTiltViewWhenHurtMixin {
 
    @Redirect(
       method = {"method_3188(Lnet/minecraft/class_9779;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_746;method_66279(Lnet/minecraft/class_6880;F)F"
       )},
@@ -60,7 +60,7 @@ public class GameRendererTiltViewWhenHurtMixin {
 
    @Inject(
       method = {"method_3196(Lnet/minecraft/class_4184;FZ)F"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private void l(class_4184 arg1, float arg2, boolean arg3, CallbackInfoReturnable<Float> arg4) {

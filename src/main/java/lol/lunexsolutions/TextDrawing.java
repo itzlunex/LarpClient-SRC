@@ -12,7 +12,7 @@ import net.minecraft.class_11719.class_11721;
 
 public final class TextDrawing {
    private static int r;
-   private static final RemoveEldestEntry K = new RemoveEldestEntry();
+   private static final ap K = new ap();
    private static final class_2583[] u = Arrays.stream(TextDrawing.Type_x.values())
       .map(
          arg0 -> arg0 == TextDrawing.Type_x.MINECRAFT
@@ -27,7 +27,7 @@ public final class TextDrawing {
       return r;
    }
 
-   public static void XVoidOps() {
+   public static void XAsVoid() {
       K.DAsVoid(null, -1);
       r++;
    }
@@ -44,14 +44,14 @@ public final class TextDrawing {
       if (qAsBoolean()) {
          oAsVoid(arg0, arg1, arg2, arg3, arg4, arg5.G);
       } else if (arg5.C == 1.0F) {
-         Obf_863015af(arg0, arg1, arg2, arg3, arg4, arg5.q);
+         TAsVoid(arg0, arg1, arg2, arg3, arg4, arg5.q);
       } else {
          arg0.method_51448().pushMatrix();
 
          try {
             arg0.method_51448().translate(arg2, arg3);
             arg0.method_51448().scale(arg5.C, arg5.C);
-            Obf_863015af(arg0, arg1, 0, 0, arg4, arg5.q);
+            TAsVoid(arg0, arg1, 0, 0, arg4, arg5.q);
          } finally {
             arg0.method_51448().popMatrix();
          }
@@ -98,10 +98,10 @@ public final class TextDrawing {
    }
 
    public static void UAsVoid(class_332 arg0, String arg1, int arg2, int arg3, int arg4) {
-      Obf_863015af(arg0, arg1, arg2, arg3, arg4, TextDrawing.Type_x.REGULAR);
+      TAsVoid(arg0, arg1, arg2, arg3, arg4, TextDrawing.Type_x.REGULAR);
    }
 
-   public static void Obf_863015af(class_332 arg0, String arg1, int arg2, int arg3, int arg4, TextDrawing.Type_x arg5) {
+   public static void TAsVoid(class_332 arg0, String arg1, int arg2, int arg3, int arg4, TextDrawing.Type_x arg5) {
       oAsVoid(arg0, arg1, arg2, arg3, arg4, NAsV_Type_x(arg5));
    }
 
@@ -127,23 +127,23 @@ public final class TextDrawing {
       return K.aAsInt(
          arg0,
          arg1.ordinal(),
-         () -> ClickGuiTextRenderer.QAsBoolean(arg1, arg0) ? ClickGuiTextRenderer.IntTableOps(arg0, arg1) : class_327.method_27525(ZAsText(arg0, arg1))
+         () -> ClickGuiTextRenderer.QAsBoolean(arg1, arg0) ? ClickGuiTextRenderer.TAsInt(arg0, arg1) : class_327.method_27525(ZAsText(arg0, arg1))
       );
    }
 
-   public static void EmptyActionMarker(class_332 arg0, String arg1, int arg2, int arg3, int arg4) {
+   public static void CAsVoid(class_332 arg0, String arg1, int arg2, int arg3, int arg4) {
       oAsVoid(arg0, arg1, arg2, arg3, arg4, TextDrawing.Type_x.REGULAR);
    }
 
    public static void oAsVoid(class_332 arg0, String arg1, int arg2, int arg3, int arg4, TextDrawing.Type_x arg5) {
-      arg4 = AutoCloseableQg.iAsInt(arg4);
+      arg4 = qg.iAsInt(arg4);
       if (arg4 >>> 24 >= 4 && !ClickGuiTextRenderer.kAsBoolean(arg0, arg1, arg2, arg3, arg4, arg5)) {
          arg0.method_51439(class_310.method_1551().field_1772, ZAsText(arg1, arg5), arg2, arg3, arg4, false);
       }
    }
 
    public static void uAsVoid(class_332 arg0, String arg1, int arg2, int arg3, int arg4) {
-      EmptyActionMarker(arg0, arg1, arg2 - nAsInt(arg1) / 2, arg3, arg4);
+      CAsVoid(arg0, arg1, arg2 - nAsInt(arg1) / 2, arg3, arg4);
    }
 
    public static String LAsString(String arg0, int arg1) {
@@ -168,9 +168,9 @@ public final class TextDrawing {
    }
 
    static {
-      ClientLog.GenericVoidOps(
+      ClientLog.GAsVoid(
          "Font",
-         "Inter UI/HUD and ClickUI faces registered AtEStateHelper native pixel sizes per role; ClickUI text is rasterized AtEStateHelper the on-screen pixel size, other text by Minecraft"
+         "Inter UI/HUD and ClickUI faces registered at native pixel sizes per role; ClickUI text is rasterized at the on-screen pixel size, other text by Minecraft"
       );
    }
 

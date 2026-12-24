@@ -17,6 +17,6 @@ public class MinecraftClientDoItemUseMixin {
       allow = 1
    )
    private int R(int arg1) {
-      return FastUse.IntegerHelper(arg1);
+      return FastUse.HAsInt(arg1);
    }
 }

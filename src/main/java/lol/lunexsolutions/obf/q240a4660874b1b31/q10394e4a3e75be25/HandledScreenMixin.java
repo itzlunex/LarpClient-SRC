@@ -4,7 +4,7 @@ import lol.lunexsolutions.AuctionMenuText;
 import lol.lunexsolutions.ChatMessages;
 import lol.lunexsolutions.FakeSpawnerController;
 import lol.lunexsolutions.VisualInventory;
-import lol.lunexsolutions.PetLightSampler;
+import lol.lunexsolutions.o;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import java.util.Set;
@@ -38,7 +38,7 @@ public abstract class HandledScreenMixin {
 
    @ModifyVariable(
       method = {"method_2385(Lnet/minecraft/class_332;Lnet/minecraft/class_1735;II)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       argsOnly = true
    )
    private class_1735 b(class_1735 arg1) {
@@ -47,7 +47,7 @@ public abstract class HandledScreenMixin {
 
    @Inject(
       method = {"method_64240(DD)Lnet/minecraft/class_1735;"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private void p(double arg1, double arg3, CallbackInfoReturnable<class_1735> arg5) {
@@ -58,7 +58,7 @@ public abstract class HandledScreenMixin {
 
    @WrapOperation(
       method = {"method_2385(Lnet/minecraft/class_332;Lnet/minecraft/class_1735;II)V", "method_71083(Lnet/minecraft/class_332;II)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1799;method_46651(I)Lnet/minecraft/class_1799;"
       )}
@@ -69,7 +69,7 @@ public abstract class HandledScreenMixin {
 
    @Inject(
       method = {"method_64508(Lnet/minecraft/class_332;II)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void i(class_332 arg1, int arg2, int arg3, CallbackInfo arg4) {
       if (this.field_2787 != null) {
@@ -79,7 +79,7 @@ public abstract class HandledScreenMixin {
 
    @Inject(
       method = {"method_2383(Lnet/minecraft/class_1735;IILnet/minecraft/class_1713;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void o(class_1735 arg1, int arg2, int arg3, class_1713 arg4, CallbackInfo arg5) {
@@ -96,7 +96,7 @@ public abstract class HandledScreenMixin {
          ChatMessages.RAsVoid(class_2561.method_43470("These backing stacks are reserved by placed spawners. Move visible stacks individually."), true);
          arg5.cancel();
       } else if (arg4 == class_1713.field_7791 && arg3 >= 0 && arg3 < 9 && VisualInventory.jAsBoolean()) {
-         VisualInventory.PlayerActionHandler(this.field_2797, arg1, arg3);
+         VisualInventory.OAsVoid(this.field_2797, arg1, arg3);
          arg5.cancel();
       } else {
          if (arg4 == class_1713.field_7794) {
@@ -114,7 +114,7 @@ public abstract class HandledScreenMixin {
 
    @Inject(
       method = {"method_25432()V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void D(CallbackInfo arg1) {
       FakeSpawnerController.ZAsMa().wAsVoid(((class_437)(Object)this).method_25440(), this.field_2797);
@@ -122,7 +122,7 @@ public abstract class HandledScreenMixin {
 
    @Inject(
       method = {"method_2383(Lnet/minecraft/class_1735;IILnet/minecraft/class_1713;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void z(class_1735 arg1, int arg2, int arg3, class_1713 arg4, CallbackInfo arg5) {
       if (arg1 != null && arg4 == class_1713.field_7790 && AuctionMenuText.WAsBoolean(arg1.method_7677())) {

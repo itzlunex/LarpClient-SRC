@@ -32,7 +32,7 @@ public final class PanelLayoutCodec {
       }
    }
 
-   public void TextStyleHelper() {
+   public void SAsVoid() {
       this.E.clear();
    }
 
@@ -85,10 +85,10 @@ public final class PanelLayoutCodec {
                   JsonObject jsonobject = ((JsonElement)entry.getValue()).getAsJsonObject();
                   if (jsonobject.get("x").getAsJsonPrimitive().isNumber() && jsonobject.get("y").getAsJsonPrimitive().isNumber()) {
                      double d0 = jsonobject.get("x").getAsDouble();
-                     double PDoubleOps = jsonobject.get("y").getAsDouble();
-                     if (d0 == Math.rint(d0) && PDoubleOps == Math.rint(PDoubleOps)) {
+                     double d1 = jsonobject.get("y").getAsDouble();
+                     if (d0 == Math.rint(d0) && d1 == Math.rint(d1)) {
                         int j = jsonobject.has("open") && !ProfileCodec.SAsBoolean(jsonobject.get("open")) ? 0 : 1;
-                        panellayoutcodec.VAsVoid((String)entry.getKey(), new PanelLayoutCodec.Type_e((int)d0, (int)PDoubleOps, j != 0));
+                        panellayoutcodec.VAsVoid((String)entry.getKey(), new PanelLayoutCodec.Type_e((int)d0, (int)d1, j != 0));
                      }
                   }
                } catch (RuntimeException runtimeexception2) {

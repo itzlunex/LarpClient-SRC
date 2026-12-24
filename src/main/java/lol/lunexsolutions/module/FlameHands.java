@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.FlameParticles;
 import java.util.List;
@@ -10,7 +12,7 @@ public final class FlameHands extends Module {
    public final ModeSetting u = this.addSetting(new ModeSetting("Hands", "Hands that emit flames", "Both", "Both", "Main Only", "Off Only"));
    public final ModeSetting t = this.addSetting(new ModeSetting("Render Mode", "Reference particle texture", "Bloom", "Bloom", "Glow"));
    public final ModeSetting b = this.addSetting(new ModeSetting("Color Mode", "Particle color animation", "Static", "Static", "Gradient", "Rainbow"));
-   public final ColorSetting T = this.addSetting(new ColorSetting("Primary Color", "Color AtEStateHelper emission", -45036));
+   public final ColorSetting T = this.addSetting(new ColorSetting("Primary Color", "Color at emission", -45036));
    public final ColorSetting s = this.addSetting(new ColorSetting("Secondary Color", "Gradient destination", -14336));
    public final NumberSetting c = this.addSetting(UAsNumberSetting("Size", "Particle diameter", 0.25, 0.05, 0.8, 0.01));
    public final NumberSetting z = this.addSetting(UAsNumberSetting("Density", "Particles emitted per second per hand", 100.0, 10.0, 300.0, 5.0));
@@ -60,7 +62,7 @@ public final class FlameHands extends Module {
    }
 
    public boolean hAsBoolean(boolean arg1, boolean arg2) {
-      return this.isEnabled() && true
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(332) == 1650590
          ? (!this.r.getValue() || arg2) && (!this.u.pAsBoolean("Main Only") || arg1) && (!this.u.pAsBoolean("Off Only") || !arg1)
          : false;
    }
@@ -81,23 +83,23 @@ public final class FlameHands extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(333) != 508505052) {
+         throw new AuthorizationChangedException();
       } else {
          FlameParticles.UAsVoid();
-         ClientLog.XVoidOps("FlameHands", "Activated hand-attached reference particles");
+         ClientLog.XAsVoid("FlameHands", "Activated hand-attached reference particles");
       }
    }
 
    @Override
    public void onDisable() {
       FlameParticles.UAsVoid();
-      ClientLog.XVoidOps("FlameHands", "Cleared both hand particle histories");
+      ClientLog.XAsVoid("FlameHands", "Cleared both hand particle histories");
    }
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(334) == 169031706) {
          FlameParticles.bAsVoid();
       }
    }

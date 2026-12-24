@@ -20,16 +20,16 @@ public final class ProfileShareCodec {
 
    public static String lAsString(String arg0) {
       arg0 = arg0.trim().toUpperCase(Locale.ROOT);
-      if (!arg0.matches("(?:AppearanceSync-)?[A-F0-9]{16}")) {
-         throw new IllegalArgumentException("Enter a AppearanceSync share code with 16 hexadecimal characters.");
+      if (!arg0.matches("(?:LUNEX-)?[A-F0-9]{16}")) {
+         throw new IllegalArgumentException("Enter a Lunex share code with 16 hexadecimal characters.");
       } else {
-         return arg0.startsWith("AppearanceSync-") ? arg0 : "AppearanceSync-" + arg0;
+         return arg0.startsWith("LUNEX-") ? arg0 : "LUNEX-" + arg0;
       }
    }
 
    public static String nAsString(JsonObject arg0) {
       String s = ProfileCodec.MAsString(arg0, "shareCode", 21);
-      if (!s.matches("AppearanceSync-[A-F0-9]{16}")) {
+      if (!s.matches("LUNEX-[A-F0-9]{16}")) {
          throw AuthException.rAsAh();
       } else {
          return s;
@@ -120,7 +120,7 @@ public final class ProfileShareCodec {
             }
 
             ArrayList arraylist = new ArrayList();
-            arraylist.add("lunex " + s + " — " + ProfileCodec.MAsString(arg0, "title", 120));
+            arraylist.add("Larp " + s + " — " + ProfileCodec.MAsString(arg0, "title", 120));
             arraylist.add(
                ProfileCodec.MAsString(arg0, "releaseDate", 10)
                   + " / Minecraft "
@@ -157,7 +157,7 @@ public final class ProfileShareCodec {
       try {
          String s = ProfileCodec.VAsString(arg0.get("state"), "Operational", "Degraded", "Unavailable");
          if (arg0.has("services") && arg0.get("services").isJsonArray() && arg0.getAsJsonArray("services").size() <= 20) {
-            byte AuraEffectDispatcher = 0;
+            byte b0 = 0;
             ArrayList arraylist = new ArrayList();
 
             for (JsonElement jsonelement : arg0.getAsJsonArray("services")) {
@@ -165,13 +165,13 @@ public final class ProfileShareCodec {
                String s1 = uAsString(jsonobject, "id");
                String s2 = ProfileCodec.VAsString(jsonobject.get("state"), "Operational", "Degraded", "Unavailable");
                if (Set.of("authentication", "client-session").contains(s1) && !s2.equals("Operational")) {
-                  AuraEffectDispatcher = 1;
+                  b0 = 1;
                }
 
                arraylist.add(ProfileCodec.MAsString(jsonobject, "name", 120) + ": " + s2);
             }
 
-            return new ProfileShareCodec.Type_m(s, AuraEffectDispatcher != 0, List.copyOf(arraylist));
+            return new ProfileShareCodec.Type_m(s, b0 != 0, List.copyOf(arraylist));
          } else {
             throw AuthException.rAsAh();
          }

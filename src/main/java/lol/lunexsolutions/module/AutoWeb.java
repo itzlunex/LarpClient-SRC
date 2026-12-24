@@ -1,9 +1,11 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.BlockPlacementController;
 import lol.lunexsolutions.PlacementPreview;
-import lol.lunexsolutions.PlayerStateCheck;
-import lol.lunexsolutions.AuraCombatState;
+import lol.lunexsolutions.dq;
+import lol.lunexsolutions.p5;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -24,14 +26,14 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
    private Object s;
    private Object z;
    private int a;
-   private final BooleanSetting N = this.UAsBooleanSetting("Legs", "Place webs AtEStateHelper the opponent's feet", true);
-   private final BooleanSetting C = this.UAsBooleanSetting("Head", "Place webs AtEStateHelper the opponent's head", true);
+   private final BooleanSetting N = this.UAsBooleanSetting("Legs", "Place webs at the opponent's feet", true);
+   private final BooleanSetting C = this.UAsBooleanSetting("Head", "Place webs at the opponent's head", true);
    private final BooleanSetting i = this.UAsBooleanSetting("Surround", "Web the lower perimeter", false);
    private final BooleanSetting G = this.UAsBooleanSetting("Upper Surround", "Web the upper perimeter", false);
    private final BooleanSetting b = this.UAsBooleanSetting("Web Predict", "Predict movement unless the target is already in webs", false);
    private final NumberSetting D = this.KAsNumberSetting("Predict Ticks", "Ticks of displacement prediction", 2.0, 0.0, 10.0, 0.5);
    private final BooleanSetting x = this.UAsBooleanSetting("Integrate With Trap", "Choose the footprint used by the active AutoTrap", false);
-   private final BooleanSetting g = this.UAsBooleanSetting("Auto Sign", "Use ordinary hotbar signs AtEStateHelper head positions instead of head webs", false);
+   private final BooleanSetting g = this.UAsBooleanSetting("Auto Sign", "Use ordinary hotbar signs at head positions instead of head webs", false);
 
    @Override
    public PlacementPreview placementHighlight() {
@@ -40,11 +42,11 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(243) != 371885761) {
+         throw new AuthorizationChangedException();
       } else {
          super.onEnable();
-         this.F.TextStyleHelper();
+         this.F.SAsVoid();
       }
    }
 
@@ -71,13 +73,13 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
 
    @Override
    protected void aim(float arg1, float arg2) {
-      if (this.isEnabled() && true && AuraCombatState.fAsBoolean(AuraCombatState.Type_u.AUTOWEB)) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(244) == 1582767407 && p5.fAsBoolean(p5.Type_u.AUTOWEB)) {
          super.aim(arg1, arg2);
-         if (PlayerStateCheck.CAsBoolean(PlayerStateCheck.Type_s.PLACEMENT)) {
-            this.s = Lunexheadles.field_1724;
-            this.z = Lunexheadles.field_1687;
-            this.a = Lunexheadles.field_1724.field_6012;
-            AuraCombatState.jAsVoid(AuraCombatState.Type_u.AUTOWEB);
+         if (dq.CAsBoolean(dq.Type_s.PLACEMENT)) {
+            this.s = mc.field_1724;
+            this.z = mc.field_1687;
+            this.a = mc.field_1724.field_6012;
+            p5.jAsVoid(p5.Type_u.AUTOWEB);
          } else {
             this.fAsVoid();
          }
@@ -86,29 +88,29 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
 
    private void fAsVoid() {
       this.s = this.z = null;
-      AuraCombatState.GenericVoidOps(AuraCombatState.Type_u.AUTOWEB);
+      p5.GAsVoid(p5.Type_u.AUTOWEB);
    }
 
    public boolean kAsBoolean() {
-      return this.isEnabled() && true
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(245) == 1811205527
          ? this.isRuntimeActive()
             && this.Z.pAsBoolean("Visible")
-            && Lunexheadles.field_1724 != null
-            && this.s == Lunexheadles.field_1724
-            && this.z == Lunexheadles.field_1687
-            && Lunexheadles.field_1724.field_6012 >= this.a
-            && Lunexheadles.field_1724.field_6012 - this.a <= 1
-            && (!this.Q.getValue() || !Lunexheadles.field_1724.method_6115())
-            && (!this.j.getValue() || !Lunexheadles.field_1690.field_1886.method_1434())
+            && mc.field_1724 != null
+            && this.s == mc.field_1724
+            && this.z == mc.field_1687
+            && mc.field_1724.field_6012 >= this.a
+            && mc.field_1724.field_6012 - this.a <= 1
+            && (!this.Q.getValue() || !mc.field_1724.method_6115())
+            && (!this.j.getValue() || !mc.field_1690.field_1886.method_1434())
          : false;
    }
 
    public float zAsFloat(float arg1) {
-      if (!this.isEnabled() || false) {
+      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(246) != 2076826430) {
          return arg1;
-      } else if (this.isRuntimeActive() && AuraCombatState.AuraCombatState() == AuraCombatState.Type_u.AUTOWEB && PlayerStateCheck.CAsBoolean(PlayerStateCheck.Type_s.PLACEMENT)) {
-         Lunexheadles.field_1724.method_5847(Lunexheadles.field_1724.method_36454());
-         return Lunexheadles.field_1724.method_36454();
+      } else if (this.isRuntimeActive() && p5.NAsP5_Type_u() == p5.Type_u.AUTOWEB && dq.CAsBoolean(dq.Type_s.PLACEMENT)) {
+         mc.field_1724.method_5847(mc.field_1724.method_36454());
+         return mc.field_1724.method_36454();
       } else {
          return arg1;
       }
@@ -116,7 +118,7 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
 
    private boolean HAsBoolean(class_1657 arg1) {
       for (class_2338 class_2338 : AutoTrap.rAsList(arg1, arg1.method_73189())) {
-         if (Lunexheadles.field_1687.method_8320(class_2338).method_27852(class_2246.field_10343)) {
+         if (mc.field_1687.method_8320(class_2338).method_27852(class_2246.field_10343)) {
             return true;
          }
       }
@@ -126,7 +128,7 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
 
    private class_1792 FAsItem() {
       for (int i = 0; i < 9; i++) {
-         class_1792 class_1792 = Lunexheadles.field_1724.method_31548().method_5438(i).method_7909();
+         class_1792 class_1792 = mc.field_1724.method_31548().method_5438(i).method_7909();
          if (class_1792 instanceof class_1747 class_1747 && class_1747.method_7711() instanceof class_2478) {
             return class_1792;
          }
@@ -137,17 +139,17 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(247) == 758141707) {
          this.F.mAsVoid(null);
          BlockPlacementController.WAsVoid(this);
          boolean flag = this.rAsBoolean();
          if (flag || this.F.dAsBoolean() && this.cAsBoolean()) {
             class_1657 class_1657 = this.qAsPlayerEntity();
             if (class_1657 == null) {
-               this.RenderKStage("Waiting for a target");
+               this.KAsVoid("Waiting for a target");
             } else {
                class_243 class_243 = AutoTrap.cAsVec3d(
-                  class_1657, this.b.getValue() && ((this.HAsBoolean(class_1657)) != 0 ? 1 : 0) == 0 ? this.D.getValue() : 0.0
+                  class_1657, this.b.getValue() && RecoveredRuntimeOperations.m4(this.HAsBoolean(class_1657), 0, 1582450879) == 0 ? this.D.getValue() : 0.0
                );
                List list = AutoTrap.rAsList(class_1657, class_243);
                AutoTrap autotrap = AutoTrap.oAsAutoTrap();
@@ -165,7 +167,7 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
                   }
                }
 
-               class_1792 class_1792 = ((this.g.getValue()) == 0 ? 1 : 0) == 0 ? this.FAsItem() : null;
+               class_1792 class_1792 = RecoveredRuntimeOperations.m4(this.g.getValue(), 0, 395014721) == 0 ? this.FAsItem() : null;
                LinkedHashSet linkedhashset1 = new LinkedHashSet();
                LinkedHashSet linkedhashset2 = new LinkedHashSet();
 
@@ -195,13 +197,13 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
                   }
                }
 
-               if (((BlockPlacementController.qAsInt(class_1802.field_8786, this.J.getValue())) == (-1) ? 1 : 0) == 0) {
+               if (RecoveredRuntimeOperations.m4(BlockPlacementController.qAsInt(class_1802.field_8786, this.J.getValue()), -1, 446939309) == 0) {
                   for (Object _o : linkedhashset1) {
                      class_2338 class_2338x = (class_2338)_o;
                      if (flag ? this.LAsBoolean(class_2338x, class_1802.field_8786, class_1657) : this.PAsBoolean(class_2338x, class_1802.field_8786)) {
                         this.F.mAsVoid(class_2338x);
                         if (flag) {
-                           this.RenderKStage("Preparing web placement");
+                           this.KAsVoid("Preparing web placement");
                         }
 
                         return;
@@ -215,7 +217,7 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
                      if (flag ? this.LAsBoolean(class_2338xx, class_1792, class_1657) : this.PAsBoolean(class_2338xx, class_1792)) {
                         this.F.mAsVoid(class_2338xx);
                         if (flag) {
-                           this.RenderKStage("Preparing sign placement");
+                           this.KAsVoid("Preparing sign placement");
                         }
 
                         return;
@@ -223,8 +225,8 @@ public final class AutoWeb extends BlockPlacementController.Type_k implements Pl
                   }
                }
 
-               this.RenderKStage(
-                  ((BlockPlacementController.qAsInt(class_1802.field_8786, this.J.getValue())) != (-1) ? 1 : 0) == 0
+               this.KAsVoid(
+                  RecoveredRuntimeOperations.m4(BlockPlacementController.qAsInt(class_1802.field_8786, this.J.getValue()), -1, 486832066) == 0
                      ? "Cobwebs missing from hotbar"
                      : "No reachable empty web position: " + BlockPlacementController.XAsString(this)
                );

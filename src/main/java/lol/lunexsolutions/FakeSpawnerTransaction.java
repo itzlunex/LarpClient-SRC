@@ -100,7 +100,7 @@ public final class FakeSpawnerTransaction {
          e = arg1;
          l = arg3.method_7972();
          VAsVoid();
-         ClientLog.XVoidOps("FakeSpawner", "Transaction started: {} clicks={} container={}", arg1, arg2.size(), p.field_7763);
+         ClientLog.XAsVoid("FakeSpawner", "Transaction started: {} clicks={} container={}", arg1, arg2.size(), p.field_7763);
          return true;
       } else {
          return false;
@@ -145,10 +145,10 @@ public final class FakeSpawnerTransaction {
             if (++G <= 200 && mAsBoolean(p, k, X)) {
                if (C == y.size()) {
                   if (!class_1799.method_7973(p.method_34255(), l)) {
-                     uAsVoid("unexpected cursor AtEStateHelper completion");
+                     uAsVoid("unexpected cursor at completion");
                   } else {
                      Runnable runnable = x;
-                     ClientLog.XVoidOps("FakeSpawner", "Transaction predicted complete: {} clicks={}", e, C);
+                     ClientLog.XAsVoid("FakeSpawner", "Transaction predicted complete: {} clicks={}", e, C);
                      jAsVoid();
                      if (runnable != null) {
                         runnable.run();
@@ -192,7 +192,7 @@ public final class FakeSpawnerTransaction {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          Runnable runnable = E;
          int i = class_310.field_1724 == r && class_310.field_1687 == Z && class_310.field_1724.field_7512 == p ? 1 : 0;
-         ClientLog.XVoidOps("FakeSpawner", "Transaction cancelled: {} step={}/{} reason={}; native cursor recovery={}", e, C, y.size(), arg0, i != 0);
+         ClientLog.XAsVoid("FakeSpawner", "Transaction cancelled: {} step={}/{} reason={}; native cursor recovery={}", e, C, y.size(), arg0, i != 0);
          jAsVoid();
          if (i != 0) {
             class_310.field_1724.method_7346();

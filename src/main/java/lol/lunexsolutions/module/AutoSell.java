@@ -1,11 +1,13 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.AuctionItemSelectionPanel;
 import lol.lunexsolutions.AuctionSaleConfirmation;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.LunexSolutions;
 import lol.lunexsolutions.SelectionSettings;
-import lol.lunexsolutions.OeStateCounter;
+import lol.lunexsolutions.oe;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -59,7 +61,7 @@ public final class AutoSell extends Module {
    private final TextSetting P = this.oAsE("Selection Error", "");
    private final List<TextSetting> l = new ArrayList<>();
    private final List<TextSetting> p = new ArrayList<>();
-   private final OeStateCounter h = new OeStateCounter();
+   private final oe h = new oe();
    private Object w;
    private Object z;
    private Object n;
@@ -178,7 +180,7 @@ public final class AutoSell extends Module {
       return arg1 ? this.iAsP7_Type_r().excluded() : this.iAsP7_Type_r().selected();
    }
 
-   public void RenderKStage(boolean arg1, Collection<String> arg2) {
+   public void KAsVoid(boolean arg1, Collection<String> arg2) {
       List list = SelectionSettings.cAsList(arg2);
       List list1 = arg1 ? this.p : this.l;
       if (!this.iAsP7_Type_r().error().isEmpty()) {
@@ -210,23 +212,23 @@ public final class AutoSell extends Module {
       getMc().method_1507(new AuctionItemSelectionPanel(arg1, this, arg2));
    }
 
-   public void QuaternionDoubleMath(boolean arg1) {
-      if (this.isInGame() && !Lunexheadles.field_1724.method_6047().method_7960()) {
+   public void BAsVoid(boolean arg1) {
+      if (this.isInGame() && !mc.field_1724.method_6047().method_7960()) {
          LinkedHashSet linkedhashset = new LinkedHashSet<>(this.zAsSet(arg1));
-         linkedhashset.add(JAsString(Lunexheadles.field_1724.method_6047()));
-         this.RenderKStage(arg1, linkedhashset);
-         this.Obf_863015af();
+         linkedhashset.add(JAsString(mc.field_1724.method_6047()));
+         this.KAsVoid(arg1, linkedhashset);
+         this.TAsVoid();
       } else {
          throw new IllegalArgumentException("Hold an item first.");
       }
    }
 
    public void mAsVoid(boolean arg1) {
-      this.RenderKStage(arg1, Set.of());
-      this.Obf_863015af();
+      this.KAsVoid(arg1, Set.of());
+      this.TAsVoid();
    }
 
-   public void Obf_863015af() {
+   public void TAsVoid() {
       LunexSolutions lunexsolutions = LunexSolutions.CAsLunexSolutions();
       if (lunexsolutions != null && lunexsolutions.fAsBo() != null) {
          lunexsolutions.fAsBo().QAsVoid();
@@ -235,7 +237,7 @@ public final class AutoSell extends Module {
 
    @Override
    public Set<k> getNetworkImpacts() {
-      return Set.of(lol.lunexsolutions.module.ModuleKeystrokesHud.SERVER_STATE_MODIFYING);
+      return Set.of(lol.lunexsolutions.module.k.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -253,7 +255,7 @@ public final class AutoSell extends Module {
          } else if (this.B) {
             return "Waiting for sale response";
          } else {
-            return switch (this.h.OeStateCounter()) {
+            return switch (this.h.NAsOe_Type_r()) {
                case WAIT_MENU_OPEN -> "Waiting for Sell menu";
                case FILLING_ITEMS, POST_FILL_WAIT -> "Filling Sell menu";
                case CLICK_SELL, POST_SELL_WAIT -> "Confirming selected items";
@@ -265,18 +267,18 @@ public final class AutoSell extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(237) != 912608122) {
+         throw new AuthorizationChangedException();
       } else {
-         this.QuaternionDoubleMath();
-         if (this.isInGame() && Lunexheadles.field_1724.field_3944 != null) {
-            this.w = Lunexheadles.field_1724;
-            this.z = Lunexheadles.field_1687;
-            this.n = Lunexheadles.field_1724.field_3944;
+         this.BAsVoid();
+         if (this.isInGame() && mc.field_1724.field_3944 != null) {
+            this.w = mc.field_1724;
+            this.z = mc.field_1687;
+            this.n = mc.field_1724.field_3944;
             this.E = System.nanoTime();
             this.g = this.H;
             this.kAsVoid(this.iAsP7_Type_r().needsSelection() ? "Choose items to begin; no /sell command will be sent." : "Auto Sell activated.");
-            ClientLog.XVoidOps(
+            ClientLog.XAsVoid(
                "AutoSell", "Activated with policy={}, selected={}, excluded={}", this.t.getValue(), this.zAsSet(false).size(), this.zAsSet(true).size()
             );
          }
@@ -295,11 +297,11 @@ public final class AutoSell extends Module {
          this.nAsVoid();
       }
 
-      this.QuaternionDoubleMath();
+      this.BAsVoid();
    }
 
-   private void QuaternionDoubleMath() {
-      this.h.EmptyActionMarker();
+   private void BAsVoid() {
+      this.h.CAsVoid();
       this.w = this.z = this.n = null;
       this.U = null;
       this.v.clear();
@@ -314,11 +316,11 @@ public final class AutoSell extends Module {
 
    @Override
    public void onTick() {
-      if (true && this.isInGame() && Lunexheadles.field_1724.field_3944 != null) {
-         if (Lunexheadles.field_1724 != this.w || Lunexheadles.field_1687 != this.z || Lunexheadles.field_1724.field_3944 != this.n) {
-            this.QuaternionDoubleMath();
+      if (RecoveredRuntimeOperations.m2(238) == 1801208000 && this.isInGame() && mc.field_1724.field_3944 != null) {
+         if (mc.field_1724 != this.w || mc.field_1687 != this.z || mc.field_1724.field_3944 != this.n) {
+            this.BAsVoid();
             this.onEnable();
-         } else if (!Lunexheadles.field_1724.method_5805()) {
+         } else if (!mc.field_1724.method_5805()) {
             this.RAsVoid("Player is no longer alive; sale cancelled.");
          } else {
             SelectionSettings.Type_r selectionsettings$type_r = this.iAsP7_Type_r();
@@ -336,9 +338,9 @@ public final class AutoSell extends Module {
 
                class_1707 class_1707 = this.JAsGenericContainerScreenHandler();
                if (this.U != null && class_1707 != this.U) {
-                  if (this.B && this.T && class_1707 == null && Lunexheadles.field_1724.field_7512 == Lunexheadles.field_1724.field_7498) {
+                  if (this.B && this.T && class_1707 == null && mc.field_1724.field_7512 == mc.field_1724.field_7498) {
                      AuctionSaleConfirmation.Type_j auctionsaleconfirmation$type_j = AuctionSaleConfirmation.dAsMp_Type_j(
-                        true, ++this.I, Lunexheadles.field_1724.field_7512.method_34255().method_7960(), this.A, this.PAsMap()
+                        true, ++this.I, mc.field_1724.field_7512.method_34255().method_7960(), this.A, this.PAsMap()
                      );
                      if (auctionsaleconfirmation$type_j != AuctionSaleConfirmation.Type_j.WAIT) {
                         if (auctionsaleconfirmation$type_j == AuctionSaleConfirmation.Type_j.CONTINUE) {
@@ -349,8 +351,8 @@ public final class AutoSell extends Module {
                            this.v.clear();
                            this.F = -1;
                            this.kAsVoid("Server closed the menu after confirmation. Checking remaining eligible items.");
-                           ClientLog.XVoidOps("AutoSell", "Native close settled after confirmation; sale revenue/outcome not measured");
-                           this.PlayerActionHandler(OeStateCounter.Type_r.IDLE, this.Obf_fb0f88b2());
+                           ClientLog.XAsVoid("AutoSell", "Native close settled after confirmation; sale revenue/outcome not measured");
+                           this.OAsVoid(oe.Type_r.IDLE, this.XAsInt());
                         } else {
                            this.RAsVoid("Sell menu closed with returned or changed inventory. Review the result before restarting.");
                         }
@@ -362,36 +364,36 @@ public final class AutoSell extends Module {
                            : "Sell menu closed or changed; pending sale cancelled."
                      );
                   }
-               } else if (!Lunexheadles.field_1724.field_7512.method_34255().method_7960()) {
+               } else if (!mc.field_1724.field_7512.method_34255().method_7960()) {
                   if (this.O != null || this.B) {
                      this.h.mAsVoid();
-                     if (((this.h.eAsInt()) < (100) ? 1 : 0) == 0) {
+                     if (RecoveredRuntimeOperations.m4(this.h.eAsInt(), 100, 558990258) == 0) {
                         this.RAsVoid("Cursor did not clear after the server response; no further click was sent.");
                      }
                   } else if (this.U != null || this.d) {
                      this.RAsVoid("Cursor holds an item; sale cancelled without another click.");
                   }
-               } else if (Lunexheadles.field_1755 == null || class_1707 != null || this.d) {
+               } else if (mc.field_1755 == null || class_1707 != null || this.d) {
                   this.h.mAsVoid();
                   if (this.U != null && !this.B && !this.IAsBoolean(class_1707)) {
                      this.RAsVoid("Sell menu controls changed; review the menu before restarting.");
                   } else {
-                     switch (this.h.OeStateCounter()) {
+                     switch (this.h.NAsOe_Type_r()) {
                         case WAIT_MENU_OPEN:
                            if (class_1707 != null) {
                               this.d = false;
                               this.u = 0;
                               if (this.YAsBoolean(class_1707)) {
-                                 this.PlayerActionHandler(OeStateCounter.Type_r.FILLING_ITEMS, 1);
+                                 this.OAsVoid(oe.Type_r.FILLING_ITEMS, 1);
                               }
                            } else if (this.h.wAsBoolean()) {
                               this.d = false;
-                              if (((++this.u) < (3) ? 1 : 0) == 0) {
+                              if (RecoveredRuntimeOperations.m4(++this.u, 3, 613769479) == 0) {
                                  this.RAsVoid("Sell menu did not open after three requests.");
                                  return;
                               }
 
-                              this.PlayerActionHandler(OeStateCounter.Type_r.IDLE, this.BAsInt(3));
+                              this.OAsVoid(oe.Type_r.IDLE, this.BAsInt(3));
                            }
                            break;
                         case FILLING_ITEMS:
@@ -399,7 +401,7 @@ public final class AutoSell extends Module {
                            break;
                         case POST_FILL_WAIT:
                            if (this.h.YAsBoolean()) {
-                              this.PlayerActionHandler(OeStateCounter.Type_r.CLICK_SELL, 0);
+                              this.OAsVoid(oe.Type_r.CLICK_SELL, 0);
                            }
                            break;
                         case CLICK_SELL:
@@ -418,16 +420,16 @@ public final class AutoSell extends Module {
                               }
 
                               this.B = false;
-                              this.X = ((this.X) + (1));
+                              this.X = RecoveredRuntimeOperations.m4(this.X, 1, 1883812340);
                               this.o = Map.of();
                               this.kAsVoid("Server cleared the selected sell items.");
                               if (this.UAsBoolean()) {
-                                 this.PlayerActionHandler(OeStateCounter.Type_r.FILLING_ITEMS, this.BAsInt(1));
+                                 this.OAsVoid(oe.Type_r.FILLING_ITEMS, this.BAsInt(1));
                               } else {
                                  this.nAsVoid();
-                                 this.PlayerActionHandler(OeStateCounter.Type_r.IDLE, this.Obf_fb0f88b2());
+                                 this.OAsVoid(oe.Type_r.IDLE, this.XAsInt());
                               }
-                           } else if (((this.h.eAsInt()) < (100) ? 1 : 0) == 0) {
+                           } else if (RecoveredRuntimeOperations.m4(this.h.eAsInt(), 100, 861331787) == 0) {
                               this.RAsVoid("Sale was rejected, returned items, or did not finish. No duplicate confirmation was sent.");
                            }
                            break;
@@ -435,12 +437,12 @@ public final class AutoSell extends Module {
                            if (this.h.YAsBoolean() && !selectionsettings$type_r.needsSelection()) {
                               if (class_1707 != null && this.UAsBoolean()) {
                                  if (this.YAsBoolean(class_1707)) {
-                                    this.PlayerActionHandler(OeStateCounter.Type_r.FILLING_ITEMS, 1);
+                                    this.OAsVoid(oe.Type_r.FILLING_ITEMS, 1);
                                  }
                               } else if (class_1707 == null && this.UAsBoolean()) {
-                                 this.PlayerActionHandler(OeStateCounter.Type_r.SEND_COMMAND, 0);
+                                 this.OAsVoid(oe.Type_r.SEND_COMMAND, 0);
                               } else {
-                                 this.PlayerActionHandler(OeStateCounter.Type_r.IDLE, this.Obf_fb0f88b2());
+                                 this.OAsVoid(oe.Type_r.IDLE, this.XAsInt());
                               }
                               break;
                            }
@@ -448,21 +450,21 @@ public final class AutoSell extends Module {
                            return;
                         case SEND_COMMAND:
                            if (!this.UAsBoolean()) {
-                              this.PlayerActionHandler(OeStateCounter.Type_r.IDLE, this.Obf_fb0f88b2());
+                              this.OAsVoid(oe.Type_r.IDLE, this.XAsInt());
                               return;
                            }
 
-                           if (Lunexheadles.field_1755 == null && Lunexheadles.field_1724.field_7512 == Lunexheadles.field_1724.field_7498) {
+                           if (mc.field_1755 == null && mc.field_1724.field_7512 == mc.field_1724.field_7498) {
                               this.d = true;
-                              Lunexheadles.field_1724.field_3944.method_45730("sell");
+                              mc.field_1724.field_3944.method_45730("sell");
                               this.kAsVoid("Sent /sell command.");
-                              this.PlayerActionHandler(OeStateCounter.Type_r.WAIT_MENU_OPEN, this.BAsInt(this.S.getValue().intValue()));
+                              this.OAsVoid(oe.Type_r.WAIT_MENU_OPEN, this.BAsInt(this.S.getValue().intValue()));
                               break;
                            }
 
                            return;
                         default:
-                           this.PlayerActionHandler(OeStateCounter.Type_r.IDLE, this.Obf_fb0f88b2());
+                           this.OAsVoid(oe.Type_r.IDLE, this.XAsInt());
                      }
                   }
                }
@@ -503,13 +505,13 @@ public final class AutoSell extends Module {
       } else {
          this.o = Map.of();
          this.g = this.H;
-         ClientLog.XVoidOps("AutoSell", "Validated {}-row menu, confirm slot={}, controls={}", arg1.method_17388(), this.F + 1, this.v.size());
+         ClientLog.XAsVoid("AutoSell", "Validated {}-row menu, confirm slot={}, controls={}", arg1.method_17388(), this.F + 1, this.v.size());
          return true;
       }
    }
 
    private void RAsVoid(class_1707 arg1) {
-      if (arg1 != null && Lunexheadles.field_1761 != null) {
+      if (arg1 != null && mc.field_1761 != null) {
          if (this.O != null) {
             class_1799 class_1799 = arg1.method_7611(this.b).method_7677();
             int i = class_1799.method_7960() ? 0 : (class_1799.method_31577(class_1799, this.r) ? class_1799.method_7947() : -1);
@@ -523,18 +525,18 @@ public final class AutoSell extends Module {
                   return;
                }
 
-               this.PlayerActionHandler(OeStateCounter.Type_r.FILLING_ITEMS, this.BAsInt(1));
+               this.OAsVoid(oe.Type_r.FILLING_ITEMS, this.BAsInt(1));
             } else if (this.h.eAsInt() >= 100) {
                this.RAsVoid("Item transfer was rejected, the menu is full, or the server did not respond. No repeat click was sent.");
             }
          } else if (this.h.YAsBoolean() && this.HAsBoolean(arg1)) {
             for (int k = arg1.method_17388() * 9; k < arg1.field_7761.size(); k++) {
                class_1735 class_1735 = arg1.method_7611(k);
-               if (class_1735.field_7871 == Lunexheadles.field_1724.method_31548()
+               if (class_1735.field_7871 == mc.field_1724.method_31548()
                   && this.fAsBoolean(class_1735.method_7677(), class_1735.method_34266())
                   && this.pAsBoolean(arg1, class_1735.method_7677())) {
                   if (this.JAsGenericContainerScreenHandler() == arg1
-                     && Lunexheadles.field_1724.field_7512 == arg1
+                     && mc.field_1724.field_7512 == arg1
                      && arg1.method_34255().method_7960()
                      && this.H == this.g
                      && this.IAsBoolean(arg1)) {
@@ -543,8 +545,8 @@ public final class AutoSell extends Module {
                      this.O = new AuctionSaleConfirmation.Type_g(
                         arg1.method_37421(), QAsMp_Type_e(this.r), this.r.method_7947(), this.rAsMap(arg1), this.PAsMap()
                      );
-                     Lunexheadles.field_1761.method_2906(arg1.field_7763, k, 0, class_1713.field_7794, Lunexheadles.field_1724);
-                     this.PlayerActionHandler(OeStateCounter.Type_r.FILLING_ITEMS, 1);
+                     mc.field_1761.method_2906(arg1.field_7763, k, 0, class_1713.field_7794, mc.field_1724);
+                     this.OAsVoid(oe.Type_r.FILLING_ITEMS, 1);
                      return;
                   }
 
@@ -554,9 +556,9 @@ public final class AutoSell extends Module {
 
             if (this.o.isEmpty()) {
                this.nAsVoid();
-               this.PlayerActionHandler(OeStateCounter.Type_r.IDLE, this.Obf_fb0f88b2());
+               this.OAsVoid(oe.Type_r.IDLE, this.XAsInt());
             } else {
-               this.PlayerActionHandler(OeStateCounter.Type_r.POST_FILL_WAIT, this.BAsInt(1));
+               this.OAsVoid(oe.Type_r.POST_FILL_WAIT, this.BAsInt(1));
             }
          }
       }
@@ -603,22 +605,22 @@ public final class AutoSell extends Module {
 
    private void eAsVoid(class_1707 arg1) {
       if (arg1 != null
-         && Lunexheadles.field_1761 != null
+         && mc.field_1761 != null
          && !this.B
          && !this.o.isEmpty()
          && this.HAsBoolean(arg1)
          && this.IAsBoolean(arg1)
          && this.JAsGenericContainerScreenHandler() == arg1
          && arg1.method_34255().method_7960()
-         && Lunexheadles.field_1724.field_7512 == arg1
+         && mc.field_1724.field_7512 == arg1
          && this.H == this.g) {
          this.Q = arg1.method_37421();
          this.A = this.PAsMap();
          this.B = true;
-         Lunexheadles.field_1761.method_2906(arg1.field_7763, this.F, 0, class_1713.field_7790, Lunexheadles.field_1724);
+         mc.field_1761.method_2906(arg1.field_7763, this.F, 0, class_1713.field_7790, mc.field_1724);
          this.Z++;
          this.kAsVoid("Sent one confirmation for the selected items.");
-         this.PlayerActionHandler(OeStateCounter.Type_r.POST_SELL_WAIT, this.BAsInt(1));
+         this.OAsVoid(oe.Type_r.POST_SELL_WAIT, this.BAsInt(1));
       }
    }
 
@@ -638,7 +640,7 @@ public final class AutoSell extends Module {
 
    private boolean UAsBoolean() {
       for (int i = 0; i < 36; i++) {
-         if (this.fAsBoolean(Lunexheadles.field_1724.method_31548().method_5438(i), i)) {
+         if (this.fAsBoolean(mc.field_1724.method_31548().method_5438(i), i)) {
             return true;
          }
       }
@@ -681,7 +683,7 @@ public final class AutoSell extends Module {
       HashMap hashmap = new HashMap();
 
       for (int i = 0; i < 36; i++) {
-         tAsVoid(hashmap, Lunexheadles.field_1724.method_31548().method_5438(i));
+         tAsVoid(hashmap, mc.field_1724.method_31548().method_5438(i));
       }
 
       return Map.copyOf(hashmap);
@@ -702,21 +704,21 @@ public final class AutoSell extends Module {
    }
 
    private class_1707 JAsGenericContainerScreenHandler() {
-      return Lunexheadles.field_1755 instanceof class_476 class_476
-            && Lunexheadles.field_1724.field_7512 instanceof class_1707 class_1707
+      return mc.field_1755 instanceof class_476 class_476
+            && mc.field_1724.field_7512 instanceof class_1707 class_1707
             && class_476.method_17577() == class_1707
-            && OeStateCounter.dAsBoolean(class_476.method_25440().getString(), this.W.getValue())
+            && oe.dAsBoolean(class_476.method_25440().getString(), this.W.getValue())
          ? class_1707
          : null;
    }
 
    public static boolean vAsBoolean(class_1707 arg0) {
-      return k != null && k.isEnabled() && true
+      return k != null && k.isEnabled() && RecoveredRuntimeOperations.m2(239) == 2037548211
          ? k != null && k.isRuntimeActive() && k.isInGame() && k.JAsGenericContainerScreenHandler() == arg0
          : false;
    }
 
-   public static void ItemStackHelper(int arg0) {
+   public static void FAsVoid(int arg0) {
       AutoSell autosell = k;
       if (autosell != null && autosell.isRuntimeActive() && autosell.U != null && autosell.B && autosell.U.field_7763 == arg0) {
          autosell.T = true;
@@ -724,21 +726,21 @@ public final class AutoSell extends Module {
       }
    }
 
-   private void PlayerActionHandler(OeStateCounter.Type_r arg1, int arg2) {
+   private void OAsVoid(oe.Type_r arg1, int arg2) {
       this.h.QAsVoid(arg1, arg2);
    }
 
    private int BAsInt(int arg1) {
-      return OeStateCounter.SAsInt(arg1, this.G.getValue(), ThreadLocalRandom.current());
+      return oe.SAsInt(arg1, this.G.getValue(), ThreadLocalRandom.current());
    }
 
-   private int Obf_fb0f88b2() {
-      return OeStateCounter.lAsInt(this.V.getValue().intValue(), this.x.getValue().intValue(), this.G.getValue(), ThreadLocalRandom.current());
+   private int XAsInt() {
+      return oe.lAsInt(this.V.getValue().intValue(), this.x.getValue().intValue(), this.G.getValue(), ThreadLocalRandom.current());
    }
 
    private void nAsVoid() {
-      if (this.U != null && this.isInGame() && Lunexheadles.field_1724 == this.w && Lunexheadles.field_1687 == this.z && Lunexheadles.field_1724.field_7512 == this.U) {
-         Lunexheadles.field_1724.method_7346();
+      if (this.U != null && this.isInGame() && mc.field_1724 == this.w && mc.field_1687 == this.z && mc.field_1724.field_7512 == this.U) {
+         mc.field_1724.method_7346();
       }
 
       this.U = null;
@@ -761,7 +763,7 @@ public final class AutoSell extends Module {
 
    private void gAsVoid(String arg1) {
       if (this.isInGame()) {
-         Lunexheadles.method_44714().method_44736(class_2561.method_43470("[Auto Sell] " + arg1), false);
+         mc.method_44714().method_44736(class_2561.method_43470("[Auto Sell] " + arg1), false);
       }
    }
 }

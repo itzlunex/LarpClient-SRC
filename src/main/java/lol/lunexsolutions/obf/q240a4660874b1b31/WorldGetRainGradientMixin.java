@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class WorldGetRainGradientMixin {
    @Inject(
       method = {"method_8430(F)F", "method_8478(F)F"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void N(float arg1, CallbackInfoReturnable<Float> arg2) {

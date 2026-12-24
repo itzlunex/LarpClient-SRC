@@ -26,7 +26,7 @@ public abstract class EntryMixin {
 
    @Inject(
       method = {"method_74450()V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void g(CallbackInfo arg1) {

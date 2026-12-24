@@ -1,5 +1,6 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import net.minecraft.class_1713;
 import net.minecraft.class_1792;
 import net.minecraft.class_1799;
@@ -19,15 +20,15 @@ public class InvCleaner extends Module {
 
    @Override
    public void onTick() {
-      if (true && this.isInGame() && Lunexheadles.field_1755 == null) {
-         if (((this.C) <= 0 ? 1 : 0) == 0) {
-            this.C = ((this.C) - (1));
+      if (RecoveredRuntimeOperations.m2(471) == 1513503925 && this.isInGame() && mc.field_1755 == null) {
+         if (RecoveredRuntimeOperations.m4(this.C, 0, 1425237774) == 0) {
+            this.C = RecoveredRuntimeOperations.m4(this.C, 1, 1061294274);
          } else {
             for (int i = 0; i < 36; i++) {
-               class_1799 class_1799 = Lunexheadles.field_1724.method_31548().method_5438(i);
+               class_1799 class_1799 = mc.field_1724.method_31548().method_5438(i);
                if (!class_1799.method_7960() && this.OAsBoolean(class_1799)) {
                   int j = i < 9 ? i + 36 : i;
-                  Lunexheadles.field_1761.method_2906(Lunexheadles.field_1724.field_7512.field_7763, j, 1, class_1713.field_7795, Lunexheadles.field_1724);
+                  mc.field_1761.method_2906(mc.field_1724.field_7512.field_7763, j, 1, class_1713.field_7795, mc.field_1724);
                   this.C = 3;
                   return;
                }

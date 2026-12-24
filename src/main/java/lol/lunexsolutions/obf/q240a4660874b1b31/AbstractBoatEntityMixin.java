@@ -15,7 +15,7 @@ public abstract class AbstractBoatEntityMixin {
 
    @Inject(
       method = {"method_64482()V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void y(CallbackInfo arg1) {

@@ -42,7 +42,7 @@ public final class ModuleSearchPanel extends GuiPanel {
    private static final int z = -16119286;
    private final class_437 I;
    private final List<ModuleSearchPanel.Type_z> o = new ArrayList<>();
-   private final W2 q = new W2(0.0);
+   private final w2 q = new w2(0.0);
    private final Matrix3x2f r = new Matrix3x2f();
    private y S;
    private TextInputWidget A;
@@ -74,7 +74,7 @@ public final class ModuleSearchPanel extends GuiPanel {
    }
 
    public ModuleSearchPanel(class_437 arg1) {
-      super("lunex client");
+      super("Larp client");
       this.I = arg1;
    }
 
@@ -92,7 +92,7 @@ public final class ModuleSearchPanel extends GuiPanel {
       return new int[]{Math.clamp((long)arg0, 24 - arg2, Math.max(24 - arg2, arg3 - 24)), Math.clamp((long)arg1, 0, Math.max(0, arg4 - 20))};
    }
 
-   protected void method_25426() {
+   public void method_25426() {
       this.S = this.NAsY();
       this.r.set(this.S.transform());
       this.L = false;
@@ -120,14 +120,14 @@ public final class ModuleSearchPanel extends GuiPanel {
       this.A.b = "search";
       this.A.W = s == null ? this.m : s;
       this.U = new ModuleSearchPanel.Type_w(() -> "Settings", this::RAsVoid, true);
-      this.k = new ModuleSearchPanel.Type_w(() -> "Reset layout", this::Obf_5819aee9, true);
+      this.k = new ModuleSearchPanel.Type_w(() -> "Reset layout", this::YAsVoid, true);
       this.w = new ModuleSearchPanel.Type_x(this::jAsVoid);
       this.WAsVoid();
-      ClientLog.XVoidOps("GUI", "Legacy ClickGUI opened, {} panels, workspace {}x{}", this.o.size(), this.S.width(), this.S.height());
+      ClientLog.XAsVoid("GUI", "Legacy ClickGUI opened, {} panels, workspace {}x{}", this.o.size(), this.S.width(), this.S.height());
    }
 
    private y NAsY() {
-      return lol.lunexsolutions.PetVertexBuffer.from(this.field_22787.method_22683(), LunexSolutions.CAsLunexSolutions().fAsBo().yAsN7().JD);
+      return lol.lunexsolutions.y.from(this.field_22787.method_22683(), LunexSolutions.CAsLunexSolutions().fAsBo().yAsN7().JD);
    }
 
    private int YAsInt() {
@@ -163,13 +163,13 @@ public final class ModuleSearchPanel extends GuiPanel {
       }
    }
 
-   private void Obf_5819aee9() {
-      ZAsD2().TextStyleHelper();
+   private void YAsVoid() {
+      ZAsD2().SAsVoid();
       this.NAsVoid();
       this.j = true;
       this.pAsVoid();
       GuiSounds.rAsVoid(GuiSounds.Type_o.CLICK);
-      ClientLog.GenericVoidOps("GUI", "Legacy ClickGUI panel layout reset to the default row");
+      ClientLog.GAsVoid("GUI", "Legacy ClickGUI panel layout reset to the default row");
    }
 
    private void jAsVoid() {
@@ -179,7 +179,7 @@ public final class ModuleSearchPanel extends GuiPanel {
          this.j = true;
          this.pAsVoid();
          GuiSounds.rAsVoid(GuiSounds.Type_o.OFF);
-         ClientLog.GenericVoidOps("GUI", "Legacy ClickGUI disabled from the footer switch");
+         ClientLog.GAsVoid("GUI", "Legacy ClickGUI disabled from the footer switch");
       }
    }
 
@@ -188,7 +188,7 @@ public final class ModuleSearchPanel extends GuiPanel {
       this.field_22787.method_1507(ClickGuiScreen.uAsPn(this, "Interface"));
    }
 
-   private void TextStyleHelper(Module arg1) {
+   private void SAsVoid(Module arg1) {
       this.sAsVoid();
       GuiWorkspace.I = GuiCategory.SAsAk(arg1).name();
       GuiWorkspace.y = new GuiWorkspace.Type_e("Modules", arg1.getName(), "", 0, 0);
@@ -225,14 +225,14 @@ public final class ModuleSearchPanel extends GuiPanel {
       this.sAsVoid();
       this.pAsVoid();
       LunexSolutions.CAsLunexSolutions().fAsBo().QAsVoid();
-      ClientLog.XVoidOps("GUI", "Legacy ClickGUI closed; preference and profile saves queued");
+      ClientLog.XAsVoid("GUI", "Legacy ClickGUI closed; preference and profile saves queued");
    }
 
    public void method_25393() {
       int i = this.V != 0L && System.nanoTime() - this.V < 100000000L ? 1 : 0;
       if (!this.L && i == 0 && !ZAsD2().R) {
          this.L = true;
-         ClientLog.GenericVoidOps("GUI", "Legacy ClickGUI turned off; opening the workspace ClickGUI");
+         ClientLog.GAsVoid("GUI", "Legacy ClickGUI turned off; opening the workspace ClickGUI");
          this.field_22787.method_1507(new ClickGuiScreen(this.I));
       } else {
          for (ModuleSearchPanel.Type_z modulesearchpanel$type_z : this.o) {
@@ -283,7 +283,7 @@ public final class ModuleSearchPanel extends GuiPanel {
             modulesearchpanel$type_z.X = aint[1];
          }
 
-         modulesearchpanel$type_z.Obf_5819aee9(i, this.S.height());
+         modulesearchpanel$type_z.YAsVoid(i, this.S.height());
          if (modulesearchpanel$type_z.QAsBoolean()) {
             for (ModuleSearchPanel.Type_j modulesearchpanel$type_j : modulesearchpanel$type_z.Q) {
                if (modulesearchpanel$type_j.M) {
@@ -309,11 +309,11 @@ public final class ModuleSearchPanel extends GuiPanel {
    }
 
    public void method_25394(class_332 arg1, int arg2, int arg3, float arg4) {
-      long i = Obf_258fd3b6.RAsLong();
+      long i = op.RAsLong();
       this.WAsVoid();
       ClientPreferences clientpreferences = LunexSolutions.CAsLunexSolutions().fAsBo().yAsN7();
       double d0 = this.q.bAsDouble(this.L ? 0.0 : 1.0, clientpreferences.n);
-      this.r.set(this.S.transform()).mul(Xb.mAsMatrix3x2f(clientpreferences.A, d0, this.S.width() / 2.0, this.S.height() / 2.0));
+      this.r.set(this.S.transform()).mul(xb.mAsMatrix3x2f(clientpreferences.A, d0, this.S.width() / 2.0, this.S.height() / 2.0));
       if (clientpreferences.A.equals("Slide")) {
          this.r.translate(0.0F, (float)((1.0 - d0) * 8.0));
       }
@@ -324,7 +324,7 @@ public final class ModuleSearchPanel extends GuiPanel {
       arg1.method_51448().pushMatrix();
       arg1.method_51448().mul(this.r);
 
-      try (AutoCloseableQg AutoCloseableQg = lol.lunexsolutions.AutoCloseableQg.nAsQg(d0)) {
+      try (qg qg = lol.lunexsolutions.qg.nAsQg(d0)) {
          int j = ZAsD2().b;
          this.A.render(arg1, arg2, arg3);
          this.U.render(arg1, arg2, arg3);
@@ -334,7 +334,7 @@ public final class ModuleSearchPanel extends GuiPanel {
 
          for (ModuleSearchPanel.Type_z modulesearchpanel$type_z1 : this.o) {
             if (modulesearchpanel$type_z1.QAsBoolean()) {
-               modulesearchpanel$type_z1.PlayerActionHandler(arg1, modulesearchpanel$type_z1 == modulesearchpanel$type_z ? arg2 : -1, arg3, j);
+               modulesearchpanel$type_z1.OAsVoid(arg1, modulesearchpanel$type_z1 == modulesearchpanel$type_z ? arg2 : -1, arg3, j);
             }
          }
 
@@ -350,7 +350,7 @@ public final class ModuleSearchPanel extends GuiPanel {
          arg1.method_51448().popMatrix();
       }
 
-      Obf_258fd3b6.aAsVoid("Legacy ClickGUI", i);
+      op.aAsVoid("Legacy ClickGUI", i);
    }
 
    private int VAsInt() {
@@ -362,14 +362,14 @@ public final class ModuleSearchPanel extends GuiPanel {
       s = TextDrawing.HAsString(s, this.S.width() - 40);
       int i = TextDrawing.UAsInt(s);
       int j = this.VAsInt();
-      TextDrawing.UAsVoid(arg1, s, (this.S.width() - i) / 2, j - 13, AutoCloseableResource.e);
+      TextDrawing.UAsVoid(arg1, s, (this.S.width() - i) / 2, j - 13, bd.e);
       TextDrawing.Type_x textdrawing$type_x = TextDrawing.Type_x.SEMIBOLD;
       int k = this.N;
       int l = this.a;
       GuiTextureDrawing.AAsVoid(arg1, k - 1, j - 1, l + 2, 20.0F, 10.0F, arg3 | 0xFF000000);
       GuiTextureDrawing.AAsVoid(arg1, k, j, l, 18.0F, 9.0F, -268106488);
-      TextDrawing.Obf_863015af(arg1, this.K, k + 11, j + 5, Mi.readableAccent(arg3, -16448248), textdrawing$type_x);
-      TextDrawing.Obf_863015af(arg1, " = menu", k + 11 + TextDrawing.mAsInt(this.K, textdrawing$type_x), j + 5, -1, textdrawing$type_x);
+      TextDrawing.TAsVoid(arg1, this.K, k + 11, j + 5, mi.readableAccent(arg3, -16448248), textdrawing$type_x);
+      TextDrawing.TAsVoid(arg1, " = menu", k + 11 + TextDrawing.mAsInt(this.K, textdrawing$type_x), j + 5, -1, textdrawing$type_x);
    }
 
    private ModuleSearchPanel.Type_z SAsP4_Type_z(double arg1, double arg3) {
@@ -394,7 +394,7 @@ public final class ModuleSearchPanel extends GuiPanel {
       } else {
          Vector2f vector2f = this.PAsVector2f(arg1.comp_4798(), arg1.comp_4799());
          double d0 = vector2f.x;
-         double PDoubleOps = vector2f.y;
+         double d1 = vector2f.y;
          int i = arg1.method_74245();
          this.WAsVoid();
          if (this.b != null && this.b.pAsBoolean(i)) {
@@ -402,22 +402,22 @@ public final class ModuleSearchPanel extends GuiPanel {
          } else if (i > 1 && LunexSolutions.CAsLunexSolutions().kAsInt() == KeybindNames.ZAsInt(i)) {
             this.method_25419();
             return true;
-         } else if (this.b instanceof SettingWidget settingwidget && settingwidget.uAsBoolean(d0, PDoubleOps)) {
-            if (settingwidget.oAsBoolean(d0, PDoubleOps, i)) {
+         } else if (this.b instanceof SettingWidget settingwidget && settingwidget.uAsBoolean(d0, d1)) {
+            if (settingwidget.oAsBoolean(d0, d1, i)) {
                this.t = settingwidget;
             }
 
             return true;
          } else {
-            ModuleSearchPanel.Type_z modulesearchpanel$type_z = this.SAsP4_Type_z(d0, PDoubleOps);
+            ModuleSearchPanel.Type_z modulesearchpanel$type_z = this.SAsP4_Type_z(d0, d1);
             if (modulesearchpanel$type_z != null) {
                this.DAsVoid(modulesearchpanel$type_z);
-               return modulesearchpanel$type_z.tAsBoolean(d0, PDoubleOps, i);
+               return modulesearchpanel$type_z.tAsBoolean(d0, d1, i);
             } else {
                for (GuiWidget guiwidget : List.of(this.A, this.U, this.k, this.w)) {
-                  if (guiwidget.contains(d0, PDoubleOps)) {
+                  if (guiwidget.contains(d0, d1)) {
                      this.mAsVoid(guiwidget);
-                     guiwidget.click(d0, PDoubleOps, i);
+                     guiwidget.click(d0, d1, i);
                      return true;
                   }
                }
@@ -464,7 +464,7 @@ public final class ModuleSearchPanel extends GuiPanel {
       if (this.O != null) {
          this.yAsVoid(this.O);
          this.pAsVoid();
-         ClientLog.XVoidOps("GUI", "Legacy panel {} moved to {}, {}", this.O.e.J, this.O.a, this.O.X);
+         ClientLog.XAsVoid("GUI", "Legacy panel {} moved to {}, {}", this.O.e.J, this.O.a, this.O.X);
          this.O = null;
       }
 
@@ -482,7 +482,7 @@ public final class ModuleSearchPanel extends GuiPanel {
       } else {
          Vector2f vector2f = this.PAsVector2f(arg1, arg3);
          if (this.b instanceof SettingWidget settingwidget && settingwidget.uAsBoolean(vector2f.x, vector2f.y)) {
-            settingwidget.PlayerActionHandler(arg7);
+            settingwidget.OAsVoid(arg7);
             return true;
          } else {
             ModuleSearchPanel.Type_z modulesearchpanel$type_z = this.SAsP4_Type_z(vector2f.x, vector2f.y);
@@ -598,7 +598,7 @@ public final class ModuleSearchPanel extends GuiPanel {
       }
 
       void EAsVoid() {
-         if (this.M && this.C instanceof ModuleNk ModuleNk && !Objects.equals(this.A, ModuleNk.wAsModeSetting().getValue())) {
+         if (this.M && this.C instanceof nk nk && !Objects.equals(this.A, nk.wAsModeSetting().getValue())) {
             this.rAsVoid();
          }
       }
@@ -610,7 +610,7 @@ public final class ModuleSearchPanel extends GuiPanel {
 
          this.y.clear();
          this.Y.clear();
-         this.A = this.C instanceof ModuleNk ModuleNk ? ModuleNk.wAsModeSetting().getValue() : null;
+         this.A = this.C instanceof nk nk ? nk.wAsModeSetting().getValue() : null;
          List list = ControlSettings.FAsList(this.C);
          Iterator iterator = list.iterator();
 
@@ -619,7 +619,7 @@ public final class ModuleSearchPanel extends GuiPanel {
             BooleanSupplier booleansupplier;
             do {
                if (!iterator.hasNext()) {
-                  if (!(this.C instanceof ModuleNk)) {
+                  if (!(this.C instanceof nk)) {
                      KeybindSetting keybindsetting = new KeybindSetting(
                         this.C instanceof HUD ? "Toggle HUD" : "Bind",
                         "Press a key, or a middle or side mouse button. Escape/Delete clears the binding",
@@ -638,13 +638,13 @@ public final class ModuleSearchPanel extends GuiPanel {
                      }
 
                      if (this.C instanceof FakeSpawner fakespawner) {
-                        fakespawner.Obf_5819aee9();
+                        fakespawner.YAsVoid();
                      }
 
                      this.rAsVoid();
                      GuiSounds.rAsVoid(GuiSounds.Type_o.CLICK);
                   }, false), null);
-                  this.lAsVoid(new ModuleSearchPanel.Type_w(() -> "Open full editor", () -> ModuleSearchPanel.this.TextStyleHelper(this.C), false), null);
+                  this.lAsVoid(new ModuleSearchPanel.Type_w(() -> "Open full editor", () -> ModuleSearchPanel.this.SAsVoid(this.C), false), null);
                   return;
                }
 
@@ -710,7 +710,7 @@ public final class ModuleSearchPanel extends GuiPanel {
                TextDrawing.zAsString(this.t.toUpperCase(Locale.ROOT), this.V - 4, TextDrawing.Type_s.EYEBROW),
                this.k + 2,
                this.x + 2,
-               AutoCloseableResource.W,
+               bd.W,
                TextDrawing.Type_s.EYEBROW
             );
          }
@@ -735,18 +735,18 @@ public final class ModuleSearchPanel extends GuiPanel {
             boolean flag = this.contains(arg2, arg3);
             int i = this.y && this.Q ? 1 : 0;
             if (this.a) {
-               GuiTextureDrawing.EmptyActionMarker(arg1, this.k - 1, this.x - 1, this.V + 2, this.F + 2, -16119286);
-               GuiTextureDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, flag ? -266330076 : -401337324);
+               GuiTextureDrawing.CAsVoid(arg1, this.k - 1, this.x - 1, this.V + 2, this.F + 2, -16119286);
+               GuiTextureDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, flag ? -266330076 : -401337324);
             } else if (flag) {
-               GuiTextureDrawing.EmptyActionMarker(arg1, this.k, this.x, this.V, this.F, 419430399);
+               GuiTextureDrawing.CAsVoid(arg1, this.k, this.x, this.V, this.F, 419430399);
             }
 
             if (i != 0) {
-               GuiTextureDrawing.pAsVoid(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.u);
+               GuiTextureDrawing.pAsVoid(arg1, this.k, this.x, this.V, this.F, bd.u);
             }
 
             String s = TextDrawing.HAsString(this.W.get(), this.V - 8);
-            TextDrawing.UAsVoid(arg1, s, this.k + (this.V - TextDrawing.UAsInt(s)) / 2, this.x + (this.F - 8) / 2, !flag && !this.a ? AutoCloseableResource.e : -1);
+            TextDrawing.UAsVoid(arg1, s, this.k + (this.V - TextDrawing.UAsInt(s)) / 2, this.x + (this.F - 8) / 2, !flag && !this.a ? bd.e : -1);
          }
       }
 
@@ -777,7 +777,7 @@ public final class ModuleSearchPanel extends GuiPanel {
       private static final int s = 18;
       private static final int q = 10;
       private final Runnable G;
-      private final W2 p = new W2(1.0);
+      private final w2 p = new w2(1.0);
 
       Type_x(Runnable arg1) {
          this.G = arg1;
@@ -795,14 +795,14 @@ public final class ModuleSearchPanel extends GuiPanel {
          GuiTextureDrawing.AAsVoid(arg1, this.k - 1, this.x - 1, this.V + 2, this.F + 2, this.F / 2 + 1, flag ? -12961216 : -14803422);
          GuiTextureDrawing.AAsVoid(arg1, this.k, this.x, this.V, this.F, this.F / 2, -268106488);
          if (this.y && this.Q) {
-            GuiTextureDrawing.pAsVoid(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.u);
+            GuiTextureDrawing.pAsVoid(arg1, this.k, this.x, this.V, this.F, bd.u);
          }
 
-         TextDrawing.Obf_863015af(arg1, "Legacy", this.k + 11, this.x + 5, flag ? -1 : AutoCloseableResource.e, TextDrawing.Type_x.SEMIBOLD);
+         TextDrawing.TAsVoid(arg1, "Legacy", this.k + 11, this.x + 5, flag ? -1 : bd.e, TextDrawing.Type_x.SEMIBOLD);
          int i = this.k + this.V - 8 - 18;
          int j = this.x + (this.F - 10) / 2;
          int k = ModuleSearchPanel.ZAsD2().b | 0xFF000000;
-         GuiTextureDrawing.AAsVoid(arg1, i, j, 18.0F, 10.0F, 5.0F, Obf_fb0f88b2.xAsInt(-13420994, k, d0));
+         GuiTextureDrawing.AAsVoid(arg1, i, j, 18.0F, 10.0F, 5.0F, bg.xAsInt(-13420994, k, d0));
          int l = i + 5 + (int)Math.round(8.0 * d0);
          GuiTextureDrawing.RAsVoid(arg1, l, j + 5, 3, -1);
       }
@@ -831,9 +831,9 @@ public final class ModuleSearchPanel extends GuiPanel {
       final GuiCategory e;
       final Map<Module, ModuleSearchPanel.Type_j> n = new IdentityHashMap<>();
       final List<ModuleSearchPanel.Type_j> Q = new ArrayList<>();
-      final W2 z = new W2(-1.0);
-      final W2 F = new W2(0.0);
-      final W2 f = new W2(0.0);
+      final w2 z = new w2(-1.0);
+      final w2 F = new w2(0.0);
+      final w2 f = new w2(0.0);
       final int I;
       int a;
       int X;
@@ -873,7 +873,7 @@ public final class ModuleSearchPanel extends GuiPanel {
          return GuiTextureDrawing.ZAsBoolean(arg1, arg3, this.a, this.X, this.y, 20 + (this.j ? this.S - this.MAsInt() : 0));
       }
 
-      void Obf_5819aee9(int arg1, int arg2) {
+      void YAsVoid(int arg1, int arg2) {
          boolean flag = this.Q.stream().anyMatch(arg0 -> arg0.M);
          int i = flag ? Math.max(arg1, 160) : arg1;
          if (this.z.yAsDouble() < 0.0) {
@@ -918,17 +918,17 @@ public final class ModuleSearchPanel extends GuiPanel {
          }
       }
 
-      void PlayerActionHandler(class_332 arg1, int arg2, int arg3, int arg4) {
+      void OAsVoid(class_332 arg1, int arg2, int arg3, int arg4) {
          int i = 20 + this.S - this.MAsInt();
-         GuiTextureDrawing.EmptyActionMarker(arg1, this.a - 1, this.X - 1, this.y + 2, i + 2, -16119286);
-         GuiTextureDrawing.EmptyActionMarker(arg1, this.a, this.X, this.y, i, -401337324);
+         GuiTextureDrawing.CAsVoid(arg1, this.a - 1, this.X - 1, this.y + 2, i + 2, -16119286);
+         GuiTextureDrawing.CAsVoid(arg1, this.a, this.X, this.y, i, -401337324);
          String s = TextDrawing.mAsString(this.e.J, (int)((this.y - 10) / 1.2F), TextDrawing.Type_x.MEDIUM);
          arg1.method_51448().pushMatrix();
 
          try {
             arg1.method_51448().translate(this.a + this.y / 2.0F, this.X + 5);
             arg1.method_51448().scale(1.2F, 1.2F);
-            TextDrawing.Obf_863015af(arg1, s, -TextDrawing.mAsInt(s, TextDrawing.Type_x.MEDIUM) / 2, 0, -1, TextDrawing.Type_x.MEDIUM);
+            TextDrawing.TAsVoid(arg1, s, -TextDrawing.mAsInt(s, TextDrawing.Type_x.MEDIUM) / 2, 0, -1, TextDrawing.Type_x.MEDIUM);
          } finally {
             arg1.method_51448().popMatrix();
          }
@@ -963,29 +963,29 @@ public final class ModuleSearchPanel extends GuiPanel {
                for (ModuleSearchPanel.Type_j modulesearchpanel$type_j2 : this.Q) {
                   int k = modulesearchpanel$type_j2.r + 14 + (modulesearchpanel$type_j2.M ? modulesearchpanel$type_j2.rAsInt() : 0);
                   if (k >= this.MAsInt() && modulesearchpanel$type_j2.r <= this.S && modulesearchpanel$type_j2.C.isEnabled()) {
-                     GuiTextureDrawing.EmptyActionMarker(arg1, this.a, modulesearchpanel$type_j2.r, this.y, 14, arg4 | 0xFF000000);
+                     GuiTextureDrawing.CAsVoid(arg1, this.a, modulesearchpanel$type_j2.r, this.y, 14, arg4 | 0xFF000000);
                   }
                }
 
                if (d0 > 0.01) {
-                  GuiTextureDrawing.EmptyActionMarker(arg1, this.a, j1 + (int)Math.round(this.F.yAsDouble()), this.y, 14, Obf_fb0f88b2.pAsInt(419430399, d0));
+                  GuiTextureDrawing.CAsVoid(arg1, this.a, j1 + (int)Math.round(this.F.yAsDouble()), this.y, 14, bg.pAsInt(419430399, d0));
                }
 
                for (ModuleSearchPanel.Type_j modulesearchpanel$type_j3 : this.Q) {
                   int j2 = modulesearchpanel$type_j3.r + 14 + (modulesearchpanel$type_j3.M ? modulesearchpanel$type_j3.rAsInt() : 0);
                   if (j2 >= this.MAsInt() && modulesearchpanel$type_j3.r <= this.S) {
                      boolean flag = modulesearchpanel$type_j3.C.isEnabled();
-                     int l = flag ? Mi.controlInk(arg4 | 0xFF000000) : -1;
+                     int l = flag ? mi.controlInk(arg4 | 0xFF000000) : -1;
                      String s1 = TextDrawing.HAsString(modulesearchpanel$type_j3.C.getDisplayName(), this.y - 14);
                      TextDrawing.UAsVoid(arg1, s1, this.a + (this.y - TextDrawing.UAsInt(s1)) / 2, modulesearchpanel$type_j3.r + 3, l);
                      if (clientpreferences.yAsBoolean(modulesearchpanel$type_j3.C.getName()) && this.e != GuiCategory.FAVORITES) {
-                        GuiTextureDrawing.EmptyActionMarker(arg1, this.a + 3, modulesearchpanel$type_j3.r + 5, 3, 3, flag ? l : Obf_fb0f88b2.Obf_fb0f88b2(arg4, 0.9));
+                        GuiTextureDrawing.CAsVoid(arg1, this.a + 3, modulesearchpanel$type_j3.r + 5, 3, 3, flag ? l : bg.XAsInt(arg4, 0.9));
                      }
 
                      if (modulesearchpanel$type_j3.M) {
                         int i1 = modulesearchpanel$type_j3.rAsInt();
-                        GuiTextureDrawing.EmptyActionMarker(arg1, this.a, modulesearchpanel$type_j3.r + 14, this.y, i1, 1342177280);
-                        GuiTextureDrawing.EmptyActionMarker(arg1, this.a, modulesearchpanel$type_j3.r + 14, 1, i1, arg4 | 0xFF000000);
+                        GuiTextureDrawing.CAsVoid(arg1, this.a, modulesearchpanel$type_j3.r + 14, this.y, i1, 1342177280);
+                        GuiTextureDrawing.CAsVoid(arg1, this.a, modulesearchpanel$type_j3.r + 14, 1, i1, arg4 | 0xFF000000);
 
                         for (GuiWidget guiwidget : modulesearchpanel$type_j3.y) {
                            if (guiwidget.Y) {
@@ -1004,7 +1004,7 @@ public final class ModuleSearchPanel extends GuiPanel {
                int l1 = Math.max(12, k1 * k1 / this.Y);
                int i2 = k1 - l1;
                int k2 = this.MAsInt() + (int)Math.round(i2 * ((double)this.w / (this.Y - k1)));
-               GuiTextureDrawing.EmptyActionMarker(arg1, this.a + this.y - 2, k2, 2, l1, Obf_fb0f88b2.Obf_fb0f88b2(arg4, 0.8));
+               GuiTextureDrawing.CAsVoid(arg1, this.a + this.y - 2, k2, 2, l1, bg.XAsInt(arg4, 0.8));
             }
          }
       }

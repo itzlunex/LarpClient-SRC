@@ -1,5 +1,6 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.ThemeSettings;
 import java.util.ArrayList;
@@ -28,20 +29,20 @@ public class ItemESP extends Module {
    }
 
    private void RAsVoid() {
-      if (this.isEnabled() && true && this.isOperational() && this.isInGame()) {
-         float f = Lunexheadles.method_61966().method_60637(false);
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(387) == 599316463 && this.isOperational() && this.isInGame()) {
+         float f = mc.method_61966().method_60637(false);
 
          try {
             int i = 0;
 
             for (class_1297 class_1297 : ThemeSettings.jAsList(
-               Lunexheadles.field_1687.method_18112(),
-               Lunexheadles.field_1724,
+               mc.field_1687.method_18112(),
+               mc.field_1724,
                this.L.getValue(),
                this.u.getValue().intValue(),
                var1x -> var1x instanceof class_1542 || this.j.getValue() && var1x instanceof class_1303
             )) {
-               double d0 = Lunexheadles.field_1724.method_5739(class_1297);
+               double d0 = mc.field_1724.method_5739(class_1297);
                int j = this.d.iAsInt(class_1297 instanceof class_1542 ? -3627265 : -7677757, d0, this.L.getValue(), 1.0, class_1297.method_5628());
                class_238 class_238 = ThemeSettings.GAsBox(class_1297, f);
                this.d.AAsVoid(class_238, this.x.getValue(), j);
@@ -61,7 +62,7 @@ public class ItemESP extends Module {
       }
    }
 
-   public List<Setting<?>> BoxListHelper() {
+   public List<Setting<?>> GAsList() {
       return List.of(this.x, this.L, this.j, this.c);
    }
 
@@ -72,7 +73,7 @@ public class ItemESP extends Module {
       return List.copyOf(arraylist);
    }
 
-   public List<Setting<?>> BlockPosListUtils() {
+   public List<Setting<?>> CAsList() {
       return List.of(this.u);
    }
 }

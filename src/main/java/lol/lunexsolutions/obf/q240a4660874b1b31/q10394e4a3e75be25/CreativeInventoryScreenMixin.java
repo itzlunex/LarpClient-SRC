@@ -59,13 +59,13 @@ public abstract class CreativeInventoryScreenMixin {
                )
                && (arg4 != class_1713.field_7793 || !fakespawnercontroller.hAsBoolean(class_310.field_1724.field_7498.method_34255()))) {
                if (arg4 == class_1713.field_7791 && arg3 >= 0 && arg3 < 9 && class_1735 instanceof VisualInventory.Type_m) {
-                  VisualInventory.PlayerActionHandler(class_310.field_1724.field_7498, class_1735, arg3);
+                  VisualInventory.OAsVoid(class_310.field_1724.field_7498, class_1735, arg3);
                } else {
                   VisualInventory.ZAsVoid(class_1735);
-                  fakespawnercontroller.ChunkRegionHelper(() -> arg5.call(new Object[]{arg1, arg2, arg3, arg4}));
+                  fakespawnercontroller.MAsVoid(() -> arg5.call(new Object[]{arg1, arg2, arg3, arg4}));
                }
             } else {
-               ClientLog.XVoidOps(
+               ClientLog.XAsVoid(
                   "FakeSpawner",
                   "Creative input blocked type={} nativeSlot={} physical={} clearReserved={}",
                   arg4,

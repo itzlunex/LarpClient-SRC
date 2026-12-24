@@ -1,8 +1,8 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
 import lol.lunexsolutions.HandEffectRenderer;
-import lol.lunexsolutions.HandChamsGate;
-import lol.lunexsolutions.WindowFocusHelper;
+import lol.lunexsolutions.b8;
+import lol.lunexsolutions.ow;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.class_757;
@@ -14,21 +14,21 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class GameRendererMixin {
    @WrapOperation(
       method = {"method_3188(Lnet/minecraft/class_9779;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_757;method_3172(FZLorg/joml/Matrix4f;)V"
       )}
    )
    private void h(class_757 arg1, float arg2, boolean arg3, Matrix4f arg4, Operation<Void> arg5) {
       if (arg1.method_35765()) {
-         HandEffectRenderer.RenderKStage();
-         HandChamsGate.lAsVoid();
-         WindowFocusHelper.eAsVoid();
+         HandEffectRenderer.KAsVoid();
+         b8.lAsVoid();
+         ow.eAsVoid();
       }
 
-      boolean flag = !arg1.method_35765() && HandChamsGate.xAsBoolean();
+      boolean flag = !arg1.method_35765() && b8.xAsBoolean();
       boolean flag1 = !arg1.method_35765() && HandEffectRenderer.fAsBoolean();
-      boolean flag2 = !arg1.method_35765() && WindowFocusHelper.FAsBoolean();
+      boolean flag2 = !arg1.method_35765() && ow.FAsBoolean();
       boolean flag3 = false;
 
       try {
@@ -37,9 +37,9 @@ public abstract class GameRendererMixin {
       } finally {
          if (flag) {
             if (flag3) {
-               HandChamsGate.kAsVoid();
+               b8.kAsVoid();
             } else {
-               HandChamsGate.lAsVoid();
+               b8.lAsVoid();
             }
          }
 
@@ -53,9 +53,9 @@ public abstract class GameRendererMixin {
 
          if (flag2) {
             if (flag3) {
-               WindowFocusHelper.qAsVoid();
+               ow.qAsVoid();
             } else {
-               WindowFocusHelper.eAsVoid();
+               ow.eAsVoid();
             }
          }
       }

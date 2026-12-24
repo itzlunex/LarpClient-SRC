@@ -1,12 +1,14 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.CosmeticSubmissionHandler;
 import lol.lunexsolutions.EntityHaloEffect;
 import lol.lunexsolutions.EntityMaterialRenderer;
 import lol.lunexsolutions.SharedRenderEffects;
-import lol.lunexsolutions.SelfVisualsRenderer;
-import lol.lunexsolutions.AutoCloseableResource;
+import lol.lunexsolutions.ai;
+import lol.lunexsolutions.bd;
 import java.util.List;
 import net.minecraft.class_10042;
 import net.minecraft.class_10055;
@@ -52,8 +54,8 @@ public final class SelfVisuals extends Module {
    public final NumberSetting A = this.addSetting(new NumberSetting("Glow Intensity", "Halo and trail brightness", 1.0, 0.2, 2.0, 0.05));
    public final BooleanSetting S = this.addSetting(new BooleanSetting("Comet Bloom", "Submit comets to the shared bloom pass", true));
    public final BooleanSetting N = this.addSetting(new BooleanSetting("Theme Colors", "Use current theme accents for comets", true));
-   public final ColorSetting D = this.addSetting(new ColorSetting("Comet Color", "Core and trail head", AutoCloseableResource.w));
-   public final ColorSetting H = this.addSetting(new ColorSetting("Tail Color", "Faded trail end", AutoCloseableResource.Q));
+   public final ColorSetting D = this.addSetting(new ColorSetting("Comet Color", "Core and trail head", bd.w));
+   public final ColorSetting H = this.addSetting(new ColorSetting("Tail Color", "Faded trail end", bd.Q));
    public final NumberSetting a = this.addSetting(new NumberSetting("Glass Opacity", "Liquid surface opacity", 0.62, 0.1, 1.0, 0.02));
    public final NumberSetting W = this.addSetting(new NumberSetting("Refraction Strength", "Screen displacement in pixels", 3.5, 0.0, 12.0, 0.25));
    public final NumberSetting G = this.addSetting(new NumberSetting("Surface Flow", "Fluid surface motion speed", 0.65, 0.0, 2.0, 0.05));
@@ -86,15 +88,15 @@ public final class SelfVisuals extends Module {
    }
 
    public int pAsInt() {
-      return this.s.getValue() ? AutoCloseableResource.w : this.m.getValue();
+      return this.s.getValue() ? bd.w : this.m.getValue();
    }
 
    public int gAsInt() {
-      return this.s.getValue() ? AutoCloseableResource.Q : this.e.getValue();
+      return this.s.getValue() ? bd.Q : this.e.getValue();
    }
 
    public CosmeticSubmissionHandler.Type_n rAsO0_Type_n() {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(17) == 2045754153) {
          String sx = this.z.getValue();
 
          return switch (sx) {
@@ -128,7 +130,7 @@ public final class SelfVisuals extends Module {
    }
 
    public boolean KAsBoolean() {
-      return this.isEnabled() && true ? this.z.pAsBoolean("Rainbow Outline") && this.c.getValue() : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(18) == 680558509 ? this.z.pAsBoolean("Rainbow Outline") && this.c.getValue() : false;
    }
 
    public SelfVisuals() {
@@ -174,12 +176,12 @@ public final class SelfVisuals extends Module {
       this.D.visibleWhen(() -> this.z.pAsBoolean("Comets") && !this.N.getValue());
       this.H.visibleWhen(() -> this.z.pAsBoolean("Comets") && !this.N.getValue());
       this.z.onChanged(arg0 -> {
-         SelfVisualsRenderer.uAsVoid();
-         ClientLog.GenericVoidOps("SelfVisuals", "Style: {}", arg0);
+         ai.uAsVoid();
+         ClientLog.GAsVoid("SelfVisuals", "Style: {}", arg0);
       });
    }
 
-   public List<Setting<?>> BlockPosListUtils() {
+   public List<Setting<?>> CAsList() {
       return List.of(this.z, this.Z, this.t, this.p, this.f, this.F, this.c);
    }
 
@@ -225,19 +227,19 @@ public final class SelfVisuals extends Module {
    }
 
    public boolean tAsBoolean() {
-      return this.isEnabled() && true
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(19) == 2100028800
          ? SharedRenderEffects.RAsBoolean()
             && SharedRenderEffects.ZAsBoolean("SelfVisuals")
             && this.isOperational()
             && (!this.YAsBoolean() || PlayerModel.hAsPlayerModel() == null || !PlayerModel.hAsPlayerModel().zAsBoolean())
             && this.Z.getValue()
             && this.isInGame()
-            && !Lunexheadles.field_1690.method_31044().method_31034()
+            && !mc.field_1690.method_31044().method_31034()
          : false;
    }
 
    public static boolean HAsBoolean(class_10042 arg0) {
-      if (j != null && PetMaterialCache.isEnabled() && true) {
+      if (j != null && j.isEnabled() && RecoveredRuntimeOperations.m2(20) == 462131849) {
          SelfVisuals selfvisuals = j;
          return selfvisuals != null
             && selfvisuals.tAsBoolean()
@@ -253,18 +255,18 @@ public final class SelfVisuals extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(21) != 1967970918) {
+         throw new AuthorizationChangedException();
       } else {
-         SelfVisualsRenderer.uAsVoid();
-         ClientLog.GenericVoidOps("SelfVisuals", "Style: {}; third-person: {}; first-person arms: {}", this.z.getValue(), this.Z.getValue(), this.F.getValue());
+         ai.uAsVoid();
+         ClientLog.GAsVoid("SelfVisuals", "Style: {}; third-person: {}; first-person arms: {}", this.z.getValue(), this.Z.getValue(), this.F.getValue());
       }
    }
 
    @Override
    public void onDisable() {
-      SelfVisualsRenderer.uAsVoid();
-      CosmeticSubmissionHandler.XVoidOps();
+      ai.uAsVoid();
+      CosmeticSubmissionHandler.XAsVoid();
       EntityHaloEffect.aAsVoid();
    }
 }

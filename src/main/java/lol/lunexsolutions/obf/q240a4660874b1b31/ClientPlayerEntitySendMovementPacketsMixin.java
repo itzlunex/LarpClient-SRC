@@ -19,7 +19,7 @@ public class ClientPlayerEntitySendMovementPacketsMixin {
 
    @Inject(
       method = {"method_3136()V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void U(CallbackInfo arg1) {
       if (FakeLag.KAsBoolean((class_746)(Object)this)) {

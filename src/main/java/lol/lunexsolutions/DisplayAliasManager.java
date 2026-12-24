@@ -1,5 +1,6 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import java.lang.ref.Reference;
 import java.lang.ref.ReferenceQueue;
 import java.lang.ref.WeakReference;
@@ -33,18 +34,18 @@ public final class DisplayAliasManager {
    public static void kAsVoid() {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       HashMap hashmap = new HashMap();
-      if (class_310.field_1687 != null && SkinNameChanger.jAsBoolean()) {
-         String s = SkinNameChanger.QAsString(class_310.method_1548().method_44717());
-         EmptyActionMarker(hashmap, class_310.method_1548().method_1676(), s);
+      if (class_310.field_1687 != null && ml.jAsBoolean()) {
+         String s = ml.QAsString(class_310.method_1548().method_44717());
+         CAsVoid(hashmap, class_310.method_1548().method_1676(), s);
          if (class_310.field_1724 != null) {
-            EmptyActionMarker(hashmap, class_310.field_1724.method_7334().name(), s);
+            CAsVoid(hashmap, class_310.field_1724.method_7334().name(), s);
          }
       }
 
       tAsVoid(class_310.field_1687, hashmap);
 
       for (Reference reference = f.poll(); reference != null; reference = f.poll()) {
-         JumpFX.remove(reference);
+         l.remove(reference);
       }
    }
 
@@ -53,36 +54,36 @@ public final class DisplayAliasManager {
          B = arg0;
          P = Map.copyOf(arg1);
          V++;
-         JumpFX.clear();
-         ClientLog.XVoidOps("Appearance", "Display aliases refreshed: {} participants; chat will reflow", P.size());
+         l.clear();
+         ClientLog.XAsVoid("Appearance", "Display aliases refreshed: {} participants; chat will reflow", P.size());
       }
    }
 
-   private static void EmptyActionMarker(Map<String, String> arg0, String arg1, String arg2) {
+   private static void CAsVoid(Map<String, String> arg0, String arg1, String arg2) {
       if (!arg2.isEmpty() && !arg1.equals(arg2)) {
          arg0.put(arg1.toLowerCase(Locale.ROOT), arg2);
       }
    }
 
    public static class_2561 eAsText(class_2561 arg0) {
-      return false ? arg0 : (class_2561)BAsStringVisitable(arg0);
+      return RecoveredRuntimeOperations.m2(5) != 278670771 ? arg0 : (class_2561)BAsStringVisitable(arg0);
    }
 
    public static class_5348 BAsStringVisitable(class_5348 arg0) {
-      if (false) {
+      if (RecoveredRuntimeOperations.m2(6) != 1585040842) {
          return arg0;
       } else {
-         return !P.isEmpty() && SkinNameChanger.jAsBoolean() && class_310.method_1551().field_1687 != null ? dAsStringVisitable(arg0) : arg0;
+         return !P.isEmpty() && ml.jAsBoolean() && class_310.method_1551().field_1687 != null ? dAsStringVisitable(arg0) : arg0;
       }
    }
 
    static class_5348 dAsStringVisitable(class_5348 arg0) {
-      if (JumpFX.contains(new DisplayAliasManager.Type_t(arg0, null))) {
+      if (l.contains(new DisplayAliasManager.Type_t(arg0, null))) {
          return arg0;
       } else {
          class_2561 class_2561 = cAsText(arg0, P);
          if (class_2561 != arg0) {
-            JumpFX.add(new DisplayAliasManager.Type_t(class_2561, f));
+            l.add(new DisplayAliasManager.Type_t(class_2561, f));
          }
 
          return class_2561;
@@ -90,16 +91,16 @@ public final class DisplayAliasManager {
    }
 
    public static class_2561 pAsText(UUID arg0, String arg1, class_2561 arg2) {
-      if (false) {
+      if (RecoveredRuntimeOperations.m2(7) != 1266592547) {
          return arg2;
       } else {
-         String s = SkinNameChanger.QAsString(arg0);
+         String s = ml.QAsString(arg0);
          if (s.isEmpty()) {
             return arg2;
          } else {
             class_2561 class_2561 = cAsText(arg2, Map.of(arg1.toLowerCase(Locale.ROOT), s));
             if (class_2561 != arg2) {
-               JumpFX.add(new DisplayAliasManager.Type_t(class_2561, f));
+               l.add(new DisplayAliasManager.Type_t(class_2561, f));
             }
 
             return class_2561;
@@ -191,14 +192,14 @@ public final class DisplayAliasManager {
             class_2583[] aclass_2583 = new class_2583[]{var2xx};
             class_5223.method_27479(arg3, var2xx, (var4xx, var5xx, arg6) -> {
                if (!var5xx.equals(aclass_2583[0])) {
-                  RenderKStage(arraylist, aint, aclass_2583[0], stringbuilder);
+                  KAsVoid(arraylist, aint, aclass_2583[0], stringbuilder);
                   aclass_2583[0] = var5xx;
                }
 
                stringbuilder.appendCodePoint(arg6);
                return true;
             });
-            RenderKStage(arraylist, aint, aclass_2583[0], stringbuilder);
+            KAsVoid(arraylist, aint, aclass_2583[0], stringbuilder);
          }
 
          return Optional.empty();
@@ -206,7 +207,7 @@ public final class DisplayAliasManager {
       return arraylist;
    }
 
-   private static void RenderKStage(List<DisplayAliasManager.Type_u> arg0, int[] arg1, class_2583 arg2, StringBuilder arg3) {
+   private static void KAsVoid(List<DisplayAliasManager.Type_u> arg0, int[] arg1, class_2583 arg2, StringBuilder arg3) {
       if (!arg3.isEmpty()) {
          String s = arg3.toString();
          arg0.add(new DisplayAliasManager.Type_u(arg1[0], arg1[0] + s.length(), arg2, s));

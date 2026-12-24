@@ -60,7 +60,7 @@ import lol.lunexsolutions.module.Wings;
 import lol.lunexsolutions.module.WorldColor;
 import lol.lunexsolutions.module.XRay;
 import lol.lunexsolutions.module.Zoom;
-import lol.lunexsolutions.module.ModuleNumberSeting;
+import lol.lunexsolutions.module.sf;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -69,16 +69,16 @@ import java.util.Set;
 
 public final class ControlSettings {
    public static List<ControlSettings.Type_h> FAsList(Module arg0) {
-      if (arg0 instanceof ModuleNk ModuleNk) {
+      if (arg0 instanceof nk nk) {
          ArrayList arraylist1 = new ArrayList();
-         arraylist1.add(new ControlSettings.Type_h("Sky", List.of(ModuleNk.wAsModeSetting())));
-         if (ModuleNk.IAsModule() instanceof CustomSky customsky) {
+         arraylist1.add(new ControlSettings.Type_h("Sky", List.of(nk.wAsModeSetting())));
+         if (nk.IAsModule() instanceof CustomSky customsky) {
             arraylist1.addAll(rAsList(customsky));
-         } else if (ModuleNk.IAsModule() instanceof SkyShader skyshader1) {
+         } else if (nk.IAsModule() instanceof SkyShader skyshader1) {
             arraylist1.addAll(vAsList(skyshader1));
          }
 
-         arraylist1.add(ControlSettings.Type_h.advanced("Existing keybinds", ModuleNk.BlockPosListUtils()));
+         arraylist1.add(ControlSettings.Type_h.advanced("Existing keybinds", nk.CAsList()));
          return List.copyOf(arraylist1);
       } else {
          ArrayList arraylist = new ArrayList();
@@ -122,7 +122,7 @@ public final class ControlSettings {
          }
 
          if (arg0 instanceof AutoAnchor autoanchor) {
-            arraylist.add(new ControlSettings.Type_h("Actions", autoanchor.BlockPosListUtils()));
+            arraylist.add(new ControlSettings.Type_h("Actions", autoanchor.CAsList()));
             arraylist.add(new ControlSettings.Type_h("Targets", autoanchor.sAsList()));
             arraylist.add(new ControlSettings.Type_h("Aim", autoanchor.MAsList()));
             arraylist.add(new ControlSettings.Type_h("Damage and pauses", autoanchor.wAsList()));
@@ -130,7 +130,7 @@ public final class ControlSettings {
 
          if (arg0 instanceof AutoCart autocart) {
             arraylist.add(new ControlSettings.Type_h("Aim", autocart.QAsList()));
-            arraylist.add(new ControlSettings.Type_h("Shot", autocart.YListOps()));
+            arraylist.add(new ControlSettings.Type_h("Shot", autocart.YAsList()));
             arraylist.add(new ControlSettings.Type_h("Targets", autocart.dAsList()));
             arraylist.add(new ControlSettings.Type_h("Damage", autocart.qAsList()));
          }
@@ -141,7 +141,7 @@ public final class ControlSettings {
          }
 
          if (arg0 instanceof Performance performance) {
-            arraylist.add(new ControlSettings.Type_h("Render quality", performance.BlockPosListUtils()));
+            arraylist.add(new ControlSettings.Type_h("Render quality", performance.CAsList()));
             arraylist.add(new ControlSettings.Type_h("Chunks and frame rate", performance.RAsList()));
          }
 
@@ -152,7 +152,7 @@ public final class ControlSettings {
          if (arg0 instanceof Aura aura) {
             arraylist.add(new ControlSettings.Type_h("Rotation", aura.cAsList()));
             arraylist.add(new ControlSettings.Type_h("Attack", aura.zAsList()));
-            arraylist.add(new ControlSettings.Type_h("Targets", aura.BoxListHelper(), true));
+            arraylist.add(new ControlSettings.Type_h("Targets", aura.GAsList(), true));
             arraylist.add(new ControlSettings.Type_h("Selection", aura.MAsList()));
             arraylist.add(new ControlSettings.Type_h("Utils", aura.PAsList(), true));
             arraylist.add(new ControlSettings.Type_h("No Attack When", aura.mAsList(), true));
@@ -161,7 +161,7 @@ public final class ControlSettings {
 
          if (arg0 instanceof HitSounds hitsounds) {
             arraylist.add(new ControlSettings.Type_h("Custom sound", hitsounds.fAsList()));
-            arraylist.add(new ControlSettings.Type_h("Behavior", hitsounds.BoxListHelper()));
+            arraylist.add(new ControlSettings.Type_h("Behavior", hitsounds.GAsList()));
          }
 
          if (arg0 instanceof HitFX hitfx) {
@@ -245,7 +245,7 @@ public final class ControlSettings {
          if (arg0 instanceof AstralWeaponTrails astralweapontrails) {
             arraylist.add(new ControlSettings.Type_h("Effect", astralweapontrails.rAsList()));
             arraylist.add(new ControlSettings.Type_h("Appearance", astralweapontrails.JAsList()));
-            arraylist.add(ControlSettings.Type_h.advanced("Advanced", astralweapontrails.BlockPosListUtils()));
+            arraylist.add(ControlSettings.Type_h.advanced("Advanced", astralweapontrails.CAsList()));
          }
 
          if (arg0 instanceof CelestialWeather celestialweather) {
@@ -255,7 +255,7 @@ public final class ControlSettings {
          }
 
          if (arg0 instanceof SelfVisuals selfvisuals) {
-            arraylist.add(new ControlSettings.Type_h("Body effect", selfvisuals.BlockPosListUtils()));
+            arraylist.add(new ControlSettings.Type_h("Body effect", selfvisuals.CAsList()));
             arraylist.add(new ControlSettings.Type_h("Appearance", selfvisuals.LAsList()));
             arraylist.add(new ControlSettings.Type_h("Motion", selfvisuals.ZAsList()));
             arraylist.add(ControlSettings.Type_h.advanced("Refraction", selfvisuals.aAsList()));
@@ -274,7 +274,7 @@ public final class ControlSettings {
 
          if (arg0 instanceof CustomCrosshair customcrosshair) {
             arraylist.add(new ControlSettings.Type_h("Shape", customcrosshair.yAsList()));
-            arraylist.add(new ControlSettings.Type_h("Appearance", customcrosshair.BlockPosListUtils()));
+            arraylist.add(new ControlSettings.Type_h("Appearance", customcrosshair.CAsList()));
          }
 
          if (arg0 instanceof EchoHand echohand) {
@@ -338,9 +338,9 @@ public final class ControlSettings {
          }
 
          if (arg0 instanceof ItemESP itemesp) {
-            arraylist.add(new ControlSettings.Type_h("Drops", itemesp.BoxListHelper()));
+            arraylist.add(new ControlSettings.Type_h("Drops", itemesp.GAsList()));
             arraylist.add(new ControlSettings.Type_h("Appearance", itemesp.rAsList()));
-            arraylist.add(ControlSettings.Type_h.advanced("Item limit", itemesp.BlockPosListUtils()));
+            arraylist.add(ControlSettings.Type_h.advanced("Item limit", itemesp.CAsList()));
          }
 
          if (arg0 instanceof Tracers tracers) {
@@ -350,7 +350,7 @@ public final class ControlSettings {
          }
 
          if (arg0 instanceof Nametags nametags) {
-            arraylist.add(new ControlSettings.Type_h("Entities", nametags.ModuleKeyList(), true));
+            arraylist.add(new ControlSettings.Type_h("Entities", nametags.KAsList(), true));
             arraylist.add(new ControlSettings.Type_h("Label content", nametags.sAsList(), true));
             arraylist.add(new ControlSettings.Type_h("Placement", nametags.EAsList()));
          }
@@ -358,13 +358,13 @@ public final class ControlSettings {
          if (arg0 instanceof XRay xray) {
             arraylist.add(new ControlSettings.Type_h("Ore view", xray.OAsList()));
             arraylist.add(new ControlSettings.Type_h("Show", xray.yAsList(), true));
-            arraylist.add(new ControlSettings.Type_h("Markers", xray.YListOps()));
+            arraylist.add(new ControlSettings.Type_h("Markers", xray.YAsList()));
             arraylist.add(ControlSettings.Type_h.advanced("Marker limit", xray.zAsList()));
          }
 
          if (arg0 instanceof CrystalChams crystalchams) {
             arraylist.add(new ControlSettings.Type_h("Crystal", crystalchams.HAsList()));
-            arraylist.add(new ControlSettings.Type_h("Appearance", crystalchams.ModuleKeyList()));
+            arraylist.add(new ControlSettings.Type_h("Appearance", crystalchams.KAsList()));
             arraylist.add(new ControlSettings.Type_h("Motion", crystalchams.SAsList()));
          }
 
@@ -408,15 +408,15 @@ public final class ControlSettings {
             arraylist.add(new ControlSettings.Type_h("Animation", blockoverlay.vAsList()));
          }
 
-         if (arg0 instanceof ModuleNumberSeting ModuleNumberSeting) {
-            arraylist.add(new ControlSettings.Type_h("Detection", ModuleNumberSeting.detectionSettings()));
-            if (ModuleNumberSeting instanceof BaseFinder basefinder) {
+         if (arg0 instanceof sf sf) {
+            arraylist.add(new ControlSettings.Type_h("Detection", sf.detectionSettings()));
+            if (sf instanceof BaseFinder basefinder) {
                arraylist.add(new ControlSettings.Type_h("Diagnostics", basefinder.WAsList()));
             }
 
-            arraylist.add(new ControlSettings.Type_h("Scanning", ModuleNumberSeting.AAsList()));
-            arraylist.add(new ControlSettings.Type_h("Markers", ModuleNumberSeting.markerSettings()));
-            arraylist.add(new ControlSettings.Type_h("Alerts", ModuleNumberSeting.tAsList()));
+            arraylist.add(new ControlSettings.Type_h("Scanning", sf.AAsList()));
+            arraylist.add(new ControlSettings.Type_h("Markers", sf.markerSettings()));
+            arraylist.add(new ControlSettings.Type_h("Alerts", sf.tAsList()));
          }
 
          if (arg0 instanceof AutoSell autosell) {

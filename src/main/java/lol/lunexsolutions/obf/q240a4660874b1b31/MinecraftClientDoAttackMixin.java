@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MinecraftClientDoAttackMixin {
    @Inject(
       method = {"method_1536()Z"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void N(CallbackInfoReturnable<Boolean> arg1) {
@@ -29,7 +29,7 @@ public abstract class MinecraftClientDoAttackMixin {
 
    @Inject(
       method = {"method_1583()V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void t(CallbackInfo arg1) {
@@ -53,7 +53,7 @@ public abstract class MinecraftClientDoAttackMixin {
 
    @WrapOperation(
       method = {"method_1508()V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_304;method_1434()Z"
       )}

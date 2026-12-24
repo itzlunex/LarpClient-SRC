@@ -1,8 +1,10 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.AutoTunnel;
 import lol.lunexsolutions.ClientLog;
-import lol.lunexsolutions.ModuleKeyBinding;
+import lol.lunexsolutions.r6;
 import java.util.Set;
 import net.minecraft.class_10185;
 import net.minecraft.class_746;
@@ -27,11 +29,11 @@ public final class AutoSprint extends Module {
    }
 
    public static class_10185 qAsPlayerInput(class_746 arg0, class_10185 arg1) {
-      if (Y != null && Y.isEnabled() && true) {
+      if (Y != null && Y.isEnabled() && RecoveredRuntimeOperations.m2(432) == 1185144888) {
          AutoSprint autosprint = Y;
          if (autosprint != null && autosprint.isRuntimeActive() && arg0 != null) {
             try {
-               if (arg0 != getMc().field_1724 || !ModuleKeyBinding.VAsBoolean()) {
+               if (arg0 != getMc().field_1724 || !r6.VAsBoolean()) {
                   autosprint.s = "Movement unavailable";
                   return arg1;
                } else if (AutoTunnel.SAsVec2f() != null) {
@@ -59,18 +61,18 @@ public final class AutoSprint extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(433) != 1584591832) {
+         throw new AuthorizationChangedException();
       } else {
          this.s = "Waiting for movement";
-         ClientLog.XVoidOps("AutoSprint", "Enabled: holding sprint input, native sprint eligibility");
+         ClientLog.XAsVoid("AutoSprint", "Enabled: holding sprint input, native sprint eligibility");
       }
    }
 
    @Override
    public void onDisable() {
       this.s = "Waiting for movement";
-      ClientLog.XVoidOps("AutoSprint", "Disabled: sprint follows the physical key again");
+      ClientLog.XAsVoid("AutoSprint", "Disabled: sprint follows the physical key again");
    }
 
    @Override

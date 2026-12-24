@@ -2,6 +2,7 @@ package lol.lunexsolutions;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import lol.lunexsolutions.obf.RuntimeAdmission;
 import java.io.IOException;
 import java.nio.file.FileSystemException;
 import java.nio.file.Files;
@@ -16,7 +17,7 @@ import net.minecraft.class_310;
 
 public class SessionManager {
    private static final ExecutorService L = Executors.newSingleThreadExecutor(arg0 -> {
-      Thread thread = new Thread(arg0, "lunex-auth");
+      Thread thread = new Thread(arg0, "Larp-auth");
       thread.setDaemon(true);
       return thread;
    });
@@ -35,12 +36,12 @@ public class SessionManager {
    private static volatile String h = "";
    private static String G = "";
    private static final Path Q = FabricLoader.getInstance().getConfigDir().resolve("lunexsolutions").resolve("auth.json");
-   private static final InstallSessionStore R = new InstallSessionStore(Q, L5.d.resolve("session.json"));
+   private static final InstallSessionStore R = new InstallSessionStore(Q, l5.d.resolve("session.json"));
 
    public static void HAsVoid() {
    }
 
-   public static void Obf_863015af() {
+   public static void TAsVoid() {
    }
 
    public static boolean gAsBoolean() {
@@ -74,7 +75,7 @@ public class SessionManager {
       return class_310.method_1551().method_1548().method_1676();
    }
 
-   public static void GenericVoidOps() {
+   public static void GAsVoid() {
    }
 
    static boolean tAsBoolean(boolean arg0, boolean arg1, boolean arg2, long arg3, long arg5, long arg7) {
@@ -86,9 +87,9 @@ public class SessionManager {
    }
 
    private static boolean OAsBoolean(boolean arg0) {
-      if (!arg0 && AuthorizationState.rAsOc_Type_l() == null && !PetAnimationController.isBlank()) {
+      if (!arg0 && AuthorizationState.rAsOc_Type_l() == null && !E.isBlank()) {
          if (!a) {
-            LunexSolutions.L.info("[lunex/Auth] Session check failed in transit; retrying the saved install session every 30 seconds");
+            LunexSolutions.L.info("[Larp/Auth] Session check failed in transit; retrying the saved install session every 30 seconds");
          }
 
          f = System.nanoTime() + 30000000000L;
@@ -99,7 +100,7 @@ public class SessionManager {
       }
    }
 
-   public static void XVoidOps() {
+   public static void XAsVoid() {
    }
 
    public static String MAsString() {
@@ -157,7 +158,7 @@ public class SessionManager {
             return false;
          } else {
             AuthorizationClaims.Type_y authorizationclaims$type_y = AuthorizationClaims.FAsOc_Type_y(
-               arg0, arg1, L5.MAsString(), s, DeviceIdentityStore.FAsW1(), System.currentTimeMillis() / 1000L
+               arg0, arg1, l5.MAsString(), s, DeviceIdentityStore.FAsW1(), System.currentTimeMillis() / 1000L
             );
             AuthHttpExchange.Type_h authhttpexchange$type_h = AuthHttpExchange.gAsRz_Type_h(
                PlatformOrigin.wAsURI().resolve("/api/client/" + s2), authorizationclaims$type_y.body(), arg0
@@ -172,7 +173,7 @@ public class SessionManager {
                if (!arg0 && authhttpexchange$type_h.expired() && arg2) {
                   String s3 = R.pAsString(arg1);
                   if (!s3.isEmpty()) {
-                     LunexSolutions.L.info("[lunex/Auth] Session token expired; checking a replacement shared by another instance");
+                     LunexSolutions.L.info("[Larp/Auth] Session token expired; checking a replacement shared by another instance");
                      return xAsBoolean(false, s3, false, i, authorizationclaims$type_y.player());
                   }
                }
@@ -189,7 +190,7 @@ public class SessionManager {
                PlatformService.x.YAsCompletableFuture();
                if (authhttpexchange$type_h.expired()) {
                   try {
-                     Path path = L5.d.resolve("session.json");
+                     Path path = l5.d.resolve("session.json");
                      JsonObject jsonobject = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
                      if (arg1.equals(jsonobject.get("installToken").getAsString())) {
                         Files.deleteIfExists(path);
@@ -203,7 +204,7 @@ public class SessionManager {
 
                LunexSolutions.L
                   .warn(
-                     "[lunex/Auth] Server rejected {} request (expired={}, transient={}); see authentication screen",
+                     "[Larp/Auth] Server rejected {} request (expired={}, transient={}); see authentication screen",
                      new Object[]{s2, authhttpexchange$type_h.expired(), authhttpexchange$type_h.transientFailure()}
                   );
                return false;
@@ -222,7 +223,7 @@ public class SessionManager {
 
                   AuthorizationState.uAsVoid(null);
                   X = ioexception1.getMessage();
-                  LunexSolutions.L.warn("[lunex/Auth] Signed authorization rejected; runtime access suspended");
+                  LunexSolutions.L.warn("[Larp/Auth] Signed authorization rejected; runtime access suspended");
                   return false;
                }
 
@@ -240,14 +241,22 @@ public class SessionManager {
                         return false;
                      }
 
-                     if (!true) {
+                     if (!RuntimeAdmission.m0(
+                        authhttpexchange$type_h.grant(),
+                        authorizationclaims$type_y.operation(),
+                        authorizationclaims$type_y.challenge(),
+                        authorizationclaims$type_y.device(),
+                        authorizationclaims$type_y.hwid(),
+                        authorizationclaims$type_y.player(),
+                        authorizationclaims$type_l.tokenHash()
+                     )) {
                         if (!arg0) {
                            a = false;
                         }
 
                         AuthorizationState.uAsVoid(null);
                         X = "Protected authorization rejected; update the client or retry activation";
-                        LunexSolutions.L.warn("[lunex/Auth] Native authorization rejected; runtime access suspended");
+                        LunexSolutions.L.warn("[Larp/Auth] Native authorization rejected; runtime access suspended");
                         return false;
                      }
 
@@ -263,12 +272,12 @@ public class SessionManager {
                      vAsVoid(arg0);
                   }
 
-                  X = "Authenticated" + (PetOrbitPath.isEmpty() ? "" : " as " + G);
+                  X = "Authenticated" + (G.isEmpty() ? "" : " as " + G);
                   F = System.nanoTime() + 300000000000L;
                   f = 0L;
                   a = false;
-                  NotificationCategory.EmptyActionMarker("Auth", NotificationCategory.Type_o.REQUEST_SUCCEEDED);
-                  LunexSolutions.L.info("[lunex/Auth] VPS {} request authenticated (hardwareBinding=v2)", s2);
+                  NotificationCategory.CAsVoid("Auth", NotificationCategory.Type_o.REQUEST_SUCCEEDED);
+                  LunexSolutions.L.info("[Larp/Auth] VPS {} request authenticated (hardwareBinding=v2)", s2);
                   return true;
                } else {
                   return false;
@@ -288,9 +297,9 @@ public class SessionManager {
          }
 
          if (flag1 && flag) {
-            LunexSolutions.L.debug("[lunex/Auth] Session retry failed: {}", X);
+            LunexSolutions.L.debug("[Larp/Auth] Session retry failed: {}", X);
          } else {
-            LunexSolutions.L.error("[lunex/Auth] " + s2 + " failed: " + X, ioexception2);
+            LunexSolutions.L.error("[Larp/Auth] " + s2 + " failed: " + X, ioexception2);
          }
 
          return false;
@@ -305,7 +314,7 @@ public class SessionManager {
                && runtimeexception.getMessage().startsWith("Cannot read machine hardware identity")
             ? runtimeexception.getMessage()
             : "Unable to prepare authentication request";
-         LunexSolutions.L.error("[lunex/Auth] " + X, runtimeexception);
+         LunexSolutions.L.error("[Larp/Auth] " + X, runtimeexception);
          return false;
       }
    }

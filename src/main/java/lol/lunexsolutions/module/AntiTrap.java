@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import java.util.Set;
 import net.minecraft.class_10255;
@@ -38,7 +40,7 @@ public final class AntiTrap extends Module {
    }
 
    public static boolean TAsBoolean(class_1297 arg0) {
-      if (x != null && x.isEnabled() && true) {
+      if (x != null && x.isEnabled() && RecoveredRuntimeOperations.m2(240) == 1330186442) {
          AntiTrap antitrap = x;
          return antitrap != null
             && antitrap.isRuntimeActive()
@@ -59,7 +61,7 @@ public final class AntiTrap extends Module {
    }
 
    public static boolean YAsBoolean(class_2680 arg0) {
-      if (x != null && x.isEnabled() && true) {
+      if (x != null && x.isEnabled() && RecoveredRuntimeOperations.m2(241) == 247659559) {
          AntiTrap antitrap = x;
          return antitrap != null
             && antitrap.isRuntimeActive()
@@ -72,16 +74,16 @@ public final class AntiTrap extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(242) != 442068588) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.XVoidOps("AntiTrap", "Interaction trap filters active");
+         ClientLog.XAsVoid("AntiTrap", "Interaction trap filters active");
       }
    }
 
    @Override
    public void onDisable() {
-      ClientLog.XVoidOps("AntiTrap", "Interaction trap filters released");
+      ClientLog.XAsVoid("AntiTrap", "Interaction trap filters released");
    }
 
    @Override

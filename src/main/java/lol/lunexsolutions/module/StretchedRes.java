@@ -1,5 +1,6 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 
 public final class StretchedRes extends Module {
    private static StretchedRes d;
@@ -13,8 +14,8 @@ public final class StretchedRes extends Module {
    }
 
    public static float hAsFloat() {
-      if (d != null && PetParticleEmitter.isEnabled() && true) {
-         return d != null && PetParticleEmitter.isOperational() ? d.q.getValue().floatValue() : 1.0F;
+      if (d != null && d.isEnabled() && RecoveredRuntimeOperations.m2(16) == 259123834) {
+         return d != null && d.isOperational() ? d.q.getValue().floatValue() : 1.0F;
       } else {
          return 1.0F;
       }

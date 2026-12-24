@@ -20,15 +20,15 @@ public final class AuthException extends RuntimeException {
 
    private static String wAsString(int arg0, String arg1) {
       if (arg1.equals("TIMEOUT")) {
-         return "lunex took too long to respond. Try again shortly.";
+         return "Larp took too long to respond. Try again shortly.";
       } else if (arg1.equals("NETWORK")) {
-         return "Could not reach lunex. Check your connection and try again.";
+         return "Could not reach Larp. Check your connection and try again.";
       } else if (arg1.equals("INVALID_RESPONSE")) {
-         return "lunex returned an invalid response. No changes were applied.";
+         return "Larp returned an invalid response. No changes were applied.";
       } else {
          return switch (arg0) {
             case 400 -> "This data is not supported by the platform. Its module manifest or profile schema may need updating.";
-            case 401 -> "Your lunex session is no longer valid. Re-authenticate from the lunex login screen.";
+            case 401 -> "Your Larp session is no longer valid. Re-authenticate from the Larp login screen.";
             case 403 -> "You do not have access to this feature.";
             case 404 -> "No item was found. The share code may be invalid or revoked.";
             case 409 -> arg1.equals("REVISION_CONFLICT")
@@ -40,9 +40,9 @@ public final class AuthException extends RuntimeException {
                );
             case 413 -> "The config or report is too large.";
             case 429 -> "Too many requests. Try again shortly.";
-            case 503 -> "lunex authentication is temporarily unavailable.";
-            case 507 -> "lunex's storage is full. Try again later.";
-            default -> "lunex's service could not complete the request.";
+            case 503 -> "Larp authentication is temporarily unavailable.";
+            case 507 -> "Larp's storage is full. Try again later.";
+            default -> "Larp's service could not complete the request.";
          };
       }
    }

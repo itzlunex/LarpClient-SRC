@@ -1,9 +1,11 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.KeybindNames;
 import lol.lunexsolutions.LunexSolutions;
-import lol.lunexsolutions.Obf_5819aee9;
+import lol.lunexsolutions.mg;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -21,7 +23,7 @@ public final class Zoom extends Module {
    public final NumberSetting L = this.addSetting(
       new NumberSetting("Transition Time", "Seconds to reach approximately 99 percent of a new zoom", 0.15, 0.0, 0.5, 0.01)
    );
-   private final Obf_5819aee9 m = new Obf_5819aee9();
+   private final mg m = new mg();
    private Object Y;
    private Object U;
    private boolean d;
@@ -55,11 +57,11 @@ public final class Zoom extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(27) != 837151724) {
+         throw new AuthorizationChangedException();
       } else {
          this.kAsVoid();
-         ClientLog.XVoidOps("Zoom", "Ready; activation={}, key={}", this.l.getValue(), this.I.getValue());
+         ClientLog.XAsVoid("Zoom", "Ready; activation={}, key={}", this.l.getValue(), this.I.getValue());
       }
    }
 
@@ -70,13 +72,13 @@ public final class Zoom extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
-         this.RenderKStage();
+      if (RecoveredRuntimeOperations.m2(28) == 53644868) {
+         this.KAsVoid();
       }
    }
 
    private void kAsVoid() {
-      this.m.Obf_5819aee9(true);
+      this.m.YAsVoid(true);
       this.Y = this.U = null;
       this.d = false;
    }
@@ -95,13 +97,13 @@ public final class Zoom extends Module {
          && class_310.method_1569();
    }
 
-   private void RenderKStage() {
+   private void KAsVoid() {
       class_310 class_310 = getMc();
       if (!this.oAsBoolean()) {
          this.kAsVoid();
       } else {
          if (this.Y != class_310.field_1724 || this.U != class_310.field_1687) {
-            this.m.Obf_5819aee9(true);
+            this.m.YAsVoid(true);
             this.Y = class_310.field_1724;
             this.U = class_310.field_1687;
          }
@@ -110,7 +112,7 @@ public final class Zoom extends Module {
          this.m.LAsVoid(true, flag, this.l.pAsBoolean("Hold"), this.e.getValue(), this.s.getValue());
          if (this.d != this.m.uAsBoolean()) {
             this.d = this.m.uAsBoolean();
-            ClientLog.XVoidOps("Zoom", "{}; magnification={}", this.d ? "Engaged" : "Released", this.m.UAsDouble());
+            ClientLog.XAsVoid("Zoom", "{}; magnification={}", this.d ? "Engaged" : "Released", this.m.UAsDouble());
          }
 
          boolean flag1 = this.t.getValue();
@@ -119,16 +121,16 @@ public final class Zoom extends Module {
             flag1 &= lunexsolutions.fAsBo().yAsN7().Z;
          }
 
-         this.m.BowChargeMath(System.nanoTime(), this.L.getValue(), flag1);
+         this.m.BAsDouble(System.nanoTime(), this.L.getValue(), flag1);
       }
    }
 
    public static float lAsFloat(float arg0, boolean arg1) {
-      if (i != null && i.isEnabled() && true) {
+      if (i != null && i.isEnabled() && RecoveredRuntimeOperations.m2(29) == 941440648) {
          Zoom zoom = i;
          if (zoom != null && !arg1) {
-            zoom.RenderKStage();
-            return Obf_5819aee9.AAsFloat(arg0, zoom.m.SAsDouble());
+            zoom.KAsVoid();
+            return mg.AAsFloat(arg0, zoom.m.SAsDouble());
          } else {
             return arg0;
          }
@@ -138,12 +140,12 @@ public final class Zoom extends Module {
    }
 
    public static double EAsDouble() {
-      if (i != null && i.isEnabled() && true) {
+      if (i != null && i.isEnabled() && RecoveredRuntimeOperations.m2(30) == 1866855999) {
          Zoom zoom = i;
          if (zoom == null) {
             return 1.0;
          } else {
-            zoom.RenderKStage();
+            zoom.KAsVoid();
             return zoom.g.getValue() ? zoom.m.SAsDouble() : 1.0;
          }
       } else {
@@ -152,12 +154,12 @@ public final class Zoom extends Module {
    }
 
    public static boolean hAsBoolean(double arg0) {
-      if (i != null && i.isEnabled() && true) {
+      if (i != null && i.isEnabled() && RecoveredRuntimeOperations.m2(31) == 1003321798) {
          Zoom zoom = i;
          if (zoom == null) {
             return false;
          } else {
-            zoom.RenderKStage();
+            zoom.KAsVoid();
             return zoom.a.getValue() && zoom.m.OAsBoolean(arg0);
          }
       } else {

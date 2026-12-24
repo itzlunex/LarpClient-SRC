@@ -17,12 +17,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ShaderLoaderMixin {
    @Inject(
       method = {"method_62945(Lnet/minecraft/class_10151$class_10153;Lnet/minecraft/class_3300;Lnet/minecraft/class_3695;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void P(class_10153 arg1, class_3300 arg2, class_3695 arg3, CallbackInfo arg4) {
       BloomQuality.yAsVoid();
       FlameParticles.UAsVoid();
-      HandEffectRenderer.RenderKStage();
+      HandEffectRenderer.KAsVoid();
       KnifeAssets.LAsVoid();
    }
 }

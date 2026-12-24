@@ -7,14 +7,14 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin({class_310.class})
 public interface MinecraftClientAccessor {
    @Accessor("field_1771")
-   int attackDelay();
+   int lunexAttackDelay();
 
    @Accessor("field_1771")
-   void attackDelay(int arg1);
+   void lunexAttackDelay(int arg1);
 
    @Accessor("field_1752")
-   int useDelay();
+   int lunexUseDelay();
 
    @Accessor("field_1752")
-   void useDelay(int arg1);
+   void lunexUseDelay(int arg1);
 }

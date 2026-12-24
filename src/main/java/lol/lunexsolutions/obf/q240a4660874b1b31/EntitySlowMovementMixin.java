@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class EntitySlowMovementMixin {
    @Inject(
       method = {"method_5844(Lnet/minecraft/class_2680;Lnet/minecraft/class_243;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void y(class_2680 arg1, class_243 arg2, CallbackInfo arg3) {
@@ -29,7 +29,7 @@ public abstract class EntitySlowMovementMixin {
 
    @Inject(
       method = {"method_23326()F"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private void p(CallbackInfoReturnable<Float> arg1) {

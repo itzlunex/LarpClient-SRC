@@ -15,7 +15,7 @@ public final class SnowSubdivision {
       return (class_4588)(TerrainMaterialClassifier.aAsBoolean() ? new SnowSubdivision.Type_i(arg0) : arg0);
    }
 
-   public static void JDoubleOps(
+   public static void JAsVoid(
       class_4588 arg0, class_4665 arg1, class_777 arg2, float[] arg3, float arg4, float arg5, float arg6, float arg7, int[] arg8, int arg9, int arg10
    ) {
       if (arg10 >= 1 && arg10 <= 3) {
@@ -124,7 +124,7 @@ public final class SnowSubdivision {
          if (i == 0) {
             this.output.method_22920(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
          } else {
-            SnowSubdivision.JDoubleOps(this.output, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, i);
+            SnowSubdivision.JAsVoid(this.output, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, i);
          }
       }
 

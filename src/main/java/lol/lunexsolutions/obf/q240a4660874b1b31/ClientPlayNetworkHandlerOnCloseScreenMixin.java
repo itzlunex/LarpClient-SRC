@@ -1,9 +1,9 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
 import lol.lunexsolutions.ActivityReporter;
-import lol.lunexsolutions.SelfVisualsRenderer;
-import lol.lunexsolutions.EntityPacketProjection;
-import lol.lunexsolutions.KnockbackVectorHelper;
+import lol.lunexsolutions.ai;
+import lol.lunexsolutions.db;
+import lol.lunexsolutions.n5;
 import lol.lunexsolutions.module.AimAssist;
 import lol.lunexsolutions.module.AutoCart;
 import lol.lunexsolutions.module.AutoCrystal;
@@ -21,7 +21,7 @@ import lol.lunexsolutions.module.Reach;
 import lol.lunexsolutions.module.Speed;
 import lol.lunexsolutions.module.TargetStrafe;
 import lol.lunexsolutions.module.WTap;
-import lol.lunexsolutions.module.ModuleQuickDrop;
+import lol.lunexsolutions.module.q;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.class_10182;
@@ -51,23 +51,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class ClientPlayNetworkHandlerOnCloseScreenMixin {
    @Inject(
       method = {"method_11102(Lnet/minecraft/class_2645;)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void d(class_2645 arg1, CallbackInfo arg2) {
-      AutoSell.ItemStackHelper(arg1.method_36148());
+      AutoSell.FAsVoid(arg1.method_36148());
    }
 
    @Inject(
       method = {"method_11079(Lnet/minecraft/class_2761;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void J(class_2761 arg1, CallbackInfo arg2) {
-      q.ChunkRegionHelper();
+      q.MAsVoid();
    }
 
    @Inject(
       method = {"method_49034(Lnet/minecraft/class_8143;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void q(class_8143 arg1, CallbackInfo arg2) {
       ActivityReporter.pAsVoid(arg1);
@@ -89,7 +89,7 @@ public class ClientPlayNetworkHandlerOnCloseScreenMixin {
 
    @Inject(
       method = {"method_11148(Lnet/minecraft/class_2663;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void S(class_2663 arg1, CallbackInfo arg2) {
       ActivityReporter.qAsVoid(arg1);
@@ -106,7 +106,7 @@ public class ClientPlayNetworkHandlerOnCloseScreenMixin {
 
    @Inject(
       method = {"method_11134(Lnet/minecraft/class_2692;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1297;method_5641(DDDFF)V",
          shift = Shift.AFTER
@@ -118,7 +118,7 @@ public class ClientPlayNetworkHandlerOnCloseScreenMixin {
 
    @Inject(
       method = {"method_11160(Lnet/minecraft/class_2616;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void N(class_2616 arg1, CallbackInfo arg2) {
       DamageMarkers damagemarkers = DamageMarkers.DAsDamageMarkers();
@@ -129,47 +129,47 @@ public class ClientPlayNetworkHandlerOnCloseScreenMixin {
 
    @Inject(
       method = {"method_64897(Lnet/minecraft/class_10182;Ljava/util/Set;Lnet/minecraft/class_1297;Z)Z"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private static void E(class_10182 arg0, Set<class_2709> arg1, class_1297 arg2, boolean arg3, CallbackInfoReturnable<Boolean> arg4) {
       if (arg2 instanceof class_746 class_746) {
-         EntityPacketProjection.tAsVoid();
+         db.tAsVoid();
          FakeLag.QAsVoid(class_746);
          Speed.dAsVoid(class_746);
          TargetStrafe.LAsVoid(class_746);
          GrimSpeed.PAsVoid(class_746);
          AimAssist.fAsVoid(class_746);
          WTap.RAsVoid(class_746);
-         SelfVisualsRenderer.uAsVoid();
+         ai.uAsVoid();
          JumpFX jumpfx = JumpFX.JAsJumpFX();
          if (jumpfx != null) {
-            jumpfx.TextStyleHelper();
+            jumpfx.SAsVoid();
          }
       }
    }
 
    @Redirect(
       method = {"method_11124(Lnet/minecraft/class_2664;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_2664;comp_2884()Ljava/util/Optional;"
       )}
    )
    private Optional<class_243> a(class_2664 arg1) {
-      return arg1.comp_2884().map(arg0 -> KnockbackVectorHelper.eAsVec3d(arg0, true));
+      return arg1.comp_2884().map(arg0 -> n5.eAsVec3d(arg0, true));
    }
 
    @Inject(
       method = {"method_11124(Lnet/minecraft/class_2664;)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void n(class_2664 arg1, CallbackInfo arg2) {
-      AutoCart.RenderKStage(arg1.comp_2883(), arg1.comp_4594());
+      AutoCart.KAsVoid(arg1.comp_2883(), arg1.comp_4594());
    }
 
    @Redirect(
       method = {"method_11149(Lnet/minecraft/class_2781;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1324;method_6192(D)V"
       )}
@@ -185,7 +185,7 @@ public class ClientPlayNetworkHandlerOnCloseScreenMixin {
 
    @Inject(
       method = {"method_11154(Lnet/minecraft/class_2696;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1657;method_31549()Lnet/minecraft/class_1656;",
          ordinal = 0
@@ -197,6 +197,6 @@ public class ClientPlayNetworkHandlerOnCloseScreenMixin {
          fly.jAsVoid();
       }
 
-      Freecam.QuaternionDoubleMath();
+      Freecam.BAsVoid();
    }
 }

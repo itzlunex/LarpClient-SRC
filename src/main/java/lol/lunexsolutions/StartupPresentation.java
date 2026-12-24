@@ -22,9 +22,9 @@ public final class StartupPresentation extends class_10537 {
    private final String R;
 
    public static StartupPresentation.Type_a gAsW_Type_a(Path arg0) {
-      byte AuraEffectDispatcher = 1;
+      byte b0 = 1;
       if (!Files.exists(arg0)) {
-         return new StartupPresentation.Type_a(AuraEffectDispatcher != 0);
+         return new StartupPresentation.Type_a(b0 != 0);
       } else {
          try {
             if (Files.isSymbolicLink(arg0) || Files.size(arg0) > 131072L) {
@@ -34,13 +34,13 @@ public final class StartupPresentation extends class_10537 {
             JsonObject jsonobject = JsonParser.parseString(Files.readString(arg0)).getAsJsonObject();
             JsonElement jsonelement = jsonobject.get("motion");
             if (jsonelement != null && jsonelement.isJsonPrimitive() && jsonelement.getAsJsonPrimitive().isBoolean()) {
-               AuraEffectDispatcher = (byte)(jsonelement.getAsBoolean() ? 1 : 0);
+               b0 = (byte)(jsonelement.getAsBoolean() ? 1 : 0);
             }
          } catch (RuntimeException | IOException ioexception) {
-            LoggerFactory.getLogger("lunex/Startup").warn("Startup motion preferences unavailable; using default motion", ioexception);
+            LoggerFactory.getLogger("Larp/Startup").warn("Startup motion preferences unavailable; using default motion", ioexception);
          }
 
-         return new StartupPresentation.Type_a(AuraEffectDispatcher != 0);
+         return new StartupPresentation.Type_a(b0 != 0);
       }
    }
 

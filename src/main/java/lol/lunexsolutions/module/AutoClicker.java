@@ -1,11 +1,13 @@
 package lol.lunexsolutions.module;
 
 import com.google.gson.JsonObject;
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.AuraCombatState;
-import lol.lunexsolutions.ModuleKeyBinding;
-import lol.lunexsolutions.YVoid3Ops;
+import lol.lunexsolutions.p5;
+import lol.lunexsolutions.r6;
+import lol.lunexsolutions.x7;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
@@ -31,9 +33,9 @@ public final class AutoClicker extends Module {
    private final BooleanSetting m = this.addSetting(new BooleanSetting("Only Weapon", "Only click while holding a weapon", false));
    private final BooleanSetting A = this.addSetting(new BooleanSetting("Wait Cooldown", "Wait for a fully charged attack", false));
    private final BooleanSetting k = this.addSetting(new BooleanSetting("Only Entities", "Left clicks require an entity under your actual aim", false));
-   private final BooleanSetting p = this.addSetting(new BooleanSetting("Break Blocks", "Keep native continuous mining while aiming AtEStateHelper blocks", true));
-   private final YVoid3Ops y = new YVoid3Ops();
-   private final YVoid3Ops T = new YVoid3Ops();
+   private final BooleanSetting p = this.addSetting(new BooleanSetting("Break Blocks", "Keep native continuous mining while aiming at blocks", true));
+   private final x7 y = new x7();
+   private final x7 T = new x7();
    private boolean L;
    private boolean j;
    private String H = "Waiting for input";
@@ -74,7 +76,7 @@ public final class AutoClicker extends Module {
 
    @Override
    public Set<k> getNetworkImpacts() {
-      return Set.of(lol.lunexsolutions.module.ModuleKeystrokesHud.VANILLA_INPUT);
+      return Set.of(lol.lunexsolutions.module.k.VANILLA_INPUT);
    }
 
    public List<Setting<?>> nAsList() {
@@ -92,23 +94,23 @@ public final class AutoClicker extends Module {
    private boolean tAsBoolean() {
       return this.isRuntimeActive()
          && this.isInGame()
-         && Lunexheadles.field_1761 != null
-         && Lunexheadles.field_1724.method_5805()
-         && !Lunexheadles.field_1724.method_7325()
-         && Lunexheadles.method_1569()
-         && Lunexheadles.field_1755 == null
-         && Lunexheadles.method_18506() == null
+         && mc.field_1761 != null
+         && mc.field_1724.method_5805()
+         && !mc.field_1724.method_7325()
+         && mc.method_1569()
+         && mc.field_1755 == null
+         && mc.method_18506() == null
          && (!this.m.getValue() || Reach.dAsBoolean());
    }
 
    public boolean NAsBoolean() {
-      return this.isEnabled() && true
-         ? this.tAsBoolean() && this.a.getValue() && !Lunexheadles.field_1724.method_6047().method_57826(class_9334.field_63631)
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(186) == 1798696978
+         ? this.tAsBoolean() && this.a.getValue() && !mc.field_1724.method_6047().method_57826(class_9334.field_63631)
          : false;
    }
 
    public boolean jAsBoolean() {
-      return this.isEnabled() && true ? this.tAsBoolean() && this.S.getValue() : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(187) == 180729686 ? this.tAsBoolean() && this.S.getValue() : false;
    }
 
    public boolean gAsBoolean() {
@@ -116,11 +118,11 @@ public final class AutoClicker extends Module {
    }
 
    private boolean AAsBoolean(boolean arg1) {
-      return this.N.pAsBoolean("Automatic") || (arg1 ? Lunexheadles.field_1690.field_1904 : Lunexheadles.field_1690.field_1886).method_1434();
+      return this.N.pAsBoolean("Automatic") || (arg1 ? mc.field_1690.field_1904 : mc.field_1690.field_1886).method_1434();
    }
 
    private boolean qAsBoolean() {
-      return ModuleKeyBinding.NAsBoolean("Aura") || AuraCombatState.AuraCombatState() != AuraCombatState.Type_u.NONE;
+      return r6.NAsBoolean("Aura") || p5.NAsP5_Type_u() != p5.Type_u.NONE;
    }
 
    private boolean qAsBoolean(boolean arg1) {
@@ -128,39 +130,39 @@ public final class AutoClicker extends Module {
          && this.AAsBoolean(arg1)
          && b_.jAsBoolean()
          && !this.qAsBoolean()
-         && !Lunexheadles.field_1724.method_6115()
-         && !Lunexheadles.field_1724.method_3144()
-         && (arg1 || !Lunexheadles.field_1690.field_1904.method_1434());
+         && !mc.field_1724.method_6115()
+         && !mc.field_1724.method_3144()
+         && (arg1 || !mc.field_1690.field_1904.method_1434());
    }
 
    public boolean RAsBoolean() {
-      return this.isEnabled() && true
-         ? this.jAsBoolean() && this.N.pAsBoolean("Automatic") && !this.qAsBoolean() && b_.jAsBoolean() && Lunexheadles.field_1724.method_6115()
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(188) == 127765420
+         ? this.jAsBoolean() && this.N.pAsBoolean("Automatic") && !this.qAsBoolean() && b_.jAsBoolean() && mc.field_1724.method_6115()
          : false;
    }
 
    @Override
    public void onTick() {
-      if (true) {
-         if (this.tAsBoolean() && b_.jAsBoolean() && ((this.qAsBoolean()) == 0 ? 1 : 0) != 0) {
+      if (RecoveredRuntimeOperations.m2(189) == 809638193) {
+         if (this.tAsBoolean() && b_.jAsBoolean() && RecoveredRuntimeOperations.m4(this.qAsBoolean(), 0, 599492079) != 0) {
             long i = System.nanoTime();
-            this.H = Lunexheadles.field_1724.method_6115() ? "Using held item" : "Waiting for input";
+            this.H = mc.field_1724.method_6115() ? "Using held item" : "Waiting for input";
             if (!this.qAsBoolean(false)) {
-               this.y.Obf_5819aee9();
+               this.y.YAsVoid();
             }
 
             if (!this.qAsBoolean(true)) {
-               this.T.Obf_5819aee9();
+               this.T.YAsVoid();
             }
 
             int j = this.qAsBoolean(true) && this.T.dAsBoolean(i) ? 1 : 0;
-            if (j != 0 && (!(this.j) ? 1 : 0) == 0) {
+            if (j != 0 && RecoveredRuntimeOperations.m4(this.j, 0, 452042327) == 0) {
                this.vAsVoid();
             } else {
-               byte AuraEffectDispatcher = 0;
+               byte b0 = 0;
                if (this.qAsBoolean(false) && this.y.dAsBoolean(i)) {
                   class_239 class_239 = this.vAsHitResult();
-                  if (!((class_239 instanceof class_3966) ? 1 : 0) == 0) {
+                  if (RecoveredRuntimeOperations.m4(class_239 instanceof class_3966, 0, 1038752237) == 0) {
                      class_3966 class_3966 = (class_3966)class_239;
                      if (this.A.getValue() && !b_.VAsBoolean()) {
                         this.H = "Waiting for attack cooldown";
@@ -169,20 +171,20 @@ public final class AutoClicker extends Module {
                         b_.tAsVoid(
                            this,
                            class_1297,
-                           Lunexheadles.field_1724.method_55755(),
+                           mc.field_1724.method_55755(),
                            this.A.getValue(),
                            () -> this.qAsBoolean(false) && this.vAsHitResult() instanceof class_3966 class_3966x && class_3966x.method_17782() == class_1297,
                            1,
                            () -> this.RAsVoid(false),
                            var1x -> this.H = "Waiting: " + var1x
                         );
-                        AuraEffectDispatcher = 1;
+                        b0 = 1;
                      }
                   } else if (class_239.method_17783() == class_240.field_1333 && !this.k.getValue()) {
                      b_.UAsVoid(
                         this,
                         () -> this.cAsVoid(() -> {
-                           Lunexheadles.method_1536();
+                           mc.method_1536();
                            this.RAsVoid(false);
                         }),
                         () -> this.qAsBoolean(false)
@@ -190,11 +192,11 @@ public final class AutoClicker extends Module {
                            && this.vAsHitResult().method_17783() == class_240.field_1333
                            && (!this.A.getValue() || b_.VAsBoolean())
                      );
-                     AuraEffectDispatcher = 1;
+                     b0 = 1;
                   }
                }
 
-               if (((j) == 0 ? 1 : 0) == 0 && AuraEffectDispatcher == 0) {
+               if (RecoveredRuntimeOperations.m4(j, 0, 1991038384) == 0 && b0 == 0) {
                   this.vAsVoid();
                }
             }
@@ -207,7 +209,7 @@ public final class AutoClicker extends Module {
 
    private void vAsVoid() {
       b_.UAsVoid(this, () -> this.cAsVoid(() -> {
-         Lunexheadles.method_1583();
+         mc.method_1583();
          this.RAsVoid(true);
       }), () -> this.qAsBoolean(true));
    }
@@ -217,7 +219,7 @@ public final class AutoClicker extends Module {
          arg1.accept(arg2);
       } else {
          this.cAsVoid(() -> {
-            int i = this.qAsBoolean(false) && this.p.getValue() && !this.k.getValue() && Lunexheadles.field_1765.method_17783() == class_240.field_1332 ? 1 : 0;
+            int i = this.qAsBoolean(false) && this.p.getValue() && !this.k.getValue() && mc.field_1765.method_17783() == class_240.field_1332 ? 1 : 0;
             arg1.accept(i != 0);
             if (i != 0) {
                this.H = "Mining";
@@ -227,28 +229,28 @@ public final class AutoClicker extends Module {
    }
 
    private void cAsVoid(Runnable arg1) {
-      class_239 class_239 = Lunexheadles.field_1765;
+      class_239 class_239 = mc.field_1765;
       boolean flag = this.L;
-      Lunexheadles.field_1765 = this.vAsHitResult();
+      mc.field_1765 = this.vAsHitResult();
       this.L = true;
 
       try {
          arg1.run();
       } finally {
-         Lunexheadles.field_1765 = class_239;
+         mc.field_1765 = class_239;
          this.L = flag;
       }
    }
 
    private class_239 vAsHitResult() {
-      return Lunexheadles.field_1724.method_76762(1.0F, Lunexheadles.field_1724);
+      return mc.field_1724.method_76762(1.0F, mc.field_1724);
    }
 
    private void RAsVoid(boolean arg1) {
       long i = System.nanoTime();
       double d0 = (arg1 ? this.C : this.l).getValue();
-      double PDoubleOps = this.B.getValue() ? (arg1 ? this.x : this.R).getValue() : d0;
-      (arg1 ? this.T : this.y).EmptyActionMarker(i, PDoubleOps, d0, ThreadLocalRandom.current().nextDouble());
+      double d1 = this.B.getValue() ? (arg1 ? this.x : this.R).getValue() : d0;
+      (arg1 ? this.T : this.y).CAsVoid(i, d1, d0, ThreadLocalRandom.current().nextDouble());
       if (arg1) {
          this.U++;
       } else {
@@ -259,27 +261,27 @@ public final class AutoClicker extends Module {
       this.H = arg1 ? "Using" : "Clicking";
       if (i - this.z >= 1000000000L) {
          this.z = i;
-         ClientLog.XVoidOps("AutoClicker", "Native clicks: left={}, right={}; activation={}", this.g, this.U, this.N.getValue());
+         ClientLog.XAsVoid("AutoClicker", "Native clicks: left={}, right={}; activation={}", this.g, this.U, this.N.getValue());
       }
    }
 
    private void cAsVoid() {
-      this.y.Obf_5819aee9();
-      this.T.Obf_5819aee9();
-      b_.RenderKStage(this);
+      this.y.YAsVoid();
+      this.T.YAsVoid();
+      b_.KAsVoid(this);
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(190) != 780702228) {
+         throw new AuthorizationChangedException();
       } else {
          this.cAsVoid();
          this.g = this.U = 0;
          this.z = 0L;
          this.j = false;
          this.H = "Waiting for input";
-         ClientLog.XVoidOps(
+         ClientLog.XAsVoid(
             "AutoClicker",
             "Enabled: activation={}, left={} CPS, right={} CPS, cooldown={}",
             this.N.getValue(),
@@ -294,7 +296,7 @@ public final class AutoClicker extends Module {
    public void onDisable() {
       this.cAsVoid();
       this.H = "Waiting for input";
-      ClientLog.XVoidOps("AutoClicker", "Released pending clicks and button timers");
+      ClientLog.XAsVoid("AutoClicker", "Released pending clicks and button timers");
    }
 
    @Override

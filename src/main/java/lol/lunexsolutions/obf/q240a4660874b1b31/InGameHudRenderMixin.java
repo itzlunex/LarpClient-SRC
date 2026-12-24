@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class InGameHudRenderMixin {
    @Inject(
       method = {"method_1753(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void Q(CallbackInfo arg1) {

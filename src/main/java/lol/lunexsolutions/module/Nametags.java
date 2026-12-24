@@ -1,14 +1,16 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.ScoreboardHealthResolver;
 import lol.lunexsolutions.TextDrawing;
-import lol.lunexsolutions.AutoCloseableResource;
-import lol.lunexsolutions.Obf_fb0f88b2;
-import lol.lunexsolutions.Obf_37bd83b7;
-import lol.lunexsolutions.SkinNameChanger;
-import lol.lunexsolutions.Obf_258fd3b6;
-import lol.lunexsolutions.XVoidOps;
+import lol.lunexsolutions.bd;
+import lol.lunexsolutions.bg;
+import lol.lunexsolutions.d5;
+import lol.lunexsolutions.ml;
+import lol.lunexsolutions.op;
+import lol.lunexsolutions.w3;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -53,14 +55,14 @@ public class Nametags extends Module {
       this.p.visibleWhen(this.z::getValue);
       this.P.visibleWhen(() -> this.U.getValue() || this.r.getValue());
       HudElementRegistry.addLast(class_2960.method_60655("lunexsolutions", "nametags"), this::kAsVoid);
-      this.r.onChanged(arg0 -> ClientLog.XVoidOps("Nametags", "Self nametag {} in third person or a detached camera", arg0 ? "enabled" : "disabled"));
+      this.r.onChanged(arg0 -> ClientLog.XAsVoid("Nametags", "Self nametag {} in third person or a detached camera", arg0 ? "enabled" : "disabled"));
    }
 
    public boolean CAsBoolean(class_1297 arg1) {
-      return this.isEnabled() && true ? this.isOperational() && this.f.contains(arg1.method_5628()) : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(326) == 1072204159 ? this.isOperational() && this.f.contains(arg1.method_5628()) : false;
    }
 
-   public List<Setting<?>> ModuleKeyList() {
+   public List<Setting<?>> KAsList() {
       return List.of(this.U, this.r, this.i, this.S);
    }
 
@@ -74,10 +76,10 @@ public class Nametags extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(327) != 1417377243) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.XVoidOps("Nametags", "Replacement labels suppress native names and below-name scoreboard text");
+         ClientLog.XAsVoid("Nametags", "Replacement labels suppress native names and below-name scoreboard text");
       }
    }
 
@@ -92,43 +94,43 @@ public class Nametags extends Module {
 
    private void kAsVoid(class_332 arg1, class_9779 arg2) {
       this.f.clear();
-      if (this.isOperational() && this.isInGame() && !Lunexheadles.field_1690.field_1842) {
-         long i = Obf_258fd3b6.RAsLong();
-         class_4184 class_4184 = Lunexheadles.field_1773.method_19418();
+      if (this.isOperational() && this.isInGame() && !mc.field_1690.field_1842) {
+         long i = op.RAsLong();
+         class_4184 class_4184 = mc.field_1773.method_19418();
          class_243 class_243 = class_4184.method_71156();
-         Matrix4f matrix4f = XVoidOps.pAsMatrix4f(new Matrix4f());
+         Matrix4f matrix4f = w3.pAsMatrix4f(new Matrix4f());
          Vector3f vector3f = class_4184.method_23767().transform(new Vector3f(0.0F, 0.025F * this.u.getValue().floatValue(), 0.0F));
-         int j = Lunexheadles.method_22683().method_4486();
-         int k = Lunexheadles.method_22683().method_4502();
-         byte AuraEffectDispatcher = 0;
+         int j = mc.method_22683().method_4486();
+         int k = mc.method_22683().method_4502();
+         byte b0 = 0;
          float f = arg2.method_60637(false);
          int l = 0;
 
-         for (class_1297 class_1297 : Lunexheadles.field_1687.method_18112()) {
+         for (class_1297 class_1297 : mc.field_1687.method_18112()) {
             if (class_1297 instanceof class_1309 class_1309
                && class_1309.method_5805()
                && (
                   class_1297 instanceof class_1657
-                     ? this.qAsBoolean(class_1297 == Lunexheadles.field_1724, class_4184.method_19333())
+                     ? this.qAsBoolean(class_1297 == mc.field_1724, class_4184.method_19333())
                      : (class_1297 instanceof class_1569 ? this.i.getValue() : class_1297 instanceof class_1429 && this.S.getValue())
                )) {
-               double d0 = Lunexheadles.field_1724.method_5739(class_1297);
+               double d0 = mc.field_1724.method_5739(class_1297);
                if (!(d0 > this.T.getValue())) {
                   class_243 class_243x = class_1297.method_30950(f);
                   class_243 class_243xx = class_1297.method_56072().method_55675(class_9064.field_47745, 0, class_1297.method_61415(f));
-                  double PDoubleOps = Math.max((double)class_1297.method_17682(), class_243xx == null ? 0.0 : class_243xx.field_1351);
-                  Obf_37bd83b7.Type_e Obf_37bd83b7$type_e = Obf_37bd83b7.vAsD5_Type_e(
+                  double d1 = Math.max((double)class_1297.method_17682(), class_243xx == null ? 0.0 : class_243xx.field_1351);
+                  d5.Type_e d5$type_e = d5.vAsD5_Type_e(
                      class_243x.method_1031(
-                        class_243xx == null ? 0.0 : class_243xx.field_1352, PDoubleOps + this.Y.getValue(), class_243xx == null ? 0.0 : class_243xx.field_1350
+                        class_243xx == null ? 0.0 : class_243xx.field_1352, d1 + this.Y.getValue(), class_243xx == null ? 0.0 : class_243xx.field_1350
                      ),
                      class_243,
                      matrix4f,
                      vector3f,
                      j,
                      k,
-                     AuraEffectDispatcher != 0
+                     b0 != 0
                   );
-                  if (Obf_37bd83b7$type_e != null) {
+                  if (d5$type_e != null) {
                      if (++l > 128) {
                         break;
                      }
@@ -142,10 +144,10 @@ public class Nametags extends Module {
                         arraylist.add((int)d0 + "m");
                      }
 
-                     if (this.P.getValue() && class_1297 instanceof class_1657 class_1657 && Lunexheadles.method_1562() != null) {
-                        class_640 class_640 = Lunexheadles.method_1562().method_2871(class_1657.method_5667());
+                     if (this.P.getValue() && class_1297 instanceof class_1657 class_1657 && mc.method_1562() != null) {
+                        class_640 class_640 = mc.method_1562().method_2871(class_1657.method_5667());
                         if (class_640 != null) {
-                           arraylist.add(class_640.method_2959() + "Ms");
+                           arraylist.add(class_640.method_2959() + "ms");
                         }
                      }
 
@@ -153,15 +155,15 @@ public class Nametags extends Module {
                      arg1.method_51448().pushMatrix();
 
                      try {
-                        arg1.method_51448().translate(Obf_37bd83b7$type_e.x(), Obf_37bd83b7$type_e.y()).scale(Obf_37bd83b7$type_e.scale());
+                        arg1.method_51448().translate(d5$type_e.x(), d5$type_e.y()).scale(d5$type_e.scale());
                         class_2561 class_2561 = TextDrawing.ZAsText(
-                           TextDrawing.sAsString(SkinNameChanger.cAsString(class_1297.method_5667(), class_1297.method_5477().getString()), 160, TextDrawing.Type_x.MEDIUM),
+                           TextDrawing.sAsString(ml.cAsString(class_1297.method_5667(), class_1297.method_5477().getString()), 160, TextDrawing.Type_x.MEDIUM),
                            TextDrawing.Type_x.MEDIUM
                         );
                         class_2561 class_2561x = TextDrawing.ZAsText(TextDrawing.LAsString(s.trim(), 180), TextDrawing.Type_x.REGULAR);
-                        int i1 = this.z.getValue() ? Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.M, this.p.getValue()) : 0;
+                        int i1 = this.z.getValue() ? bg.XAsInt(bd.M, this.p.getValue()) : 0;
                         int j1 = s.isEmpty() ? -16 : -30;
-                        this.IAsVoid(arg1, class_2561, j1, AutoCloseableResource.u, i1);
+                        this.IAsVoid(arg1, class_2561, j1, bd.u, i1);
                         if (!s.isEmpty()) {
                            this.IAsVoid(arg1, class_2561x, -16, -3090461, i1);
                         }
@@ -207,18 +209,18 @@ public class Nametags extends Module {
             }
          }
 
-         Obf_258fd3b6.aAsVoid("Nametags", i);
+         op.aAsVoid("Nametags", i);
       }
    }
 
    private void IAsVoid(class_332 arg1, class_2561 arg2, int arg3, int arg4, int arg5) {
-      int i = Lunexheadles.field_1772.method_27525(arg2);
+      int i = mc.field_1772.method_27525(arg2);
       int j = -i / 2;
       if (arg5 != 0) {
          arg1.method_25294(j - 1, arg3 - 1, j + i + 1, arg3 + 9, arg5);
       }
 
       arg1.method_71048();
-      arg1.method_51439(Lunexheadles.field_1772, arg2, j, arg3, arg4, true);
+      arg1.method_51439(mc.field_1772, arg2, j, arg3, arg4, true);
    }
 }

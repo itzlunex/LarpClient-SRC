@@ -102,20 +102,20 @@ public final class WorkspaceSaveStatus {
          this.KAsBoolean();
          return true;
       } else {
-         byte AuraEffectDispatcher = (byte)(this.a ? 1 : 0);
+         byte b0 = (byte)(this.a ? 1 : 0);
          if (this.v != null) {
             if (!this.v.equals(WorkspaceSaveStatus.Type_m.capture(this.H))) {
                AAsVoid(this.z, this.v);
                this.N.clear();
-               AuraEffectDispatcher = 1;
+               b0 = 1;
             }
 
             this.v = null;
          }
 
-         this.G |= AuraEffectDispatcher != 0;
+         this.G |= b0 != 0;
          this.a = false;
-         return AuraEffectDispatcher != 0 ? this.EAsBoolean() : !this.G;
+         return b0 != 0 ? this.EAsBoolean() : !this.G;
       }
    }
 
@@ -128,7 +128,7 @@ public final class WorkspaceSaveStatus {
             this.G = false;
             W = -1L;
             this.g = "Saved";
-            ClientLog.XVoidOps("HUD editor", "Saved completed workspace edit");
+            ClientLog.XAsVoid("HUD editor", "Saved completed workspace edit");
             return true;
          } else {
             W = this.m;
@@ -173,9 +173,9 @@ public final class WorkspaceSaveStatus {
       HudRenderer.Type_m hudrenderer$type_m = this.aAsLp_Type_m();
       if (hudrenderer$type_m != null && !this.p.test(hudrenderer$type_m)) {
          this.WAsVoid(
-            () -> hudrenderer$type_m.TextStyleHelper(
-               Obf_e9a65e8b.LAsInt(hudrenderer$type_m.PAsInt(arg3) + arg1, hudrenderer$type_m.vAsInt(), arg3),
-               Obf_e9a65e8b.LAsInt(hudrenderer$type_m.ZAsInt(arg4) + arg2, hudrenderer$type_m.IntTableOps(), arg4),
+            () -> hudrenderer$type_m.SAsVoid(
+               d7.LAsInt(hudrenderer$type_m.PAsInt(arg3) + arg1, hudrenderer$type_m.vAsInt(), arg3),
+               d7.LAsInt(hudrenderer$type_m.ZAsInt(arg4) + arg2, hudrenderer$type_m.TAsInt(), arg4),
                arg3,
                arg4
             )
@@ -183,11 +183,11 @@ public final class WorkspaceSaveStatus {
       }
    }
 
-   public void TextStyleHelper() {
+   public void SAsVoid() {
       this.WAsVoid(() -> HudRenderer.dAsVoid(arg1 -> !this.p.test(arg1)));
    }
 
-   public void JDoubleOps(boolean arg1, boolean arg2) {
+   public void JAsVoid(boolean arg1, boolean arg2) {
       GuiWorkspace.Type_a guiworkspace$type_a = GuiWorkspace.c;
       if (guiworkspace$type_a.snapping() != arg1 || guiworkspace$type_a.grid() != arg2) {
          GuiWorkspace.c = new GuiWorkspace.Type_a(guiworkspace$type_a.panel(), guiworkspace$type_a.collapsed(), arg1, arg2);
@@ -233,8 +233,8 @@ public final class WorkspaceSaveStatus {
       OPTIONS;
    }
 
-   public record Type_f(Obf_e9a65e8b.Type_p dock, Obf_e9a65e8b.Type_p panel, Obf_e9a65e8b.Type_p body, Obf_e9a65e8b.Type_p retry, List<Obf_e9a65e8b.Type_p> tools, int width, int height) {
-      public Type_f(Obf_e9a65e8b.Type_p dock, Obf_e9a65e8b.Type_p panel, Obf_e9a65e8b.Type_p body, Obf_e9a65e8b.Type_p retry, List<Obf_e9a65e8b.Type_p> tools, int width, int height) {
+   public record Type_f(d7.Type_p dock, d7.Type_p panel, d7.Type_p body, d7.Type_p retry, List<d7.Type_p> tools, int width, int height) {
+      public Type_f(d7.Type_p dock, d7.Type_p panel, d7.Type_p body, d7.Type_p retry, List<d7.Type_p> tools, int width, int height) {
          tools = List.copyOf(tools);
          this.dock = dock;
          this.panel = panel;
@@ -253,32 +253,32 @@ public final class WorkspaceSaveStatus {
          } else {
             int i = Math.min(12, Math.max(0, arg0 / 4));
             int j = Math.max(1, Math.min(340, arg0 - i * 2));
-            Obf_e9a65e8b.Type_p Obf_e9a65e8b$type_p = new Obf_e9a65e8b.Type_p((arg0 - j) / 2, Math.max(0, arg1 - i - 42), j, Math.min(42, arg1));
+            d7.Type_p d7$type_p = new d7.Type_p((arg0 - j) / 2, Math.max(0, arg1 - i - 42), j, Math.min(42, arg1));
             ArrayList arraylist = new ArrayList();
             int k = Math.max(2, j - 172);
             int[] aint = new int[]{k / 2 + 4, 28, 28, 28, k - k / 2 - 4, 56};
             double d0 = Math.min(1.0, (double)Math.max(1, j - 32) / Arrays.stream(aint).sum());
-            int l = Obf_e9a65e8b$type_p.x() + 6;
+            int l = d7$type_p.x() + 6;
 
             for (int i1 : aint) {
                int j1 = Math.max(1, (int)Math.floor(i1 * d0));
-               arraylist.add(new Obf_e9a65e8b.Type_p(l, Obf_e9a65e8b$type_p.y() + 6, j1, Math.min(30, Obf_e9a65e8b$type_p.height())));
+               arraylist.add(new d7.Type_p(l, d7$type_p.y() + 6, j1, Math.min(30, d7$type_p.height())));
                l += j1 + 4;
             }
 
-            Obf_e9a65e8b.Type_p Obf_e9a65e8b$type_px = arg7 ? new Obf_e9a65e8b.Type_p((arg0 - Math.min(208, j)) / 2, Math.max(0, Obf_e9a65e8b$type_p.y() - 29), Math.min(208, j), 22) : null;
+            d7.Type_p d7$type_px = arg7 ? new d7.Type_p((arg0 - Math.min(208, j)) / 2, Math.max(0, d7$type_p.y() - 29), Math.min(208, j), 22) : null;
             if (arg2 == WorkspaceSaveStatus.Type_d.NONE) {
-               return new WorkspaceSaveStatus.Type_f(Obf_e9a65e8b$type_p, null, null, Obf_e9a65e8b$type_px, arraylist, arg0, arg1);
+               return new WorkspaceSaveStatus.Type_f(d7$type_p, null, null, d7$type_px, arraylist, arg0, arg1);
             } else {
                int i2 = Math.max(1, Math.min(arg2 == WorkspaceSaveStatus.Type_d.WIDGETS ? 268 : 260, arg0 - i * 2));
                int j2 = header(arg2);
-               int k2 = Math.max(1, Obf_e9a65e8b$type_p.y() - (arg7 ? 40 : 12) - i);
+               int k2 = Math.max(1, d7$type_p.y() - (arg7 ? 40 : 12) - i);
                int l2 = Math.min(j2 + Math.min(Math.max(0, arg3), 280) + 10, k2);
-               int k1 = Math.clamp(arg4 < 0 ? Obf_e9a65e8b$type_p.x() : arg4, i, Math.max(i, arg0 - i - i2));
-               int l1 = Math.clamp(arg5 < 0 ? Obf_e9a65e8b$type_p.y() - l2 - 12 : arg5, i, Math.max(i, Obf_e9a65e8b$type_p.y() - (arg7 ? 40 : 12) - l2));
-               Obf_e9a65e8b.Type_p Obf_e9a65e8b$type_pxx = new Obf_e9a65e8b.Type_p(k1, l1, i2, l2);
-               Obf_e9a65e8b.Type_p Obf_e9a65e8b$type_pxxx = new Obf_e9a65e8b.Type_p(k1 + 10, l1 + Math.min(j2, l2), Math.max(1, i2 - 20), Math.max(0, l2 - j2 - 10));
-               return new WorkspaceSaveStatus.Type_f(Obf_e9a65e8b$type_p, Obf_e9a65e8b$type_pxx, Obf_e9a65e8b$type_pxxx, Obf_e9a65e8b$type_px, arraylist, arg0, arg1);
+               int k1 = Math.clamp(arg4 < 0 ? d7$type_p.x() : arg4, i, Math.max(i, arg0 - i - i2));
+               int l1 = Math.clamp(arg5 < 0 ? d7$type_p.y() - l2 - 12 : arg5, i, Math.max(i, d7$type_p.y() - (arg7 ? 40 : 12) - l2));
+               d7.Type_p d7$type_pxx = new d7.Type_p(k1, l1, i2, l2);
+               d7.Type_p d7$type_pxxx = new d7.Type_p(k1 + 10, l1 + Math.min(j2, l2), Math.max(1, i2 - 20), Math.max(0, l2 - j2 - 10));
+               return new WorkspaceSaveStatus.Type_f(d7$type_p, d7$type_pxx, d7$type_pxxx, d7$type_px, arraylist, arg0, arg1);
             }
          }
       }
@@ -303,7 +303,7 @@ public final class WorkspaceSaveStatus {
             && (this.retry == null || !this.retry.contains(arg1, arg3, 0));
       }
 
-      public boolean controlContains(Obf_e9a65e8b.Type_p arg1, double arg2, double arg4) {
+      public boolean controlContains(d7.Type_p arg1, double arg2, double arg4) {
          return this.body != null && this.body.contains(arg2, arg4, 0) && arg1.contains(arg2, arg4, 0);
       }
    }

@@ -1,9 +1,11 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.NotificationHud;
 import lol.lunexsolutions.ThemeSettings;
-import lol.lunexsolutions.IntTableOps;
+import lol.lunexsolutions.we;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.BitSet;
@@ -50,7 +52,7 @@ public final class PrimeChunkFinder extends Module {
    private final BooleanSetting v = this.addSetting(new BooleanSetting("Notifications", "Notify once per discovered chunk", true));
    private final BooleanSetting S = this.addSetting(new BooleanSetting("Chat Alerts", "Report discovery coordinates in local chat", true));
    private final ThemeSettings F = new ThemeSettings(arg1 -> this.addSetting(arg1));
-   private final IntTableOps a = new IntTableOps();
+   private final we a = new we();
    private final LinkedHashMap<Long, String> r = new LinkedHashMap<>();
    private final Set<Long> U = new HashSet<>();
    private final LinkedHashMap<Long, Long> f = new LinkedHashMap<>();
@@ -73,13 +75,13 @@ public final class PrimeChunkFinder extends Module {
       ClientChunkEvents.CHUNK_UNLOAD.register((Unload)(arg1, arg2) -> {
          if (arg1 == this.M) {
             long i = arg2.method_12004().method_8324();
-            this.a.TextStyleHelper(i);
+            this.a.SAsVoid(i);
             this.r.remove(i);
             this.U.remove(i);
             this.A.remove(i);
          }
       });
-      WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)arg1 -> this.ItemStackHelper());
+      WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)arg1 -> this.FAsVoid());
    }
 
    private void xAsVoid(class_638 arg1) {
@@ -94,7 +96,7 @@ public final class PrimeChunkFinder extends Module {
       this.P = -20L;
       NotificationHud.GAsW8().HAsVoid(this.getName());
       if (arg1 != null && getMc().field_1724 != null) {
-         class_1923 class_1923 = Lunexheadles.field_1724.method_31476();
+         class_1923 class_1923 = mc.field_1724.method_31476();
          int i = this.Z.getValue().intValue();
          ArrayList<class_1923> arraylist = new ArrayList<>();
 
@@ -116,11 +118,11 @@ public final class PrimeChunkFinder extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(107) != 1097031297) {
+         throw new AuthorizationChangedException();
       } else {
          this.xAsVoid(getMc().field_1687);
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "BaseFinding",
             "Prime Chunk Finder active: received light/redstone changes below Y0, loaded radius {}, initial light is baseline",
             this.Z.getValue()
@@ -130,13 +132,13 @@ public final class PrimeChunkFinder extends Module {
 
    @Override
    public void onDisable() {
-      ClientLog.XVoidOps("BaseFinding", "Prime Chunk Finder cleanup: {} light histories, {} findings", this.a.IntTableOps(), this.r.size());
+      ClientLog.XAsVoid("BaseFinding", "Prime Chunk Finder cleanup: {} light histories, {} findings", this.a.TAsInt(), this.r.size());
       this.xAsVoid(null);
    }
 
    private boolean OAsBoolean(int arg1, int arg2) {
-      if (this.M != null && Lunexheadles.field_1724 != null) {
-         class_1923 class_1923 = Lunexheadles.field_1724.method_31476();
+      if (this.M != null && mc.field_1724 != null) {
+         class_1923 class_1923 = mc.field_1724.method_31476();
          int i = this.Z.getValue().intValue();
          return Math.abs((long)arg1 - class_1923.field_9181) <= i
             && Math.abs((long)arg2 - class_1923.field_9180) <= i
@@ -147,14 +149,14 @@ public final class PrimeChunkFinder extends Module {
    }
 
    public static void mAsVoid(class_638 arg0, int arg1, int arg2, class_6606 arg3, boolean arg4) {
-      if (t != null && t.isEnabled() && true) {
+      if (t != null && t.isEnabled() && RecoveredRuntimeOperations.m2(108) == 774396008) {
          PrimeChunkFinder primechunkfinder = t;
          if (primechunkfinder != null
             && primechunkfinder.isRuntimeActive()
             && arg0 != null
             && arg0 == getMc().field_1687
-            && Lunexheadles.method_18854()
-            && Lunexheadles.field_1724 != null) {
+            && mc.method_18854()
+            && mc.field_1724 != null) {
             if (primechunkfinder.M != arg0) {
                primechunkfinder.xAsVoid(arg0);
             }
@@ -162,7 +164,7 @@ public final class PrimeChunkFinder extends Module {
             if (primechunkfinder.OAsBoolean(arg1, arg2)) {
                try {
                   primechunkfinder.a
-                     .ChunkRegionHelper(arg1, arg2, arg0.method_2935().method_12130().method_31929(), arg3.method_38608(), arg3.method_38609(), arg3.method_38610(), arg4);
+                     .MAsVoid(arg1, arg2, arg0.method_2935().method_12130().method_31929(), arg3.method_38608(), arg3.method_38609(), arg3.method_38610(), arg4);
                } catch (RuntimeException runtimeexception) {
                   ClientLog.hAsVoid("BaseFinding", "Prime light capture failed; later received packets can recover", runtimeexception);
                }
@@ -188,13 +190,13 @@ public final class PrimeChunkFinder extends Module {
    }
 
    public static void eAsVoid(class_638 arg0, class_2338 arg1, class_2680 arg2) {
-      if (t != null && t.isEnabled() && true) {
+      if (t != null && t.isEnabled() && RecoveredRuntimeOperations.m2(109) == 1418447648) {
          PrimeChunkFinder primechunkfinder = t;
          if (primechunkfinder != null
             && primechunkfinder.isRuntimeActive()
             && primechunkfinder.M == arg0
             && arg0 == getMc().field_1687
-            && Lunexheadles.method_18854()
+            && mc.method_18854()
             && arg1.method_10264() < 0
             && primechunkfinder.OAsBoolean(arg1.method_10263() >> 4, arg1.method_10260() >> 4)) {
             class_2680 class_2680 = arg0.method_8320(arg1);
@@ -208,7 +210,7 @@ public final class PrimeChunkFinder extends Module {
                }
 
                if (aAsBoolean(class_2680) || aAsBoolean(arg2)) {
-                  primechunkfinder.ChunkRegionHelper(arg1, "Redstone activity");
+                  primechunkfinder.MAsVoid(arg1, "Redstone activity");
                }
             }
          }
@@ -216,10 +218,10 @@ public final class PrimeChunkFinder extends Module {
    }
 
    private boolean vAsBoolean(long arg1) {
-      return this.U.contains(arg1) || Lunexheadles.field_1724 != null && Lunexheadles.field_1724.method_31476().method_8324() == arg1;
+      return this.U.contains(arg1) || mc.field_1724 != null && mc.field_1724.method_31476().method_8324() == arg1;
    }
 
-   private void ChunkRegionHelper(class_2338 arg1, String arg2) {
+   private void MAsVoid(class_2338 arg1, String arg2) {
       long i = class_1923.method_8331(arg1.method_10263() >> 4, arg1.method_10260() >> 4);
       if (!this.vAsBoolean(i) && !this.r.containsKey(i)) {
          this.r.put(i, arg2);
@@ -230,7 +232,7 @@ public final class PrimeChunkFinder extends Module {
             this.A.remove(j);
          }
 
-         ClientLog.XVoidOps("BaseFinding", "Prime discovery: chunk [{}, {}], {}", arg1.method_10263() >> 4, arg1.method_10260() >> 4, arg2);
+         ClientLog.XAsVoid("BaseFinding", "Prime discovery: chunk [{}, {}], {}", arg1.method_10263() >> 4, arg1.method_10260() >> 4, arg2);
          if (this.v.getValue()) {
             this.A.add(i);
          }
@@ -242,7 +244,7 @@ public final class PrimeChunkFinder extends Module {
       return class_2818 == null ? class_2246.field_10124.method_9564() : class_2818.method_8320(arg1);
    }
 
-   private boolean UAsBoolean(IntTableOps.Type_i arg1) {
+   private boolean UAsBoolean(we.Type_i arg1) {
       int i = Math.max(arg1.before(), arg1.after());
       class_2338 class_2338 = arg1.pos();
       int j = Math.max(5, 15 - i);
@@ -289,15 +291,15 @@ public final class PrimeChunkFinder extends Module {
 
    @Override
    public void onTick() {
-      if (true && this.isInGame()) {
-         if (this.M != Lunexheadles.field_1687) {
-            this.xAsVoid(Lunexheadles.field_1687);
+      if (RecoveredRuntimeOperations.m2(110) == 1698448518 && this.isInGame()) {
+         if (this.M != mc.field_1687) {
+            this.xAsVoid(mc.field_1687);
          }
 
          this.b++;
-         class_1923 class_1923 = Lunexheadles.field_1724.method_31476();
+         class_1923 class_1923 = mc.field_1724.method_31476();
          double d0;
-         if ((((d0 = Lunexheadles.field_1724.method_23318() - 0.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) >= 0 ? 1 : 0) == 0) {
+         if (RecoveredRuntimeOperations.m4((d0 = mc.field_1724.method_23318() - 0.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 458616307) == 0) {
             this.U.add(class_1923.method_8324());
             this.r.remove(class_1923.method_8324());
             this.A.remove(class_1923.method_8324());
@@ -335,31 +337,31 @@ public final class PrimeChunkFinder extends Module {
                   }
                }
 
-               this.a.ChunkRegionHelper(class_1923x.field_9181, class_1923x.field_9180, class_3568.method_31929(), bitset, new BitSet(), arraylist, true);
+               this.a.MAsVoid(class_1923x.field_9181, class_1923x.field_9180, class_3568.method_31929(), bitset, new BitSet(), arraylist, true);
             }
          }
 
-         for (IntTableOps.Type_i IntTableOps$type_i : this.a.cAsList(8)) {
-            class_2338 class_2338 = IntTableOps$type_i.pos();
+         for (we.Type_i we$type_i : this.a.cAsList(8)) {
+            class_2338 class_2338 = we$type_i.pos();
             long i1 = class_1923.method_8331(class_2338.method_10263() >> 4, class_2338.method_10260() >> 4);
             if (!this.vAsBoolean(i1)
                && !this.r.containsKey(i1)
                && this.OAsBoolean(class_2338.method_10263() >> 4, class_2338.method_10260() >> 4)
-               && !this.UAsBoolean(IntTableOps$type_i)) {
-               this.ChunkRegionHelper(class_2338, "Underground light changed");
+               && !this.UAsBoolean(we$type_i)) {
+               this.MAsVoid(class_2338, "Underground light changed");
             }
          }
 
          long k;
-         if ((((k = this.b - this.P - 20L) == 0L ? 0 : (k < 0L ? -1 : 1)) < 0 ? 1 : 0) == 0 && !this.A.isEmpty()) {
+         if (RecoveredRuntimeOperations.m4((k = this.b - this.P - 20L) == 0L ? 0 : (k < 0L ? -1 : 1), 0, 1989924653) == 0 && !this.A.isEmpty()) {
             long l = this.A.remove();
             String s = this.r.get(l);
             if (s != null && this.v.getValue()) {
                class_1923 class_1923x = new class_1923(l);
-               String s1 = s + ": " + ((class_1923x.method_8326()) + (8)) + ", " + (class_1923x.method_8328() + 8);
-               NotificationHud.GAsW8().ChunkRegionHelper(this.getName(), s1, NotificationHud.Type_u.INFO);
-               if (((this.S.getValue()) == 0 ? 1 : 0) == 0) {
-                  Lunexheadles.method_44714().method_44736(class_2561.method_43470("(Prime Chunk Finder) " + s1), false);
+               String s1 = s + ": " + RecoveredRuntimeOperations.m4(class_1923x.method_8326(), 8, 1326595746) + ", " + (class_1923x.method_8328() + 8);
+               NotificationHud.GAsW8().MAsVoid(this.getName(), s1, NotificationHud.Type_u.INFO);
+               if (RecoveredRuntimeOperations.m4(this.S.getValue(), 0, 2020722143) == 0) {
+                  mc.method_44714().method_44736(class_2561.method_43470("(Prime Chunk Finder) " + s1), false);
                }
 
                this.P = this.b;
@@ -368,8 +370,8 @@ public final class PrimeChunkFinder extends Module {
       }
    }
 
-   private void ItemStackHelper() {
-      if (this.isRuntimeActive() && this.isInGame() && this.M == Lunexheadles.field_1687) {
+   private void FAsVoid() {
+      if (this.isRuntimeActive() && this.isInGame() && this.M == mc.field_1687) {
          int i = 0;
 
          for (Entry entry : this.r.entrySet()) {
@@ -377,7 +379,7 @@ public final class PrimeChunkFinder extends Module {
             if (this.OAsBoolean(class_1923.field_9181, class_1923.field_9180)) {
                class_243 class_243 = new class_243(class_1923.method_8326() + 8, 63.0, class_1923.method_8328() + 8);
                int j = this.F
-                  .iAsInt(-10101600, class_243.method_1022(Lunexheadles.field_1724.method_73189()), (this.Z.getValue() + 1.0) * 16.0, 1.0, class_1923.hashCode());
+                  .iAsInt(-10101600, class_243.method_1022(mc.field_1724.method_73189()), (this.Z.getValue() + 1.0) * 16.0, 1.0, class_1923.hashCode());
                this.F
                   .AAsVoid(
                      new class_238(class_1923.method_8326(), 62.9, class_1923.method_8328(), class_1923.method_8326() + 16, 63.1, class_1923.method_8328() + 16),
@@ -385,7 +387,7 @@ public final class PrimeChunkFinder extends Module {
                      j
                   );
                if (this.u.getValue()) {
-                  this.F.IAsVoid(Lunexheadles.field_1773.method_19418().method_71156(), class_243, j);
+                  this.F.IAsVoid(mc.field_1773.method_19418().method_71156(), class_243, j);
                }
 
                if (this.p.getValue() && i++ < 24) {

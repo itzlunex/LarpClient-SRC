@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ClientWorldMixin {
    @Inject(
       method = {"method_41928(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;I)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void x(class_2338 arg1, class_2680 arg2, int arg3, CallbackInfo arg4) {
       BaseFinder.AAsVoid((class_638)(Object)this, arg1, arg2);
@@ -23,7 +23,7 @@ public abstract class ClientWorldMixin {
 
    @Inject(
       method = {"method_41928(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;I)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void p(class_2338 arg1, class_2680 arg2, int arg3, CallbackInfo arg4) {
       PrimeChunkFinder.eAsVoid((class_638)(Object)this, arg1, arg2);
@@ -31,7 +31,7 @@ public abstract class ClientWorldMixin {
 
    @Inject(
       method = {"method_41928(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;I)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void Y(class_2338 arg1, class_2680 arg2, int arg3, CallbackInfo arg4) {
       HolesESP.NAsVoid((class_638)(Object)this, arg1);

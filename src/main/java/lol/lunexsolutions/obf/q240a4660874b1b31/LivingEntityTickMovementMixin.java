@@ -17,7 +17,7 @@ public class LivingEntityTickMovementMixin {
 
    @Inject(
       method = {"method_6007()V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void F(CallbackInfo arg1) {
       this.field_6228 = Math.min(this.field_6228, NoJumpDelay.vAsInt((class_1309)(Object)this, this.field_6228));

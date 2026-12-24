@@ -54,7 +54,7 @@ public final class EmotePropRenderer {
    }
 
    private static EmotePropRenderer.Type_w mAsBs_Type_w(String arg0) {
-      EmotePropRenderer.Type_w emoteproprenderer$type_w = PetOrbitPath.get(arg0);
+      EmotePropRenderer.Type_w emoteproprenderer$type_w = g.get(arg0);
       if (emoteproprenderer$type_w != null && emoteproprenderer$type_w.V == BloomQuality.J) {
          return emoteproprenderer$type_w;
       } else {
@@ -71,13 +71,13 @@ public final class EmotePropRenderer {
                }
 
                WorldLabelLayout.DAsVoid(L);
-               class_1921 class_1921 = FontPreset.computeIfAbsent(
+               class_1921 class_1921 = V.computeIfAbsent(
                   arg0,
-                  var1x -> net.minecraft.class_1921.method_75940("lunex_emote_prop_" + var1x, class_12247.method_75927(L).method_75934("Sampler0", class_2960).method_75938())
+                  var1x -> net.minecraft.class_1921.method_75940("larp_emote_prop_" + var1x, class_12247.method_75927(L).method_75934("Sampler0", class_2960).method_75938())
                );
                emoteproprenderer$type_w = new EmotePropRenderer.Type_w(propmeshreader$type_a, class_1921, BloomQuality.J);
-               PetOrbitPath.put(arg0, emoteproprenderer$type_w);
-               ClientLog.GenericVoidOps(
+               g.put(arg0, emoteproprenderer$type_w);
+               ClientLog.GAsVoid(
                   "Emotes", "Prop {} ready: {} triangles, resource generation {}", arg0, propmeshreader$type_a.triangles(), emoteproprenderer$type_w.V
                );
                emoteproprenderer$type_w1 = emoteproprenderer$type_w;
@@ -158,7 +158,7 @@ public final class EmotePropRenderer {
                emoteproprenderer$type_z.ground.field_1350,
                1.1 * emoteproprenderer$type_z.puff,
                0.5 + 0.4 * emoteproprenderer$type_z.puff,
-               Obf_fb0f88b2.Obf_fb0f88b2(-1446155, emoteproprenderer$type_z.puffAlpha)
+               bg.XAsInt(-1446155, emoteproprenderer$type_z.puffAlpha)
             );
             arg0.bAsVoid(
                emoteproprenderer$type_z.ground.field_1352,
@@ -166,7 +166,7 @@ public final class EmotePropRenderer {
                emoteproprenderer$type_z.ground.field_1350,
                0.6 * emoteproprenderer$type_z.puff,
                0.35,
-               Obf_fb0f88b2.Obf_fb0f88b2(-1, emoteproprenderer$type_z.puffAlpha * 0.7)
+               bg.XAsInt(-1, emoteproprenderer$type_z.puffAlpha * 0.7)
             );
          }
 
@@ -192,7 +192,7 @@ public final class EmotePropRenderer {
                ((PropMeshReader.Type_h)list.get(1)).vertices(),
                emoteproprenderer$type_z.prop.S[1]
             );
-            Obf_258fd3b6.ItemStackHelper("Emote prop triangles", emoteproprenderer$type_z.prop.Z.triangles());
+            op.FAsVoid("Emote prop triangles", emoteproprenderer$type_z.prop.Z.triangles());
          }
       }
    }
@@ -202,15 +202,15 @@ public final class EmotePropRenderer {
       float f1 = 0.86F * arg1.scale;
       float f2 = 2.25F * arg1.scale;
       float f3 = 0.05F * arg1.scale;
-      int i = Obf_fb0f88b2.Obf_fb0f88b2(-16777216, arg1.shadow);
-      byte AuraEffectDispatcher = 0;
+      int i = bg.XAsInt(-16777216, arg1.shadow);
+      byte b0 = 0;
       float[][] afloat = new float[][]{{-f1, f3 - f2}, {f1, f3 - f2}, {f1, f3 + f2}, {-f1, f3 + f2}};
       float[][] afloat1 = new float[][]{{-f1 - f, f3 - f2 - f}, {f1 + f, f3 - f2 - f}, {f1 + f, f3 + f2 + f}, {-f1 - f, f3 + f2 + f}};
       pAsVoid(arg0, arg1, afloat[3], i, afloat[2], i, afloat[1], i, afloat[0], i);
 
       for (int j = 0; j < 4; j++) {
          int k = (j + 1) % 4;
-         pAsVoid(arg0, arg1, afloat1[j], AuraEffectDispatcher, afloat1[k], AuraEffectDispatcher, afloat[k], i, afloat[j], i);
+         pAsVoid(arg0, arg1, afloat1[j], b0, afloat1[k], b0, afloat[k], i, afloat[j], i);
       }
    }
 
@@ -226,13 +226,13 @@ public final class EmotePropRenderer {
       float[] arg8,
       int arg9
    ) {
-      EmptyActionMarker(arg0, arg1, arg2, arg3);
-      EmptyActionMarker(arg0, arg1, arg4, arg5);
-      EmptyActionMarker(arg0, arg1, arg6, arg7);
-      EmptyActionMarker(arg0, arg1, arg8, arg9);
+      CAsVoid(arg0, arg1, arg2, arg3);
+      CAsVoid(arg0, arg1, arg4, arg5);
+      CAsVoid(arg0, arg1, arg6, arg7);
+      CAsVoid(arg0, arg1, arg8, arg9);
    }
 
-   private static void EmptyActionMarker(EffectGeometryRenderer arg0, EmotePropRenderer.Type_z arg1, float[] arg2, int arg3) {
+   private static void CAsVoid(EffectGeometryRenderer arg0, EmotePropRenderer.Type_z arg1, float[] arg2, int arg3) {
       Vector3f vector3f = arg1.carRotation.transform(new Vector3f(arg2[0], 0.0F, arg2[1]));
       arg0.vertex(arg1.ground.field_1352 + vector3f.x, arg1.ground.field_1351 + 0.015, arg1.ground.field_1350 + vector3f.z, arg3);
    }

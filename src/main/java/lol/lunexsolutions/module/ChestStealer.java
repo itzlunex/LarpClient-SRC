@@ -1,5 +1,6 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import java.util.BitSet;
 import net.minecraft.class_1707;
@@ -32,7 +33,7 @@ public class ChestStealer extends Module {
       this.N = false;
    }
 
-   private void QuaternionDoubleMath(class_1707 arg1) {
+   private void BAsVoid(class_1707 arg1) {
       if (arg1 != this.z) {
          this.LAsVoid();
          this.z = arg1;
@@ -78,39 +79,39 @@ public class ChestStealer extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
-         if (!(this.isInGame() && Lunexheadles.field_1724.field_7512 instanceof class_1707 class_1707)) {
+      if (RecoveredRuntimeOperations.m2(438) == 720955839) {
+         if (!(this.isInGame() && mc.field_1724.field_7512 instanceof class_1707 class_1707)) {
             this.LAsVoid();
-         } else if (((AutoSell.vAsBoolean(class_1707)) == 0 ? 1 : 0) == 0) {
+         } else if (RecoveredRuntimeOperations.m4(AutoSell.vAsBoolean(class_1707), 0, 282876975) == 0) {
             this.LAsVoid();
          } else {
-            this.QuaternionDoubleMath(class_1707);
-            if (((this.x) <= 0 ? 1 : 0) == 0) {
-               this.x = ((this.x) - (1));
-            } else if (Lunexheadles.field_1761 != null) {
+            this.BAsVoid(class_1707);
+            if (RecoveredRuntimeOperations.m4(this.x, 0, 1574472075) == 0) {
+               this.x = RecoveredRuntimeOperations.m4(this.x, 1, 1193557000);
+            } else if (mc.field_1761 != null) {
                int j = class_1707.method_17388() * 9;
-               byte AuraEffectDispatcher = 0;
+               byte b0 = 0;
 
                for (int i = 0; i < j; i++) {
                   class_1735 class_1735 = class_1707.method_7611(i);
                   class_1799 class_1799 = class_1735.method_7677();
                   if (!class_1799.method_7960()) {
-                     AuraEffectDispatcher = 1;
-                     if (!this.q.get(i) && class_1735.method_7674(Lunexheadles.field_1724) && this.AAsBoolean(class_1707, class_1799, j)) {
+                     b0 = 1;
+                     if (!this.q.get(i) && class_1735.method_7674(mc.field_1724) && this.AAsBoolean(class_1707, class_1799, j)) {
                         this.q.set(i);
-                        Lunexheadles.field_1761.method_2906(class_1707.field_7763, i, 0, class_1713.field_7794, Lunexheadles.field_1724);
+                        mc.field_1761.method_2906(class_1707.field_7763, i, 0, class_1713.field_7794, mc.field_1724);
                         this.x = this.d.getValue().intValue();
                         return;
                      }
                   }
                }
 
-               if (AuraEffectDispatcher == 0) {
-                  Lunexheadles.field_1724.method_7346();
+               if (b0 == 0) {
+                  mc.field_1724.method_7346();
                   this.LAsVoid();
-               } else if (((this.N) ? 1 : 0) == 0) {
+               } else if (RecoveredRuntimeOperations.m4(this.N, 0, 1706712485) == 0) {
                   this.N = true;
-                  ClientLog.XVoidOps("ChestStealer", "Waiting for inventory capacity or container update");
+                  ClientLog.XAsVoid("ChestStealer", "Waiting for inventory capacity or container update");
                }
             }
          }

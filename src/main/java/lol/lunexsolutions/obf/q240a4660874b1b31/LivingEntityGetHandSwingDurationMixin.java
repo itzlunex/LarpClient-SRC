@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class LivingEntityGetHandSwingDurationMixin {
    @Inject(
       method = {"method_6028()I"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private void r(CallbackInfoReturnable<Integer> arg1) {

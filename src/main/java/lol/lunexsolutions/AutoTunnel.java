@@ -1,5 +1,7 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.module.BooleanSetting;
 import lol.lunexsolutions.module.ModeSetting;
 import lol.lunexsolutions.module.NumberSetting;
@@ -50,14 +52,14 @@ import net.minecraft.class_638;
 import net.minecraft.class_642;
 import net.minecraft.class_7923;
 
-public final class AutoTunnel extends ModuleNd {
+public final class AutoTunnel extends nd {
    private static AutoTunnel L;
-   private final BooleanSetting j = this.QAsBooleanSetting("Legit", "Select the best hotbar tool while smoothly aiming AtEStateHelper each block", false);
+   private final BooleanSetting j = this.QAsBooleanSetting("Legit", "Select the best hotbar tool while smoothly aiming at each block", false);
    private final ModeSetting e = this.addSetting(
       new ModeSetting("Width", "Tunnel cross section; 1x1 is a crawl tunnel that needs a crawling start", "1x2", "1x1", "1x2", "3x3")
    );
    private final NumberSetting s = this.HAsNumberSetting("Reach", "How far ahead to mine", 4.0, 2.0, 6.0, 1.0);
-   private final BooleanSetting J = this.QAsBooleanSetting("Base finder", "Walk a fixed heading, avoid hazards and stop AtEStateHelper nearby storage clusters", false);
+   private final BooleanSetting J = this.QAsBooleanSetting("Base finder", "Walk a fixed heading, avoid hazards and stop at nearby storage clusters", false);
    private final NumberSetting W = this.HAsNumberSetting("Hazard scan", "Distance ahead to inspect lava, water and drops", 6.0, 3.0, 12.0, 1.0);
    private final BooleanSetting V = this.QAsBooleanSetting("Avoid lava", "Avoid lava beside, above and below the tunnel", true);
    private final BooleanSetting o = this.QAsBooleanSetting("Avoid water", "Avoid water that would flood the tunnel", true);
@@ -90,9 +92,9 @@ public final class AutoTunnel extends ModuleNd {
    );
    private final BooleanSetting f = this.QAsBooleanSetting("Log finds", "Append time, server, dimension and coordinates to config/lunexsolutions/bases.txt", true);
    private final NumberSetting b = this.HAsNumberSetting(
-      "Save tool AtEStateHelper", "Stop before the selected tool has fewer remaining uses; zero allows breaking", 30.0, 0.0, 200.0, 5.0
+      "Save tool at", "Stop before the selected tool has fewer remaining uses; zero allows breaking", 30.0, 0.0, 200.0, 5.0
    );
-   private final NumberSetting u = this.HAsNumberSetting("Stop AtEStateHelper health", "Stop when health reaches this value; zero disables the limit", 8.0, 0.0, 20.0, 1.0);
+   private final NumberSetting u = this.HAsNumberSetting("Stop at health", "Stop when health reaches this value; zero disables the limit", 8.0, 0.0, 20.0, 1.0);
    private final ChunkScanBudget<class_2818> g = new ChunkScanBudget<>();
    private final Map<Long, AutoTunnel.Type_x> r = new HashMap<>();
    private final List<class_2338> w = new ArrayList<>();
@@ -121,7 +123,7 @@ public final class AutoTunnel extends ModuleNd {
       @Override
       public boolean due(int arg1, int arg2) {
          AutoTunnel.Type_x autotunnel$type_x = AutoTunnel.this.r.get(class_1923.method_8331(arg1, arg2));
-         return autotunnel$type_x == null || AutoTunnel.Lunexheadles.field_1724.field_6012 - autotunnel$type_x.tick >= 80L;
+         return autotunnel$type_x == null || AutoTunnel.mc.field_1724.field_6012 - autotunnel$type_x.tick >= 80L;
       }
 
       public int sections(class_2818 arg1) {
@@ -162,7 +164,7 @@ public final class AutoTunnel extends ModuleNd {
       @Override
       public void finish(int arg1, int arg2) {
          AutoTunnel.this.r
-            .put(class_1923.method_8331(arg1, arg2), new AutoTunnel.Type_x(List.copyOf(AutoTunnel.this.w), (long)AutoTunnel.Lunexheadles.field_1724.field_6012));
+            .put(class_1923.method_8331(arg1, arg2), new AutoTunnel.Type_x(List.copyOf(AutoTunnel.this.w), (long)AutoTunnel.mc.field_1724.field_6012));
       }
    };
 
@@ -198,8 +200,8 @@ public final class AutoTunnel extends ModuleNd {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(523) != 226684990) {
+         throw new AuthorizationChangedException();
       } else {
          super.onEnable();
          this.dAsVoid();
@@ -218,7 +220,7 @@ public final class AutoTunnel extends ModuleNd {
    }
 
    public static boolean IAsBoolean() {
-      if (L != null && JumpFX.isEnabled() && true) {
+      if (L != null && L.isEnabled() && RecoveredRuntimeOperations.m2(524) == 256471970) {
          AutoTunnel autotunnel = L;
          class_310 class_310 = net.minecraft.class_310.method_1551();
          return autotunnel != null
@@ -233,8 +235,8 @@ public final class AutoTunnel extends ModuleNd {
 
    @Override
    void aimAt(class_243 arg1, float arg2) {
-      if (this.isEnabled() && true && !this.h) {
-         double d0 = Math.min(this.s.getValue(), Lunexheadles.field_1724.method_55754());
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(525) == 372705436 && !this.h) {
+         double d0 = Math.min(this.s.getValue(), mc.field_1724.method_55754());
          class_243 class_243 = arg1;
          if (this.Y != null) {
             if (!this.Y.equals(this.N)) {
@@ -248,15 +250,15 @@ public final class AutoTunnel extends ModuleNd {
             }
          }
 
-         float[] afloat1 = PlayerStateCheck.QAsFloatArray(Lunexheadles.field_1724.method_33571(), class_243);
+         float[] afloat1 = dq.QAsFloatArray(mc.field_1724.method_33571(), class_243);
          int i = this.Y != null && MiningProgress.NAsBlockHitResult(this.Y, d0) == null ? 0 : 1;
-         float[] afloat = this.H.eAsFloatArray(Lunexheadles.field_1724.method_36454(), Lunexheadles.field_1724.method_36455(), afloat1[0], afloat1[1], i != 0);
-         PlayerStateCheck.RAsVoid(this, PlayerStateCheck.Type_s.TUNNEL, afloat[0], afloat[1], 1.0);
+         float[] afloat = this.H.eAsFloatArray(mc.field_1724.method_36454(), mc.field_1724.method_36455(), afloat1[0], afloat1[1], i != 0);
+         dq.RAsVoid(this, dq.Type_s.TUNNEL, afloat[0], afloat[1], 1.0);
       }
    }
 
    private void dAsVoid() {
-      b_.RenderKStage(this);
+      b_.KAsVoid(this);
       MiningProgress.cAsVoid(this);
       this.m = this.h = false;
       this.k = this.t = null;
@@ -276,45 +278,45 @@ public final class AutoTunnel extends ModuleNd {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(526) == 400679528) {
          this.m = false;
          this.Z = class_243.field_1353;
          if (this.fAsBoolean() && !this.wAsBoolean()) {
-            byte AuraEffectDispatcher = (byte)(this.KAsBoolean() ? 1 : 0);
-            if (((AuraEffectDispatcher != 0) == (this.h) ? 1 : 0) == 0) {
-               this.h = AuraEffectDispatcher != 0;
-               ClientLog.GenericVoidOps(
+            byte b0 = (byte)(this.KAsBoolean() ? 1 : 0);
+            if (RecoveredRuntimeOperations.m4(b0, this.h, 847501798) == 0) {
+               this.h = b0 != 0;
+               ClientLog.GAsVoid(
                   this.getName(),
-                  AuraEffectDispatcher != 0
+                  b0 != 0
                      ? "Inventory menu open; holding position and facing, mining only the block under the crosshair"
                      : "Inventory menu closed; resuming walking and aiming"
                );
-               if (AuraEffectDispatcher == 0) {
+               if (b0 == 0) {
                   this.H.eAsVoid();
                }
             }
 
             double d0;
-            if (this.v != Lunexheadles.field_1687
+            if (this.v != mc.field_1687
                || this.A != null
-                  && (((d0 = Lunexheadles.field_1724.method_73189().method_1025(this.A) - 64.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) <= 0 ? 1 : 0)
+                  && RecoveredRuntimeOperations.m4((d0 = mc.field_1724.method_73189().method_1025(this.A) - 64.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 3196741)
                      == 0) {
                this.dAsVoid();
-               this.v = Lunexheadles.field_1687;
-               this.E = Lunexheadles.field_1724.method_24515();
-               this.t = class_2350.method_10150(Lunexheadles.field_1724.method_36454());
+               this.v = mc.field_1687;
+               this.E = mc.field_1724.method_24515();
+               this.t = class_2350.method_10150(mc.field_1724.method_36454());
             }
 
             class_2350 class_2350 = this.t;
-            double PDoubleOps;
-            if ((((PDoubleOps = this.u.getValue() - 0.0) == 0.0 ? 0 : (PDoubleOps < 0.0 ? -1 : 1)) <= 0 ? 1 : 0) == 0
-               && Lunexheadles.field_1724.method_6032() <= this.u.getValue()) {
+            double d1;
+            if (RecoveredRuntimeOperations.m4((d1 = this.u.getValue() - 0.0) == 0.0 ? 0 : (d1 < 0.0 ? -1 : 1), 0, 972936216) == 0
+               && mc.field_1724.method_6032() <= this.u.getValue()) {
                this.ZAsVoid("Low health");
-            } else if (this.e.pAsBoolean("1x1") && !Lunexheadles.field_1724.method_20448()) {
+            } else if (this.e.pAsBoolean("1x1") && !mc.field_1724.method_20448()) {
                MiningProgress.cAsVoid(this);
                this.H.eAsVoid();
                this.Y = null;
-               this.TextStyleHelper("Waiting: 1x1 needs a crawling start, such as under a trapdoor");
+               this.SAsVoid("Waiting: 1x1 needs a crawling start, such as under a trapdoor");
             } else {
                if (this.J.getValue()) {
                   this.DAsVoid();
@@ -330,12 +332,12 @@ public final class AutoTunnel extends ModuleNd {
 
                if (this.k != class_2350 || this.l == null) {
                   this.k = class_2350;
-                  this.l = Lunexheadles.field_1724.method_24515().method_10093(class_2350);
+                  this.l = mc.field_1724.method_24515().method_10093(class_2350);
                   this.Y = null;
                   this.H.eAsVoid();
-                  ClientLog.GenericVoidOps(
+                  ClientLog.GAsVoid(
                      this.getName(),
-                     "Following {} through lane {}, {} AtEStateHelper Y {} ({})",
+                     "Following {} through lane {}, {} at Y {} ({})",
                      class_2350,
                      this.l.method_10263(),
                      this.l.method_10260(),
@@ -344,15 +346,15 @@ public final class AutoTunnel extends ModuleNd {
                   );
                }
 
-               this.l = pAsBlockPos(this.l, Lunexheadles.field_1724.method_73189(), class_2350, this.zAsBoolean(this.l, class_2350));
+               this.l = pAsBlockPos(this.l, mc.field_1724.method_73189(), class_2350, this.zAsBoolean(this.l, class_2350));
                String s = this.hAsString(this.l, class_2350);
                if (s != null) {
                   MiningProgress.cAsVoid(this);
                   this.H.eAsVoid();
                   this.Y = null;
-                  this.TextStyleHelper("Waiting: " + s);
+                  this.SAsVoid("Waiting: " + s);
                } else {
-                  double d2 = Math.min(this.s.getValue(), Lunexheadles.field_1724.method_55754());
+                  double d2 = Math.min(this.s.getValue(), mc.field_1724.method_55754());
                   class_2338 class_2338 = this.qAsBlockPos(class_2350, d2);
                   if (class_2338 != null) {
                      if (this.gAsBoolean(class_2338)) {
@@ -371,67 +373,67 @@ public final class AutoTunnel extends ModuleNd {
                         this.j.getValue() || this.J.getValue(),
                         () -> !this.wAsBoolean()
                            && this.hAsString(class_2338, class_2350x) == null
-                           && (!this.J.getValue() || !Lunexheadles.field_1687.method_8320(class_2338).method_31709())
+                           && (!this.J.getValue() || !mc.field_1687.method_8320(class_2338).method_31709())
                      );
                      if (!flag) {
-                        this.TextStyleHelper("Waiting for a reachable tunnel face");
+                        this.SAsVoid("Waiting for a reachable tunnel face");
                      }
                   } else {
                      MiningProgress.cAsVoid(this);
                   }
 
-                  this.QuaternionDoubleMath(class_2350, class_2338);
+                  this.BAsVoid(class_2350, class_2338);
                }
             }
          } else {
             MiningProgress.cAsVoid(this);
             this.H.eAsVoid();
             this.Y = null;
-            this.TextStyleHelper(
-               ((this.wAsBoolean()) == 0 ? 1 : 0) == 0 ? "Paused for manual movement" : "Waiting for world or interaction control"
+            this.SAsVoid(
+               RecoveredRuntimeOperations.m4(this.wAsBoolean(), 0, 1971396357) == 0 ? "Paused for manual movement" : "Waiting for world or interaction control"
             );
          }
       }
    }
 
-   private void QuaternionDoubleMath(class_2350 arg1, class_2338 arg2) {
+   private void BAsVoid(class_2350 arg1, class_2338 arg2) {
       class_243 class_243 = net.minecraft.class_243.method_24955(this.l);
       boolean flag = this.zAsBoolean(this.l, arg1);
-      double d0 = lol.lunexsolutions.PetMatrixStack.vAsDouble(Lunexheadles.field_1724.method_73189(), class_243, arg1) - (flag ? -0.5 : 0.85);
-      class_243 class_243x = Lunexheadles.field_1724.method_18798();
-      double PDoubleOps = class_243x.field_1352 * arg1.method_10148() + class_243x.field_1350 * arg1.method_10165();
-      class_243 class_243xx = lol.lunexsolutions.PetMatrixStack.WAsVec3d(Lunexheadles.field_1724.method_73189(), class_243, arg1);
+      double d0 = lol.lunexsolutions.x.vAsDouble(mc.field_1724.method_73189(), class_243, arg1) - (flag ? -0.5 : 0.85);
+      class_243 class_243x = mc.field_1724.method_18798();
+      double d1 = class_243x.field_1352 * arg1.method_10148() + class_243x.field_1350 * arg1.method_10165();
+      class_243 class_243xx = lol.lunexsolutions.x.WAsVec3d(mc.field_1724.method_73189(), class_243, arg1);
       boolean flag1 = this.H.UAsBoolean();
-      int i = b_.nAsBoolean(this) && !this.h && !Obf_92df4ff1.hAsBoolean() && this.eAsBoolean(OAsVec3d(class_243xx)) ? 1 : 0;
-      this.m = this.H.fAsBoolean(d0, PDoubleOps, i != 0);
+      int i = b_.nAsBoolean(this) && !this.h && !qm.hAsBoolean() && this.eAsBoolean(OAsVec3d(class_243xx)) ? 1 : 0;
+      this.m = this.H.fAsBoolean(d0, d1, i != 0);
       this.Z = this.m ? class_243xx : class_243.field_1353;
       if (this.m != flag1) {
-         ClientLog.XVoidOps(
+         ClientLog.XAsVoid(
             this.getName(), this.m ? "Walk keys pressed; {} clear ahead" : "Walk keys released; {} clear ahead", String.format(Locale.ROOT, "%.2f", d0)
          );
       }
 
       if (arg2 == null && b_.nAsBoolean(this)) {
          class_243 class_243xxx = class_243.method_1031(arg1.method_10148() * 6, 0.0, arg1.method_10165() * 6);
-         if (Lunexheadles.field_1724.field_6012 % 60 == 0 && this.U.nextInt(4) == 0) {
+         if (mc.field_1724.field_6012 % 60 == 0 && this.U.nextInt(4) == 0) {
             this.Q = this.U.nextDouble(0.35, 1.1);
          }
 
-         this.aimAt(new class_243(class_243xxx.field_1352, Lunexheadles.field_1724.method_23320() - this.Q, class_243xxx.field_1350), 12.0F);
+         this.aimAt(new class_243(class_243xxx.field_1352, mc.field_1724.method_23320() - this.Q, class_243xxx.field_1350), 12.0F);
       }
 
-      if (this.A != null && Lunexheadles.field_1724.method_73189().method_1025(this.A) < 1.0E-4 && this.m && arg2 == null) {
+      if (this.A != null && mc.field_1724.method_73189().method_1025(this.A) < 1.0E-4 && this.m && arg2 == null) {
          this.F++;
       } else {
          this.F = 0;
       }
 
-      this.A = Lunexheadles.field_1724.method_73189();
+      this.A = mc.field_1724.method_73189();
       if (arg2 == null) {
-         this.TextStyleHelper(
+         this.SAsVoid(
             this.h
                ? "Holding still while an inventory menu is open"
-               : (this.m ? (this.J.getValue() ? "Searching for bases" : "Following the cleared tunnel") : "Waiting AtEStateHelper a protected or unreachable obstruction")
+               : (this.m ? (this.J.getValue() ? "Searching for bases" : "Following the cleared tunnel") : "Waiting at a protected or unreachable obstruction")
          );
       }
 
@@ -441,25 +443,25 @@ public final class AutoTunnel extends ModuleNd {
    }
 
    public static class_2338 pAsBlockPos(class_2338 arg0, class_243 arg1, class_2350 arg2, boolean arg3) {
-      return arg3 && lol.lunexsolutions.PetMatrixStack.vAsDouble(arg1, class_243.method_24955(arg0), arg2) < 0.12 ? arg0.method_10093(arg2) : arg0;
+      return arg3 && lol.lunexsolutions.x.vAsDouble(arg1, class_243.method_24955(arg0), arg2) < 0.12 ? arg0.method_10093(arg2) : arg0;
    }
 
    private boolean KAsBoolean() {
-      return Lunexheadles.field_1755 instanceof class_465;
+      return mc.field_1755 instanceof class_465;
    }
 
    private boolean wAsBoolean() {
-      return Lunexheadles != null
-         && Lunexheadles.field_1724 != null
-         && Lunexheadles.method_1569()
-         && Lunexheadles.field_1755 == null
+      return mc != null
+         && mc.field_1724 != null
+         && mc.method_1569()
+         && mc.field_1755 == null
          && (
-            ModuleKeyBinding.pAsBoolean(Lunexheadles.field_1690.field_1894)
-               || ModuleKeyBinding.pAsBoolean(Lunexheadles.field_1690.field_1881)
-               || ModuleKeyBinding.pAsBoolean(Lunexheadles.field_1690.field_1913)
-               || ModuleKeyBinding.pAsBoolean(Lunexheadles.field_1690.field_1849)
-               || ModuleKeyBinding.pAsBoolean(Lunexheadles.field_1690.field_1903)
-               || ModuleKeyBinding.pAsBoolean(Lunexheadles.field_1690.field_1832)
+            r6.pAsBoolean(mc.field_1690.field_1894)
+               || r6.pAsBoolean(mc.field_1690.field_1881)
+               || r6.pAsBoolean(mc.field_1690.field_1913)
+               || r6.pAsBoolean(mc.field_1690.field_1849)
+               || r6.pAsBoolean(mc.field_1690.field_1903)
+               || r6.pAsBoolean(mc.field_1690.field_1832)
          );
    }
 
@@ -495,7 +497,7 @@ public final class AutoTunnel extends ModuleNd {
       for (int i = 0; i < Math.ceil(arg2); i++) {
          class_2338 class_2338 = this.l.method_10079(arg1, i);
          if (!this.K.isEmpty()
-               && lol.lunexsolutions.PetMatrixStack.vAsDouble(class_243.method_24955(class_2338), class_243.method_24955((class_2382)this.K.peekFirst()), arg1) < -0.01
+               && lol.lunexsolutions.x.vAsDouble(class_243.method_24955(class_2338), class_243.method_24955((class_2382)this.K.peekFirst()), arg1) < -0.01
             || this.hAsString(class_2338, arg1) != null) {
             break;
          }
@@ -521,19 +523,19 @@ public final class AutoTunnel extends ModuleNd {
 
    private boolean TAsBoolean(class_2338 arg1, double arg2) {
       return MiningProgress.VAsBoolean(arg1)
-         && Lunexheadles.field_1724.method_33571().method_1025(class_243.method_24953(arg1)) <= arg2 * arg2
-         && (!this.J.getValue() || !Lunexheadles.field_1687.method_8320(arg1).method_31709())
+         && mc.field_1724.method_33571().method_1025(class_243.method_24953(arg1)) <= arg2 * arg2
+         && (!this.J.getValue() || !mc.field_1687.method_8320(arg1).method_31709())
          && MiningProgress.BAsBlockHitResult(this, arg1, arg2) != null;
    }
 
    private double aAsDouble(class_2338 arg1) {
-      float[] afloat = PlayerStateCheck.QAsFloatArray(Lunexheadles.field_1724.method_33571(), class_243.method_24953(arg1));
-      return Math.hypot(class_3532.method_15393(afloat[0] - Lunexheadles.field_1724.method_36454()), afloat[1] - Lunexheadles.field_1724.method_36455());
+      float[] afloat = dq.QAsFloatArray(mc.field_1724.method_33571(), class_243.method_24953(arg1));
+      return Math.hypot(class_3532.method_15393(afloat[0] - mc.field_1724.method_36454()), afloat[1] - mc.field_1724.method_36455());
    }
 
    private boolean zAsBoolean(class_2338 arg1, class_2350 arg2) {
       for (class_2338 class_2338 : this.mAsList(arg1, arg2)) {
-         if (!Lunexheadles.field_1687.method_22340(class_2338) || !Lunexheadles.field_1687.method_8320(class_2338).method_26220(Lunexheadles.field_1687, class_2338).method_1110()) {
+         if (!mc.field_1687.method_22340(class_2338) || !mc.field_1687.method_8320(class_2338).method_26220(mc.field_1687, class_2338).method_1110()) {
             return false;
          }
       }
@@ -547,11 +549,11 @@ public final class AutoTunnel extends ModuleNd {
 
    private boolean eAsBoolean(class_243 arg1) {
       class_243 class_243 = arg1.method_1021(0.65);
-      class_238 class_238 = Lunexheadles.field_1724.method_5829().method_18804(class_243);
-      if (!Lunexheadles.field_1687.method_8587(Lunexheadles.field_1724, class_238)) {
+      class_238 class_238 = mc.field_1724.method_5829().method_18804(class_243);
+      if (!mc.field_1687.method_8587(mc.field_1724, class_238)) {
          return false;
       } else {
-         class_2338 class_2338 = net.minecraft.class_2338.method_49638(Lunexheadles.field_1724.method_73189().method_1019(class_243));
+         class_2338 class_2338 = net.minecraft.class_2338.method_49638(mc.field_1724.method_73189().method_1019(class_243));
          return this.cAsBoolean(class_2338) && this.hAsString(class_2338, this.k) == null;
       }
    }
@@ -560,12 +562,12 @@ public final class AutoTunnel extends ModuleNd {
       if (this.b.getValue() <= 0.0) {
          return false;
       } else {
-         class_2680 class_2680 = Lunexheadles.field_1687.method_8320(arg1);
-         class_1799 class_1799 = Lunexheadles.field_1724.method_6047();
+         class_2680 class_2680 = mc.field_1687.method_8320(arg1);
+         class_1799 class_1799 = mc.field_1724.method_6047();
          float f = class_1799.method_7924(class_2680) + (class_1799.method_7951(class_2680) ? 1000 : 0);
 
          for (int i = 0; (this.j.getValue() || this.J.getValue()) && i < 9; i++) {
-            class_1799 class_1799x = Lunexheadles.field_1724.method_31548().method_5438(i);
+            class_1799 class_1799x = mc.field_1724.method_31548().method_5438(i);
             float f1 = class_1799x.method_7924(class_2680) + (class_1799x.method_7951(class_2680) ? 1000 : 0);
             if (f1 > f) {
                class_1799 = class_1799x;
@@ -578,13 +580,13 @@ public final class AutoTunnel extends ModuleNd {
    }
 
    private boolean cAsBoolean(class_2338 arg1) {
-      if (!Lunexheadles.field_1687.method_22340(arg1)) {
+      if (!mc.field_1687.method_22340(arg1)) {
          return false;
       } else {
          int i = Math.min(cAsInt(this.e.getValue()), 2);
 
          for (int j = 0; j < i; j++) {
-            if (!Lunexheadles.field_1687.method_8320(arg1.method_10086(j)).method_26220(Lunexheadles.field_1687, arg1.method_10086(j)).method_1110()) {
+            if (!mc.field_1687.method_8320(arg1.method_10086(j)).method_26220(mc.field_1687, arg1.method_10086(j)).method_1110()) {
                return false;
             }
          }
@@ -594,17 +596,17 @@ public final class AutoTunnel extends ModuleNd {
    }
 
    private String hAsString(class_2338 arg1, class_2350 arg2) {
-      if (!Lunexheadles.field_1687.method_22340(arg1)) {
+      if (!mc.field_1687.method_22340(arg1)) {
          return "Waiting for loaded terrain";
       } else {
          for (class_2338 class_2338 : this.mAsList(arg1, arg2)) {
             for (class_2350 class_2350 : class_2350.values()) {
                class_2338 class_2338x = class_2338.method_10093(class_2350);
-               if (!Lunexheadles.field_1687.method_22340(class_2338x)) {
+               if (!mc.field_1687.method_22340(class_2338x)) {
                   return "Waiting for loaded terrain";
                }
 
-               class_3610 class_3610 = Lunexheadles.field_1687.method_8316(class_2338x);
+               class_3610 class_3610 = mc.field_1687.method_8316(class_2338x);
                if (this.V.getValue() && class_3610.method_15767(class_3486.field_15518)) {
                   return "Lava";
                }
@@ -614,7 +616,7 @@ public final class AutoTunnel extends ModuleNd {
                }
             }
 
-            class_3610 class_3610x = Lunexheadles.field_1687.method_8316(class_2338);
+            class_3610 class_3610x = mc.field_1687.method_8316(class_2338);
             if (this.V.getValue() && class_3610x.method_15767(class_3486.field_15518)) {
                return "Lava";
             }
@@ -626,14 +628,14 @@ public final class AutoTunnel extends ModuleNd {
 
          if (this.X.getValue()
             && tAsBoolean(
-               Lunexheadles.field_1687.method_8320(arg1.method_10074()).method_26220(Lunexheadles.field_1687, arg1.method_10074()).method_1110(),
-               Lunexheadles.field_1687.method_8320(arg1.method_10087(2)).method_26220(Lunexheadles.field_1687, arg1.method_10087(2)).method_1110()
+               mc.field_1687.method_8320(arg1.method_10074()).method_26220(mc.field_1687, arg1.method_10074()).method_1110(),
+               mc.field_1687.method_8320(arg1.method_10087(2)).method_26220(mc.field_1687, arg1.method_10087(2)).method_1110()
             )) {
             return "Deep drop";
          } else {
             if (this.G.getValue()) {
                for (class_2338 class_2338 : this.mAsList(arg1, arg2)) {
-                  if (Lunexheadles.field_1687.method_8320(class_2338.method_10084()).method_26204() instanceof class_2346) {
+                  if (mc.field_1687.method_8320(class_2338.method_10084()).method_26204() instanceof class_2346) {
                      return "Falling sand or gravel";
                   }
                }
@@ -645,11 +647,11 @@ public final class AutoTunnel extends ModuleNd {
    }
 
    private class_2350 wAsDirection() {
-      class_2338 class_2338 = Lunexheadles.field_1724.method_24515();
+      class_2338 class_2338 = mc.field_1724.method_24515();
 
       while (
          !this.K.isEmpty()
-            && Lunexheadles.field_1724
+            && mc.field_1724
                   .method_73189()
                   .method_18805(1.0, 0.0, 1.0)
                   .method_1025(class_243.method_24955((class_2382)this.K.peekFirst()).method_18805(1.0, 0.0, 1.0))
@@ -681,7 +683,7 @@ public final class AutoTunnel extends ModuleNd {
             return this.t;
          } else if (s.equals("Waiting for loaded terrain")) {
             MiningProgress.cAsVoid(this);
-            this.TextStyleHelper(s);
+            this.SAsVoid(s);
             return null;
          } else {
             for (int k = 1; k <= this.i.getValue().intValue(); k++) {
@@ -695,8 +697,8 @@ public final class AutoTunnel extends ModuleNd {
                      this.K.add(class_2338x);
                      this.K.add(class_2338xx);
                      this.K.add(class_2338.method_10079(this.t, j));
-                     ClientLog.GenericVoidOps(this.getName(), "Routing {} blocks around {} using {}", k, s, class_2350);
-                     this.TextStyleHelper("Detouring around " + s.toLowerCase(Locale.ROOT));
+                     ClientLog.GAsVoid(this.getName(), "Routing {} blocks around {} using {}", k, s, class_2350);
+                     this.SAsVoid("Detouring around " + s.toLowerCase(Locale.ROOT));
                      return class_2350;
                   }
                }
@@ -731,14 +733,14 @@ public final class AutoTunnel extends ModuleNd {
          && autotunnel.m
          && !autotunnel.h
          && autotunnel.k != null
-         && !AuraCombatState.oAsBoolean()
-         && !Obf_92df4ff1.hAsBoolean()
+         && !p5.oAsBoolean()
+         && !qm.hAsBoolean()
          && !autotunnel.wAsBoolean()) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          if (autotunnel.v == class_310.field_1687
             && !(autotunnel.Z.method_1027() < 1.0E-6)
             && autotunnel.eAsBoolean(OAsVec3d(autotunnel.Z))
-            && (!PlayerStateCheck.YAsBoolean() || PlayerStateCheck.CAsBoolean(PlayerStateCheck.Type_s.TUNNEL))) {
+            && (!dq.YAsBoolean() || dq.CAsBoolean(dq.Type_s.TUNNEL))) {
             class_10185 class_10185 = autotunnel.H.jAsPlayerInput(class_310.field_1724.method_36454(), autotunnel.Z);
             return class_10185.comp_3160() ? null : class_10185;
          } else {
@@ -751,7 +753,7 @@ public final class AutoTunnel extends ModuleNd {
 
    public static class_241 SAsVec2f() {
       class_10185 class_10185 = LAsPlayerInput();
-      return class_10185 == null ? null : lol.lunexsolutions.PetMatrixStack.sAsVec2f(class_10185);
+      return class_10185 == null ? null : lol.lunexsolutions.x.sAsVec2f(class_10185);
    }
 
    public static boolean tAsBoolean(boolean arg0, boolean arg1) {
@@ -780,10 +782,10 @@ public final class AutoTunnel extends ModuleNd {
    }
 
    private boolean aAsBoolean(class_2338 arg1) {
-      class_2680 class_2680 = Lunexheadles.field_1687.method_8320(arg1.method_10074());
+      class_2680 class_2680 = mc.field_1687.method_8320(arg1.method_10074());
       if (!class_2680.method_27852(class_2246.field_10445) && !class_2680.method_27852(class_2246.field_9989)) {
          for (class_2338 class_2338 : class_2338.method_10097(arg1.method_10069(-2, -1, -2), arg1.method_10069(2, 1, 2))) {
-            if (Lunexheadles.field_1687.method_22340(class_2338) && Lunexheadles.field_1687.method_8320(class_2338).method_27852(class_2246.field_10343)) {
+            if (mc.field_1687.method_22340(class_2338) && mc.field_1687.method_8320(class_2338).method_27852(class_2246.field_10343)) {
                return true;
             }
          }
@@ -795,8 +797,8 @@ public final class AutoTunnel extends ModuleNd {
    }
 
    private void DAsVoid() {
-      class_1923 class_1923 = Lunexheadles.field_1724.method_31476();
-      int i = Math.clamp((long)Lunexheadles.field_1690.method_38521(), 1, 12);
+      class_1923 class_1923 = mc.field_1724.method_31476();
+      int i = Math.clamp((long)mc.field_1690.method_38521(), 1, 12);
       this.r
          .entrySet()
          .removeIf(
@@ -808,7 +810,7 @@ public final class AutoTunnel extends ModuleNd {
             }
          );
       this.g.sAsVoid(this.R, class_1923.field_9181, class_1923.field_9180, i, 2);
-      if (Lunexheadles.field_1724.field_6012 % 10 == 0) {
+      if (mc.field_1724.field_6012 % 10 == 0) {
          ArrayList arraylist = new ArrayList();
 
          for (AutoTunnel.Type_x autotunnel$type_x : this.r.values()) {
@@ -817,10 +819,10 @@ public final class AutoTunnel extends ModuleNd {
                   break;
                }
 
-               if (Lunexheadles.field_1687.method_22340(class_2338)
-                  && this.jAsBoolean(Lunexheadles.field_1687.method_8320(class_2338))
+               if (mc.field_1687.method_22340(class_2338)
+                  && this.jAsBoolean(mc.field_1687.method_8320(class_2338))
                   && this.E.method_10262(class_2338) >= this.x.getValue() * this.x.getValue()
-                  && (!this.a.getValue() || !Lunexheadles.field_1687.method_8320(class_2338).method_27852(class_2246.field_10260) || !this.aAsBoolean(class_2338))) {
+                  && (!this.a.getValue() || !mc.field_1687.method_8320(class_2338).method_27852(class_2246.field_10260) || !this.aAsBoolean(class_2338))) {
                   arraylist.add(class_2338);
                }
             }
@@ -854,7 +856,7 @@ public final class AutoTunnel extends ModuleNd {
             }
 
             if (arraylist1.size() >= this.I.getValue()) {
-               this.ItemStackHelper(class_2338, arraylist1);
+               this.FAsVoid(class_2338, arraylist1);
                return;
             }
          }
@@ -865,27 +867,27 @@ public final class AutoTunnel extends ModuleNd {
       return Math.floorDiv(arg0, 12) + ":" + Math.floorDiv(arg1, 12) + ":" + Math.floorDiv(arg2, 12);
    }
 
-   private void ItemStackHelper(class_2338 arg1, List<class_2338> arg2) {
+   private void FAsVoid(class_2338 arg1, List<class_2338> arg2) {
       TreeMap<String, Integer> treemap = new TreeMap<>();
 
       for (class_2338 class_2338 : arg2) {
-         treemap.merge(class_7923.field_41175.method_10221(Lunexheadles.field_1687.method_8320(class_2338).method_26204()).method_12832(), 1, Integer::sum);
+         treemap.merge(class_7923.field_41175.method_10221(mc.field_1687.method_8320(class_2338).method_26204()).method_12832(), 1, Integer::sum);
       }
 
       String s1 = arg1.method_10263() + ", " + arg1.method_10264() + ", " + arg1.method_10260();
       String s2 = s1 + " (" + treemap.entrySet().stream().map(arg0 -> arg0.getValue() + " " + arg0.getKey()).collect(Collectors.joining(", ")) + ")";
-      Lunexheadles.field_1724.method_7353(class_2561.method_43470("lunex Auto Tunnel: base found AtEStateHelper " + s2), false);
+      mc.field_1724.method_7353(class_2561.method_43470("Larp Auto Tunnel: base found at " + s2), false);
       NotificationHud.GAsW8().RAsVoid("Base found", s2, NotificationHud.Type_u.SUCCESS, 10000L);
-      Lunexheadles.method_1483().method_4873(class_1109.method_4758(class_3417.field_14709, 1.4F));
-      ClientLog.GenericVoidOps(this.getName(), "Base found AtEStateHelper {}", s2);
+      mc.method_1483().method_4873(class_1109.method_4758(class_3417.field_14709, 1.4F));
+      ClientLog.GAsVoid(this.getName(), "Base found at {}", s2);
       if (this.f.getValue()) {
          Path path = FabricLoader.getInstance().getConfigDir().resolve("lunexsolutions/bases.txt");
-         class_642 class_642 = Lunexheadles.method_1558();
-         String s = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-Dd HH:mm"))
+         class_642 class_642 = mc.method_1558();
+         String s = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
             + "  "
             + (class_642 == null ? "singleplayer" : class_642.field_3761)
             + "  "
-            + Lunexheadles.field_1687.method_27983().method_29177()
+            + mc.field_1687.method_27983().method_29177()
             + "  "
             + s2
             + System.lineSeparator();
@@ -901,16 +903,16 @@ public final class AutoTunnel extends ModuleNd {
       boolean flag = this.C.pAsBoolean("Leave");
       this.disable();
       if (flag) {
-         Lunexheadles.method_73360(class_2561.method_43470("lunex Auto Tunnel found a base AtEStateHelper " + s2));
+         mc.method_73360(class_2561.method_43470("Larp Auto Tunnel found a base at " + s2));
       }
    }
 
    private void ZAsVoid(String arg1) {
-      ClientLog.GenericVoidOps(this.getName(), "Stopped: {}", arg1);
-      Lunexheadles.field_1724.method_7353(class_2561.method_43470("lunex Auto Tunnel stopped: " + arg1), false);
-      NotificationHud.GAsW8().ChunkRegionHelper("Auto Tunnel stopped", arg1, NotificationHud.Type_u.WARNING);
+      ClientLog.GAsVoid(this.getName(), "Stopped: {}", arg1);
+      mc.field_1724.method_7353(class_2561.method_43470("Larp Auto Tunnel stopped: " + arg1), false);
+      NotificationHud.GAsW8().MAsVoid("Auto Tunnel stopped", arg1, NotificationHud.Type_u.WARNING);
       this.disable();
-      this.TextStyleHelper(arg1);
+      this.SAsVoid(arg1);
    }
 
    private record Type_x(List<class_2338> positions, long tick) {

@@ -8,11 +8,11 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin({class_636.class})
 public interface ClientPlayerInteractionManagerAccessor {
    @Invoker("method_2911")
-   void syncCarriedItem();
+   void lunexSyncCarriedItem();
 
    @Accessor("field_3716")
-   int destroyDelay();
+   int lunexDestroyDelay();
 
    @Accessor("field_3716")
-   void destroyDelay(int arg1);
+   void lunexDestroyDelay(int arg1);
 }

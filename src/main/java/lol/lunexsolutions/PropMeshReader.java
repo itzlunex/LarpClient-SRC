@@ -136,7 +136,7 @@ public final class PropMeshReader {
          }
 
          if (j != 0 && afloat[0] != 0.0F) {
-            throw new IOException("A mirrored prop part must start AtEStateHelper x = 0");
+            throw new IOException("A mirrored prop part must start at x = 0");
          } else {
             int j3 = arg0.readUnsignedShort();
             if (j3 >= 3 && j3 <= 16384) {

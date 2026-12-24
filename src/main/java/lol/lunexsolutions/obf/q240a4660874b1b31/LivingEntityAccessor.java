@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin({class_1309.class})
 public interface LivingEntityAccessor {
    @Accessor("field_6273")
-   int attackStrengthTicker();
+   int lunexAttackStrengthTicker();
 
    @Accessor("field_6273")
-   void attackStrengthTicker(int arg1);
+   void lunexAttackStrengthTicker(int arg1);
 }

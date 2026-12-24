@@ -75,7 +75,7 @@ public final class VolumetricWaterEngine {
       return k[arg0] + (e[arg0] - k[arg0]) * arg1;
    }
 
-   public static double RDoubleOps(int arg0, float arg1) {
+   public static double RAsDouble(int arg0, float arg1) {
       return K[arg0] + (O[arg0] - K[arg0]) * arg1;
    }
 
@@ -100,18 +100,18 @@ public final class VolumetricWaterEngine {
 
                for (class_2350 class_2350 : class_2350.values()) {
                   if (class_310.field_1687.method_8316(arg0.method_10093(class_2350)).method_15767(class_3486.field_15517)) {
-                     TextStyleHelper(arg0);
+                     SAsVoid(arg0);
                      break;
                   }
                }
             }
 
             if (flag1 && (!flag || arg2.method_26227().method_15771() && !arg1.method_26227().method_15771())) {
-               byte AuraEffectDispatcher = 0;
+               byte b0 = 0;
 
                for (class_2350 class_2350x : class_2350.values()) {
                   if (X.contains(arg0.method_10093(class_2350x).method_10063())) {
-                     AuraEffectDispatcher = 1;
+                     b0 = 1;
                      break;
                   }
                }
@@ -130,8 +130,8 @@ public final class VolumetricWaterEngine {
                if (k != 0) {
                   iAsVoid(arg0, true);
                } else if (S.containsKey(arg0.method_10063())) {
-                  TextStyleHelper(arg0);
-               } else if (AuraEffectDispatcher != 0) {
+                  SAsVoid(arg0);
+               } else if (b0 != 0) {
                   PAsVoid(arg0);
                }
             }
@@ -152,7 +152,7 @@ public final class VolumetricWaterEngine {
       }
    }
 
-   private static void TextStyleHelper(class_2338 arg0) {
+   private static void SAsVoid(class_2338 arg0) {
       iAsVoid(arg0, false);
    }
 
@@ -160,7 +160,7 @@ public final class VolumetricWaterEngine {
       if (arg1 || !X.contains(arg0.method_10063())) {
          if (I + 1000 > 4096) {
             if (!f) {
-               ClientLog.GenericVoidOps("TerrainMaterials", "Volumetric water capacity reached ({} droplets); further pours retain native water", 4096);
+               ClientLog.GAsVoid("TerrainMaterials", "Volumetric water capacity reached ({} droplets); further pours retain native water", 4096);
                f = true;
             }
          } else {
@@ -178,7 +178,7 @@ public final class VolumetricWaterEngine {
             }
 
             PAsVoid(arg0);
-            ClientLog.XVoidOps("TerrainMaterials", "Volumetric pour accepted AtEStateHelper {}; droplets={}", arg0, I);
+            ClientLog.XAsVoid("TerrainMaterials", "Volumetric pour accepted at {}; droplets={}", arg0, I);
          }
       }
    }
@@ -186,7 +186,7 @@ public final class VolumetricWaterEngine {
    public static void WAsVoid(class_310 arg0) {
       if (!jAsBoolean()) {
          if (I > 0 || !X.isEmpty()) {
-            Obf_5819aee9();
+            YAsVoid();
          }
       } else if (arg0.field_1687 != null && arg0.field_1724 != null && !arg0.method_1493()) {
          kAsVoid(arg0.field_1687);
@@ -207,7 +207,7 @@ public final class VolumetricWaterEngine {
 
    private static void kAsVoid(class_638 arg0) {
       if (Z != arg0) {
-         Obf_5819aee9();
+         YAsVoid();
          Z = arg0;
       }
    }
@@ -222,12 +222,12 @@ public final class VolumetricWaterEngine {
          } else {
             o[i] = Math.max(-6.0, o[i] - 9.8 * arg1);
             double d0 = e[i];
-            double PDoubleOps = O[i];
+            double d1 = O[i];
             double d2 = v[i];
             e[i] = e[i] + b[i] * arg1;
             O[i] = O[i] + o[i] * arg1;
             v[i] = v[i] + P[i] * arg1;
-            HAsVoid(i, d0, PDoubleOps, d2);
+            HAsVoid(i, d0, d1, d2);
          }
       }
 
@@ -251,20 +251,20 @@ public final class VolumetricWaterEngine {
                      for (int k1 = x[SAsInt(l, i1, j1)]; k1 >= 0; k1 = d[k1]) {
                         if (k1 != i2 && L[k1] == l && B[k1] == i1 && H[k1] == j1) {
                            double d3 = e[i2] - e[k1];
-                           double VoidPredicate3 = O[i2] - O[k1];
-                           double Obf_37bd83b7 = v[i2] - v[k1];
-                           double d6 = d3 * d3 + VoidPredicate3 * VoidPredicate3 + Obf_37bd83b7 * Obf_37bd83b7;
+                           double d4 = O[i2] - O[k1];
+                           double d5 = v[i2] - v[k1];
+                           double d6 = d3 * d3 + d4 * d4 + d5 * d5;
                            if (!(d6 <= 1.0E-10) && !(d6 > 0.0289)) {
                               if (++j > 48) {
                                  continue label106;
                               }
 
-                              double Obf_e9a65e8b = Math.sqrt(d6);
-                              double d8 = Obf_e9a65e8b < 0.1 ? (0.1 - Obf_e9a65e8b) * 0.22 : -(Obf_e9a65e8b - 0.1) * 0.014 * (1.0 - Obf_e9a65e8b / 0.17);
-                              double d9 = d8 / Obf_e9a65e8b;
+                              double d7 = Math.sqrt(d6);
+                              double d8 = d7 < 0.1 ? (0.1 - d7) * 0.22 : -(d7 - 0.1) * 0.014 * (1.0 - d7 / 0.17);
+                              double d9 = d8 / d7;
                               Q[i2] = Q[i2] + d3 * d9;
-                              y[i2] = y[i2] + VoidPredicate3 * d9;
-                              J[i2] = J[i2] + Obf_37bd83b7 * d9;
+                              y[i2] = y[i2] + d4 * d9;
+                              J[i2] = J[i2] + d5 * d9;
                            }
                         }
                      }
@@ -349,47 +349,47 @@ public final class VolumetricWaterEngine {
 
                for (class_238 class_238 : list) {
                   double d0 = 0.0352;
-                  double PDoubleOps = class_238.field_1323 + class_2338.method_10263() - d0;
+                  double d1 = class_238.field_1323 + class_2338.method_10263() - d0;
                   double d2 = class_238.field_1320 + class_2338.method_10263() + d0;
                   double d3 = class_238.field_1322 + class_2338.method_10264() - d0;
-                  double VoidPredicate3 = class_238.field_1325 + class_2338.method_10264() + d0;
-                  double Obf_37bd83b7 = class_238.field_1321 + class_2338.method_10260() - d0;
+                  double d4 = class_238.field_1325 + class_2338.method_10264() + d0;
+                  double d5 = class_238.field_1321 + class_2338.method_10260() - d0;
                   double d6 = class_238.field_1324 + class_2338.method_10260() + d0;
-                  if (!(e[arg0] <= PDoubleOps) && !(e[arg0] >= d2) && !(O[arg0] <= d3) && !(O[arg0] >= VoidPredicate3) && !(v[arg0] <= Obf_37bd83b7) && !(v[arg0] >= d6)) {
-                     byte AuraEffectDispatcher = 0;
-                     double Obf_e9a65e8b = e[arg0] - PDoubleOps;
+                  if (!(e[arg0] <= d1) && !(e[arg0] >= d2) && !(O[arg0] <= d3) && !(O[arg0] >= d4) && !(v[arg0] <= d5) && !(v[arg0] >= d6)) {
+                     byte b0 = 0;
+                     double d7 = e[arg0] - d1;
                      double d8 = d2 - e[arg0];
-                     if (d8 < Obf_e9a65e8b) {
-                        Obf_e9a65e8b = d8;
-                        AuraEffectDispatcher = 1;
+                     if (d8 < d7) {
+                        d7 = d8;
+                        b0 = 1;
                      }
 
                      d8 = O[arg0] - d3;
-                     if (d8 < Obf_e9a65e8b) {
-                        Obf_e9a65e8b = d8;
-                        AuraEffectDispatcher = 2;
+                     if (d8 < d7) {
+                        d7 = d8;
+                        b0 = 2;
                      }
 
-                     d8 = VoidPredicate3 - O[arg0];
-                     if (d8 < Obf_e9a65e8b) {
-                        Obf_e9a65e8b = d8;
-                        AuraEffectDispatcher = 3;
+                     d8 = d4 - O[arg0];
+                     if (d8 < d7) {
+                        d7 = d8;
+                        b0 = 3;
                      }
 
-                     d8 = v[arg0] - Obf_37bd83b7;
-                     if (d8 < Obf_e9a65e8b) {
-                        Obf_e9a65e8b = d8;
-                        AuraEffectDispatcher = 4;
+                     d8 = v[arg0] - d5;
+                     if (d8 < d7) {
+                        d7 = d8;
+                        b0 = 4;
                      }
 
                      d8 = d6 - v[arg0];
-                     if (d8 < Obf_e9a65e8b) {
-                        AuraEffectDispatcher = 5;
+                     if (d8 < d7) {
+                        b0 = 5;
                      }
 
-                     switch (AuraEffectDispatcher) {
+                     switch (b0) {
                         case 0:
-                           e[arg0] = PDoubleOps - 1.0E-4;
+                           e[arg0] = d1 - 1.0E-4;
                            b[arg0] = Math.min(0.0, b[arg0]) * 0.15;
                            break;
                         case 1:
@@ -401,13 +401,13 @@ public final class VolumetricWaterEngine {
                            o[arg0] = Math.min(0.0, o[arg0]) * 0.08;
                            break;
                         case 3:
-                           O[arg0] = VoidPredicate3 + 1.0E-4;
+                           O[arg0] = d4 + 1.0E-4;
                            o[arg0] = Math.max(0.0, o[arg0]) * 0.08;
                            b[arg0] = b[arg0] * 0.97;
                            P[arg0] = P[arg0] * 0.97;
                            break;
                         case 4:
-                           v[arg0] = Obf_37bd83b7 - 1.0E-4;
+                           v[arg0] = d5 - 1.0E-4;
                            P[arg0] = Math.min(0.0, P[arg0]) * 0.15;
                            break;
                         case 5:
@@ -434,7 +434,7 @@ public final class VolumetricWaterEngine {
       P[arg0] = P[i];
    }
 
-   public static void Obf_5819aee9() {
+   public static void YAsVoid() {
       int had = !X.isEmpty() ? 1 : 0;
       I = 0;
       n = 0L;
@@ -444,7 +444,7 @@ public final class VolumetricWaterEngine {
       S.clear();
       Z = null;
       if (had != 0) {
-         WetReflectionEffect.Obf_863015af();
+         WetReflectionEffect.TAsVoid();
       }
 
       DropletSurfaceRenderer.EAsVoid();

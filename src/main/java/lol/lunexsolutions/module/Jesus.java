@@ -1,7 +1,9 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
-import lol.lunexsolutions.ModuleKeyBinding;
+import lol.lunexsolutions.r6;
 import java.util.Set;
 import net.minecraft.class_1941;
 import net.minecraft.class_2338;
@@ -32,12 +34,12 @@ public final class Jesus extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(508) != 13734256) {
+         throw new AuthorizationChangedException();
       } else {
          this.b = -9223372036854775808L;
          this.G = false;
-         ClientLog.XVoidOps("Jesus", "Enabled: water surfaces only; sneak and long falls retain normal swimming");
+         ClientLog.XAsVoid("Jesus", "Enabled: water surfaces only; sneak and long falls retain normal swimming");
       }
    }
 
@@ -45,7 +47,7 @@ public final class Jesus extends Module {
    public void onDisable() {
       this.b = -9223372036854775808L;
       this.G = false;
-      ClientLog.XVoidOps("Jesus", "Released water support; native collision restored");
+      ClientLog.XAsVoid("Jesus", "Released water support; native collision restored");
    }
 
    @Override
@@ -55,13 +57,13 @@ public final class Jesus extends Module {
       } else if (!this.CAsBoolean()) {
          return "Paused; native water movement";
       } else {
-         return this.b != -9223372036854775808L && Lunexheadles.field_1687.method_75260() - this.b <= 1L ? "Walking on water" : "Approach the water surface from above";
+         return this.b != -9223372036854775808L && mc.field_1687.method_75260() - this.b <= 1L ? "Walking on water" : "Approach the water surface from above";
       }
    }
 
    private boolean CAsBoolean() {
-      if (this.isInGame() && ModuleKeyBinding.VAsBoolean()) {
-         class_746 class_746 = Lunexheadles.field_1724;
+      if (this.isInGame() && r6.VAsBoolean()) {
+         class_746 class_746 = mc.field_1724;
          if (!class_746.method_7325()
             && !class_746.method_5765()
             && !class_746.method_6128()
@@ -72,7 +74,7 @@ public final class Jesus extends Module {
             && !class_746.method_6101()
             && !class_746.method_5771()
             && !class_746.method_5715()
-            && !Lunexheadles.field_1690.field_1832.method_1434()
+            && !mc.field_1690.field_1832.method_1434()
             && !(class_746.field_6017 > 3.0)) {
             Fly fly = Fly.bAsFly();
             AirStuck airstuck = AirStuck.zAsAirStuck();
@@ -91,7 +93,7 @@ public final class Jesus extends Module {
       if (jesus != null && jesus.isRuntimeActive()) {
          try {
             if (arg1 == getMc().field_1687
-               && arg3.method_32480() == Lunexheadles.field_1724
+               && arg3.method_32480() == mc.field_1724
                && arg0.method_26204() instanceof class_2404
                && arg4.method_1110()
                && !arg3.method_16193()
@@ -105,10 +107,10 @@ public final class Jesus extends Module {
                      if (!arg3.method_16192(class_265, arg2, false)) {
                         return arg4;
                      } else {
-                        jesus.b = Lunexheadles.field_1687.method_75260();
+                        jesus.b = mc.field_1687.method_75260();
                         if (!jesus.G) {
                            jesus.G = true;
-                           ClientLog.XVoidOps("Jesus", "Water support active AtEStateHelper native fluid height; no forced motion or extra packets");
+                           ClientLog.XAsVoid("Jesus", "Water support active at native fluid height; no forced motion or extra packets");
                         }
 
                         return class_265;

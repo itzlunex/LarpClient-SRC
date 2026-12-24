@@ -18,7 +18,7 @@ public class PlayerListHudRenderMixin {
 
    @Inject(
       method = {"method_1919(Lnet/minecraft/class_332;ILnet/minecraft/class_269;Lnet/minecraft/class_266;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void k(class_332 arg1, int arg2, class_269 arg3, class_266 arg4, CallbackInfo arg5) {
       GUIAnimation guianimation = GUIAnimation.kAsGUIAnimation();
@@ -31,7 +31,7 @@ public class PlayerListHudRenderMixin {
 
    @Inject(
       method = {"method_1919(Lnet/minecraft/class_332;ILnet/minecraft/class_269;Lnet/minecraft/class_266;)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void n(class_332 arg1, int arg2, class_269 arg3, class_266 arg4, CallbackInfo arg5) {
       if (this.w) {

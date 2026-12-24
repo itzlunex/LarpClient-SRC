@@ -4,10 +4,10 @@ import lol.lunexsolutions.ChunkLightCapture;
 import lol.lunexsolutions.FindingZoneBounds;
 import lol.lunexsolutions.GrowthClueSummary;
 import lol.lunexsolutions.ThemeSettings;
-import lol.lunexsolutions.Ae;
-import lol.lunexsolutions.PetUniformBinder;
-import lol.lunexsolutions.MapUtils;
-import lol.lunexsolutions.BlockStateReachProbe;
+import lol.lunexsolutions.ae;
+import lol.lunexsolutions.u;
+import lol.lunexsolutions.wl;
+import lol.lunexsolutions.xc;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -20,9 +20,9 @@ import net.minecraft.class_243;
 import net.minecraft.class_2680;
 import net.minecraft.class_2818;
 
-public final class SusChunkFinder extends ModuleNumberSeting {
+public final class SusChunkFinder extends sf {
    private final NumberSetting u = this.addSetting(
-      new NumberSetting("Max Scan Y", "Highest growth/light height to inspect, capped AtEStateHelper Y60", 48.0, -64.0, 60.0, 1.0)
+      new NumberSetting("Max Scan Y", "Highest growth/light height to inspect, capped at Y60", 48.0, -64.0, 60.0, 1.0)
    );
    private final NumberSetting s = this.addSetting(
       new NumberSetting("Min Mature Clusters", "Visible mature amethyst required per chunk; natural geodes can match", 8.0, 1.0, 128.0, 1.0)
@@ -36,23 +36,23 @@ public final class SusChunkFinder extends ModuleNumberSeting {
       new BooleanSetting("Amethyst Light", "Received amethyst light and low-light peaks, including hidden block clues", true)
    );
    private final BooleanSetting F = this.addSetting(new BooleanSetting("Kelp", "Tall or max-age kelp columns", true));
-   private final BooleanSetting J = this.addSetting(new BooleanSetting("Bamboo", "Bamboo columns AtEStateHelper least 12 blocks tall", true));
+   private final BooleanSetting J = this.addSetting(new BooleanSetting("Bamboo", "Bamboo columns at least 12 blocks tall", true));
    private final BooleanSetting E = this.addSetting(new BooleanSetting("Berries", "Fully mature sweet berry bushes", true));
-   private final BooleanSetting V = this.addSetting(new BooleanSetting("Vines", "Hanging vines AtEStateHelper least 7 blocks long", true));
-   private final BooleanSetting c = this.addSetting(new BooleanSetting("Dripstone", "Downward spikes AtEStateHelper least 5 blocks long", true));
+   private final BooleanSetting V = this.addSetting(new BooleanSetting("Vines", "Hanging vines at least 7 blocks long", true));
+   private final BooleanSetting c = this.addSetting(new BooleanSetting("Dripstone", "Downward spikes at least 5 blocks long", true));
    private final BooleanSetting L = this.addSetting(new BooleanSetting("Smart Mode", "Combine neighbouring clue chunks into scored zones", true));
    private final NumberSetting i = this.addSetting(new NumberSetting("Merge Radius", "Chunk distance linking clues into zones", 1.0, 1.0, 4.0, 1.0));
    private final BooleanSetting W = this.addSetting(new BooleanSetting("Centroid Marker", "Show the centre of qualifying zones", true));
    private GrowthClueSummary D = GrowthClueSummary.EMPTY;
    private List<FindingZoneBounds.Type_c> U = List.of();
    private final Set<Long> w = new HashSet<>();
-   private lol.lunexsolutions.PetSparkleField P;
+   private lol.lunexsolutions.s P;
    private int Q;
    private class_2818 f;
 
    public SusChunkFinder() {
       super("SusChunkFinder", "Mark possible player activity from growth and light clues");
-      ChunkLightCapture.EmptyActionMarker();
+      ChunkLightCapture.CAsVoid();
 
       for (Setting setting : this.detectionSettings()) {
          setting.onChanged(arg1 -> this.sAsVoid("detection changed"));
@@ -81,7 +81,7 @@ public final class SusChunkFinder extends ModuleNumberSeting {
          || arg0.method_27852(class_2246.field_27162);
    }
 
-   private boolean TAsBoolean(PetUniformBinder.Type_o arg1) {
+   private boolean TAsBoolean(u.Type_o arg1) {
       return switch (arg1) {
          case KELP -> this.F.getValue();
          case BAMBOO -> this.J.getValue();
@@ -93,7 +93,7 @@ public final class SusChunkFinder extends ModuleNumberSeting {
 
    @Override
    protected boolean candidate(class_2680 arg1) {
-      return pAsBoolean(arg1) || lol.lunexsolutions.PetUniformBinder.gAsBoolean(arg1);
+      return pAsBoolean(arg1) || lol.lunexsolutions.u.gAsBoolean(arg1);
    }
 
    @Override
@@ -146,7 +146,7 @@ public final class SusChunkFinder extends ModuleNumberSeting {
    protected void count(class_2680 arg1, int arg2) {
       if (arg2 >= this.minimumY() && arg2 <= this.maximumY()) {
          if (arg1.method_27852(class_2246.field_27161)) {
-            this.PlayerActionHandler(arg2);
+            this.OAsVoid(arg2);
          } else if (pAsBoolean(arg1)) {
             this.gAsVoid();
          }
@@ -170,21 +170,21 @@ public final class SusChunkFinder extends ModuleNumberSeting {
    protected void scanBlock(class_2818 arg1, class_2680 arg2, int arg3, int arg4, int arg5) {
       if (arg4 >= this.minimumY() && arg4 <= this.maximumY()) {
          this.count(arg2, arg4);
-         if (lol.lunexsolutions.PetUniformBinder.gAsBoolean(arg2) || this.I.getValue() && this.D.light() < 16) {
+         if (lol.lunexsolutions.u.gAsBoolean(arg2) || this.I.getValue() && this.D.light() < 16) {
             class_2338 class_2338 = new class_2338(arg1.method_12004().method_8326() + arg3, arg4, arg1.method_12004().method_8328() + arg5);
             if (this.I.getValue()
                && this.D.light() < 16
                && this.P != null
                && (
-                  lol.lunexsolutions.PetUniformBinder.DAsBoolean(arg2, this.P.OAsInt(class_2338.method_10263(), arg4, class_2338.method_10260()), class_2338, this::nAsBlockState)
-                     || BlockStateReachProbe.qAsBoolean(class_2338, var1x -> this.P.OAsInt(var1x.method_10263(), var1x.method_10264(), var1x.method_10260()), this::nAsBlockState)
+                  lol.lunexsolutions.u.DAsBoolean(arg2, this.P.OAsInt(class_2338.method_10263(), arg4, class_2338.method_10260()), class_2338, this::nAsBlockState)
+                     || xc.qAsBoolean(class_2338, var1x -> this.P.OAsInt(var1x.method_10263(), var1x.method_10264(), var1x.method_10260()), this::nAsBlockState)
                )) {
                this.D = this.D.plus(new GrowthClueSummary(1, 0, 0, 0, 0, 0));
                this.Q = arg4;
             }
 
-            if (lol.lunexsolutions.PetUniformBinder.gAsBoolean(arg2)) {
-               PetUniformBinder.Type_o u$type_o = lol.lunexsolutions.PetUniformBinder.IAsU_Type_o(arg2, class_2338, this::nAsBlockState);
+            if (lol.lunexsolutions.u.gAsBoolean(arg2)) {
+               u.Type_o u$type_o = lol.lunexsolutions.u.IAsU_Type_o(arg2, class_2338, this::nAsBlockState);
                if (u$type_o != null && this.TAsBoolean(u$type_o)) {
                   this.D = this.D.plus(switch (u$type_o) {
                      case KELP -> new GrowthClueSummary(0, 1, 0, 0, 0, 0);
@@ -201,13 +201,13 @@ public final class SusChunkFinder extends ModuleNumberSeting {
    }
 
    @Override
-   protected MapUtils.Type_v evidence() {
-      MapUtils.Type_v MapUtils$type_v = super.evidence();
-      return new MapUtils.Type_v(MapUtils$type_v.mature(), MapUtils$type_v.buds(), 0, this.Q == -2147483648 ? MapUtils$type_v.sampleY() : this.Q, Ae.EMPTY, this.D, List.of());
+   protected wl.Type_v evidence() {
+      wl.Type_v wl$type_v = super.evidence();
+      return new wl.Type_v(wl$type_v.mature(), wl$type_v.buds(), 0, this.Q == -2147483648 ? wl$type_v.sampleY() : this.Q, ae.EMPTY, this.D, List.of());
    }
 
    @Override
-   protected boolean qualifies(MapUtils.Type_v arg1) {
+   protected boolean qualifies(wl.Type_v arg1) {
       return arg1.matureAmethyst(this.s.getValue().intValue(), this.H.getValue().intValue()) || arg1.sus().score() >= this.rAsInt();
    }
 
@@ -222,7 +222,7 @@ public final class SusChunkFinder extends ModuleNumberSeting {
 
    @Override
    protected void afterScan() {
-      Map<Long, MapUtils.Type_v> map = this.FAsWl().MapUtils();
+      Map<Long, wl.Type_v> map = this.FAsWl().EAsMap();
       HashSet hashset = new HashSet();
       map.forEach((var2xx, var3x) -> {
          if (var3x.sus().score() > 0 || this.qualifies(var3x)) {
@@ -234,15 +234,15 @@ public final class SusChunkFinder extends ModuleNumberSeting {
       for (Object _o : FindingZoneBounds.HAsList(hashset, this.zoneRadius())) {
          FindingZoneBounds.Type_c findingzonebounds$type_c = (FindingZoneBounds.Type_c)_o;
          GrowthClueSummary growthcluesummary = GrowthClueSummary.EMPTY;
-         byte AuraEffectDispatcher = 0;
+         byte b0 = 0;
 
          for (long i : findingzonebounds$type_c.members()) {
-            MapUtils.Type_v MapUtils$type_v = map.get(i);
-            growthcluesummary = growthcluesummary.plus(MapUtils$type_v.sus());
-            AuraEffectDispatcher |= (byte)(this.qualifies(MapUtils$type_v) ? 1 : 0);
+            wl.Type_v wl$type_v = map.get(i);
+            growthcluesummary = growthcluesummary.plus(wl$type_v.sus());
+            b0 |= (byte)(this.qualifies(wl$type_v) ? 1 : 0);
          }
 
-         int k = AuraEffectDispatcher == 0 && growthcluesummary.score() < this.rAsInt() ? 0 : 1;
+         int k = b0 == 0 && growthcluesummary.score() < this.rAsInt() ? 0 : 1;
 
          for (long j : findingzonebounds$type_c.members()) {
             this.jAsVoid(j, map.get(j), k != 0);
@@ -262,7 +262,7 @@ public final class SusChunkFinder extends ModuleNumberSeting {
    }
 
    @Override
-   protected void drawEvidence(class_1923 arg1, MapUtils.Type_v arg2, ThemeSettings arg3, int arg4) {
+   protected void drawEvidence(class_1923 arg1, wl.Type_v arg2, ThemeSettings arg3, int arg4) {
       if (this.L.getValue() && this.W.getValue()) {
          for (FindingZoneBounds.Type_c findingzonebounds$type_c : this.U) {
             if (findingzonebounds$type_c.members().contains(arg1.method_8324())) {
@@ -281,7 +281,7 @@ public final class SusChunkFinder extends ModuleNumberSeting {
    }
 
    @Override
-   protected String describe(MapUtils.Type_v arg1) {
+   protected String describe(wl.Type_v arg1) {
       return arg1.sus().score() > 0 ? arg1.sus().describe() : arg1.mature() + " mature, " + arg1.buds() + " buds (" + arg1.maturePercent() + "% mature)";
    }
 

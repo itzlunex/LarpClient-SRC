@@ -1,11 +1,13 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.EffectDrawBuffers;
 import lol.lunexsolutions.GlyphAtlas;
-import lol.lunexsolutions.AutoCloseableResource;
-import lol.lunexsolutions.Obf_fb0f88b2;
-import lol.lunexsolutions.JDoubleOps;
+import lol.lunexsolutions.bd;
+import lol.lunexsolutions.bg;
+import lol.lunexsolutions.mb;
 import java.util.ArrayList;
 import java.util.Random;
 import net.minecraft.class_12075;
@@ -40,11 +42,11 @@ public final class LineGlyphs extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(354) != 1105153648) {
+         throw new AuthorizationChangedException();
       } else {
          this.LAsVoid();
-         ClientLog.GenericVoidOps("LineGlyphs", "Enabled; bounded world-fixed glyphs, count={}", this.h.getValue());
+         ClientLog.GAsVoid("LineGlyphs", "Enabled; bounded world-fixed glyphs, count={}", this.h.getValue());
       }
    }
 
@@ -55,22 +57,22 @@ public final class LineGlyphs extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(355) == 1925411311) {
          if (this.isRuntimeActive() && this.isInGame()) {
             class_243 class_243 = this.getPlayer().method_73189();
             double d0;
             if (this.c != getMc().field_1687
                || this.G != this.getPlayer()
                || this.I != null
-                  && (((d0 = class_243.method_1025(this.I) - 256.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) <= 0 ? 1 : 0) == 0) {
+                  && RecoveredRuntimeOperations.m4((d0 = class_243.method_1025(this.I) - 256.0) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 464627024) == 0) {
                this.LAsVoid();
             }
 
             this.c = getMc().field_1687;
             this.G = this.getPlayer();
             this.I = class_243;
-            double PDoubleOps = JDoubleOps.dAsDouble();
-            this.x.removeIf(var2xx -> var2xx.TAsBoolean(PDoubleOps));
+            double d1 = mb.dAsDouble();
+            this.x.removeIf(var2xx -> var2xx.TAsBoolean(d1));
             int i = this.h.getValue().intValue();
 
             while (this.x.size() > i) {
@@ -86,11 +88,11 @@ public final class LineGlyphs extends Module {
                   (int)class_243.field_1351 + this.Q.nextInt(12),
                   (int)class_243.field_1350 + (int)(Math.cos(d3) * k)
                );
-               this.x.add(new LineGlyphs.Type_x(class_243x, this.Q.nextInt(7, 13), PDoubleOps, this.Q));
+               this.x.add(new LineGlyphs.Type_x(class_243x, this.Q.nextInt(7, 13), d1, this.Q));
             }
 
             for (LineGlyphs.Type_x lineglyphs$type_x : this.x) {
-               lineglyphs$type_x.NAsVoid(PDoubleOps, this.m.getValue(), this.Q);
+               lineglyphs$type_x.NAsVoid(d1, this.m.getValue(), this.Q);
             }
          } else {
             this.LAsVoid();
@@ -99,7 +101,7 @@ public final class LineGlyphs extends Module {
    }
 
    public boolean xAsBoolean(double arg1) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(356) == 2046198617) {
          if (this.isRuntimeActive() && this.isInGame() && this.c == getMc().field_1687) {
             int i = 0;
 
@@ -109,7 +111,7 @@ public final class LineGlyphs extends Module {
                for (int j = 1; j < lineglyphs$type_x.L.size() && d0 > 0.0; j++) {
                   int k = this.vAsInt(i + j * 180, arg1, d0 * (0.25 + (j - 1.0) / lineglyphs$type_x.L.size() / 1.75));
                   int l = this.vAsInt(i + (j + 1) * 180, arg1, d0 * (0.25 + (double)j / lineglyphs$type_x.L.size() / 1.75));
-                  if ((k | l) >>> 24 != 0 && lineglyphs$type_x.L.get(j - 1).method_1025(this.MovementInputVec(lineglyphs$type_x, j)) >= 1.0E-10) {
+                  if ((k | l) >>> 24 != 0 && lineglyphs$type_x.L.get(j - 1).method_1025(this.FAsVec3d(lineglyphs$type_x, j)) >= 1.0E-10) {
                      return true;
                   }
                }
@@ -126,37 +128,37 @@ public final class LineGlyphs extends Module {
       }
    }
 
-   private class_243 MovementInputVec(LineGlyphs.Type_x arg1, int arg2) {
+   private class_243 FAsVec3d(LineGlyphs.Type_x arg1, int arg2) {
       class_243 class_243 = arg1.L.get(arg2);
       return arg2 == arg1.L.size() - 1
          ? arg1.L
             .get(arg2 - 1)
-            .method_35590(class_243, Math.clamp(1.0 - (arg1.Y - JDoubleOps.LAsFloat() * (this.m.getValue() ? 1 : 2)) / Math.max(1.0, (double)arg1.b), 0.0, 1.0))
+            .method_35590(class_243, Math.clamp(1.0 - (arg1.Y - mb.LAsFloat() * (this.m.getValue() ? 1 : 2)) / Math.max(1.0, (double)arg1.b), 0.0, 1.0))
          : class_243;
    }
 
-   public void EmptyActionMarker(class_4587 arg1, EffectDrawBuffers arg2, class_12075 arg3, double arg4, boolean arg6) {
-      if (this.isEnabled() && true && this.isRuntimeActive() && this.c == getMc().field_1687) {
+   public void CAsVoid(class_4587 arg1, EffectDrawBuffers arg2, class_12075 arg3, double arg4, boolean arg6) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(357) == 2107427451 && this.isRuntimeActive() && this.c == getMc().field_1687) {
          GlyphAtlas glyphatlas = new GlyphAtlas(arg1, arg2, arg3);
          int i = 0;
 
          for (LineGlyphs.Type_x lineglyphs$type_x : this.x) {
             double d0 = lineglyphs$type_x.uAsDouble(arg4);
-            double PDoubleOps = (0.15 + 2.85 * Math.clamp(1.0 - lineglyphs$type_x.o.method_1022(arg3.field_63078) / 20.0, 0.0, 1.0)) * 0.008;
+            double d1 = (0.15 + 2.85 * Math.clamp(1.0 - lineglyphs$type_x.o.method_1022(arg3.field_63078) / 20.0, 0.0, 1.0)) * 0.008;
 
             for (int j = 1; j < lineglyphs$type_x.L.size(); j++) {
                class_243 class_243 = lineglyphs$type_x.L.get(j - 1);
-               class_243 class_243x = this.MovementInputVec(lineglyphs$type_x, j);
+               class_243 class_243x = this.FAsVec3d(lineglyphs$type_x, j);
                int k = this.vAsInt(i + j * 180, arg4, d0 * (0.25 + (j - 1.0) / lineglyphs$type_x.L.size() / 1.75));
                int l = this.vAsInt(i + (j + 1) * 180, arg4, d0 * (0.25 + (double)j / lineglyphs$type_x.L.size() / 1.75));
                if (!arg6) {
-                  glyphatlas.aAsVoid(class_243, class_243x, PDoubleOps * 3.0, Obf_fb0f88b2.pAsInt(k, 0.35), Obf_fb0f88b2.pAsInt(l, 0.35));
+                  glyphatlas.aAsVoid(class_243, class_243x, d1 * 3.0, bg.pAsInt(k, 0.35), bg.pAsInt(l, 0.35));
                }
 
-               glyphatlas.aAsVoid(class_243, class_243x, PDoubleOps, k, l);
-               int i1 = Obf_fb0f88b2.xAsInt(k, k & 0xFF000000 | 16777215, 0.28);
-               int j1 = Obf_fb0f88b2.xAsInt(l, l & 0xFF000000 | 16777215, j == lineglyphs$type_x.L.size() - 1 ? 0.6 : 0.35);
-               glyphatlas.aAsVoid(class_243, class_243x, PDoubleOps * 0.42, i1, j1);
+               glyphatlas.aAsVoid(class_243, class_243x, d1, k, l);
+               int i1 = bg.xAsInt(k, k & 0xFF000000 | 16777215, 0.28);
+               int j1 = bg.xAsInt(l, l & 0xFF000000 | 16777215, j == lineglyphs$type_x.L.size() - 1 ? 0.6 : 0.35);
+               glyphatlas.aAsVoid(class_243, class_243x, d1 * 0.42, i1, j1);
             }
 
             i++;
@@ -166,9 +168,9 @@ public final class LineGlyphs extends Module {
 
    private int vAsInt(int arg1, double arg2, double arg4) {
       int i = this.d.pAsBoolean("Rainbow")
-         ? Obf_fb0f88b2.sAsInt((float)((arg2 * 0.1 + arg1 / 360.0) % 1.0), 1.0F, 1.0F)
-         : (this.d.pAsBoolean("Single") ? AutoCloseableResource.w : Obf_fb0f88b2.xAsInt(AutoCloseableResource.w, AutoCloseableResource.Q, 0.5 + 0.5 * Math.sin(arg2 * 2.0 + arg1 * 0.02)));
-      return Obf_fb0f88b2.Obf_fb0f88b2(i, arg4);
+         ? bg.sAsInt((float)((arg2 * 0.1 + arg1 / 360.0) % 1.0), 1.0F, 1.0F)
+         : (this.d.pAsBoolean("Single") ? bd.w : bg.xAsInt(bd.w, bd.Q, 0.5 + 0.5 * Math.sin(arg2 * 2.0 + arg1 * 0.02)));
+      return bg.XAsInt(i, arg4);
    }
 
    private static final class Type_x {

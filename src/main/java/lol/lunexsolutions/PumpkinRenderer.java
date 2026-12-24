@@ -42,14 +42,14 @@ public final class PumpkinRenderer {
          .withCull(true)
          .build();
       return class_1921.method_75940(
-         arg0 ? "lunex_pumpkin_emission" : "lunex_pumpkin",
+         arg0 ? "larp_pumpkin_emission" : "larp_pumpkin",
          class_12247.method_75927(renderpipeline)
             .method_75934("Sampler0", oAsIdentifier("models/halloween/pumpkin/" + (arg0 ? "emission.png" : "albedo.png")))
             .method_75938()
       );
    }
 
-   public static void GenericVoidOps() {
+   public static void GAsVoid() {
       if (Q == null || s != BloomQuality.J) {
          Q = null;
 
@@ -61,11 +61,11 @@ public final class PumpkinRenderer {
             class_3300.getResourceOrThrow(oAsIdentifier("models/halloween/pumpkin/albedo.png"));
             class_3300.getResourceOrThrow(oAsIdentifier("models/halloween/pumpkin/emission.png"));
             PumpkinMeshReader.Type_u pumpkinmeshreader$type_u = PumpkinMeshReader.XAsA7_Type_u(inputstream);
-            WorldLabelLayout.DAsVoid(FontPreset.method_73243());
+            WorldLabelLayout.DAsVoid(V.method_73243());
             WorldLabelLayout.DAsVoid(x.method_73243());
             Q = pumpkinmeshreader$type_u;
             s = BloomQuality.J;
-            ClientLog.XVoidOps(
+            ClientLog.XAsVoid(
                "Halloween",
                "Intact pumpkin ready: {} original triangles, {} static mesh groups, generation={}",
                pumpkinmeshreader$type_u.triangles(),
@@ -99,11 +99,11 @@ public final class PumpkinRenderer {
 
          for (int j = 0; j < aint.length; j++) {
             int k = j * 5;
-            int l = Obf_fb0f88b2.Obf_fb0f88b2(arg4 ? -9416661 : aint[j], arg2.pumpkin().alpha());
+            int l = bg.XAsInt(arg4 ? -9416661 : aint[j], arg2.pumpkin().alpha());
             class_4588.method_22918(matrix4f, afloat[k], afloat[k + 1], afloat[k + 2]).method_22913(afloat[k + 3], afloat[k + 4]).method_39415(l);
          }
 
-         Obf_258fd3b6.ItemStackHelper(arg4 ? "Halloween pumpkin emission triangles" : "Halloween pumpkin triangles", pumpkinmeshreader$type_l.triangles());
+         op.FAsVoid(arg4 ? "Halloween pumpkin emission triangles" : "Halloween pumpkin triangles", pumpkinmeshreader$type_l.triangles());
       }
    }
 

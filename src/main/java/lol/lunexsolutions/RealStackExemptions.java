@@ -24,10 +24,10 @@ public final class RealStackExemptions {
    private static Object U;
    private static boolean y;
 
-   public static void TextStyleHelper(class_1799 arg0, int arg1) {
+   public static void SAsVoid(class_1799 arg0, int arg1) {
       String s = Sha256Digest.DAsString(arg0);
-      RealStackExemptions.Type_z realstackexemptions$type_z = PetAnimationController.get(s);
-      PetAnimationController.put(
+      RealStackExemptions.Type_z realstackexemptions$type_z = E.get(s);
+      E.put(
          s,
          new RealStackExemptions.Type_z(
             Math.max(0, arg1) + (realstackexemptions$type_z == null ? 0 : realstackexemptions$type_z.count()), System.currentTimeMillis() + 10000L
@@ -44,7 +44,7 @@ public final class RealStackExemptions {
             if (i != 0) {
                t = s;
                M = 0L;
-               Aura.clear();
+               N.clear();
                f = FabricLoader.getInstance().getConfigDir().resolve("lunexsolutions/fake-spawner-real-stacks-v2-" + Sha256Digest.EAsString(t) + ".txt");
 
                try {
@@ -52,7 +52,7 @@ public final class RealStackExemptions {
                      for (String s1 : Files.readAllLines(f)) {
                         String[] astring = s1.split("\t");
                         if (astring.length == 4) {
-                           Aura.put(
+                           N.put(
                               Integer.parseInt(astring[0]),
                               new ItemProvenanceQuantity.Type_h(astring[1], Integer.parseInt(astring[2]), Integer.parseInt(astring[3]))
                            );
@@ -88,7 +88,7 @@ public final class RealStackExemptions {
                }
             }
 
-            PetAnimationController.values().removeIf(var2x -> var2x.until() < i1);
+            E.values().removeIf(var2x -> var2x.until() < i1);
             int j1 = i == 0
                   && U == class_310.field_1724.field_7512
                   && y == flag
@@ -106,7 +106,7 @@ public final class RealStackExemptions {
                HashMap<Integer, ItemProvenanceQuantity.Type_h> hashmap1 = new HashMap<>();
                hashmap.forEach((var1x, var2x) -> {
                   String s2 = Sha256Digest.DAsString(var2x);
-                  ItemProvenanceQuantity.Type_h itemprovenancequantity$type_h2 = Aura.get(var1x);
+                  ItemProvenanceQuantity.Type_h itemprovenancequantity$type_h2 = N.get(var1x);
                   int l1 = Sha256Digest.RAsBoolean(var2x) ? var2x.method_7947() : 0;
                   if (l1 > 0 && itemprovenancequantity$type_h2 != null && itemprovenancequantity$type_h2.item().equals(s2)) {
                      l1 = Math.min(l1, itemprovenancequantity$type_h2.purchased());
@@ -115,7 +115,7 @@ public final class RealStackExemptions {
                   hashmap1.put(var1x, new ItemProvenanceQuantity.Type_h(s2, var2x.method_7947(), l1));
                });
                if (i != 0) {
-                  Aura.entrySet()
+                  N.entrySet()
                      .removeIf(
                         var1x -> !hashmap1.containsKey(var1x.getKey())
                            || !hashmap1.get(var1x.getKey()).item().equals(var1x.getValue().item())
@@ -124,13 +124,13 @@ public final class RealStackExemptions {
                }
 
                Map<Integer, ItemProvenanceQuantity.Type_h> map = ItemProvenanceQuantity.CAsMap(N, hashmap1, i == 0 && i1 < M);
-               PetAnimationController.values().removeIf(var2x -> var2x.until() < i1);
+               E.values().removeIf(var2x -> var2x.until() < i1);
 
                for (Entry<Integer, ItemProvenanceQuantity.Type_h> entry : new TreeMap<>(map).entrySet()) {
                   ItemProvenanceQuantity.Type_h itemprovenancequantity$type_h = entry.getValue();
-                  RealStackExemptions.Type_z realstackexemptions$type_z = PetAnimationController.get(itemprovenancequantity$type_h.item());
+                  RealStackExemptions.Type_z realstackexemptions$type_z = E.get(itemprovenancequantity$type_h.item());
                   if (realstackexemptions$type_z != null) {
-                     ItemProvenanceQuantity.Type_h itemprovenancequantity$type_h1 = Aura.get(entry.getKey());
+                     ItemProvenanceQuantity.Type_h itemprovenancequantity$type_h1 = N.get(entry.getKey());
                      int k = itemprovenancequantity$type_h.count()
                         - (
                            itemprovenancequantity$type_h1 != null && itemprovenancequantity$type_h1.item().equals(itemprovenancequantity$type_h.item())
@@ -149,9 +149,9 @@ public final class RealStackExemptions {
                            )
                         );
                         if (l == realstackexemptions$type_z.count()) {
-                           PetAnimationController.remove(itemprovenancequantity$type_h.item());
+                           E.remove(itemprovenancequantity$type_h.item());
                         } else {
-                           PetAnimationController.put(
+                           E.put(
                               itemprovenancequantity$type_h.item(),
                               new RealStackExemptions.Type_z(realstackexemptions$type_z.count() - l, realstackexemptions$type_z.until())
                            );
@@ -172,8 +172,8 @@ public final class RealStackExemptions {
             }
          } else {
             t = null;
-            Aura.clear();
-            PetAnimationController.clear();
+            N.clear();
+            E.clear();
             M = 0L;
             s = Map.of();
             U = null;
@@ -184,7 +184,7 @@ public final class RealStackExemptions {
    private static void IAsVoid() {
       try {
          Files.createDirectories(f.getParent());
-         List list = Aura.entrySet()
+         List list = N.entrySet()
             .stream()
             .filter(var0x -> var0x.getKey() < 1000 && var0x.getValue().purchased() > 0)
             .map(var0x -> var0x.getKey() + "\t" + var0x.getValue().item() + "\t" + var0x.getValue().count() + "\t" + var0x.getValue().purchased())
@@ -233,13 +233,13 @@ public final class RealStackExemptions {
                      FakeSpawnerTransaction.VAsList(i, j1, itemprovenancequantity$type_h.purchased(), itemprovenancequantity$type_h.count()),
                      () -> {
                         Sha256Digest.RAsVoid(arg0.field_1724.method_31548().method_5438(j1), true);
-                        Aura.put(
+                        N.put(
                            i,
                            new ItemProvenanceQuantity.Type_h(
                               itemprovenancequantity$type_h.item(), itemprovenancequantity$type_h.count() - itemprovenancequantity$type_h.purchased(), 0
                            )
                         );
-                        Aura.put(
+                        N.put(
                            j1,
                            new ItemProvenanceQuantity.Type_h(
                               itemprovenancequantity$type_h.item(), itemprovenancequantity$type_h.purchased(), itemprovenancequantity$type_h.purchased()

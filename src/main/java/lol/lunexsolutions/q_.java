@@ -20,19 +20,19 @@ public final class q_ extends GuiWidget {
          boolean flag = this.j.pAsBoolean(s);
          int k = this.k + j * i;
          int l = Math.max(1, i - 3);
-         int i1 = flag ? Mi.readableAccent(AutoCloseableResource.tAsInt(k), AutoCloseableResource.M | 0xFF000000) : AutoCloseableResource._Z | 0xFF000000;
-         int j1 = AutoCloseableResource.hAsBoolean() ? 7 : 5;
+         int i1 = flag ? mi.readableAccent(bd.tAsInt(k), bd.M | 0xFF000000) : bd._Z | 0xFF000000;
+         int j1 = bd.hAsBoolean() ? 7 : 5;
          if (flag) {
-            GuiDrawing.HAsVoid(arg1, k, this.x, l, this.F, j1, 5.0F, Obf_fb0f88b2.Obf_fb0f88b2(i1, 0.22));
+            GuiDrawing.HAsVoid(arg1, k, this.x, l, this.F, j1, 5.0F, bg.XAsInt(i1, 0.22));
          }
 
-         GuiDrawing.EmptyActionMarker(arg1, k, this.x, l, this.F, j1, i1);
-         GuiDrawing.wAsVoid(arg1, k, this.x, l, this.F, j1, flag ? i1 : AutoCloseableResource.A);
-         TextDrawing.NAsVoid(arg1, TextDrawing.zAsString(s, i - 9, TextDrawing.Type_s.HELP), k + 4, this.x + 6, Mi.controlInk(i1), TextDrawing.Type_s.HELP);
+         GuiDrawing.CAsVoid(arg1, k, this.x, l, this.F, j1, i1);
+         GuiDrawing.wAsVoid(arg1, k, this.x, l, this.F, j1, flag ? i1 : bd.A);
+         TextDrawing.NAsVoid(arg1, TextDrawing.zAsString(s, i - 9, TextDrawing.Type_s.HELP), k + 4, this.x + 6, mi.controlInk(i1), TextDrawing.Type_s.HELP);
       }
 
       if (this.y && this.Q) {
-         GuiDrawing.dAsVoid(arg1, this.k, this.x, this.V, this.F, AutoCloseableResource.hAsBoolean() ? 7 : 5);
+         GuiDrawing.dAsVoid(arg1, this.k, this.x, this.V, this.F, bd.hAsBoolean() ? 7 : 5);
       }
    }
 

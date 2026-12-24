@@ -46,7 +46,7 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
    private final Quaternionf z = new Quaternionf();
    private final Vector3f A = new Vector3f();
    private final TransformingVertexConsumer U = new TransformingVertexConsumer();
-   private final EmptyActionMarker[] n = new EmptyActionMarker[96];
+   private final dv[] n = new dv[96];
    private final double[] f = new double[96];
    private final RenderPipeline[][] P = new RenderPipeline[3][2];
    private EffectDrawBuffers L;
@@ -57,7 +57,7 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
    private boolean i;
    private int l;
 
-   public void Obf_863015af(r_ arg1, class_12075 arg2) {
+   public void TAsVoid(r_ arg1, class_12075 arg2) {
       this.l = this.GAsInt(arg1, arg2);
    }
 
@@ -91,12 +91,12 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
             && (
                !worldtextrenderer$type_d.worldAligned()
                   || Float.isFinite(worldtextrenderer$type_d.qx())
-                     && Float.isFinite(worldtextrenderer$type_d.MatrixStackHelper())
+                     && Float.isFinite(worldtextrenderer$type_d.qy())
                      && Float.isFinite(worldtextrenderer$type_d.qz())
                      && Float.isFinite(worldtextrenderer$type_d.qw())
                      && !(
                         worldtextrenderer$type_d.qx() * worldtextrenderer$type_d.qx()
-                              + worldtextrenderer$type_d.MatrixStackHelper() * worldtextrenderer$type_d.MatrixStackHelper()
+                              + worldtextrenderer$type_d.qy() * worldtextrenderer$type_d.qy()
                               + worldtextrenderer$type_d.qz() * worldtextrenderer$type_d.qz()
                               + worldtextrenderer$type_d.qw() * worldtextrenderer$type_d.qw()
                            < 1.0E-4F
@@ -111,9 +111,9 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
             worldtextrenderer$type_k.T = worldtextrenderer$type_d;
             worldtextrenderer$type_k.t = worldtextrenderer$type_o;
             double d0 = worldtextrenderer$type_d.x() - arg2.field_63078.field_1352;
-            double PDoubleOps = worldtextrenderer$type_d.y() - arg2.field_63078.field_1351;
+            double d1 = worldtextrenderer$type_d.y() - arg2.field_63078.field_1351;
             double d2 = worldtextrenderer$type_d.z() - arg2.field_63078.field_1350;
-            worldtextrenderer$type_k.K = d0 * d0 + PDoubleOps * PDoubleOps + d2 * d2;
+            worldtextrenderer$type_k.K = d0 * d0 + d1 * d1 + d2 * d2;
             this.c[this.R++] = worldtextrenderer$type_k;
          }
       }
@@ -132,10 +132,10 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
    }
 
    public void IAsVoid(class_4587 arg1, class_12075 arg2, boolean arg3) {
-      this.EmptyActionMarker(arg1, arg2, arg3, true, 1.0);
+      this.CAsVoid(arg1, arg2, arg3, true, 1.0);
    }
 
-   public void EmptyActionMarker(class_4587 arg1, class_12075 arg2, boolean arg3, boolean arg4, double arg5) {
+   public void CAsVoid(class_4587 arg1, class_12075 arg2, boolean arg3, boolean arg4, double arg5) {
       if (this.R != 0 && !this.i && this.L != null) {
          try {
             this.e = arg3 ? 1 : 0;
@@ -146,11 +146,11 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
                WorldTextRenderer.Type_d worldtextrenderer$type_d = worldtextrenderer$type_k.T;
                WorldTextRenderer.Type_o worldtextrenderer$type_o = worldtextrenderer$type_k.t;
                double d0 = worldtextrenderer$type_d.x() - arg2.field_63078.field_1352;
-               double PDoubleOps = worldtextrenderer$type_d.y() - arg2.field_63078.field_1351;
+               double d1 = worldtextrenderer$type_d.y() - arg2.field_63078.field_1351;
                double d2 = worldtextrenderer$type_d.z() - arg2.field_63078.field_1350;
                double d3 = Math.hypot(worldtextrenderer$type_o.width + 12, worldtextrenderer$type_o.height + 8) * 0.01890625 * worldtextrenderer$type_d.scale();
-               if (!(d0 * this.A.x + PDoubleOps * this.A.y + d2 * this.A.z < -d3)) {
-                  this.X.set(arg1.method_23760().method_23761()).translate((float)d0, (float)PDoubleOps, (float)d2);
+               if (!(d0 * this.A.x + d1 * this.A.y + d2 * this.A.z < -d3)) {
+                  this.X.set(arg1.method_23760().method_23761()).translate((float)d0, (float)d1, (float)d2);
                   this.mAsVoid(worldtextrenderer$type_d, arg2.field_63081);
                   float f = (float)(0.01890625 * Math.min(32.0, worldtextrenderer$type_d.scale()));
                   this.X.scale(f, -f, f).translate(0.0F, -worldtextrenderer$type_o.centerY, 0.0F);
@@ -159,13 +159,13 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
                   this.H = worldtextrenderer$type_o.height / 9.0F;
                   if (arg4) {
                      this.X.translate(1.0F, 1.0F, -0.03F);
-                     this.U.o = this.p = Obf_fb0f88b2.Obf_fb0f88b2(-15724520, (worldtextrenderer$type_d.color() >>> 24) / 255.0 * 0.65 * arg5);
+                     this.U.o = this.p = bg.XAsInt(-15724520, (worldtextrenderer$type_d.color() >>> 24) / 255.0 * 0.65 * arg5);
                      this.d = true;
                      worldtextrenderer$type_o.text.method_71801(this);
                      this.X.translate(-1.0F, -1.0F, 0.03F);
                   }
 
-                  this.U.o = this.p = Obf_fb0f88b2.Obf_fb0f88b2(worldtextrenderer$type_d.color(), (worldtextrenderer$type_d.color() >>> 24) / 255.0 * arg5);
+                  this.U.o = this.p = bg.XAsInt(worldtextrenderer$type_d.color(), (worldtextrenderer$type_d.color() >>> 24) / 255.0 * arg5);
                   this.d = false;
                   worldtextrenderer$type_o.text.method_71801(this);
                }
@@ -186,47 +186,47 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
       float f = (arg1.method_71829() + arg1.method_71831()) * 0.5F;
       float f1 = (arg1.method_71830() + arg1.method_71832()) * 0.5F;
       double d0 = this.v <= 0 ? 0.0 : Math.clamp((f + this.v * 0.5) / this.v, 0.0, 1.0);
-      double PDoubleOps = 1.0;
+      double d1 = 1.0;
       double d2 = 0.0;
       double d3 = 0.0;
-      double VoidPredicate3 = 0.0;
-      double Obf_37bd83b7 = 0.0;
+      double d4 = 0.0;
+      double d5 = 0.0;
       double d6 = 1.0;
-      double Obf_e9a65e8b = this.H;
+      double d7 = this.H;
       if (worldtextrenderer$type_c.kind() != 0) {
-         PDoubleOps = Math.clamp((worldtextrenderer$type_c.reveal() - d0 * 0.55) / 0.44999999999999996, 0.0, 1.0);
+         d1 = Math.clamp((worldtextrenderer$type_c.reveal() - d0 * 0.55) / 0.44999999999999996, 0.0, 1.0);
          d2 = Math.clamp((worldtextrenderer$type_c.exit() - d0 * 0.4) / 0.6, 0.0, 1.0);
-         double d8 = 1.0 - Math.pow(1.0 - PDoubleOps, 3.0);
+         double d8 = 1.0 - Math.pow(1.0 - d1, 3.0);
          if (worldtextrenderer$type_c.kind() == 1) {
-            double d9 = 1.0 + 2.2 * Math.pow(PDoubleOps - 1.0, 3.0) + 1.2 * Math.pow(PDoubleOps - 1.0, 2.0);
-            VoidPredicate3 = Obf_e9a65e8b * (7.0 * (1.0 - d8) + 0.7 * Math.sin(worldtextrenderer$type_c.time() * 2.4 - d0 * 6.0) * d8 - 10.0 * d2 * d2);
-            d3 = Obf_e9a65e8b * (d0 - 0.5) * 8.0 * d2 * d2;
-            Obf_37bd83b7 = (d0 - 0.5) * 0.6 * d2;
+            double d9 = 1.0 + 2.2 * Math.pow(d1 - 1.0, 3.0) + 1.2 * Math.pow(d1 - 1.0, 2.0);
+            d4 = d7 * (7.0 * (1.0 - d8) + 0.7 * Math.sin(worldtextrenderer$type_c.time() * 2.4 - d0 * 6.0) * d8 - 10.0 * d2 * d2);
+            d3 = d7 * (d0 - 0.5) * 8.0 * d2 * d2;
+            d5 = (d0 - 0.5) * 0.6 * d2;
             d6 = (0.4 + 0.6 * d9) * (1.0 - 0.3 * d2);
          } else {
-            d3 = Obf_e9a65e8b * -6.0 * (1.0 - d8);
-            VoidPredicate3 = Obf_e9a65e8b * (1.4 * Math.sin(worldtextrenderer$type_c.time() * 3.0 - d0 * 7.0) * d8 + 7.0 * d2 * d2);
+            d3 = d7 * -6.0 * (1.0 - d8);
+            d4 = d7 * (1.4 * Math.sin(worldtextrenderer$type_c.time() * 3.0 - d0 * 7.0) * d8 + 7.0 * d2 * d2);
          }
       }
 
-      double d11 = ODoubleOps.ODoubleOps(PDoubleOps) * (1.0 - ODoubleOps.ODoubleOps(d2));
+      double d11 = a1.OAsDouble(d1) * (1.0 - a1.OAsDouble(d2));
       if (d11 < 0.00392156862745098) {
          return false;
       } else {
          int i = this.p;
          if (!this.d && worldtextrenderer$type_c.accent() >>> 24 != 0) {
             double d10 = 0.5 - 0.5 * Math.cos(d0 * 2.4 - worldtextrenderer$type_c.time() * 1.2);
-            i = Obf_fb0f88b2.xAsInt(i, worldtextrenderer$type_c.accent() & 16777215 | i & 0xFF000000, d10 * 0.85);
+            i = bg.xAsInt(i, worldtextrenderer$type_c.accent() & 16777215 | i & 0xFF000000, d10 * 0.85);
          }
 
-         this.U.o = Obf_fb0f88b2.pAsInt(i, d11);
-         this.t.set(this.X).translate(f + (float)d3, f1 + (float)VoidPredicate3, 0.0F).rotateZ((float)Obf_37bd83b7).scale((float)d6).translate(-f, -f1, 0.0F);
+         this.U.o = bg.pAsInt(i, d11);
+         this.t.set(this.X).translate(f + (float)d3, f1 + (float)d4, 0.0F).rotateZ((float)d5).scale((float)d6).translate(-f, -f1, 0.0F);
          return true;
       }
    }
 
    private void mAsVoid(WorldTextRenderer.Type_d arg1, Quaternionfc arg2) {
-      this.X.rotate((Quaternionfc)(arg1.worldAligned() ? this.z.set(arg1.qx(), arg1.MatrixStackHelper(), arg1.qz(), arg1.qw()).normalize() : arg2));
+      this.X.rotate((Quaternionfc)(arg1.worldAligned() ? this.z.set(arg1.qx(), arg1.qy(), arg1.qz(), arg1.qw()).normalize() : arg2));
    }
 
    private void ZAsVoid(RuntimeException arg1) {
@@ -275,7 +275,7 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
             }
          }
 
-         ClientLog.GenericVoidOps("WorldText", "World glyph pipelines ready: normal, through walls, soft occlusion");
+         ClientLog.GAsVoid("WorldText", "World glyph pipelines ready: normal, through walls, soft occlusion");
       }
 
       if (this.L == null) {
@@ -320,19 +320,19 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
       }
    }
 
-   public void jAsVoid(class_4587 arg1, class_12075 arg2, r_ arg3, PDoubleOps arg4, boolean arg5) {
+   public void jAsVoid(class_4587 arg1, class_12075 arg2, r_ arg3, d1 arg4, boolean arg5) {
       if ((!this.i || this.T != BloomQuality.J) && (!arg5 || arg4.H && !(arg4.A <= 0.0))) {
-         long i = Obf_258fd3b6.RAsLong();
+         long i = op.RAsLong();
 
          try {
             this.UAsVoid();
             int j = this.l;
-            if (arg4.a == PDoubleOps.Type_f.SOFT_OCCLUSION) {
+            if (arg4.a == d1.Type_f.SOFT_OCCLUSION) {
                this.e = 2;
                this.oAsVoid(arg1, arg2, arg3, arg4, arg5, j, 0.18);
             }
 
-            this.e = arg4.a == PDoubleOps.Type_f.THROUGH_WALLS ? 1 : 0;
+            this.e = arg4.a == d1.Type_f.THROUGH_WALLS ? 1 : 0;
             this.oAsVoid(arg1, arg2, arg3, arg4, arg5, j, 1.0);
          } catch (RuntimeException runtimeexception) {
             this.i = true;
@@ -345,7 +345,7 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
             ClientLog.lAsVoid("WorldText", "World text render failed; isolated until resource reload or re-enable", runtimeexception);
          } finally {
             this.U.U = null;
-            Obf_258fd3b6.aAsVoid("WorldText", i);
+            op.aAsVoid("WorldText", i);
          }
       }
    }
@@ -353,91 +353,91 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
    private int GAsInt(r_ arg1, class_12075 arg2) {
       int i = 0;
       double d0 = Math.sin(arg1.O);
-      double PDoubleOps = Math.cos(arg1.O);
+      double d1 = Math.cos(arg1.O);
       class_243 class_243 = arg2.field_63078;
 
-      for (EmptyActionMarker EmptyActionMarker : arg1.cAsDvArray()) {
-         if (EmptyActionMarker.T && !(EmptyActionMarker.m < 0.00392156862745098)) {
-            double d2 = EmptyActionMarker.M + EmptyActionMarker.B;
-            double d3 = EmptyActionMarker.N + EmptyActionMarker.U;
-            double VoidPredicate3 = arg1.P + d2 * PDoubleOps + d3 * d0 - class_243.field_1352;
-            double Obf_37bd83b7 = arg1.g + EmptyActionMarker.A + EmptyActionMarker.f - class_243.field_1351;
-            double d6 = arg1.V + d3 * PDoubleOps - d2 * d0 - class_243.field_1350;
-            double Obf_e9a65e8b = VoidPredicate3 * VoidPredicate3 + Obf_37bd83b7 * Obf_37bd83b7 + d6 * d6;
+      for (dv dv : arg1.cAsDvArray()) {
+         if (dv.T && !(dv.m < 0.00392156862745098)) {
+            double d2 = dv.M + dv.B;
+            double d3 = dv.N + dv.U;
+            double d4 = arg1.P + d2 * d1 + d3 * d0 - class_243.field_1352;
+            double d5 = arg1.g + dv.A + dv.f - class_243.field_1351;
+            double d6 = arg1.V + d3 * d1 - d2 * d0 - class_243.field_1350;
+            double d7 = d4 * d4 + d5 * d5 + d6 * d6;
 
             int j;
-            for (j = i++; j > 0 && this.f[j - 1] < Obf_e9a65e8b; j--) {
+            for (j = i++; j > 0 && this.f[j - 1] < d7; j--) {
                this.f[j] = this.f[j - 1];
                this.n[j] = this.n[j - 1];
             }
 
-            this.f[j] = Obf_e9a65e8b;
-            this.n[j] = EmptyActionMarker;
+            this.f[j] = d7;
+            this.n[j] = dv;
          }
       }
 
       return i;
    }
 
-   private void oAsVoid(class_4587 arg1, class_12075 arg2, r_ arg3, PDoubleOps arg4, boolean arg5, int arg6, double arg7) {
+   private void oAsVoid(class_4587 arg1, class_12075 arg2, r_ arg3, d1 arg4, boolean arg5, int arg6, double arg7) {
       double d0 = Math.sin(arg3.O);
-      double PDoubleOps = Math.cos(arg3.O);
+      double d1 = Math.cos(arg3.O);
       class_243 class_243 = arg2.field_63078;
       this.A.set(0.0F, 0.0F, -1.0F).rotate(arg2.field_63081);
 
       for (int i = 0; i < arg6; i++) {
-         EmptyActionMarker EmptyActionMarker = this.n[i];
+         dv dv = this.n[i];
          double d2 = Math.sqrt(this.f[i]);
          if (!(d2 >= arg4.b)) {
-            double d3 = EmptyActionMarker.m * arg4.Y * arg7;
+            double d3 = dv.m * arg4.Y * arg7;
             if (arg4.N) {
-               double VoidPredicate3 = Math.min(arg4.I, arg4.b - 0.1);
-               d3 *= 1.0 - ODoubleOps.ODoubleOps((d2 - VoidPredicate3) / (arg4.b - VoidPredicate3));
+               double d4 = Math.min(arg4.I, arg4.b - 0.1);
+               d3 *= 1.0 - a1.OAsDouble((d2 - d4) / (arg4.b - d4));
             }
 
-            d3 *= ODoubleOps.ODoubleOps(d2 / 0.8);
+            d3 *= a1.OAsDouble(d2 / 0.8);
             if (arg5) {
                d3 *= arg4.A;
             }
             int j = switch (arg4.M) {
                case STATIC -> arg4.x;
-               case GRADIENT -> Obf_fb0f88b2.xAsInt(arg4.x, arg4.O, (Math.sin(EmptyActionMarker.j) + 1.0) * 0.5);
-               case RAINBOW -> Obf_fb0f88b2.sAsInt((float)((arg3.HAsDouble() * 0.035 + EmptyActionMarker.j / 6.283185307179586) % 1.0), 0.45F, 1.0F);
+               case GRADIENT -> bg.xAsInt(arg4.x, arg4.O, (Math.sin(dv.j) + 1.0) * 0.5);
+               case RAINBOW -> bg.sAsInt((float)((arg3.HAsDouble() * 0.035 + dv.j / 6.283185307179586) % 1.0), 0.45F, 1.0F);
             };
-            j = Obf_fb0f88b2.pAsInt(j, d3);
+            j = bg.pAsInt(j, d3);
             if (j >>> 24 >= 1) {
-               WorldTextRenderer.Type_o worldtextrenderer$type_o = this.LAsR9_Type_o(EmptyActionMarker.V);
-               double Obf_37bd83b7 = EmptyActionMarker.M + EmptyActionMarker.B;
-               double d6 = EmptyActionMarker.N + EmptyActionMarker.U;
-               double Obf_e9a65e8b = arg3.P + Obf_37bd83b7 * PDoubleOps + d6 * d0 - class_243.field_1352;
-               double d8 = arg3.g + EmptyActionMarker.A + EmptyActionMarker.f - class_243.field_1351;
-               double d9 = arg3.V + d6 * PDoubleOps - Obf_37bd83b7 * d0 - class_243.field_1350;
+               WorldTextRenderer.Type_o worldtextrenderer$type_o = this.LAsR9_Type_o(dv.V);
+               double d5 = dv.M + dv.B;
+               double d6 = dv.N + dv.U;
+               double d7 = arg3.P + d5 * d1 + d6 * d0 - class_243.field_1352;
+               double d8 = arg3.g + dv.A + dv.f - class_243.field_1351;
+               double d9 = arg3.V + d6 * d1 - d5 * d0 - class_243.field_1350;
                double d10 = Math.hypot(worldtextrenderer$type_o.width + 12, worldtextrenderer$type_o.height + 8)
                   * 0.01890625
                   * arg4.C
-                  * (1.0 + EmptyActionMarker.E * arg4.P)
-                  * EmptyActionMarker.F
+                  * (1.0 + dv.E * arg4.P)
+                  * dv.F
                   * 0.5;
-               if (!(Obf_e9a65e8b * this.A.x + d8 * this.A.y + d9 * this.A.z < -d10)) {
-                  this.X.set(arg1.method_23760().method_23761()).translate((float)Obf_e9a65e8b, (float)d8, (float)d9);
+               if (!(d7 * this.A.x + d8 * this.A.y + d9 * this.A.z < -d10)) {
+                  this.X.set(arg1.method_23760().method_23761()).translate((float)d7, (float)d8, (float)d9);
                   switch (arg4.E) {
                      case BILLBOARD:
                         this.X.rotate(arg2.field_63081);
                         break;
                      case Y_AXIS_BILLBOARD:
-                        this.X.rotateY((float)Math.atan2(-Obf_e9a65e8b, -d9));
+                        this.X.rotateY((float)Math.atan2(-d7, -d9));
                         break;
                      case FIXED:
-                        this.X.rotateY((float)EmptyActionMarker.h).rotateX((float)EmptyActionMarker.Y);
+                        this.X.rotateY((float)dv.h).rotateX((float)dv.Y);
                   }
 
-                  double d11 = arg4.p == lol.lunexsolutions.PDoubleOps.Type_q.STATIC ? 0.0 : EmptyActionMarker.x;
-                  this.X.rotateZ((float)(EmptyActionMarker.L + d11));
-                  float f = (float)(0.01890625 * arg4.C * (1.0 + EmptyActionMarker.E * arg4.P) * EmptyActionMarker.F);
+                  double d11 = arg4.p == lol.lunexsolutions.d1.Type_q.STATIC ? 0.0 : dv.x;
+                  this.X.rotateZ((float)(dv.L + d11));
+                  float f = (float)(0.01890625 * arg4.C * (1.0 + dv.E * arg4.P) * dv.F);
                   this.X.scale(f, -f, f).translate(0.0F, -worldtextrenderer$type_o.centerY, 0.0F);
                   if (arg4.h && !arg5) {
                      this.X.translate(2.0F, 2.0F, -0.03F);
-                     this.U.o = Obf_fb0f88b2.Obf_fb0f88b2(-15724520, (j >>> 24) / 255.0 * 0.5);
+                     this.U.o = bg.XAsInt(-15724520, (j >>> 24) / 255.0 * 0.5);
                      worldtextrenderer$type_o.text.method_71801(this);
                      this.X.translate(-2.0F, -2.0F, 0.03F);
                   }
@@ -474,7 +474,7 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
       }
    }
 
-   public void GenericVoidOps() {
+   public void GAsVoid() {
       if (this.L != null) {
          this.L.hAsVoid();
       }
@@ -508,7 +508,7 @@ public final class WorldTextRenderer implements AutoCloseable, class_11464 {
       double scale,
       int color,
       float qx,
-      float MatrixStackHelper,
+      float qy,
       float qz,
       float qw,
       boolean worldAligned,

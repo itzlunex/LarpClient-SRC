@@ -1,7 +1,7 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.AuraCombatState;
-import lol.lunexsolutions.ChunkRegionHelper;
+import lol.lunexsolutions.p5;
+import lol.lunexsolutions.pj;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.Queue;
 import java.util.concurrent.atomic.AtomicReferenceArray;
@@ -42,10 +42,10 @@ public abstract class ChunkRenderingDataPreparerMixin {
 
    @Inject(
       method = {"method_52834(ZLnet/minecraft/class_4184;Lnet/minecraft/class_4604;Ljava/util/List;Lit/unimi/dsi/fastutil/longs/LongOpenHashSet;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void G(CallbackInfo arg1) {
-      boolean flag = AuraCombatState.oAsBoolean();
+      boolean flag = p5.oAsBoolean();
       if (flag != this.Q) {
          this.method_52817();
       }
@@ -55,7 +55,7 @@ public abstract class ChunkRenderingDataPreparerMixin {
 
    @Inject(
       method = {"method_52833(ZLnet/minecraft/class_4184;Lnet/minecraft/class_243;Lit/unimi/dsi/fastutil/longs/LongOpenHashSet;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void q(boolean arg1, class_4184 arg2, class_243 arg3, LongOpenHashSet arg4, CallbackInfo arg5) {
       LongOpenHashSet longopenhashset = null;
@@ -81,17 +81,17 @@ public abstract class ChunkRenderingDataPreparerMixin {
 
    @Inject(
       method = {"method_52821(Lnet/minecraft/class_4184;Ljava/util/Queue;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void w(class_4184 arg1, Queue<class_762> arg2, CallbackInfo arg3) {
       LongOpenHashSet longopenhashset = this.E;
       if (longopenhashset != null && this.field_45623 != null && this.I != null) {
          class_5539 class_5539 = this.field_45623.method_52840();
-         ChunkRegionHelper.ChunkRegionHelper(longopenhashset, this.I, this.field_45623.method_52839(), class_5539.method_32891(), class_5539.method_31597(), var2xx -> {
+         pj.MAsVoid(longopenhashset, this.I, this.field_45623.method_52839(), class_5539.method_32891(), class_5539.method_31597(), var2xx -> {
             class_851 class_851 = this.field_45623.method_3323(class_4076.method_18677(var2xx).method_19767());
             if (class_851 != null) {
-               arg2.add(ChunkInfoInvoker.createNode(class_851, null, 0));
+               arg2.add(ChunkInfoInvoker.lunexCreateNode(class_851, null, 0));
             }
          });
          arg3.cancel();
@@ -100,7 +100,7 @@ public abstract class ChunkRenderingDataPreparerMixin {
 
    @Inject(
       method = {"method_52819(Lnet/minecraft/class_1923;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void s(CallbackInfo arg1) {
       if (this.Q) {
@@ -110,7 +110,7 @@ public abstract class ChunkRenderingDataPreparerMixin {
 
    @Inject(
       method = {"method_52826(Lnet/minecraft/class_769;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void M(class_769 arg1, CallbackInfo arg2) {
       this.E = null;

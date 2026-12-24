@@ -1,8 +1,8 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
 import lol.lunexsolutions.ClickGuiScreen;
-import lol.lunexsolutions.PetTrailRenderer;
-import lol.lunexsolutions.AnimationStateTracker;
+import lol.lunexsolutions.f;
+import lol.lunexsolutions.wz;
 import lol.lunexsolutions.module.WorldMenu;
 import net.minecraft.class_11246;
 import net.minecraft.class_310;
@@ -22,21 +22,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MinecraftClientMixin {
    @Inject(
       method = {"method_1507(Lnet/minecraft/class_437;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void U(class_437 arg1, CallbackInfo arg2) {
       class_437 class_437 = ((class_310)(Object)this).field_1755;
       if (class_437 != arg1) {
-         AnimationStateTracker AnimationStateTracker = f.pAsWz(class_437);
-         if (AnimationStateTracker != null) {
-            AnimationStateTracker.PlayerActionHandler();
+         wz wz = f.pAsWz(class_437);
+         if (wz != null) {
+            wz.OAsVoid();
          }
       }
    }
 
    @Inject(
       method = {"method_1507(Lnet/minecraft/class_437;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void O(class_437 arg1, CallbackInfo arg2) {
@@ -60,7 +60,7 @@ public abstract class MinecraftClientMixin {
 
       @Inject(
          method = {"method_3192"},
-         AtEStateHelper = {@At(
+         at = {@At(
             value = "INVOKE",
             shift = Shift.AFTER,
             target = "Lnet/minecraft/class_11246;method_70926()V"
@@ -72,7 +72,7 @@ public abstract class MinecraftClientMixin {
 
       @Inject(
          method = {"method_3192"},
-         AtEStateHelper = {@At(
+         at = {@At(
             value = "INVOKE",
             target = "Lnet/minecraft/class_11228;method_70890(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V"
          )}

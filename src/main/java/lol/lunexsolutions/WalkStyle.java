@@ -1,5 +1,7 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.module.Category;
 import lol.lunexsolutions.module.Emotes;
 import lol.lunexsolutions.module.ModeSetting;
@@ -41,19 +43,19 @@ public final class WalkStyle extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(509) == 1022149133) {
          this.N = this.isInGame() ? getMc().field_1724.method_5628() : -2147483648;
-         this.h = this.isInGame() && ((getMc().field_1690.method_31044().method_31034()) != 0 ? 1 : 0) == 0;
+         this.h = this.isInGame() && RecoveredRuntimeOperations.m4(getMc().field_1690.method_31044().method_31034(), 0, 1263380229) == 0;
       }
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(510) != 33222671) {
+         throw new AuthorizationChangedException();
       } else {
          this.onTick();
-         ClientLog.XVoidOps("WalkStyle", "Local articulated walking activated");
+         ClientLog.XAsVoid("WalkStyle", "Local articulated walking activated");
       }
    }
 

@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.CinematicQuality;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.EffectGeometryRenderer;
@@ -7,7 +9,7 @@ import lol.lunexsolutions.HalloweenWorldEffects;
 import lol.lunexsolutions.SharedRenderEffects;
 import lol.lunexsolutions.SkyEffectManager;
 import lol.lunexsolutions.WeaponTrailRenderer;
-import lol.lunexsolutions.EfectName;
+import lol.lunexsolutions.qn;
 import java.util.List;
 import net.minecraft.class_12075;
 import net.minecraft.class_310;
@@ -15,7 +17,7 @@ import net.minecraft.class_5636;
 import net.minecraft.class_8143;
 import net.minecraft.class_2874.class_12326;
 
-public final class Halloween extends Module implements EfectName {
+public final class Halloween extends Module implements qn {
    private static Halloween C;
    private final ModeSetting K = this.addSetting(new ModeSetting("Intensity", "A coordinated After Dark preset", "Balanced", "Subtle", "Balanced", "Cinematic"));
    private final BooleanSetting A = this.cAsBooleanSetting("Harvest Moon", "Amber moon and midnight atmosphere");
@@ -39,7 +41,7 @@ public final class Halloween extends Module implements EfectName {
             cAsVoid();
          }
 
-         ClientLog.GenericVoidOps("Halloween", "Intensity changed: {}", arg1);
+         ClientLog.GAsVoid("Halloween", "Intensity changed: {}", arg1);
       });
       this.k.onChanged(arg1 -> {
          if (this.v != null) {
@@ -57,12 +59,12 @@ public final class Halloween extends Module implements EfectName {
       });
       this.f.onChanged(arg1 -> {
          if (this.isRuntimeActive()) {
-            Obf_863015af();
+            TAsVoid();
          }
       });
       this.A.onChanged(arg1 -> {
          if (this.isRuntimeActive()) {
-            SkyEffectManager.RenderKStage();
+            SkyEffectManager.KAsVoid();
          }
       });
    }
@@ -88,21 +90,21 @@ public final class Halloween extends Module implements EfectName {
    }
 
    public static boolean bAsBoolean() {
-      return C != null && C.isEnabled() && true
+      return C != null && C.isEnabled() && RecoveredRuntimeOperations.m2(367) == 1432322355
          ? C != null && C.isRuntimeActive() && C.R.getValue() && SharedRenderEffects.ZAsBoolean("Halloween")
          : false;
    }
 
    public static boolean RAsBoolean() {
-      return C != null && C.isEnabled() && true ? C != null && C.isRuntimeActive() && C.f.getValue() : false;
+      return C != null && C.isEnabled() && RecoveredRuntimeOperations.m2(368) == 83768262 ? C != null && C.isRuntimeActive() && C.f.getValue() : false;
    }
 
    public static boolean vAsBoolean() {
-      return C != null && C.isEnabled() && true ? C != null && C.isOperational() && C.X.getValue() : false;
+      return C != null && C.isEnabled() && RecoveredRuntimeOperations.m2(369) == 1699731083 ? C != null && C.isOperational() && C.X.getValue() : false;
    }
 
    public static boolean OAsBoolean() {
-      if (C == null || !C.isEnabled() || false) {
+      if (C == null || !C.isEnabled() || RecoveredRuntimeOperations.m2(370) != 507830260) {
          return false;
       } else if (C != null && C.isRuntimeActive() && C.A.getValue()) {
          class_310 class_310 = getMc();
@@ -116,7 +118,7 @@ public final class Halloween extends Module implements EfectName {
    }
 
    public void kAsVoid(class_8143 arg1) {
-      if (this.isEnabled() && true && bAsBoolean()) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(371) == 448716321 && bAsBoolean()) {
          this.ZAsR7().fAsVoid(getMc(), arg1, this.fAsM7());
       }
    }
@@ -136,28 +138,28 @@ public final class Halloween extends Module implements EfectName {
 
    @Override
    public void tick(class_310 arg1) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(372) == 2136678507) {
          this.ZAsR7().aAsVoid(arg1, this.fAsM7(), this.k.getValue(), bAsBoolean());
       }
    }
 
    @Override
    public void prepare(float arg1, class_12075 arg2) {
-      if (this.isEnabled() && true && this.v != null) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(373) == 1589345074 && this.v != null) {
          this.v.EAsVoid(arg1, arg2, this.k.getValue(), bAsBoolean());
       }
    }
 
    @Override
    public void render(EffectGeometryRenderer arg1, boolean arg2) {
-      if (this.isEnabled() && true && this.v != null) {
-         this.v.TextStyleHelper(arg1, arg2, this.k.getValue(), bAsBoolean());
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(374) == 1568633968 && this.v != null) {
+         this.v.SAsVoid(arg1, arg2, this.k.getValue(), bAsBoolean());
       }
    }
 
    @Override
    public boolean glowing() {
-      return this.isEnabled() && true ? this.v != null && this.v.pAsBoolean(this.k.getValue(), bAsBoolean()) : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(375) == 285299032 ? this.v != null && this.v.pAsBoolean(this.k.getValue(), bAsBoolean()) : false;
    }
 
    @Override
@@ -169,7 +171,7 @@ public final class Halloween extends Module implements EfectName {
       WeaponTrailRenderer.LAsVoid();
    }
 
-   private static void Obf_863015af() {
+   private static void TAsVoid() {
       KillFX killfx = KillFX.aAsKillFX();
       if (killfx != null) {
          killfx.lAsVoid();
@@ -202,12 +204,12 @@ public final class Halloween extends Module implements EfectName {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(376) != 1241748221) {
+         throw new AuthorizationChangedException();
       } else {
          this.clear();
          this.PAsVoid();
-         ClientLog.GenericVoidOps("Halloween", "After Dark enabled: {}; sky, hit and finisher ownership is temporary", this.K.getValue());
+         ClientLog.GAsVoid("Halloween", "After Dark enabled: {}; sky, hit and finisher ownership is temporary", this.K.getValue());
       }
    }
 
@@ -215,12 +217,12 @@ public final class Halloween extends Module implements EfectName {
    public void onDisable() {
       this.clear();
       this.PAsVoid();
-      ClientLog.GenericVoidOps("Halloween", "After Dark disabled; seasonal state cleared, saved cosmetics retained");
+      ClientLog.GAsVoid("Halloween", "After Dark disabled; seasonal state cleared, saved cosmetics retained");
    }
 
    private void PAsVoid() {
       if (this.f.getValue()) {
-         Obf_863015af();
+         TAsVoid();
       }
 
       if (this.R.getValue()) {
@@ -228,7 +230,7 @@ public final class Halloween extends Module implements EfectName {
       }
 
       if (this.A.getValue()) {
-         SkyEffectManager.RenderKStage();
+         SkyEffectManager.KAsVoid();
       }
    }
 }

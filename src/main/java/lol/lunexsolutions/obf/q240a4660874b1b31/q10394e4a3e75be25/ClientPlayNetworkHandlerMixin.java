@@ -18,7 +18,7 @@ public abstract class ClientPlayNetworkHandlerMixin {
 
    @Inject(
       method = {"method_38539(IILnet/minecraft/class_6603;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void k(int arg1, int arg2, class_6603 arg3, CallbackInfo arg4) {
       FakeSpawnerController fakespawnercontroller = FakeSpawnerController.ZAsMa();

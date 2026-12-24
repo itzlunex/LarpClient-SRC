@@ -30,9 +30,9 @@ final class EmoteWheelRenderer {
 
    static double fAsDouble(double arg0, double arg2) {
       double d0 = Math.hypot(arg0, arg2);
-      double PDoubleOps = -arg2;
+      double d1 = -arg2;
       double d2 = Math.min(d0 - 38.0, 96.0 - d0);
-      double d3 = Math.min((PDoubleOps - arg0) / Math.sqrt(2.0), (PDoubleOps + arg0) / Math.sqrt(2.0)) - 2.0;
+      double d3 = Math.min((d1 - arg0) / Math.sqrt(2.0), (d1 + arg0) / Math.sqrt(2.0)) - 2.0;
       return Math.min(d2, d3);
    }
 
@@ -65,7 +65,7 @@ final class EmoteWheelRenderer {
             }
 
             A = emotewheelrenderer$type_o;
-            ClientLog.XVoidOps("Emotes", "Prepared wheel wedge AtEStateHelper {} pixels per GUI unit", i);
+            ClientLog.XAsVoid("Emotes", "Prepared wheel wedge at {} pixels per GUI unit", i);
          }
 
          return A;
@@ -76,8 +76,8 @@ final class EmoteWheelRenderer {
       EmoteWheelRenderer.Type_o emotewheelrenderer$type_o = lAsPz_Type_o();
       if (emotewheelrenderer$type_o == null) {
          double d0 = (arg1 - 1) * 3.141592653589793 / 2.0;
-         byte AuraEffectDispatcher = 67;
-         GuiTextureDrawing.RAsVoid(arg0, (int)Math.round(Math.cos(d0) * AuraEffectDispatcher), (int)Math.round(Math.sin(d0) * AuraEffectDispatcher), 22, arg4);
+         byte b0 = 67;
+         GuiTextureDrawing.RAsVoid(arg0, (int)Math.round(Math.cos(d0) * b0), (int)Math.round(Math.sin(d0) * b0), 22, arg4);
       } else {
          arg0.method_51448().pushMatrix();
 
@@ -97,7 +97,7 @@ final class EmoteWheelRenderer {
                emotewheelrenderer$type_o.j,
                emotewheelrenderer$type_o.p,
                emotewheelrenderer$type_o.j * 2,
-               AutoCloseableQg.iAsInt(arg4)
+               qg.iAsInt(arg4)
             );
             if (arg5 >>> 24 != 0) {
                arg0.method_25293(
@@ -113,7 +113,7 @@ final class EmoteWheelRenderer {
                   emotewheelrenderer$type_o.j,
                   emotewheelrenderer$type_o.p,
                   emotewheelrenderer$type_o.j * 2,
-                  AutoCloseableQg.iAsInt(arg5)
+                  qg.iAsInt(arg5)
                );
             }
          } finally {
@@ -141,12 +141,12 @@ final class EmoteWheelRenderer {
             for (int i = 0; i < this.j; i++) {
                for (int j = 0; j < this.p; j++) {
                   double d0 = EmoteWheelRenderer.T + (j + 0.5) / this.C;
-                  double PDoubleOps = -97.0 + (i + 0.5) / this.C;
-                  double d2 = EmoteWheelRenderer.fAsDouble(d0, PDoubleOps);
+                  double d1 = -97.0 + (i + 0.5) / this.C;
+                  double d2 = EmoteWheelRenderer.fAsDouble(d0, d1);
                   double d3 = this.zAsDouble(d2);
-                  double VoidPredicate3 = this.zAsDouble(d2) - this.zAsDouble(d2 - 1.1);
+                  double d4 = this.zAsDouble(d2) - this.zAsDouble(d2 - 1.1);
                   class_1011.method_61941(j, i, (int)Math.round(d3 * 255.0) << 24 | 16777215);
-                  class_1011.method_61941(j, i + this.j, (int)Math.round(Math.max(0.0, VoidPredicate3) * 255.0) << 24 | 16777215);
+                  class_1011.method_61941(j, i + this.j, (int)Math.round(Math.max(0.0, d4) * 255.0) << 24 | 16777215);
                }
             }
 

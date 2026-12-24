@@ -29,7 +29,7 @@ public abstract class LightmapTextureManagerMixin {
 
    @Inject(
       method = {"method_3313(F)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void H(float arg1, CallbackInfo arg2) {
       WorldColor worldcolor = WorldColor.FAsWorldColor();
@@ -47,7 +47,7 @@ public abstract class LightmapTextureManagerMixin {
 
    @WrapOperation(
       method = {"method_3313(F)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lcom/mojang/blaze3d/systems/RenderPass;setPipeline(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)V"
       )}

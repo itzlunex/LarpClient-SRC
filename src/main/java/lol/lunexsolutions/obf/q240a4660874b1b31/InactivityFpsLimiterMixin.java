@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class InactivityFpsLimiterMixin {
    @Inject(
       method = {"method_61937()I"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private void K(CallbackInfoReturnable<Integer> arg1) {

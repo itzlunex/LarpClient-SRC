@@ -1,11 +1,13 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.LunexSolutions;
-import lol.lunexsolutions.PlayerStateCheck;
+import lol.lunexsolutions.dq;
 import lol.lunexsolutions.l_;
-import lol.lunexsolutions.AuraCombatState;
-import lol.lunexsolutions.BoxIntersectResolve;
+import lol.lunexsolutions.p5;
+import lol.lunexsolutions.w7;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -59,7 +61,7 @@ public final class AimAssist extends Module {
          return "Vertical";
       }
    });
-   private final BoxIntersectResolve.Type_p z = new BoxIntersectResolve.Type_p();
+   private final w7.Type_p z = new w7.Type_p();
    private class_1657 b;
    private class_1657 q;
    private long C;
@@ -103,7 +105,7 @@ public final class AimAssist extends Module {
       } else if (class_310.field_1755 != null || class_310.method_18506() != null) {
          return "Paused: menu open";
       } else if (class_310.method_1569() && class_310.field_1729.method_1613()) {
-         if (class_310.method_1560() != class_310.field_1724 || AuraCombatState.AuraCombatState() != AuraCombatState.Type_u.NONE || PlayerStateCheck.YAsBoolean()) {
+         if (class_310.method_1560() != class_310.field_1724 || p5.NAsP5_Type_u() != p5.Type_u.NONE || dq.YAsBoolean()) {
             return "Paused: rotation owned";
          } else if (!class_310.field_1724.method_6115() && !class_310.field_1690.field_1904.method_1434()) {
             return this.K.getValue() && !oAsBoolean(class_310.field_1724) ? "Waiting for a melee weapon" : null;
@@ -125,7 +127,7 @@ public final class AimAssist extends Module {
    }
 
    public static void dAsVoid(class_1657 arg0, class_1297 arg1) {
-      if (U != null && PetUniformBinder.isEnabled() && true) {
+      if (U != null && U.isEnabled() && RecoveredRuntimeOperations.m2(136) == 908330294) {
          AimAssist aimassist = U;
          class_310 class_310 = getMc();
          if (aimassist != null
@@ -140,8 +142,8 @@ public final class AimAssist extends Module {
       }
    }
 
-   public static BoxIntersectResolve.Type_h OAsW7_Type_h(class_746 arg0, double arg1, double arg3, double arg5) {
-      if (U != null && PetUniformBinder.isEnabled() && true) {
+   public static w7.Type_h OAsW7_Type_h(class_746 arg0, double arg1, double arg3, double arg5) {
+      if (U != null && U.isEnabled() && RecoveredRuntimeOperations.m2(137) == 1430216382) {
          AimAssist aimassist = U;
          if (aimassist != null && aimassist.isRuntimeActive()) {
             try {
@@ -150,62 +152,62 @@ public final class AimAssist extends Module {
                aimassist.zAsVoid("Paused: aim correction failed");
                ClientLog.lAsVoid("AimAssist", "Mouse correction failed; disabling and retaining native input", runtimeexception);
                aimassist.disable();
-               return BoxIntersectResolve.Type_h.STILL;
+               return w7.Type_h.STILL;
             }
          } else {
-            return BoxIntersectResolve.Type_h.STILL;
+            return w7.Type_h.STILL;
          }
       } else {
-         return BoxIntersectResolve.Type_h.STILL;
+         return w7.Type_h.STILL;
       }
    }
 
-   private BoxIntersectResolve.Type_h tAsW7_Type_h(class_746 arg1, double arg2, double arg4, double arg6) {
+   private w7.Type_h tAsW7_Type_h(class_746 arg1, double arg2, double arg4, double arg6) {
       String s = this.NAsString();
-      if (s == null && arg1 == Lunexheadles.field_1724) {
+      if (s == null && arg1 == mc.field_1724) {
          this.rAsVoid(arg1);
          long i = System.nanoTime() / 1000000L;
          int j = arg2 == 0.0 && arg4 == 0.0 && !this.z.qAsBoolean(i) ? 0 : 1;
          if (j == 0) {
-            this.z.QuaternionDoubleMath();
+            this.z.BAsVoid();
             this.WAsVoid("Waiting for mouse movement");
-            return BoxIntersectResolve.Type_h.STILL;
+            return w7.Type_h.STILL;
          } else {
-            float[] afloat = BoxIntersectResolve.kAsFloatArray(arg1.method_36454(), arg1.method_36455(), arg2, arg4);
+            float[] afloat = w7.kAsFloatArray(arg1.method_36454(), arg1.method_36455(), arg2, arg4);
             class_243 class_243 = net.minecraft.class_243.method_1030(afloat[1], afloat[0]);
             this.nAsVoid(this.wAsPlayerEntity(arg1, i, afloat[0], afloat[1], class_243));
-            float[] afloat1 = this.b == null ? null : BoxIntersectResolve.AAsFloatArray(arg1.method_33571(), class_243, BoxIntersectResolve.YAsBox(this.b.method_5829()), this.W.getValue());
+            float[] afloat1 = this.b == null ? null : w7.AAsFloatArray(arg1.method_33571(), class_243, w7.YAsBox(this.b.method_5829()), this.W.getValue());
             double d0 = afloat1 == null ? 0.0 : l_.iAsDouble(afloat1[0] - afloat[0]);
-            double PDoubleOps = afloat1 == null ? 0.0 : afloat1[1] - afloat[1];
-            double d2 = BoxIntersectResolve.KAsDouble((Double)Lunexheadles.field_1690.method_42495().method_41753(), Lunexheadles.field_1690.method_31044().method_31034(), arg1.method_31550());
-            BoxIntersectResolve.Type_h BoxIntersectResolve$type_h = this.z.iAsW7_Type_h(arg2, arg4, d0, PDoubleOps, afloat1 != null, this.F.getValue(), arg6, this.g.getValue(), this.e, d2, i);
+            double d1 = afloat1 == null ? 0.0 : afloat1[1] - afloat[1];
+            double d2 = w7.KAsDouble((Double)mc.field_1690.method_42495().method_41753(), mc.field_1690.method_31044().method_31034(), arg1.method_31550());
+            w7.Type_h w7$type_h = this.z.iAsW7_Type_h(arg2, arg4, d0, d1, afloat1 != null, this.F.getValue(), arg6, this.g.getValue(), this.e, d2, i);
             if (this.b == null) {
                this.WAsVoid("No eligible target");
             } else if (afloat1 == null) {
                this.WAsVoid("On target");
-            } else if (this.z.DAsBoolean(d0, PDoubleOps, this.F.getValue())) {
+            } else if (this.z.DAsBoolean(d0, d1, this.F.getValue())) {
                this.WAsVoid("Following your mouse direction");
             } else {
                this.WAsVoid("Assisting " + this.b.method_5477().getString());
             }
 
-            return BoxIntersectResolve$type_h;
+            return w7$type_h;
          }
       } else {
          this.zAsVoid(s == null ? "Waiting for input" : s);
-         return BoxIntersectResolve.Type_h.STILL;
+         return w7.Type_h.STILL;
       }
    }
 
    private void rAsVoid(class_746 arg1) {
-      if (this.n != arg1 || this.D != Lunexheadles.field_1687) {
-         if (this.n != null || this.q != null && this.q.method_73183() != Lunexheadles.field_1687) {
+      if (this.n != arg1 || this.D != mc.field_1687) {
+         if (this.n != null || this.q != null && this.q.method_73183() != mc.field_1687) {
             this.q = null;
          }
 
          this.zAsVoid("Waiting for input");
          this.n = arg1;
-         this.D = Lunexheadles.field_1687;
+         this.D = mc.field_1687;
       }
    }
 
@@ -213,31 +215,31 @@ public final class AimAssist extends Module {
       ArrayList arraylist = new ArrayList(2);
       long i = arg2 - this.C;
       if (i >= 0L && i <= 1500L) {
-         BoxIntersectResolve.Type_c BoxIntersectResolve$type_c = this.nAsW7_Type_c(this.q, arg4, arg5, arg6);
-         if (BoxIntersectResolve$type_c != null) {
-            arraylist.add(BoxIntersectResolve$type_c);
+         w7.Type_c w7$type_c = this.nAsW7_Type_c(this.q, arg4, arg5, arg6);
+         if (w7$type_c != null) {
+            arraylist.add(w7$type_c);
          }
       }
 
-      BoxIntersectResolve.Type_c BoxIntersectResolve$type_c = this.nAsW7_Type_c(this.b, arg4, arg5, arg6);
-      if (BoxIntersectResolve$type_c != null) {
-         arraylist.add(BoxIntersectResolve$type_c);
+      w7.Type_c w7$type_c = this.nAsW7_Type_c(this.b, arg4, arg5, arg6);
+      if (w7$type_c != null) {
+         arraylist.add(w7$type_c);
       }
 
-      class_1657 class_1657 = BoxIntersectResolve.aAsObject(arraylist, this.q, i, this.b, this.W.getValue(), this.P.getValue());
+      class_1657 class_1657 = w7.aAsObject(arraylist, this.q, i, this.b, this.W.getValue(), this.P.getValue());
       if (class_1657 != null) {
          return class_1657;
       } else {
          ArrayList arraylist1 = new ArrayList();
 
-         for (class_1657 class_1657x : Lunexheadles.field_1687.method_18467(class_1657.class, arg1.method_5829().method_1014(this.W.getValue() + 0.5))) {
-            BoxIntersectResolve.Type_c BoxIntersectResolve$type_cx = this.nAsW7_Type_c(class_1657x, arg4, arg5, arg6);
-            if (BoxIntersectResolve$type_cx != null) {
-               arraylist1.add(BoxIntersectResolve$type_cx);
+         for (class_1657 class_1657x : mc.field_1687.method_18467(class_1657.class, arg1.method_5829().method_1014(this.W.getValue() + 0.5))) {
+            w7.Type_c w7$type_cx = this.nAsW7_Type_c(class_1657x, arg4, arg5, arg6);
+            if (w7$type_cx != null) {
+               arraylist1.add(w7$type_cx);
             }
          }
 
-         return BoxIntersectResolve.aAsObject(arraylist1, this.q, arg2 - this.C, this.b, this.W.getValue(), this.P.getValue());
+         return w7.aAsObject(arraylist1, this.q, arg2 - this.C, this.b, this.W.getValue(), this.P.getValue());
       }
    }
 
@@ -249,42 +251,42 @@ public final class AimAssist extends Module {
       }
    }
 
-   private BoxIntersectResolve.Type_c<class_1657> nAsW7_Type_c(class_1657 arg1, float arg2, float arg3, class_243 arg4) {
+   private w7.Type_c<class_1657> nAsW7_Type_c(class_1657 arg1, float arg2, float arg3, class_243 arg4) {
       if (arg1 != null
-         && arg1 != Lunexheadles.field_1724
+         && arg1 != mc.field_1724
          && arg1.method_5805()
          && !arg1.method_31481()
-         && arg1.method_73183() == Lunexheadles.field_1687
+         && arg1.method_73183() == mc.field_1687
          && !arg1.method_7325()
          && !arg1.method_68878()
          && arg1.method_5732()
          && !arg1.method_5767()
-         && Lunexheadles.field_1724.method_5854() != arg1
-         && Lunexheadles.field_1724.method_7256(arg1)
-         && Lunexheadles.field_1724.field_3944.method_2871(arg1.method_5667()) != null) {
+         && mc.field_1724.method_5854() != arg1
+         && mc.field_1724.method_7256(arg1)
+         && mc.field_1724.field_3944.method_2871(arg1.method_5667()) != null) {
          LunexSolutions lunexsolutions = LunexSolutions.CAsLunexSolutions();
          MCFriend mcfriend = lunexsolutions != null && lunexsolutions.mAsF() != null ? lunexsolutions.mAsF().EAsModule(MCFriend.class) : null;
          if (mcfriend != null && mcfriend.SAsBoolean(arg1.method_5477().getString())) {
             return null;
          } else {
-            class_243 class_243 = Lunexheadles.field_1724.method_33571();
-            double d0 = class_243.method_1022(BoxIntersectResolve.gAsVec3d(class_243, arg1.method_5829()));
+            class_243 class_243 = mc.field_1724.method_33571();
+            double d0 = class_243.method_1022(w7.gAsVec3d(class_243, arg1.method_5829()));
             if (d0 > this.W.getValue() + 0.5) {
                return null;
             } else {
-               class_238 class_238 = BoxIntersectResolve.YAsBox(arg1.method_5829());
-               float[] afloat = BoxIntersectResolve.AAsFloatArray(class_243, arg4, class_238, this.W.getValue());
-               double PDoubleOps = BoxIntersectResolve.oAsDouble(arg2, arg3, afloat);
-               if (PDoubleOps > this.P.getValue() / 2.0 * 1.3) {
+               class_238 class_238 = w7.YAsBox(arg1.method_5829());
+               float[] afloat = w7.AAsFloatArray(class_243, arg4, class_238, this.W.getValue());
+               double d1 = w7.oAsDouble(arg2, arg3, afloat);
+               if (d1 > this.P.getValue() / 2.0 * 1.3) {
                   return null;
                } else {
-                  class_243 class_243x = BoxIntersectResolve.JAsVec3d(class_243, arg4, class_238, this.W.getValue());
-                  class_3965 class_3965 = Lunexheadles.field_1687
-                     .method_17742(new class_3959(class_243, class_243x, class_3960.field_17558, class_242.field_1348, Lunexheadles.field_1724));
+                  class_243 class_243x = w7.JAsVec3d(class_243, arg4, class_238, this.W.getValue());
+                  class_3965 class_3965 = mc.field_1687
+                     .method_17742(new class_3959(class_243, class_243x, class_3960.field_17558, class_242.field_1348, mc.field_1724));
                   return class_3965.method_17783() != class_240.field_1333
                         && class_3965.method_17784().method_1025(class_243) < class_243x.method_1025(class_243) - 0.001
                      ? null
-                     : new BoxIntersectResolve.Type_c<>(arg1, d0, PDoubleOps);
+                     : new w7.Type_c<>(arg1, d0, d1);
                }
             }
          }
@@ -299,13 +301,13 @@ public final class AimAssist extends Module {
          long i = System.nanoTime() / 1000000L;
          if (i - this.M >= 1000L) {
             this.M = i;
-            ClientLog.XVoidOps("AimAssist", "{}", arg1);
+            ClientLog.XAsVoid("AimAssist", "{}", arg1);
          }
       }
    }
 
    private void zAsVoid(String arg1) {
-      this.z.QuaternionDoubleMath();
+      this.z.BAsVoid();
       this.b = null;
       this.WAsVoid(arg1);
    }
@@ -344,18 +346,18 @@ public final class AimAssist extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(138) == 621237710) {
          aAsVoid();
       }
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(139) != 2098480137) {
+         throw new AuthorizationChangedException();
       } else {
          this.zAsVoid("Waiting for input");
-         ClientLog.XVoidOps(
+         ClientLog.XAsVoid(
             "AimAssist",
             "Aim assistance active; range={}, FOV={}, speed={}, weapons={}, vertical={}",
             this.W.getValue(),

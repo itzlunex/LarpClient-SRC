@@ -18,12 +18,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ClientPlayerInteractionManagerAttackEntityMixin4 {
    @Inject(
       method = {"method_2918(Lnet/minecraft/class_1657;Lnet/minecraft/class_1297;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void z(class_1657 arg1, class_1297 arg2, CallbackInfo arg3) {
       DamageMarkers damagemarkers = DamageMarkers.DAsDamageMarkers();
       if (damagemarkers != null && arg1 == class_310.method_1551().field_1724) {
-         damagemarkers.TextStyleHelper(arg2);
+         damagemarkers.SAsVoid(arg2);
       }
 
       HitSounds hitsounds = HitSounds.hAsHitSounds();
@@ -39,7 +39,7 @@ public class ClientPlayerInteractionManagerAttackEntityMixin4 {
 
    @Inject(
       method = {"method_2918(Lnet/minecraft/class_1657;Lnet/minecraft/class_1297;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void e(class_1657 arg1, class_1297 arg2, CallbackInfo arg3) {
       if (arg2 instanceof class_1309 class_1309) {

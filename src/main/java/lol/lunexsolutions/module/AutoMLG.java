@@ -1,13 +1,15 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.obf.q240a4660874b1b31.ClientPlayerInteractionManagerAccessor;
 import lol.lunexsolutions.obf.q240a4660874b1b31.MinecraftClientAccessor;
 import lol.lunexsolutions.BlockPlacementController;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.PlayerStateCheck;
-import lol.lunexsolutions.AuraCombatState;
-import lol.lunexsolutions.Pg;
+import lol.lunexsolutions.dq;
+import lol.lunexsolutions.p5;
+import lol.lunexsolutions.pg;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.class_12206;
@@ -31,7 +33,7 @@ public final class AutoMLG extends Module {
    public static final int o = 40;
    private final NumberSetting X = this.addSetting(new NumberSetting("Fall Distance", "Blocks fallen before the water bucket is readied", 8.0, 3.0, 40.0, 1.0));
    private final BooleanSetting j = this.addSetting(new BooleanSetting("Pick Up", "Pick the water back up after landing", true));
-   private final Pg A = new Pg(this);
+   private final pg A = new pg(this);
    private AutoMLG.Type_c d = AutoMLG.Type_c.IDLE;
    private class_746 e;
    private class_638 g;
@@ -58,7 +60,7 @@ public final class AutoMLG extends Module {
 
    @Override
    public Set<k> getNetworkImpacts() {
-      return Set.of(lol.lunexsolutions.module.ModuleKeystrokesHud.VANILLA_INPUT, lol.lunexsolutions.module.ModuleKeystrokesHud.SERVER_STATE_MODIFYING);
+      return Set.of(lol.lunexsolutions.module.k.VANILLA_INPUT, lol.lunexsolutions.module.k.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -68,22 +70,22 @@ public final class AutoMLG extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(463) != 1934899339) {
+         throw new AuthorizationChangedException();
       } else {
          this.tAsVoid();
-         this.e = Lunexheadles.field_1724;
-         this.g = Lunexheadles.field_1687;
+         this.e = mc.field_1724;
+         this.g = mc.field_1687;
          this.k = "Ready";
-         ClientLog.GenericVoidOps("AutoMLG", "Enabled; fall distance {} blocks, pick up={}", this.X.getValue().intValue(), this.j.getValue());
+         ClientLog.GAsVoid("AutoMLG", "Enabled; fall distance {} blocks, pick up={}", this.X.getValue().intValue(), this.j.getValue());
       }
    }
 
    @Override
    public void onDisable() {
-      b_.RenderKStage(this);
+      b_.KAsVoid(this);
       if (this.d != AutoMLG.Type_c.IDLE && this.e != null && this.e == getMc().field_1724) {
-         this.A.vAsVoid(Lunexheadles, true);
+         this.A.vAsVoid(mc, true);
          this.e.method_36457(this.l);
       }
 
@@ -93,27 +95,27 @@ public final class AutoMLG extends Module {
    }
 
    private void tAsVoid() {
-      b_.RenderKStage(this);
+      b_.KAsVoid(this);
       this.d = AutoMLG.Type_c.IDLE;
       this.r = 0;
    }
 
    private boolean FAsBoolean() {
-      AuraCombatState.Type_u AuraCombatState$type_u = AuraCombatState.AuraCombatState();
-      return !b_.jAsBoolean() || Lunexheadles.field_1755 != null || AuraCombatState$type_u != AuraCombatState.Type_u.NONE;
+      p5.Type_u p5$type_u = p5.NAsP5_Type_u();
+      return !b_.jAsBoolean() || mc.field_1755 != null || p5$type_u != p5.Type_u.NONE;
    }
 
    @Override
    public void onTick() {
-      if (true) {
-         if (this.e != Lunexheadles.field_1724 || this.g != Lunexheadles.field_1687) {
+      if (RecoveredRuntimeOperations.m2(464) == 1199654389) {
+         if (this.e != mc.field_1724 || this.g != mc.field_1687) {
             this.A.vAsVoid(getMc(), false);
             this.tAsVoid();
-            this.e = Lunexheadles.field_1724;
-            this.g = Lunexheadles.field_1687;
+            this.e = mc.field_1724;
+            this.g = mc.field_1687;
          }
 
-         if (((this.FAsBoolean()) == 0 ? 1 : 0) == 0) {
+         if (RecoveredRuntimeOperations.m4(this.FAsBoolean(), 0, 655756046) == 0) {
             if (this.d != AutoMLG.Type_c.IDLE) {
                this.k = "Paused";
             }
@@ -152,9 +154,9 @@ public final class AutoMLG extends Module {
             this.d = AutoMLG.Type_c.ARMED;
             this.k = "Falling";
             this.BAsHand(class_1802.field_8705);
-            ClientLog.XVoidOps(
+            ClientLog.XAsVoid(
                "AutoMLG",
-               "Armed after {} blocks AtEStateHelper {} blocks per tick",
+               "Armed after {} blocks at {} blocks per tick",
                String.format(Locale.ROOT, "%.1f", this.e.field_6017),
                String.format(Locale.ROOT, "%.2f", this.e.method_18798().field_1351)
             );
@@ -165,10 +167,10 @@ public final class AutoMLG extends Module {
 
    private void NAsVoid() {
       if (!this.e.method_24828() && !this.e.method_5799() && !(this.e.field_6017 <= 0.0)) {
-         this.EmptyActionMarker();
+         this.CAsVoid();
          this.k = "Falling";
          if (this.sAsVec3d(this.e.method_36454(), 89.5F) != null) {
-            b_.UAsVoid(this, this::XVoidOps, this::cAsBoolean);
+            b_.UAsVoid(this, this::XAsVoid, this::cAsBoolean);
          }
       } else {
          this.d = AutoMLG.Type_c.RESTORE;
@@ -177,7 +179,7 @@ public final class AutoMLG extends Module {
    }
 
    private void hAsVoid() {
-      this.EmptyActionMarker();
+      this.CAsVoid();
       this.r++;
       if (this.r > 40) {
          this.k = "Pick up timed out";
@@ -189,18 +191,18 @@ public final class AutoMLG extends Module {
 
    private void mAsVoid() {
       int i = this.e.method_31548().method_67532();
-      this.A.vAsVoid(Lunexheadles, true);
-      if (Lunexheadles.field_1761 != null && i != this.e.method_31548().method_67532()) {
-         ((ClientPlayerInteractionManagerAccessor)Lunexheadles.field_1761).syncCarriedItem();
+      this.A.vAsVoid(mc, true);
+      if (mc.field_1761 != null && i != this.e.method_31548().method_67532()) {
+         ((ClientPlayerInteractionManagerAccessor)mc.field_1761).lunexSyncCarriedItem();
       }
 
-      PlayerStateCheck.RAsVoid(this, PlayerStateCheck.Type_s.AUTOMLG, this.e.method_36454(), this.l, 1.0);
+      dq.RAsVoid(this, dq.Type_s.AUTOMLG, this.e.method_36454(), this.l, 1.0);
       this.tAsVoid();
       this.k = "Ready";
    }
 
-   private void EmptyActionMarker() {
-      PlayerStateCheck.RAsVoid(this, PlayerStateCheck.Type_s.AUTOMLG, this.e.method_36454(), 89.5F, 1.0);
+   private void CAsVoid() {
+      dq.RAsVoid(this, dq.Type_s.AUTOMLG, this.e.method_36454(), 89.5F, 1.0);
    }
 
    private class_243 sAsVec3d(float arg1, float arg2) {
@@ -222,7 +224,7 @@ public final class AutoMLG extends Module {
 
    private boolean NAsBoolean(class_1792 arg1) {
       int i = BlockPlacementController.qAsInt(arg1, true);
-      return i == -2 || i >= 0 && (i == this.e.method_31548().method_67532() || Pg.yAsBoolean(this));
+      return i == -2 || i >= 0 && (i == this.e.method_31548().method_67532() || pg.yAsBoolean(this));
    }
 
    private class_1268 BAsHand(class_1792 arg1) {
@@ -241,17 +243,17 @@ public final class AutoMLG extends Module {
       if (class_1268 == null) {
          return false;
       } else {
-         boolean flag = Lunexheadles.field_1761.method_2919(this.e, class_1268).method_23665();
+         boolean flag = mc.field_1761.method_2919(this.e, class_1268).method_23665();
          if (flag) {
             this.e.method_6104(class_1268);
-            ((MinecraftClientAccessor)Lunexheadles).useDelay(4);
+            ((MinecraftClientAccessor)mc).lunexUseDelay(4);
          }
 
          return flag;
       }
    }
 
-   private void XVoidOps() {
+   private void XAsVoid() {
       if (this.cAsBoolean()) {
          if (!this.AAsBoolean(class_1802.field_8705)) {
             this.k = "Water placement rejected";
@@ -259,7 +261,7 @@ public final class AutoMLG extends Module {
             this.d = this.j.getValue() ? AutoMLG.Type_c.PICKUP : AutoMLG.Type_c.RESTORE;
             this.r = 0;
             this.k = "Water placed";
-            ClientLog.XVoidOps("AutoMLG", "Water placed after {} blocks", String.format(Locale.ROOT, "%.1f", this.e.field_6017));
+            ClientLog.XAsVoid("AutoMLG", "Water placed after {} blocks", String.format(Locale.ROOT, "%.1f", this.e.field_6017));
          }
       }
    }
@@ -268,7 +270,7 @@ public final class AutoMLG extends Module {
       boolean flag = this.AAsBoolean(class_1802.field_8550);
       this.k = flag ? "Water picked up" : "Pick up rejected";
       this.d = AutoMLG.Type_c.RESTORE;
-      ClientLog.XVoidOps("AutoMLG", "Pick up {}", flag ? "requested" : "rejected locally");
+      ClientLog.XAsVoid("AutoMLG", "Pick up {}", flag ? "requested" : "rejected locally");
    }
 
    public static enum Type_c {

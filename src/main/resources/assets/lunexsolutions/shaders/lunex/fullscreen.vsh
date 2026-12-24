@@ -9,11 +9,11 @@ layout(std140) uniform SkyPalette {
     vec4 LunexUnused0; vec4 LunexUnused1; vec4 LunexUnused2;
     vec4 LunexUnused3; vec4 LunexUnused4; vec4 LunexUnused5;
 };
-mat3 rotateX(float angle) {
+mat3 lunexRotateX(float angle) {
     float c = cos(angle), s = sin(angle);
     return mat3(1.0, 0.0, 0.0, 0.0, c, s, 0.0, -s, c);
 }
-mat3 rotateY(float angle) {
+mat3 lunexRotateY(float angle) {
     float c = cos(angle), s = sin(angle);
     return mat3(c, 0.0, s, 0.0, 1.0, 0.0, -s, 0.0, c);
 }
@@ -25,5 +25,5 @@ void main() {
     vec3 ray = vec3(-Position.x * tanV * aspect, Position.y * tanV, 1.0);
     // Native camera screen-right points toward -X at yaw zero, while forward points toward +Z.
     // Core and post effects use the same unnormalized world ray; fragment stages normalize it.
-    skyDirection = rotateY(LunexCamera.x) * rotateX(LunexCamera.y) * ray;
+    skyDirection = lunexRotateY(LunexCamera.x) * lunexRotateX(LunexCamera.y) * ray;
 }

@@ -23,26 +23,26 @@ final class ProfileImportPreview {
       this.S = null;
    }
 
-   void XVoidOps() {
+   void XAsVoid() {
       this.b = null;
       this.m = null;
    }
 
-   void JDoubleOps() {
+   void JAsVoid() {
       this.b = null;
       this.D = List.of();
    }
 
    TextInputWidget cAsQq() {
-      return this.g.tAsQq("AppearanceSync-XXXXXXXXXXXXXXXX", this.d, 32, arg1 -> this.d = arg1);
+      return this.g.tAsQq("LUNEX-XXXXXXXXXXXXXXXX", this.d, 32, arg1 -> this.d = arg1);
    }
 
    void DAsVoid() {
       this.g.QAsVoid("Import preview", this.m.name());
       this.g
          .text(
-            "lunex "
-               + this.m.version()
+            "Larp "
+               + this.m.lunexVersion()
                + " · Minecraft "
                + this.m.minecraftVersion()
                + "\n"
@@ -66,7 +66,7 @@ final class ProfileImportPreview {
 
       for (String s1 : this.g.wv.eAsList()) {
          if (s1.toLowerCase(Locale.ROOT).contains(s)) {
-            this.g.ItemStackHelper(s1, s1.equals(this.g.wv.ZAsString()) ? "Active" : "Local", this.b == null && s1.equals(this.S), () -> {
+            this.g.FAsVoid(s1, s1.equals(this.g.wv.ZAsString()) ? "Active" : "Local", this.b == null && s1.equals(this.S), () -> {
                this.b = null;
                this.S = s1;
                this.g.s = 0;
@@ -90,7 +90,7 @@ final class ProfileImportPreview {
       for (JsonObject jsonobject : this.D) {
          String s2 = ProfileCodec.MAsString(jsonobject, "name", 32);
          if (s2.toLowerCase(Locale.ROOT).contains(s)) {
-            this.g.ItemStackHelper(s2, this.W ? "Experimental storage" : "Shared · " + ProfileShareCodec.KAsString(jsonobject), this.b == jsonobject, () -> {
+            this.g.FAsVoid(s2, this.W ? "Experimental storage" : "Shared · " + ProfileShareCodec.KAsString(jsonobject), this.b == jsonobject, () -> {
                this.b = jsonobject;
                this.g.s = 0;
                this.g.build();
@@ -125,7 +125,7 @@ final class ProfileImportPreview {
 
          this.g.option("Load", "Replace your live settings with this config", () -> this.HAsVoid(s));
          this.g.option("Save changes", "Overwrite it with your current settings", () -> this.PAsVoid(s));
-         if (this.g.PlayerInputHelper.SAsBoolean() && this.W) {
+         if (this.g.wq.SAsBoolean() && this.W) {
             this.g
                .option(
                   "Upload experimental copy",
@@ -138,7 +138,7 @@ final class ProfileImportPreview {
          this.g.option("Duplicate", "Save a copy under a new name", () -> this.g.WAsVoid("Duplicate", s + " copy"));
          this.g.option("Rename", "Change its name", () -> this.g.WAsVoid("Rename", s));
          if (!flag) {
-            this.g.PlayerActionHandler();
+            this.g.OAsVoid();
             this.g.option("Delete", "Remove it from this computer", () -> this.lAsVoid(s));
          }
       }
@@ -168,7 +168,7 @@ final class ProfileImportPreview {
    }
 
    private void lAsVoid(String arg1) {
-      this.g.RenderKStage("Delete “" + arg1 + "”?\nThe saved file is removed from this computer. This cannot be undone.", "Delete", () -> {
+      this.g.KAsVoid("Delete “" + arg1 + "”?\nThe saved file is removed from this computer. This cannot be undone.", "Delete", () -> {
          try {
             this.g.wv.bAsVoid(arg1);
             this.S = null;
@@ -212,8 +212,8 @@ final class ProfileImportPreview {
             .iAsVoid(
                "Uploading to lunexsolutions.com...",
                arg2
-                  ? this.g.PlayerInputHelper.oAsCompletableFuture("POST", "/api/profiles", jsonobject, null)
-                  : this.g.PlayerInputHelper.o.FAsCompletableFuture("POST", "/api/configs", jsonobject, true, null),
+                  ? this.g.wq.oAsCompletableFuture("POST", "/api/profiles", jsonobject, null)
+                  : this.g.wq.o.FAsCompletableFuture("POST", "/api/configs", jsonobject, true, null),
                var3xx -> {
                   ProfileShareCodec.uAsString(var3xx, "id");
                   ProfileShareCodec.uAsString(var3xx, "revision");
@@ -221,23 +221,23 @@ final class ProfileImportPreview {
                      this.g.Z = "Experimental profile uploaded";
                   } else {
                      this.g.Y = ProfileShareCodec.nAsString(var3xx);
-                     byte AuraEffectDispatcher = 1;
+                     byte b0 = 1;
 
                      try {
                         this.g.JAsMinecraftClient().field_1774.method_1455(this.g.Y);
                         this.g.Z = "Uploaded successfully. Share code copied to clipboard.";
-                        ClientLog.GenericVoidOps("Config", "Saved config uploaded; share code copied to clipboard");
+                        ClientLog.GAsVoid("Config", "Saved config uploaded; share code copied to clipboard");
                      } catch (RuntimeException runtimeexception) {
-                        AuraEffectDispatcher = 0;
+                        b0 = 0;
                         this.g.Z = "Uploaded successfully. Clipboard copy failed. Use Copy share code to retry.";
                         ClientLog.oAsVoid("Config", "Upload succeeded but clipboard copy failed: {}", runtimeexception.toString());
                      }
 
                      if (arg3) {
-                        this.g.Z = (AuraEffectDispatcher != 0 ? "Code copied. " : "Clipboard copy failed, use Copy share code. ")
+                        this.g.Z = (b0 != 0 ? "Code copied. " : "Clipboard copy failed, use Copy share code. ")
                            + "The bot posts it in Discord within a minute.";
-                        ClientLog.GenericVoidOps("Config", "Shared config opted in to Discord posting");
-                        this.Obf_863015af(true);
+                        ClientLog.GAsVoid("Config", "Shared config opted in to Discord posting");
+                        this.TAsVoid(true);
                      }
                   }
                }
@@ -250,7 +250,7 @@ final class ProfileImportPreview {
    }
 
    void wAsVoid() {
-      if (this.W && !this.g.PlayerInputHelper.SAsBoolean()) {
+      if (this.W && !this.g.wq.SAsBoolean()) {
          this.g.QAsVoid("Experimental storage", "");
          this.g.text("Experimental access is unavailable for this session.");
       } else if (this.b != null) {
@@ -316,7 +316,7 @@ final class ProfileImportPreview {
                   );
             }
 
-            this.g.PlayerActionHandler();
+            this.g.OAsVoid();
             this.g
                .option(
                   "Delete cloud config",
@@ -329,14 +329,14 @@ final class ProfileImportPreview {
                .option(
                   "Download preview",
                   "Review the server copy before saving it",
-                  () -> this.g.iAsVoid("Downloading...", this.g.PlayerInputHelper.oAsCompletableFuture("GET", this.hAsString(), null, null), this::aAsVoid)
+                  () -> this.g.iAsVoid("Downloading...", this.g.wq.oAsCompletableFuture("GET", this.hAsString(), null, null), this::aAsVoid)
                );
             this.g.option("Check revision", "Compare with the server's latest revision", () -> {
                String s5 = ProfileShareCodec.uAsString(this.b, "revision");
-               this.g.iAsVoid("Checking revision...", this.g.PlayerInputHelper.oAsCompletableFuture("GET", this.hAsString() + "/revision", null, null), var2x -> {
+               this.g.iAsVoid("Checking revision...", this.g.wq.oAsCompletableFuture("GET", this.hAsString() + "/revision", null, null), var2x -> {
                   if (!s5.equals(ProfileShareCodec.uAsString(var2x, "revision"))) {
                      this.g.Z = "Server revision changed. Review the refreshed item.";
-                     this.Obf_863015af(true);
+                     this.TAsVoid(true);
                   } else {
                      this.g.Z = "Server revision is unchanged.";
                   }
@@ -353,22 +353,22 @@ final class ProfileImportPreview {
                   () -> this.g
                      .fAsVoid("Replace the server copy?\nThe experimental copy is replaced with saved local config “" + this.S + "”.", "Replace", this::RAsVoid)
                );
-            this.g.PlayerActionHandler();
+            this.g.OAsVoid();
             this.g
                .option(
                   "Delete experimental profile",
                   "Remove the server copy",
                   () -> this.g
-                     .RenderKStage(
+                     .KAsVoid(
                         "Delete this experimental profile?\nThe server copy is removed. This cannot be undone.",
                         "Delete",
                         () -> this.g
                            .iAsVoid(
                               "Deleting...",
-                              this.g.PlayerInputHelper.oAsCompletableFuture("DELETE", this.hAsString(), null, ProfileShareCodec.uAsString(this.b, "revision")),
+                              this.g.wq.oAsCompletableFuture("DELETE", this.hAsString(), null, ProfileShareCodec.uAsString(this.b, "revision")),
                               var1x -> {
-                                 ChunkRegionHelper(var1x);
-                                 this.Obf_863015af(false);
+                                 MAsVoid(var1x);
+                                 this.TAsVoid(false);
                               }
                            )
                      )
@@ -385,9 +385,9 @@ final class ProfileImportPreview {
       try {
          JsonObject jsonobject = ProfileCodec.rAsJsonObject(this.S, this.g.wv.aAsJsonObject(this.S), this.g.oAsList());
          jsonobject.addProperty("revision", ProfileShareCodec.uAsString(this.b, "revision"));
-         this.g.iAsVoid("Replacing server copy...", this.g.PlayerInputHelper.oAsCompletableFuture("PUT", this.hAsString(), jsonobject, null), var1x -> {
+         this.g.iAsVoid("Replacing server copy...", this.g.wq.oAsCompletableFuture("PUT", this.hAsString(), jsonobject, null), var1x -> {
             ProfileShareCodec.uAsString(var1x, "revision");
-            this.Obf_863015af(false);
+            this.TAsVoid(false);
          });
       } catch (IOException ioexception) {
          ClientLog.oAsVoid("Config", "Config operation failed: {}", ioexception.toString());
@@ -404,7 +404,7 @@ final class ProfileImportPreview {
          jsonobject.addProperty("discordSharing", arg3);
       }
 
-      return this.g.PlayerInputHelper.o.FAsCompletableFuture("POST", "/api/configs/" + ProfileShareCodec.uAsString(arg1, "id") + "/actions", jsonobject, true, null);
+      return this.g.wq.o.FAsCompletableFuture("POST", "/api/configs/" + ProfileShareCodec.uAsString(arg1, "id") + "/actions", jsonobject, true, null);
    }
 
    private void IAsVoid() {
@@ -417,8 +417,8 @@ final class ProfileImportPreview {
             () -> this.g.iAsVoid("Turning on Discord posting...", this.HAsCompletableFuture(this.b, "discord-sharing", true), arg1 -> {
                ProfileShareCodec.uAsString(arg1, "revision");
                this.g.Z = "Done. The bot posts it in Discord within a minute.";
-               ClientLog.GenericVoidOps("Config", "Discord posting enabled for shared config");
-               this.Obf_863015af(true);
+               ClientLog.GAsVoid("Config", "Discord posting enabled for shared config");
+               this.TAsVoid(true);
             })
          );
    }
@@ -427,7 +427,7 @@ final class ProfileImportPreview {
       Runnable runnable = () -> this.g
          .iAsVoid("Updating cloud config...", this.HAsCompletableFuture(this.b, arg1, arg1.equals("discord-sharing") ? false : null), var2x -> {
             if (arg1.equals("delete")) {
-               ChunkRegionHelper(var2x);
+               MAsVoid(var2x);
             } else {
                ProfileShareCodec.nAsString(var2x);
                ProfileShareCodec.KAsString(var2x);
@@ -440,31 +440,31 @@ final class ProfileImportPreview {
 
             if (arg1.equals("discord-sharing")) {
                this.g.Z = "Taken off Discord. The bot removes its post within a minute.";
-               ClientLog.GenericVoidOps("Config", "Discord posting turned off for shared config");
+               ClientLog.GAsVoid("Config", "Discord posting turned off for shared config");
             }
 
-            this.Obf_863015af(arg1.equals("discord-sharing"));
+            this.TAsVoid(arg1.equals("discord-sharing"));
          });
       if (arg1.equals("delete")) {
-         this.g.RenderKStage(arg2, arg3, runnable);
+         this.g.KAsVoid(arg2, arg3, runnable);
       } else {
          this.g.fAsVoid(arg2, arg3, runnable);
       }
    }
 
-   private static void ChunkRegionHelper(JsonObject arg0) {
+   private static void MAsVoid(JsonObject arg0) {
       if (!ProfileCodec.SAsBoolean(arg0.get("deleted"))) {
          throw AuthException.rAsAh();
       }
    }
 
-   void Obf_863015af(boolean arg1) {
+   void TAsVoid(boolean arg1) {
       String s = this.g.Z;
       String s1 = this.b == null ? "" : ProfileShareCodec.uAsString(this.b, "id");
       this.g
          .iAsVoid(
             "Loading cloud items...",
-            this.W ? this.g.PlayerInputHelper.JAsCompletableFuture() : this.g.PlayerInputHelper.o.cAsCompletableFuture("/api/configs/mine?limit=100", true),
+            this.W ? this.g.wq.JAsCompletableFuture() : this.g.wq.o.cAsCompletableFuture("/api/configs/mine?limit=100", true),
             arg4 -> {
                this.D = ProfileShareCodec.dAsList(arg4, this.W);
                this.b = this.D.stream().filter(var1xx -> ProfileShareCodec.uAsString(var1xx, "id").equals(s1)).findFirst().orElse(null);
@@ -474,7 +474,7 @@ final class ProfileImportPreview {
    }
 
    void oAsVoid(String arg1) {
-      this.g.iAsVoid("Importing...", this.g.PlayerInputHelper.o.cAsCompletableFuture("/api/configs/import/" + arg1, false), this::aAsVoid);
+      this.g.iAsVoid("Importing...", this.g.wq.o.cAsCompletableFuture("/api/configs/import/" + arg1, false), this::aAsVoid);
    }
 
    private void aAsVoid(JsonObject arg1) {
@@ -482,10 +482,10 @@ final class ProfileImportPreview {
          this.m = ProfileCodec.VAsAg_Type_t(arg1, this.g.oAsList());
          this.R = this.m.name();
          this.g.s = 0;
-         NotificationCategory.EmptyActionMarker("Config", NotificationCategory.Type_o.IMPORT_VALIDATED);
+         NotificationCategory.CAsVoid("Config", NotificationCategory.Type_o.IMPORT_VALIDATED);
          this.g.Z = "Review before saving locally";
       } catch (IllegalArgumentException illegalargumentexception) {
-         NotificationCategory.EmptyActionMarker("Config", NotificationCategory.Type_o.IMPORT_REJECTED);
+         NotificationCategory.CAsVoid("Config", NotificationCategory.Type_o.IMPORT_REJECTED);
          ClientLog.oAsVoid("Config", "Import rejected: {}", illegalargumentexception.getMessage());
          this.g.Z = illegalargumentexception.getMessage();
       }

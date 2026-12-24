@@ -1,6 +1,7 @@
 package lol.lunexsolutions.module;
 
-import lol.lunexsolutions.ModuleKeyBinding;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
+import lol.lunexsolutions.r6;
 import java.util.Set;
 import net.minecraft.class_1656;
 import net.minecraft.class_243;
@@ -34,7 +35,7 @@ public class Fly extends Module {
    }
 
    public boolean vAsBoolean() {
-      return this.isEnabled() && true
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(457) == 562345808
          ? this.isRuntimeActive() && getMc().field_1724 != null && getMc().field_1724.method_5805()
          : false;
    }
@@ -50,20 +51,20 @@ public class Fly extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
-         if (!this.isInGame() || !this.vAsBoolean() || ((ModuleKeyBinding.VAsBoolean()) != 0 ? 1 : 0) == 0) {
-            this.Obf_5819aee9();
+      if (RecoveredRuntimeOperations.m2(458) == 1512641075) {
+         if (!this.isInGame() || !this.vAsBoolean() || RecoveredRuntimeOperations.m4(r6.VAsBoolean(), 0, 1582243006) == 0) {
+            this.YAsVoid();
          } else if (this.i.pAsBoolean("Vanilla")) {
-            class_1656 class_1656 = Lunexheadles.field_1724.method_31549();
-            if (this.J != Lunexheadles.field_1724) {
-               this.Obf_5819aee9();
-               this.J = Lunexheadles.field_1724;
+            class_1656 class_1656 = mc.field_1724.method_31549();
+            if (this.J != mc.field_1724) {
+               this.YAsVoid();
+               this.J = mc.field_1724;
                this.S = class_1656.field_7478;
                this.c = class_1656.field_7479;
                this.R = class_1656.field_7481;
             }
 
-            if (((class_1656.field_7479) == (this.C) ? 1 : 0) == 0) {
+            if (RecoveredRuntimeOperations.m4(class_1656.field_7479, this.C, 998721535) == 0) {
                this.c = class_1656.field_7479;
             }
 
@@ -71,24 +72,24 @@ public class Fly extends Module {
                this.R = class_1656.field_7481;
             }
 
-            if (((class_1656.field_7478) ? 1 : 0) == 0) {
+            if (RecoveredRuntimeOperations.m4(class_1656.field_7478, 0, 1411906367) == 0) {
                this.S = false;
             }
 
-            int i = ((class_1656.field_7479) ? 1 : 0) == 0 ? 1 : 0;
+            int i = RecoveredRuntimeOperations.m4(class_1656.field_7479, 0, 1487863711) == 0 ? 1 : 0;
             class_1656.field_7478 = true;
             class_1656.field_7479 = this.C = true;
             class_1656.field_7481 = this.T = this.g.getValue().floatValue() * 0.05F;
             if (i != 0) {
-               Lunexheadles.field_1724.method_7355();
+               mc.field_1724.method_7355();
             }
          } else {
-            this.Obf_5819aee9();
-            class_243 class_243 = Lunexheadles.field_1724.method_18798();
-            if (!Lunexheadles.field_1724.method_24828() && class_243.field_1351 < 0.0 && !Lunexheadles.field_1724.method_5799() && !Lunexheadles.field_1724.method_5771()) {
-               class_243 class_243x = ModuleKeyBinding.JAsVec3d().method_1021(this.g.getValue() * 0.15);
-               class_243 class_243xx = ModuleKeyBinding.PAsVec3d(new class_243(class_243.field_1352, 0.0, class_243.field_1350), class_243x, 0.04);
-               Lunexheadles.field_1724
+            this.YAsVoid();
+            class_243 class_243 = mc.field_1724.method_18798();
+            if (!mc.field_1724.method_24828() && class_243.field_1351 < 0.0 && !mc.field_1724.method_5799() && !mc.field_1724.method_5771()) {
+               class_243 class_243x = r6.JAsVec3d().method_1021(this.g.getValue() * 0.15);
+               class_243 class_243xx = r6.PAsVec3d(new class_243(class_243.field_1352, 0.0, class_243.field_1350), class_243x, 0.04);
+               mc.field_1724
                   .method_18800(
                      class_243xx.field_1352,
                      Math.min(0.0, class_243.field_1351 + Math.min(0.08, -this.m.getValue() - class_243.field_1351)),
@@ -99,7 +100,7 @@ public class Fly extends Module {
       }
    }
 
-   private void Obf_5819aee9() {
+   private void YAsVoid() {
       if (this.J != null) {
          class_1656 class_1656 = this.J.method_31549();
          boolean flag = class_1656.field_7479;
@@ -129,6 +130,6 @@ public class Fly extends Module {
 
    @Override
    public void onDisable() {
-      this.Obf_5819aee9();
+      this.YAsVoid();
    }
 }

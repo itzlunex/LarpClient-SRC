@@ -17,7 +17,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 public final class ProxyRoute {
-   public static final AttributeKey<ProxyValidation.Type_y> Z = AttributeKey.valueOf("lunex_proxy_route");
+   public static final AttributeKey<ProxyValidation.Type_y> Z = AttributeKey.valueOf("larp_proxy_route");
    private static volatile ProxyRoute.Type_h O = new ProxyRoute.Type_h(null, null);
 
    private ProxyRoute() {
@@ -33,12 +33,12 @@ public final class ProxyRoute {
 
    public static void EAsVoid(ProxyValidation.Type_y arg0) {
       O = new ProxyRoute.Type_h(Objects.requireNonNull(arg0), null);
-      ClientLog.GenericVoidOps("Proxy", "Server traffic now uses {} ({})", arg0.settings().label(), arg0.settings().authenticated() ? "with login" : "no login");
+      ClientLog.GAsVoid("Proxy", "Server traffic now uses {} ({})", arg0.settings().label(), arg0.settings().authenticated() ? "with login" : "no login");
    }
 
    public static void IAsVoid() {
       if (O.active() != null || O.blocked() != null) {
-         ClientLog.GenericVoidOps("Proxy", "Proxy off; server traffic connects directly");
+         ClientLog.GAsVoid("Proxy", "Proxy off; server traffic connects directly");
       }
 
       O = new ProxyRoute.Type_h(null, null);
@@ -58,12 +58,12 @@ public final class ProxyRoute {
             return arg0.connect(arg1, arg2);
          } else {
             arg0.handler(new ProxyRoute.Type_b(proxyroute$type_h.active(), arg0.config().handler()));
-            ClientLog.XVoidOps("Proxy", "Opening a server connection through {}", proxyroute$type_h.active().settings().label());
+            ClientLog.XAsVoid("Proxy", "Opening a server connection through {}", proxyroute$type_h.active().settings().label());
             return arg0.connect(arg1, arg2);
          }
       } else {
          if (proxyroute$type_h.active() != null || proxyroute$type_h.blocked() != null) {
-            ClientLog.XVoidOps("Proxy", "Local server address; connecting directly");
+            ClientLog.XAsVoid("Proxy", "Local server address; connecting directly");
          }
 
          return arg0.connect(arg1, arg2);
@@ -112,7 +112,7 @@ public final class ProxyRoute {
 
       protected void initChannel(Channel arg1) {
          arg1.attr(ProxyRoute.Z).set(this.J);
-         arg1.pipeline().addLast(new ChannelHandler[]{this.r}).addFirst("lunex_proxy", new ProxyChannelHandler(this.J));
+         arg1.pipeline().addLast(new ChannelHandler[]{this.r}).addFirst("larp_proxy", new ProxyChannelHandler(this.J));
       }
    }
 

@@ -21,7 +21,7 @@ public final class FakeSpawnerStateStore {
          } catch (RuntimeException runtimeexception) {
             Path path = arg0.resolveSibling(arg0.getFileName() + ".invalid-" + System.currentTimeMillis());
             Files.copy(arg0, path);
-            ClientLog.lAsVoid("FakeSpawner", "Malformed JSON preserved AtEStateHelper " + path + "; recovering empty state", runtimeexception);
+            ClientLog.lAsVoid("FakeSpawner", "Malformed JSON preserved at " + path + "; recovering empty state", runtimeexception);
             return new JsonObject();
          }
       }

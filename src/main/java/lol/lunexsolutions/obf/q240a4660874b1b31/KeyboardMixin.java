@@ -15,14 +15,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class KeyboardMixin {
    @Inject(
       method = {"method_1466(JILnet/minecraft/class_11908;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void O(long arg1, int arg3, class_11908 arg4, CallbackInfo arg5) {
       if (arg1 == class_310.method_1551().method_22683().method_4490()) {
          LunexSolutions lunexsolutions = LunexSolutions.CAsLunexSolutions();
          if (lunexsolutions != null && arg3 == 1) {
-            lunexsolutions.PlayerActionHandler(arg4.comp_4795());
+            lunexsolutions.OAsVoid(arg4.comp_4795());
          }
 
          if (WorldMenu.JAsBoolean(arg3, arg4)) {
@@ -33,7 +33,7 @@ public abstract class KeyboardMixin {
 
    @Inject(
       method = {"method_1457(JLnet/minecraft/class_11905;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void e(long arg1, class_11905 arg3, CallbackInfo arg4) {

@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 public class EndCrystalEntityModelMixin {
    @ModifyArg(
       method = {"method_62083(Lnet/minecraft/class_10014;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_7833;rotationDegrees(F)Lorg/joml/Quaternionf;"
       )}
@@ -22,7 +22,7 @@ public class EndCrystalEntityModelMixin {
 
    @ModifyArg(
       method = {"method_62083(Lnet/minecraft/class_10014;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lorg/joml/Quaternionf;rotateY(F)Lorg/joml/Quaternionf;"
       )}

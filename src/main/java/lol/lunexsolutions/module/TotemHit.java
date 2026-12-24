@@ -1,8 +1,10 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.Pg;
+import lol.lunexsolutions.pg;
 import java.util.Set;
 import net.minecraft.class_1297;
 import net.minecraft.class_1802;
@@ -13,9 +15,9 @@ import net.minecraft.class_746;
 public final class TotemHit extends Module {
    private static TotemHit G;
    private final NumberSetting r = this.addSetting(
-      new NumberSetting("AuraEffectDispatcher Delay", "Milliseconds before returning to your totem after the sword hit", 30.0, 10.0, 100.0, 1.0)
+      new NumberSetting("Switch Delay", "Milliseconds before returning to your totem after the sword hit", 30.0, 10.0, 100.0, 1.0)
    );
-   private final Pg l = new Pg(this);
+   private final pg l = new pg(this);
    private long H;
    private String j = "Ready";
 
@@ -39,7 +41,7 @@ public final class TotemHit extends Module {
    }
 
    public static void fAsVoid(class_746 arg0, class_1297 arg1) {
-      if (G != null && PetOrbitPath.isEnabled() && true) {
+      if (G != null && G.isEnabled() && RecoveredRuntimeOperations.m2(197) == 922490914) {
          TotemHit totemhit = G;
          if (totemhit != null && totemhit.isRuntimeActive() && arg1 != null && !b_.pAsBoolean()) {
             class_310 class_310 = getMc();
@@ -52,7 +54,7 @@ public final class TotemHit extends Module {
                } else {
                   totemhit.H = System.nanoTime();
                   totemhit.j = "Sword hit";
-                  ClientLog.XVoidOps("TotemHit", "Hit {} with hotbar sword {}", arg1.method_5628(), i + 1);
+                  ClientLog.XAsVoid("TotemHit", "Hit {} with hotbar sword {}", arg1.method_5628(), i + 1);
                }
             }
          }
@@ -76,11 +78,11 @@ public final class TotemHit extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(198) != 1977445751) {
+         throw new AuthorizationChangedException();
       } else {
          this.j = "Ready";
-         ClientLog.GenericVoidOps("TotemHit", "Enabled; switch delay {} Ms", this.r.getValue().intValue());
+         ClientLog.GAsVoid("TotemHit", "Enabled; switch delay {} ms", this.r.getValue().intValue());
       }
    }
 
@@ -93,10 +95,10 @@ public final class TotemHit extends Module {
 
    @Override
    public void onTick() {
-      if (true
-         && ((this.l.FAsBoolean()) == 0 ? 1 : 0) == 0
-         && ((zAsBoolean(this.H, System.nanoTime(), this.r.getValue())) != 0 ? 1 : 0) != 0) {
-         this.l.vAsVoid(Lunexheadles, true);
+      if (RecoveredRuntimeOperations.m2(199) == 79085480
+         && RecoveredRuntimeOperations.m4(this.l.FAsBoolean(), 0, 1607897916) == 0
+         && RecoveredRuntimeOperations.m4(zAsBoolean(this.H, System.nanoTime(), this.r.getValue()), 0, 2131486350) != 0) {
+         this.l.vAsVoid(mc, true);
          this.j = "Ready";
       }
    }

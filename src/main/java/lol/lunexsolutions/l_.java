@@ -37,22 +37,22 @@ public final class l_ {
          if (Double.isFinite(arg1) && Double.isFinite(arg3) && Double.isFinite(arg5) && !(arg3 <= 0.0) && !(arg5 <= 0.0)) {
             double d0 = Math.min(arg3, 0.05);
             if (Math.abs(arg1) <= 0.35) {
-               this.ChunkRegionHelper();
+               this.MAsVoid();
                return 0.0;
             } else {
-               double PDoubleOps = Math.clamp(arg1 * 8.0, -arg5, arg5);
+               double d1 = Math.clamp(arg1 * 8.0, -arg5, arg5);
                if (this.S * arg1 < 0.0) {
                   this.S = 0.0;
                }
 
                this.S = Math.clamp(this.S, -arg5, arg5);
                double d2 = this.S;
-               this.S = this.S + Math.clamp(PDoubleOps - this.S, -720.0 * d0, 720.0 * d0);
+               this.S = this.S + Math.clamp(d1 - this.S, -720.0 * d0, 720.0 * d0);
                double d3 = (d2 + this.S) * 0.5 * d0;
                return Math.copySign(Math.min(Math.min(Math.abs(d3), arg5 * d0), Math.max(0.0, Math.abs(arg1) - 0.35)), arg1);
             }
          } else {
-            this.ChunkRegionHelper();
+            this.MAsVoid();
             return 0.0;
          }
       }
@@ -68,7 +68,7 @@ public final class l_ {
          return f;
       }
 
-      public void ChunkRegionHelper() {
+      public void MAsVoid() {
          this.S = this.l = 0.0;
       }
 

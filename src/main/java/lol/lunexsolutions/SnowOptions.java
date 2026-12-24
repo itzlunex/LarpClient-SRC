@@ -59,11 +59,11 @@ public final class SnowOptions {
       return (long)arg0 << 32 ^ arg1 & 4294967295L;
    }
 
-   private void RenderKStage(int arg1, class_243 arg2, boolean arg3) {
+   private void KAsVoid(int arg1, class_243 arg2, boolean arg3) {
       double d0 = this.X.nextDouble() * 3.141592653589793 * 2.0;
-      double PDoubleOps = Math.sqrt(this.X.nextDouble()) * this.T.radius();
-      this.M[arg1] = arg2.field_1352 + Math.cos(d0) * PDoubleOps;
-      this.q[arg1] = arg2.field_1350 + Math.sin(d0) * PDoubleOps;
+      double d1 = Math.sqrt(this.X.nextDouble()) * this.T.radius();
+      this.M[arg1] = arg2.field_1352 + Math.cos(d0) * d1;
+      this.q[arg1] = arg2.field_1350 + Math.sin(d0) * d1;
       this.F[arg1] = arg2.field_1351 + (arg3 ? this.X.nextDouble() * 24.0 - 6.0 : 16.0 + this.X.nextDouble() * 2.0);
       this.u[arg1] = this.X.nextDouble() * 3.141592653589793 * 2.0;
       this.G[arg1] = 0.8 + this.X.nextDouble() * 1.6;
@@ -87,7 +87,7 @@ public final class SnowOptions {
       this.D = i;
 
       for (int k = j; k < this.D; k++) {
-         this.RenderKStage(k, arg1, true);
+         this.KAsVoid(k, arg1, true);
       }
 
       double d3 = this.B * 0.05;
@@ -101,13 +101,13 @@ public final class SnowOptions {
          this.q[l] = this.q[l] + 0.05 * (this.T.wind() * 0.9 * d0 + Math.cos(d3 * 0.9 + this.u[l]) * 0.16);
          this.F[l] = this.F[l] - this.G[l] * 0.05;
          SnowOptions.Type_r snowoptions$type_r = this.V.get(ZAsLong((int)Math.floor(this.M[l]), (int)Math.floor(this.q[l])));
-         double PDoubleOps = this.M[l] - arg1.field_1352;
+         double d1 = this.M[l] - arg1.field_1352;
          double d2 = this.q[l] - arg1.field_1350;
-         if (PDoubleOps * PDoubleOps + d2 * d2 > this.T.radius() * this.T.radius()
+         if (d1 * d1 + d2 * d2 > this.T.radius() * this.T.radius()
             || this.F[l] < arg1.field_1351 - 6.0
             || this.F[l] > arg1.field_1351 + 20.0
             || snowoptions$type_r != null && this.F[l] <= snowoptions$type_r.roof.height() + 0.16) {
-            this.RenderKStage(l, arg1, false);
+            this.KAsVoid(l, arg1, false);
          }
       }
 
@@ -141,32 +141,32 @@ public final class SnowOptions {
       this.C = 0;
       if (this.n != null && this.T != null && !(arg1.method_1025(this.n) > this.T.radius() * this.T.radius())) {
          double d0 = Math.clamp(arg2, 0.0F, 1.0F);
-         double PDoubleOps = (this.B - 1L + d0) * 0.05;
+         double d1 = (this.B - 1L + d0) * 0.05;
 
          for (int i = 0; i < this.D; i++) {
             double d2 = this.O[i] + (this.M[i] - this.O[i]) * d0;
             double d3 = this.A[i] + (this.F[i] - this.A[i]) * d0;
-            double VoidPredicate3 = this.J[i] + (this.q[i] - this.J[i]) * d0;
-            SnowOptions.Type_r snowoptions$type_r = this.V.get(ZAsLong((int)Math.floor(d2), (int)Math.floor(VoidPredicate3)));
+            double d4 = this.J[i] + (this.q[i] - this.J[i]) * d0;
+            SnowOptions.Type_r snowoptions$type_r = this.V.get(ZAsLong((int)Math.floor(d2), (int)Math.floor(d4)));
             if (snowoptions$type_r != null && this.B - snowoptions$type_r.tick() <= 20L && !(d3 <= snowoptions$type_r.roof.height() + 0.16)) {
-               double Obf_37bd83b7 = Math.sqrt(
+               double d5 = Math.sqrt(
                   (d2 - arg1.field_1352) * (d2 - arg1.field_1352)
                      + (d3 - arg1.field_1351) * (d3 - arg1.field_1351)
-                     + (VoidPredicate3 - arg1.field_1350) * (VoidPredicate3 - arg1.field_1350)
+                     + (d4 - arg1.field_1350) * (d4 - arg1.field_1350)
                );
-               double d6 = Math.clamp((this.T.radius() - Obf_37bd83b7) / (this.T.radius() * 0.2), 0.0, 1.0) * Math.clamp((Obf_37bd83b7 - 0.35) / 0.9, 0.0, 1.0);
+               double d6 = Math.clamp((this.T.radius() - d5) / (this.T.radius() * 0.2), 0.0, 1.0) * Math.clamp((d5 - 0.35) / 0.9, 0.0, 1.0);
                d6 *= Math.clamp((d3 - snowoptions$type_r.roof.height() - 0.16) / 0.4, 0.0, 1.0);
                int j = (int)Math.round(210.0 * d6);
                if (j > 1) {
-                  double Obf_e9a65e8b = 0.22 + 0.78 * Math.clamp(snowoptions$type_r.roof.light(), 0.0, 1.0);
-                  int k = (int)(232.0 * Obf_e9a65e8b);
-                  int l = (int)(241.0 * Obf_e9a65e8b);
-                  int i1 = (int)(255.0 * Obf_e9a65e8b);
+                  double d7 = 0.22 + 0.78 * Math.clamp(snowoptions$type_r.roof.light(), 0.0, 1.0);
+                  int k = (int)(232.0 * d7);
+                  int l = (int)(241.0 * d7);
+                  int i1 = (int)(255.0 * d7);
                   this.o[this.C] = j << 24 | k << 16 | l << 8 | i1;
                   this.b[this.C] = d2;
                   this.c[this.C] = d3;
-                  this.a[this.C] = VoidPredicate3;
-                  this.P[this.C] = this.u[i] + PDoubleOps * (0.35 + 0.15 * this.G[i]);
+                  this.a[this.C] = d4;
+                  this.P[this.C] = this.u[i] + d1 * (0.35 + 0.15 * this.G[i]);
                   this.K[this.C] = this.i[i];
                   this.C++;
                }
@@ -183,7 +183,7 @@ public final class SnowOptions {
             arg1.NAsVoid(class_1921, this.b[i], this.c[i], this.a[i], this.K[i], this.P[i], this.o[i]);
          }
 
-         Obf_258fd3b6.ItemStackHelper("Snow flakes", this.C);
+         op.FAsVoid("Snow flakes", this.C);
       }
    }
 

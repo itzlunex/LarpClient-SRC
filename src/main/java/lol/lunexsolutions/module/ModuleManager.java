@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RuntimeAdmission;
 import lol.lunexsolutions.AirPlace;
 import lol.lunexsolutions.AuthorizationState;
 import lol.lunexsolutions.AutoFarm;
@@ -15,18 +17,18 @@ import lol.lunexsolutions.WalkStyle;
 import lol.lunexsolutions.WavingFoliage;
 import lol.lunexsolutions.WetGround;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.PlayerStateCheck;
-import lol.lunexsolutions.PlayerItemTickState;
-import lol.lunexsolutions.AuraCombatState;
-import lol.lunexsolutions.PlayerActionHandler;
-import lol.lunexsolutions.Component_QS;
+import lol.lunexsolutions.dq;
+import lol.lunexsolutions.o9;
+import lol.lunexsolutions.p5;
+import lol.lunexsolutions.pk;
+import lol.lunexsolutions.qs;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.class_310;
 
 public class ModuleManager {
    private final List<Module> c = new ArrayList<>();
-   private final Component_QS n = new Component_QS();
+   private final qs n = new qs();
 
    public void aAsVoid() {
       this.HAsVoid(true);
@@ -143,7 +145,7 @@ public class ModuleManager {
       this.hAsVoid(new ChinaHat());
       this.hAsVoid(new Wings());
       this.hAsVoid(new HeadlessKorblox());
-      this.hAsVoid(new lunex());
+      this.hAsVoid(new Lunex());
       this.hAsVoid(new NameChanger());
       if (arg1) {
          this.EAsModule(HUD.class).setEnabled(true);
@@ -193,18 +195,18 @@ public class ModuleManager {
       this.c.add(arg1);
    }
 
-   public void PlayerActionHandler() {
+   public void OAsVoid() {
       class_310 class_310 = net.minecraft.class_310.method_1551();
-      if (!AuthorizationState.ZAsBoolean() || !true) {
+      if (!AuthorizationState.ZAsBoolean() || !RuntimeAdmission.m1()) {
          for (Module module : this.c) {
             module.suspendForDisconnect();
          }
 
-         PlayerItemTickState.yAsVoid();
-         AuraCombatState.gAsVoid();
-         PlayerStateCheck.bAsVoid();
+         o9.yAsVoid();
+         p5.gAsVoid();
+         dq.bAsVoid();
          b_.AAsVoid();
-         PlayerActionHandler.kAsVoid();
+         pk.kAsVoid();
       }
 
       if (this.n.qAsBoolean(class_310.field_1724, class_310.field_1687, class_310.field_1724 != null && class_310.field_1724.method_5805())) {
@@ -213,18 +215,18 @@ public class ModuleManager {
          }
 
          FakeLag.AAsVoid();
-         PlayerItemTickState.yAsVoid();
-         AuraCombatState.gAsVoid();
-         PlayerStateCheck.bAsVoid();
+         o9.yAsVoid();
+         p5.gAsVoid();
+         dq.bAsVoid();
          b_.AAsVoid();
-         PlayerActionHandler.kAsVoid();
+         pk.kAsVoid();
       }
    }
 
    public void rAsVoid() {
-      this.PlayerActionHandler();
-      PlayerStateCheck.bAsVoid();
-      b_.RenderKStage();
+      this.OAsVoid();
+      dq.bAsVoid();
+      b_.KAsVoid();
 
       for (Module module : this.c) {
          module.activatePending();
@@ -235,7 +237,7 @@ public class ModuleManager {
             if (module1.isRuntimeActive() && module1.getTickPhase() == module$type_s) {
                try {
                   module1.onTick();
-               } catch (IllegalStateException authorizationchangedexception) {
+               } catch (AuthorizationChangedException authorizationchangedexception) {
                   module1.suspendForDisconnect();
                } catch (RuntimeException runtimeexception) {
                   ClientLog.lAsVoid("Module", "Tick failed; disabling " + module1.getName(), runtimeexception);
@@ -245,7 +247,7 @@ public class ModuleManager {
          }
 
          if (module$type_s == Module.Type_s.INTENT) {
-            PlayerStateCheck.aAsVoid();
+            dq.aAsVoid();
          }
       }
    }

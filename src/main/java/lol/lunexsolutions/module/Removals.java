@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.VanillaEffectFilters;
 import java.util.LinkedHashMap;
@@ -59,9 +61,9 @@ public final class Removals extends Module {
    }
 
    public static boolean xAsBoolean(String arg0) {
-      if (b == null || !PetGeometryBuilder.isEnabled() || false) {
+      if (b == null || !b.isEnabled() || RecoveredRuntimeOperations.m2(98) != 317325532) {
          return false;
-      } else if (b != null && PetGeometryBuilder.isRuntimeActive()) {
+      } else if (b != null && b.isRuntimeActive()) {
          BooleanSetting booleansetting = b.L.get(arg0);
          return booleansetting != null && booleansetting.getValue();
       } else {
@@ -70,25 +72,25 @@ public final class Removals extends Module {
    }
 
    public static boolean fAsBoolean() {
-      return b != null && PetGeometryBuilder.isEnabled() && true ? VanillaEffectFilters.GAsBoolean(Removals::xAsBoolean) : false;
+      return b != null && b.isEnabled() && RecoveredRuntimeOperations.m2(99) == 85547729 ? VanillaEffectFilters.GAsBoolean(Removals::xAsBoolean) : false;
    }
 
    public static boolean KAsBoolean() {
-      return b != null && PetGeometryBuilder.isEnabled() && true ? VanillaEffectFilters.PAsBoolean(Removals::xAsBoolean) : false;
+      return b != null && b.isEnabled() && RecoveredRuntimeOperations.m2(100) == 2124464116 ? VanillaEffectFilters.PAsBoolean(Removals::xAsBoolean) : false;
    }
 
    public static boolean uAsBoolean(String arg0) {
-      return b != null && PetGeometryBuilder.isEnabled() && true
+      return b != null && b.isEnabled() && RecoveredRuntimeOperations.m2(101) == 1735631204
          ? VanillaEffectFilters.aAsBoolean(arg0, Removals::xAsBoolean)
          : false;
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(102) != 468491139) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "Removals",
             "Enabled; selected={}; existing camera and weather preferences retained",
             this.L.entrySet().stream().filter(arg0 -> arg0.getValue().getValue()).map(Entry::getKey).toList()
@@ -98,6 +100,6 @@ public final class Removals extends Module {
 
    @Override
    public void onDisable() {
-      ClientLog.GenericVoidOps("Removals", "Disabled; native visual and sound decisions restored");
+      ClientLog.GAsVoid("Removals", "Disabled; native visual and sound decisions restored");
    }
 }

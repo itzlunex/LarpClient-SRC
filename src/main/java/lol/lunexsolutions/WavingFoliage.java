@@ -1,5 +1,7 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.module.BooleanSetting;
 import lol.lunexsolutions.module.Category;
 import lol.lunexsolutions.module.Module;
@@ -33,13 +35,13 @@ public final class WavingFoliage extends Module {
    }
 
    private void xAsVoid() {
-      WetReflectionEffect.Obf_863015af();
+      WetReflectionEffect.TAsVoid();
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(534) != 1144565397) {
+         throw new AuthorizationChangedException();
       } else {
          this.xAsVoid();
       }
@@ -48,6 +50,6 @@ public final class WavingFoliage extends Module {
    @Override
    public void onDisable() {
       this.xAsVoid();
-      WetReflectionEffect.PlayerActionHandler();
+      WetReflectionEffect.OAsVoid();
    }
 }

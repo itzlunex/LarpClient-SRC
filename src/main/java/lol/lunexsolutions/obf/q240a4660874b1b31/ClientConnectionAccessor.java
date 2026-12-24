@@ -8,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin({class_2535.class})
 public interface ClientConnectionAccessor {
    @Accessor("field_11651")
-   Channel proxyChannel();
+   Channel lunexProxyChannel();
 }

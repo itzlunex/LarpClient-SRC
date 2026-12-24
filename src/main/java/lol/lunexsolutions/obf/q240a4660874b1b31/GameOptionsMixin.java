@@ -20,7 +20,7 @@ public abstract class GameOptionsMixin {
             target = "Lnet/minecraft/class_315;field_1868:Lnet/minecraft/class_7172;"
          )
       )},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_7172;<init>(Ljava/lang/String;Lnet/minecraft/class_7172$class_7277;Lnet/minecraft/class_7172$class_7303;Lnet/minecraft/class_7172$class_7178;Ljava/lang/Object;Ljava/util/function/Consumer;)V"
       )},

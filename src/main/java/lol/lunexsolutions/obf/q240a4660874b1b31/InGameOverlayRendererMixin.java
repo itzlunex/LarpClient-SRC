@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class InGameOverlayRendererMixin {
    @Inject(
       method = {"method_23070(Lnet/minecraft/class_4587;Lnet/minecraft/class_4597;Lnet/minecraft/class_1058;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private static void R(class_4587 arg0, class_4597 arg1, class_1058 arg2, CallbackInfo arg3) {
@@ -26,7 +26,7 @@ public class InGameOverlayRendererMixin {
 
    @Inject(
       method = {"method_23069(Lnet/minecraft/class_310;Lnet/minecraft/class_4587;Lnet/minecraft/class_4597;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private static void q(class_310 arg0, class_4587 arg1, class_4597 arg2, CallbackInfo arg3) {
@@ -37,7 +37,7 @@ public class InGameOverlayRendererMixin {
 
    @Inject(
       method = {"method_23068(Lnet/minecraft/class_1058;Lnet/minecraft/class_4587;Lnet/minecraft/class_4597;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private static void Q(class_1058 arg0, class_4587 arg1, class_4597 arg2, CallbackInfo arg3) {

@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ClientWorldMixin {
    @Inject(
       method = {"method_8413(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;I)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void V(class_2338 arg1, class_2680 arg2, class_2680 arg3, int arg4, CallbackInfo arg5) {
       if (arg2 != arg3) {

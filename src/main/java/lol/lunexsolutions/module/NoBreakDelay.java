@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.obf.q240a4660874b1b31.ClientPlayerInteractionManagerAccessor;
 import lol.lunexsolutions.ClientLog;
 import java.util.Set;
@@ -22,21 +24,21 @@ public final class NoBreakDelay extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(450) != 824827339) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.XVoidOps("NoBreakDelay", "Enabled; the native post-break delay is cleared each tick");
+         ClientLog.XAsVoid("NoBreakDelay", "Enabled; the native post-break delay is cleared each tick");
       }
    }
 
    @Override
    public void onTick() {
-      if (true) {
-         class_636 class_636 = Lunexheadles.field_1761;
-         if (!((class_636 instanceof ClientPlayerInteractionManagerAccessor) ? 1 : 0) == 0) {
+      if (RecoveredRuntimeOperations.m2(451) == 1546304147) {
+         class_636 class_636 = mc.field_1761;
+         if (RecoveredRuntimeOperations.m4(class_636 instanceof ClientPlayerInteractionManagerAccessor, 0, 125517180) == 0) {
             ClientPlayerInteractionManagerAccessor clientplayerinteractionmanageraccessor = (ClientPlayerInteractionManagerAccessor)class_636;
-            if (((clientplayerinteractionmanageraccessor.destroyDelay()) <= 0 ? 1 : 0) == 0) {
-               clientplayerinteractionmanageraccessor.destroyDelay(0);
+            if (RecoveredRuntimeOperations.m4(clientplayerinteractionmanageraccessor.lunexDestroyDelay(), 0, 1668000637) == 0) {
+               clientplayerinteractionmanageraccessor.lunexDestroyDelay(0);
             }
          }
       }

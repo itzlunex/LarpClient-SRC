@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class PlayerEntityAttackMixin {
    @Inject(
       method = {"method_7324(Lnet/minecraft/class_1297;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void q(class_1297 arg1, CallbackInfo arg2) {
       WTap.jAsVoid((class_1657)(Object)this, arg1);
@@ -21,7 +21,7 @@ public class PlayerEntityAttackMixin {
 
    @Inject(
       method = {"method_7324(Lnet/minecraft/class_1297;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1657;method_75124()V"
       )},
@@ -35,7 +35,7 @@ public class PlayerEntityAttackMixin {
 
    @Inject(
       method = {"method_7324(Lnet/minecraft/class_1297;)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void X(class_1297 arg1, CallbackInfo arg2) {
       WTap.EAsVoid((class_1657)(Object)this, arg1);

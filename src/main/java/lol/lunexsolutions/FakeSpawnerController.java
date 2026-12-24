@@ -173,7 +173,7 @@ public final class FakeSpawnerController {
    public class_1799 MAsItemStack(class_1799 arg1, class_1799 arg2) {
       if (!arg2.method_7960() && (this.DJ.contains(arg1) || this.A.contains(arg1))) {
          this.A.add(arg2);
-         if (Boolean.getBoolean("lunex.debug")) {
+         if (Boolean.getBoolean("larp.debug")) {
             this.o++;
          }
       }
@@ -194,14 +194,14 @@ public final class FakeSpawnerController {
    }
 
    public void gAsVoid() {
-      this.PlayerActionHandler();
-      if (Boolean.getBoolean("lunex.debug")) {
+      this.OAsVoid();
+      if (Boolean.getBoolean("larp.debug")) {
          this.O++;
       }
    }
 
    public void dAsVoid(int arg1, int arg2) {
-      if (Boolean.getBoolean("lunex.debug")) {
+      if (Boolean.getBoolean("larp.debug")) {
          this.W += arg1;
          this.R += arg2;
       }
@@ -227,7 +227,7 @@ public final class FakeSpawnerController {
       } else {
          this.UAsVoid();
          FakeSpawnerTransaction.uAsVoid("controller cleanup");
-         VisualInventory.XVoidOps();
+         VisualInventory.XAsVoid();
          this.DJ.clear();
          this.A.clear();
          this.v = new ConcurrentHashMap<>();
@@ -319,7 +319,7 @@ public final class FakeSpawnerController {
             this.Db = Map.copyOf(hashmap);
             if (class_638 != null && class_746 != null && this.XAsBoolean()) {
                this.P = this.qAsString(class_310);
-               this.EmptyActionMarker();
+               this.CAsVoid();
                this.y = true;
             }
          }
@@ -333,7 +333,7 @@ public final class FakeSpawnerController {
       return s == null ? null : s + "|" + arg1.field_1687.method_27983().method_29177() + "|" + arg1.field_1724.method_5667();
    }
 
-   private void EmptyActionMarker() {
+   private void CAsVoid() {
       if (this.P != null) {
          this.WAsVoid(zAsPath());
       }
@@ -502,14 +502,14 @@ public final class FakeSpawnerController {
       }
    }
 
-   public void PlayerActionHandler() {
+   public void OAsVoid() {
       this.y = true;
    }
 
    private void WAsVoid(class_310 arg1) {
       if (this.y && !this.Y.isEmpty()) {
          this.y = false;
-         byte AuraEffectDispatcher = 0;
+         byte b0 = 0;
 
          for (FakeSpawnerController.Type_v fakespawnercontroller$type_v : new ArrayList<>(this.Y.values())) {
             class_2338 class_2338 = net.minecraft.class_2338.method_10092(fakespawnercontroller$type_v.pos);
@@ -547,7 +547,7 @@ public final class FakeSpawnerController {
                      int j = fakespawnercontroller$type_v.backing.stream().mapToInt(arg0 -> Math.min(arg0.amount, arg0.reserved)).sum();
                      if (j == fakespawnercontroller$type_v.count - 1 || j == fakespawnercontroller$type_v.count) {
                         ArrayDeque arraydeque = new ArrayDeque();
-                        VisualInventory.GenericVoidOps();
+                        VisualInventory.GAsVoid();
 
                         for (FakeSpawnerController.Type_u fakespawnercontroller$type_u1 : fakespawnercontroller$type_v.backing) {
                            class_1799 class_1799 = (class_1799)hashmap.get(fakespawnercontroller$type_u1.slot);
@@ -579,15 +579,15 @@ public final class FakeSpawnerController {
                         this.nAsVoid(fakespawnercontroller$type_v.pos);
                         this.KAsMobSpawnerBlockEntity(arg1.field_1687, class_2338);
                         this.rAsVoid(class_2338);
-                        VisualInventory.GenericVoidOps();
-                        AuraEffectDispatcher = 1;
+                        VisualInventory.GAsVoid();
+                        b0 = 1;
                      }
                   }
                }
             }
          }
 
-         if (AuraEffectDispatcher != 0) {
+         if (b0 != 0) {
             this.UAsVoid();
          }
       }
@@ -737,8 +737,8 @@ public final class FakeSpawnerController {
          if (this.kAsBoolean(i)) {
             this.w = 0;
             this.rAsVoid(arg1);
-            ClientLog.XVoidOps(
-               "FakeSpawner", "Final break {} AtEStateHelper {}; server state={}", arg2 != null && arg2.method_26215() ? "confirmed" : "corrected", arg1, arg2
+            ClientLog.XAsVoid(
+               "FakeSpawner", "Final break {} at {}; server state={}", arg2 != null && arg2.method_26215() ? "confirmed" : "corrected", arg1, arg2
             );
          }
 
@@ -747,7 +747,7 @@ public final class FakeSpawnerController {
                return;
             }
 
-            ItemEntityPickup.xAsVoid(arg1);
+            r2.xAsVoid(arg1);
             this.Dx.remove(i);
          }
 
@@ -813,7 +813,7 @@ public final class FakeSpawnerController {
             } else if (this.lAsBoolean(arg1)) {
                this.hAsMa_Type_l(i, 2147483647);
                VisualInventory.vAsVoid();
-               this.VAsVoid("Placement rejected AtEStateHelper {}; reservations released without inventory replay", arg1);
+               this.VAsVoid("Placement rejected at {}; reservations released without inventory replay", arg1);
             }
 
             this.f.remove(i);
@@ -843,7 +843,7 @@ public final class FakeSpawnerController {
          FakeSpawnerController.Type_v fakespawnercontroller$type_v = this.Y.remove(arg1.method_10063());
          if (fakespawnercontroller$type_v != null) {
             this.p.add(fakespawnercontroller$type_v.toJson());
-            this.VAsVoid("New placement AtEStateHelper {} archives a superseded saved pile for recovery", arg1);
+            this.VAsVoid("New placement at {} archives a superseded saved pile for recovery", arg1);
          }
 
          this.q.put(arg1.method_10063(), this.LAsNa(arg2.method_7909()));
@@ -853,7 +853,7 @@ public final class FakeSpawnerController {
       }
    }
 
-   public void ItemStackHelper(class_2338 arg1, class_2680 arg2) {
+   public void FAsVoid(class_2338 arg1, class_2680 arg2) {
       this.IAsVoid();
       FakeSpawnerController.Type_b fakespawnercontroller$type_b = this.E.get(arg1.method_10063());
       if (fakespawnercontroller$type_b != null && this.MAsBoolean(arg2)) {
@@ -925,7 +925,7 @@ public final class FakeSpawnerController {
          class_1799 class_1799 = arg1.method_5438(i);
          class_1799 class_1799x = (class_1799)entry.getValue();
          if (class_1799.method_31574(class_1799x.method_7909()) && class_1799.method_7947() >= class_1799x.method_7947()) {
-            this.RenderKStage(i, class_1799);
+            this.KAsVoid(i, class_1799);
          } else {
             int j = class_1799.method_31574(class_1799x.method_7909()) ? class_1799.method_7947() : 0;
             int k = class_1799x.method_7947() - j;
@@ -960,7 +960,7 @@ public final class FakeSpawnerController {
                ((Deque)entry1.getValue()).addAll(arraydeque);
             }
 
-            ClientLog.XVoidOps(
+            ClientLog.XAsVoid(
                "FakeSpawner",
                "Reservation corrected physical={} item={} old={} available={}; real inventory retained",
                i,
@@ -975,7 +975,7 @@ public final class FakeSpawnerController {
 
    private boolean BAsBoolean(int arg1, int arg2) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
-      int i = this.IntTableOps();
+      int i = this.TAsInt();
       return i >= 0 && class_310.field_1724 != null
          ? FakeSpawnerTransaction.nAsBoolean(
             "separate reservation surplus",
@@ -1046,7 +1046,7 @@ public final class FakeSpawnerController {
          long i = arg1.method_10063();
          int j = arg4 ? arg2.method_7947() : 1;
          if (j < arg2.method_7947()) {
-            int k = this.IntTableOps();
+            int k = this.TAsInt();
             if (k < 0) {
                return false;
             } else {
@@ -1118,10 +1118,10 @@ public final class FakeSpawnerController {
                double d0 = class_310.field_1724.method_31549().field_7477
                   ? 1.0
                   : class_2246.field_10260.method_9564().method_26165(class_310.field_1724, class_310.field_1687, arg1);
-               double PDoubleOps = Math.min(1.0, this.u.getOrDefault(i, 0.0) + d0);
-               this.u.put(i, PDoubleOps);
-               this.HAsVoid(class_310, arg1, arg2, PDoubleOps);
-               if (PDoubleOps >= 1.0) {
+               double d1 = Math.min(1.0, this.u.getOrDefault(i, 0.0) + d0);
+               this.u.put(i, d1);
+               this.HAsVoid(class_310, arg1, arg2, d1);
+               if (d1 >= 1.0) {
                   this.b.remove(i);
                   this.u.remove(i);
                   this.B.add(i);
@@ -1246,7 +1246,7 @@ public final class FakeSpawnerController {
 
    public void gAsVoid(class_2338 arg1) {
       if (arg1 != null && this.Dx.contains(arg1.method_10063())) {
-         ItemEntityPickup.xAsVoid(arg1);
+         r2.xAsVoid(arg1);
       }
 
       if (arg1 != null && this.c.contains(arg1.method_10063())) {
@@ -1258,7 +1258,7 @@ public final class FakeSpawnerController {
          int i = this.G.getOrDefault(arg1.method_10063(), 0);
          FakeSpawnerController.Type_l fakespawnercontroller$type_l = this.hAsMa_Type_l(arg1.method_10063(), i);
          this.NAsVoid(arg1.method_10063(), i);
-         this.ChunkRegionHelper(new class_1799(this.SAsItem(arg1.method_10063()), 1), 1);
+         this.MAsVoid(new class_1799(this.SAsItem(arg1.method_10063()), 1), 1);
          VisualInventory.vAsVoid();
          this.l.remove(arg1.method_10063());
          this.Q.remove(arg1.method_10063());
@@ -1521,7 +1521,7 @@ public final class FakeSpawnerController {
    }
 
    public void AAsVoid(String arg1, class_2338 arg2, class_2586 arg3) {
-      if (Boolean.getBoolean("lunex.debug") && arg2 != null) {
+      if (Boolean.getBoolean("larp.debug") && arg2 != null) {
          this.pAsVoid(
             "request:" + arg1 + ":" + arg2.method_10063(),
             1500L,
@@ -1535,7 +1535,7 @@ public final class FakeSpawnerController {
    }
 
    public void qAsVoid(String arg1, class_2338 arg2, String arg3) {
-      if (Boolean.getBoolean("lunex.debug")) {
+      if (Boolean.getBoolean("larp.debug")) {
          if (arg2 == null) {
             this.pAsVoid("render:" + arg1, 1500L, "renderer {} {}", arg1, arg3);
          } else {
@@ -1546,7 +1546,7 @@ public final class FakeSpawnerController {
 
    public void DAsVoid(class_2818 arg1, Collection<class_2338> arg2) {
       this.IAsVoid();
-      this.PlayerActionHandler();
+      this.OAsVoid();
       if (this.XAsBoolean() && arg1 != null) {
          int i = arg1.method_12004().field_9181;
          int j = arg1.method_12004().field_9180;
@@ -1585,8 +1585,8 @@ public final class FakeSpawnerController {
       }
    }
 
-   public void Obf_5819aee9() {
-      long i = Boolean.getBoolean("lunex.debug") ? System.nanoTime() : 0L;
+   public void YAsVoid() {
+      long i = Boolean.getBoolean("larp.debug") ? System.nanoTime() : 0L;
       this.IAsVoid();
       class_310 class_310 = net.minecraft.class_310.method_1551();
       if (class_310 != null && class_310.field_1687 != null && class_310.field_1724 != null && this.XAsBoolean()) {
@@ -1653,7 +1653,7 @@ public final class FakeSpawnerController {
 
             for (class_2338 class_2338 : this.IAsList(class_310.field_1724.method_24515(), 16, 8)) {
                if ((j + Math.floorMod(class_2338.method_10063(), 3L)) % 20L == 0L) {
-                  this.ItemStackHelper(class_310.field_1687, class_2338);
+                  this.FAsVoid(class_310.field_1687, class_2338);
                }
             }
          } else {
@@ -1742,9 +1742,9 @@ public final class FakeSpawnerController {
 
             for (FakeSpawnerController.Type_x fakespawnercontroller$type_x : this.X.values()) {
                double d0 = fakespawnercontroller$type_x.pos.method_10263() + 0.5 - arg1.method_23317();
-               double PDoubleOps = fakespawnercontroller$type_x.pos.method_10264() + 0.5 - arg1.method_23318();
+               double d1 = fakespawnercontroller$type_x.pos.method_10264() + 0.5 - arg1.method_23318();
                double d2 = fakespawnercontroller$type_x.pos.method_10260() + 0.5 - arg1.method_23321();
-               if (d0 * d0 + PDoubleOps * PDoubleOps + d2 * d2 <= 4.840000000000001) {
+               if (d0 * d0 + d1 * d1 + d2 * d2 <= 4.840000000000001) {
                   this.D.add(arg1.method_5628());
                   return true;
                }
@@ -2001,8 +2001,8 @@ public final class FakeSpawnerController {
          String s = class_7923.field_41178.method_10221(arg1).method_12832().replace('_', ' ');
          DonutAuctionApi donutauctionapi = DonutAuctionApi.ZAsA6();
          donutauctionapi.vAsVoid(s, arg0 -> {});
-         double PDoubleOps = this.s.getOrDefault(arg1, (double)donutauctionapi.WAsLong(s));
-         return Math.round(PDoubleOps * Math.max(0, arg2));
+         double d1 = this.s.getOrDefault(arg1, (double)donutauctionapi.WAsLong(s));
+         return Math.round(d1 * Math.max(0, arg2));
       }
    }
 
@@ -2078,7 +2078,7 @@ public final class FakeSpawnerController {
 
          for (int k = 0; k < 36; k++) {
             class_1799 class_1799 = class_310.field_1724.method_31548().method_5438(k);
-            if (class_1799.method_31574(arg1) && !class_1799.method_57826(class_9334.field_49631) && !W0.dAsBoolean(class_1799) && class_1799.method_7947() > j
+            if (class_1799.method_31574(arg1) && !class_1799.method_57826(class_9334.field_49631) && !w0.dAsBoolean(class_1799) && class_1799.method_7947() > j
                )
              {
                i = k;
@@ -2105,7 +2105,7 @@ public final class FakeSpawnerController {
       if (arg1 != null && this.lAsBoolean(arg1.method_10063())) {
          this.RAsVoid(arg1);
          this.rAsVoid(arg1);
-         ClientLog.XVoidOps("FakeSpawner", "Final break predicted AtEStateHelper {}; retaining pile and reservations until server acknowledgment", arg1);
+         ClientLog.XAsVoid("FakeSpawner", "Final break predicted at {}; retaining pile and reservations until server acknowledgment", arg1);
       }
    }
 
@@ -2131,11 +2131,11 @@ public final class FakeSpawnerController {
       }
    }
 
-   public void ChunkRegionHelper(Runnable arg1) {
+   public void MAsVoid(Runnable arg1) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       if (this.XAsBoolean() && class_310.field_1724 != null && class_310.method_18854()) {
          try {
-            this.PlayerActionHandler(class_310.field_1724.method_31548(), arg1);
+            this.OAsVoid(class_310.field_1724.method_31548(), arg1);
          } finally {
             this.PAsVoid();
          }
@@ -2144,7 +2144,7 @@ public final class FakeSpawnerController {
       }
    }
 
-   void PlayerActionHandler(class_1263 arg1, Runnable arg2) {
+   void OAsVoid(class_1263 arg1, Runnable arg2) {
       try {
          arg2.run();
       } finally {
@@ -2152,7 +2152,7 @@ public final class FakeSpawnerController {
       }
    }
 
-   private void RenderKStage(int arg1, class_1799 arg2) {
+   private void KAsVoid(int arg1, class_1799 arg2) {
       class_1799 class_1799 = this.C.get(arg1);
       if (class_1799 != null
          && arg2.method_31574(class_1799.method_7909())
@@ -2225,7 +2225,7 @@ public final class FakeSpawnerController {
    }
 
    public void pAsVoid(int arg1, Runnable arg2) {
-      this.ChunkRegionHelper(arg2);
+      this.MAsVoid(arg2);
    }
 
    public boolean WAsBoolean(int arg1, int arg2) {
@@ -2300,7 +2300,7 @@ public final class FakeSpawnerController {
          && arg1 == class_310.field_1724.field_7498
          && class_310.field_1724.method_56992()
          && class_310.field_1724.field_7512 instanceof class_483) {
-         this.ChunkRegionHelper(
+         this.MAsVoid(
             () -> {
                for (FakeSpawnerTransaction.Type_z fakespawnertransaction$type_z : arg2) {
                   arg1.method_7593(
@@ -2334,7 +2334,7 @@ public final class FakeSpawnerController {
 
             int i1 = class_1799.method_7947() - j;
             if (this.XAsBoolean(arg1, arraylist)) {
-               ClientLog.XVoidOps("FakeSpawner", "Creative surplus picked physical={} amount={} reserved={}", i, k, i1);
+               ClientLog.XAsVoid("FakeSpawner", "Creative surplus picked physical={} amount={} reserved={}", i, k, i1);
                return true;
             } else {
                FakeSpawnerTransaction.QAsBoolean(
@@ -2350,7 +2350,7 @@ public final class FakeSpawnerController {
       }
    }
 
-   private int IntTableOps() {
+   private int TAsInt() {
       class_1661 class_1661 = class_310.method_1551().field_1724.method_31548();
 
       for (int i = 0; i < 36; i++) {
@@ -2379,10 +2379,10 @@ public final class FakeSpawnerController {
    }
 
    public int VAsInt(int arg1) {
-      return this.IntegerHelper(class_1802.field_8606, arg1);
+      return this.HAsInt(class_1802.field_8606, arg1);
    }
 
-   public int IntegerHelper(class_1792 arg1, int arg2) {
+   public int HAsInt(class_1792 arg1, int arg2) {
       return this.yAsInt(arg1, arg2);
    }
 
@@ -2412,7 +2412,7 @@ public final class FakeSpawnerController {
          }
 
          if (i > 0L) {
-            lol.lunexsolutions.PetLightSampler.qAsVoid(i);
+            lol.lunexsolutions.o.qAsVoid(i);
          }
       }
    }
@@ -2432,10 +2432,10 @@ public final class FakeSpawnerController {
 
    private FakeSpawnerController.Type_m wAsMa_Type_m(long arg1, int arg3, SpawnerEntityCatalog arg4) {
       double d0 = this.tAsDouble(arg3);
-      double PDoubleOps = arg4.o == class_1802.field_8162 ? 0.0 : Math.max(0.15, d0 * 0.33);
+      double d1 = arg4.o == class_1802.field_8162 ? 0.0 : Math.max(0.15, d0 * 0.33);
       long i = Math.max(0L, System.currentTimeMillis() - arg1);
       long j = i / 60000L;
-      return new FakeSpawnerController.Type_m(Math.max(0, (int)(j * d0)), Math.max(0, (int)(j * PDoubleOps)), d0, PDoubleOps);
+      return new FakeSpawnerController.Type_m(Math.max(0, (int)(j * d0)), Math.max(0, (int)(j * d1)), d0, d1);
    }
 
    private double tAsDouble(int arg1) {
@@ -2524,7 +2524,7 @@ public final class FakeSpawnerController {
             }
 
             if (l < 0) {
-               l = this.IntTableOps();
+               l = this.TAsInt();
             }
 
             if (l < 0) {
@@ -2548,7 +2548,7 @@ public final class FakeSpawnerController {
                if (arraylist.isEmpty()) {
                   this.hAsMa_Type_l(arg1, arg3);
                   if (i > 0) {
-                     this.ChunkRegionHelper(new class_1799(this.SAsItem(arg1), i), i);
+                     this.MAsVoid(new class_1799(this.SAsItem(arg1), i), i);
                   }
 
                   VisualInventory.vAsVoid();
@@ -2560,7 +2560,7 @@ public final class FakeSpawnerController {
                      this.hAsMa_Type_l(arg1, arg3);
                      this.NAsVoid(arg1, arg3);
                      if (j1 > 0) {
-                        this.ChunkRegionHelper(new class_1799(this.SAsItem(arg1), j1), j1);
+                        this.MAsVoid(new class_1799(this.SAsItem(arg1), j1), j1);
                      }
 
                      this.mAsVoid(class_2338.method_10092(arg1), true);
@@ -2571,7 +2571,7 @@ public final class FakeSpawnerController {
                }
             }
          } else {
-            this.ChunkRegionHelper(new class_1799(this.SAsItem(arg1), arg3), arg3);
+            this.MAsVoid(new class_1799(this.SAsItem(arg1), arg3), arg3);
             return true;
          }
       } else {
@@ -2579,7 +2579,7 @@ public final class FakeSpawnerController {
       }
    }
 
-   private void ChunkRegionHelper(class_1799 arg1, int arg2) {
+   private void MAsVoid(class_1799 arg1, int arg2) {
       if (arg2 > 0 && !arg1.method_7960()) {
          class_1661 class_1661 = class_310.method_1551().field_1724.method_31548();
          int i = -1;
@@ -2606,14 +2606,14 @@ public final class FakeSpawnerController {
          }
 
          if (i < 0) {
-            i = this.IntTableOps();
+            i = this.TAsInt();
          }
 
          if (i >= 0) {
             int k = class_1661.method_5438(i).method_7960() && !this.L.containsKey(i) ? VisualInventory.JAsInt() : -1;
             this.UAsVoid(i, arg1, 0, arg2);
             if (k >= 0) {
-               VisualInventory.Obf_5819aee9(k, i);
+               VisualInventory.YAsVoid(k, i);
             }
          }
       }
@@ -2627,7 +2627,7 @@ public final class FakeSpawnerController {
             ? Math.max(fakespawnercontroller$type_c.expected + arg3, i)
             : i;
          this.L.put(arg1, new FakeSpawnerController.Type_c(arg2.method_46651(1), j + arg4, class_310.method_1551().field_1724.field_6012 + 100));
-         VisualInventory.GenericVoidOps();
+         VisualInventory.GAsVoid();
       }
    }
 
@@ -2707,7 +2707,7 @@ public final class FakeSpawnerController {
                   this.C.put(i, class_1799.method_46651(k));
                   this.N.computeIfAbsent(arg1, arg0 -> new ArrayDeque<>()).addFirst(new FakeSpawnerController.Type_l(i, class_1799.method_46651(k)));
                   VisualInventory.vAsVoid();
-                  ClientLog.XVoidOps(
+                  ClientLog.XAsVoid(
                      "FakeSpawner",
                      "Reservation created pile={} physical={} item={} reserved={} real={}",
                      arg1,
@@ -2733,11 +2733,11 @@ public final class FakeSpawnerController {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       if (class_310 != null && class_310.field_1713 != null && class_310.field_1687 != null && arg1 != null) {
          double d0 = arg1.method_10263() + 0.5;
-         double PDoubleOps = arg1.method_10264() + 0.55;
+         double d1 = arg1.method_10264() + 0.55;
          double d2 = arg1.method_10260() + 0.5;
          if (arg2 != null) {
             d0 += arg2.method_10148() * 0.42;
-            PDoubleOps += arg2.method_10164() * 0.42;
+            d1 += arg2.method_10164() * 0.42;
             d2 += arg2.method_10165() * 0.42;
          }
 
@@ -2748,7 +2748,7 @@ public final class FakeSpawnerController {
                .method_3056(
                   class_2388,
                   d0,
-                  PDoubleOps,
+                  d1,
                   d2,
                   (class_310.field_1687.method_8409().method_43058() - 0.5) * 0.14,
                   class_310.field_1687.method_8409().method_43058() * 0.12 + 0.02,
@@ -2784,15 +2784,15 @@ public final class FakeSpawnerController {
       }
    }
 
-   private void ItemStackHelper(class_1937 arg1, class_2338 arg2) {
+   private void FAsVoid(class_1937 arg1, class_2338 arg2) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       if (class_310 != null && class_310.field_1713 != null && arg2 != null) {
          double d0 = arg2.method_10263() + 0.5 + (arg1.method_8409().method_43058() - 0.5) * 0.45;
-         double PDoubleOps = arg2.method_10264() + 0.35 + arg1.method_8409().method_43058() * 0.45;
+         double d1 = arg2.method_10264() + 0.35 + arg1.method_8409().method_43058() * 0.45;
          double d2 = arg2.method_10260() + 0.5 + (arg1.method_8409().method_43058() - 0.5) * 0.45;
-         class_310.field_1713.method_3056(class_2398.field_11240, d0, PDoubleOps, d2, 0.0, 0.006, 0.0);
+         class_310.field_1713.method_3056(class_2398.field_11240, d0, d1, d2, 0.0, 0.006, 0.0);
          if (arg1.method_8409().method_43048(4) == 0) {
-            class_310.field_1713.method_3056(class_2398.field_11251, d0, PDoubleOps + 0.02, d2, 0.0, 0.004, 0.0);
+            class_310.field_1713.method_3056(class_2398.field_11251, d0, d1 + 0.02, d2, 0.0, 0.004, 0.0);
          }
       }
    }
@@ -2806,13 +2806,13 @@ public final class FakeSpawnerController {
    }
 
    private void VAsVoid(String arg1, Object... arg2) {
-      if (Boolean.getBoolean("lunex.debug")) {
-         ClientLog.XVoidOps("FakeSpawner", arg1, arg2);
+      if (Boolean.getBoolean("larp.debug")) {
+         ClientLog.XAsVoid("FakeSpawner", arg1, arg2);
       }
    }
 
    private void pAsVoid(String arg1, long arg2, String arg4, Object... arg5) {
-      if (Boolean.getBoolean("lunex.debug")) {
+      if (Boolean.getBoolean("larp.debug")) {
          long i = System.currentTimeMillis();
          if (i >= this.h) {
             this.h = i + arg2;

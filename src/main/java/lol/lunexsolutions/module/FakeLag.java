@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.DurationHistory;
 import io.netty.channel.ChannelFutureListener;
@@ -68,7 +70,7 @@ public final class FakeLag extends Module {
    }
 
    public static boolean JAsBoolean() {
-      return x != null && x.isEnabled() && true ? x != null && x.isRuntimeActive() : false;
+      return x != null && x.isEnabled() && RecoveredRuntimeOperations.m2(494) == 64329509 ? x != null && x.isRuntimeActive() : false;
    }
 
    public static boolean HAsBoolean(class_2596<?> arg0) {
@@ -81,34 +83,34 @@ public final class FakeLag extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(495) != 1077228440) {
+         throw new AuthorizationChangedException();
       } else {
          this.u.gAsVoid();
          this.C = 0;
          this.f = false;
          this.g = false;
          this.Q = 0;
-         this.h = Lunexheadles.method_1562();
-         this.t = Lunexheadles.field_1687;
-         this.M = Lunexheadles.field_1724;
+         this.h = mc.method_1562();
+         this.t = mc.field_1687;
+         this.M = mc.field_1724;
          this.s = this.p.getValue().intValue();
          this.o = this.Z.getValue();
          this.e = 2;
          this.W = j == this.M && U == this.t && P == this.h;
          this.d = System.nanoTime();
-         ClientLog.GenericVoidOps(
-            "FakeLag", "Enabled; outgoing delay={} Ms, compatibility={}, capacity={}; native packet values and FIFO order retained", this.s, this.o, 256
+         ClientLog.GAsVoid(
+            "FakeLag", "Enabled; outgoing delay={} ms, compatibility={}, capacity={}; native packet values and FIFO order retained", this.s, this.o, 256
          );
       }
    }
 
    private boolean eAsBoolean() {
-      return this.h != null && Lunexheadles != null && Lunexheadles.method_1562() == this.h && this.h.method_48296().method_10758();
+      return this.h != null && mc != null && mc.method_1562() == this.h && this.h.method_48296().method_10758();
    }
 
    private boolean UAsBoolean() {
-      return this.eAsBoolean() && Lunexheadles.field_1687 == this.t && Lunexheadles.field_1724 == this.M && this.M != null && this.M.method_5805();
+      return this.eAsBoolean() && mc.field_1687 == this.t && mc.field_1724 == this.M && this.M != null && this.M.method_5805();
    }
 
    @Override
@@ -119,7 +121,7 @@ public final class FakeLag extends Module {
             int j = this.C;
             this.QAsVoid("Stopped; preserve live trajectory");
             if (i > 0) {
-               ClientLog.GenericVoidOps("FakeLag", "Stopped; released {} queued packets including {} movement reports in FIFO order; no new position resend", i, j);
+               ClientLog.GAsVoid("FakeLag", "Stopped; released {} queued packets including {} movement reports in FIFO order; no new position resend", i, j);
             }
          } else {
             this.nAsVoid("Stopped after session change");
@@ -143,31 +145,31 @@ public final class FakeLag extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(496) == 506363599) {
          if (!this.UAsBoolean()) {
             this.QAsVoid("Player or world changed; retain live pong replies");
          } else {
             this.NAsVoid();
-            if (!((this.g) ? 1 : 0) == 0) {
+            if (RecoveredRuntimeOperations.m4(this.g, 0, 529837941) == 0) {
                this.d = System.nanoTime();
                class_243 class_243 = this.M.method_18798();
                double d0;
                if (!this.M.method_24828()
-                  || (((d0 = class_243.method_37268() - 1.0E-6) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) <= 0 ? 1 : 0) == 0) {
+                  || RecoveredRuntimeOperations.m4((d0 = class_243.method_37268() - 1.0E-6) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 1767511436) == 0) {
                   this.Q = 0;
                   return;
                }
 
-               if (((++this.Q) >= (10) ? 1 : 0) == 0) {
+               if (RecoveredRuntimeOperations.m4(++this.Q, 10, 1614657282) == 0) {
                   return;
                }
 
                this.g = false;
                this.e = 0;
-               ClientLog.GenericVoidOps("FakeLag", "Correction recovery complete; resuming {} Ms delay after grounded settling", this.s);
+               ClientLog.GAsVoid("FakeLag", "Correction recovery complete; resuming {} ms delay after grounded settling", this.s);
             }
 
-            this.e = Math.min(2, ((this.e) + (1)));
+            this.e = Math.min(2, RecoveredRuntimeOperations.m4(this.e, 1, 88913262));
             long i = System.nanoTime();
             this.mAsVoid(i);
             this.u.zAsVoid(i, false, this::eAsBoolean);
@@ -193,7 +195,7 @@ public final class FakeLag extends Module {
       this.u.zAsVoid(System.nanoTime(), true, this::eAsBoolean);
       this.C = 0;
       if (i > 0) {
-         ClientLog.XVoidOps("FakeLag", "Released or discarded {} held packets: {}", i, arg1);
+         ClientLog.XAsVoid("FakeLag", "Released or discarded {} held packets: {}", i, arg1);
       }
    }
 
@@ -240,7 +242,7 @@ public final class FakeLag extends Module {
    }
 
    public static boolean FAsBoolean(class_2535 arg0, class_2596<?> arg1, ChannelFutureListener arg2, boolean arg3) {
-      if (x != null && x.isEnabled() && true) {
+      if (x != null && x.isEnabled() && RecoveredRuntimeOperations.m2(497) == 591253268) {
          FakeLag fakelag = x;
          class_310 class_310 = getMc();
          if (fakelag == null || class_310 == null || !class_310.method_18854() || !fakelag.isRuntimeActive() || fakelag.u.YAsBoolean()) {
@@ -291,8 +293,8 @@ public final class FakeLag extends Module {
                         fakelag.C++;
                         if (!fakelag.f) {
                            fakelag.f = true;
-                           ClientLog.GenericVoidOps(
-                              "FakeLag", "Holding native movement AtEStateHelper {} Ms; input, sprint changes and airborne reports keep their original order", fakelag.s
+                           ClientLog.GAsVoid(
+                              "FakeLag", "Holding native movement at {} ms; input, sprint changes and airborne reports keep their original order", fakelag.s
                            );
                         }
                      }
@@ -323,9 +325,9 @@ public final class FakeLag extends Module {
          fakelag.nAsVoid("Server position correction; discard rejected movement");
          fakelag.d = System.nanoTime();
          if (i != 0) {
-            ClientLog.GenericVoidOps(
+            ClientLog.GAsVoid(
                "FakeLag",
-               "Server position correction AtEStateHelper {} KorbloxLegRenderer delay; enabled preference retained, native packets pass until {} stationary grounded ticks",
+               "Server position correction at {} ms delay; enabled preference retained, native packets pass until {} stationary grounded ticks",
                fakelag.s,
                10
             );

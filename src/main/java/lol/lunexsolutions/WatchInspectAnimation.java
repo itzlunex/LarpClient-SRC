@@ -8,12 +8,12 @@ public final class WatchInspectAnimation {
    private float k;
    private double B = 0.0 / 0.0;
 
-   public void RenderKStage() {
+   public void KAsVoid() {
       this.p = this.Y = this.k = 0.0F;
       this.B = 0.0 / 0.0;
    }
 
-   public WatchInspectAnimation.Type_g sAsQt_Type_g(GenericBjState.Type_i arg1, double arg2) {
+   public WatchInspectAnimation.Type_g sAsQt_Type_g(bj.Type_i arg1, double arg2) {
       if (arg1.J == 2) {
          this.B = 0.0 / 0.0;
          this.p = arg1.L;
@@ -23,7 +23,7 @@ public final class WatchInspectAnimation {
          if (arg1.q && this.Y > 0.0F) {
             this.B = arg2;
             this.k = this.Y;
-            ClientLog.XVoidOps("SwordModels", "Watch inspect interrupted AtEStateHelper phase {}, releasing over {}s", String.format("%.2f", this.p), 0.14);
+            ClientLog.XAsVoid("SwordModels", "Watch inspect interrupted at phase {}, releasing over {}s", String.format("%.2f", this.p), 0.14);
          }
 
          this.Y = 0.0F;

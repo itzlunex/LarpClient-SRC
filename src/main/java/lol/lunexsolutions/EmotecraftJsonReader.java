@@ -370,11 +370,11 @@ public final class EmotecraftJsonReader {
 
       public float PAsFloat(float arg1) {
          double d0 = arg1;
-         double PDoubleOps = 1.70158;
-         double d2 = PDoubleOps * 1.525;
-         double d3 = PDoubleOps + 1.0;
-         double VoidPredicate3 = 2.0943951023931953;
-         double Obf_37bd83b7 = 1.3962634015954636;
+         double d1 = 1.70158;
+         double d2 = d1 * 1.525;
+         double d3 = d1 + 1.0;
+         double d4 = 2.0943951023931953;
+         double d5 = 1.3962634015954636;
 
          return switch (this) {
             case LINEAR -> (float)d0;
@@ -404,19 +404,19 @@ public final class EmotecraftJsonReader {
             case EASEINOUTCIRC -> d0 < 0.5
                ? (float)((1.0 - Math.sqrt(1.0 - Math.pow(2.0 * d0, 2.0))) / 2.0)
                : (float)((Math.sqrt(1.0 - Math.pow(-2.0 * d0 + 2.0, 2.0)) + 1.0) / 2.0);
-            case EASEINBACK -> (float)(d3 * d0 * d0 * d0 - PDoubleOps * d0 * d0);
-            case EASEOUTBACK -> (float)(1.0 + d3 * Math.pow(d0 - 1.0, 3.0) + PDoubleOps * Math.pow(d0 - 1.0, 2.0));
+            case EASEINBACK -> (float)(d3 * d0 * d0 * d0 - d1 * d0 * d0);
+            case EASEOUTBACK -> (float)(1.0 + d3 * Math.pow(d0 - 1.0, 3.0) + d1 * Math.pow(d0 - 1.0, 2.0));
             case EASEINOUTBACK -> d0 < 0.5
                ? (float)(Math.pow(2.0 * d0, 2.0) * ((d2 + 1.0) * 2.0 * d0 - d2) / 2.0)
                : (float)((Math.pow(2.0 * d0 - 2.0, 2.0) * ((d2 + 1.0) * (d0 * 2.0 - 2.0) + d2) + 2.0) / 2.0);
-            case EASEINELASTIC -> d0 != 0.0 && d0 != 1.0 ? (float)(-Math.pow(2.0, 10.0 * d0 - 10.0) * Math.sin((d0 * 10.0 - 10.75) * VoidPredicate3)) : (float)d0;
-            case EASEOUTELASTIC -> d0 != 0.0 && d0 != 1.0 ? (float)(Math.pow(2.0, -10.0 * d0) * Math.sin((d0 * 10.0 - 0.75) * VoidPredicate3) + 1.0) : (float)d0;
+            case EASEINELASTIC -> d0 != 0.0 && d0 != 1.0 ? (float)(-Math.pow(2.0, 10.0 * d0 - 10.0) * Math.sin((d0 * 10.0 - 10.75) * d4)) : (float)d0;
+            case EASEOUTELASTIC -> d0 != 0.0 && d0 != 1.0 ? (float)(Math.pow(2.0, -10.0 * d0) * Math.sin((d0 * 10.0 - 0.75) * d4) + 1.0) : (float)d0;
             case EASEINOUTELASTIC -> d0 == 0.0 || d0 == 1.0
                ? (float)d0
                : (
                   d0 < 0.5
-                     ? (float)(-(Math.pow(2.0, 20.0 * d0 - 10.0) * Math.sin((20.0 * d0 - 11.125) * Obf_37bd83b7)) / 2.0)
-                     : (float)(Math.pow(2.0, -20.0 * d0 + 10.0) * Math.sin((20.0 * d0 - 11.125) * Obf_37bd83b7) / 2.0 + 1.0)
+                     ? (float)(-(Math.pow(2.0, 20.0 * d0 - 10.0) * Math.sin((20.0 * d0 - 11.125) * d5)) / 2.0)
+                     : (float)(Math.pow(2.0, -20.0 * d0 + 10.0) * Math.sin((20.0 * d0 - 11.125) * d5) / 2.0 + 1.0)
                );
             case EASEINBOUNCE -> (float)(1.0 - fAsDouble(1.0 - d0));
             case EASEOUTBOUNCE -> (float)fAsDouble(d0);
@@ -426,16 +426,16 @@ public final class EmotecraftJsonReader {
 
       private static double fAsDouble(double arg0) {
          double d0 = 7.5625;
-         double PDoubleOps = 2.75;
-         if (arg0 < 1.0 / PDoubleOps) {
+         double d1 = 2.75;
+         if (arg0 < 1.0 / d1) {
             return d0 * arg0 * arg0;
-         } else if (arg0 < 2.0 / PDoubleOps) {
-            double VoidPredicate3;
-            return d0 * (VoidPredicate3 = arg0 - 1.5 / PDoubleOps) * VoidPredicate3 + 0.75;
+         } else if (arg0 < 2.0 / d1) {
+            double d4;
+            return d0 * (d4 = arg0 - 1.5 / d1) * d4 + 0.75;
          } else {
             double d2;
             double d3;
-            return arg0 < 2.5 / PDoubleOps ? d0 * (d2 = arg0 - 2.25 / PDoubleOps) * d2 + 0.9375 : d0 * (d3 = arg0 - 2.625 / PDoubleOps) * d3 + 0.984375;
+            return arg0 < 2.5 / d1 ? d0 * (d2 = arg0 - 2.25 / d1) * d2 + 0.9375 : d0 * (d3 = arg0 - 2.625 / d1) * d3 + 0.984375;
          }
       }
    }

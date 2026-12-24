@@ -22,7 +22,7 @@ public record AuctionPageCodec(List<JsonObject> items, int total, int offset, in
                for (JsonElement jsonelement : jsonarray) {
                   JsonObject jsonobject = ProfileCodec.DAsJsonObject(jsonelement).deepCopy();
 
-                  for (String s : List.of("description", "author", "minecraftVersion", "version")) {
+                  for (String s : List.of("description", "author", "minecraftVersion", "larpVersion")) {
                      if (!jsonobject.has(s) || jsonobject.get(s).isJsonNull()) {
                         jsonobject.addProperty(s, "");
                      }
@@ -34,7 +34,7 @@ public record AuctionPageCodec(List<JsonObject> items, int total, int offset, in
                   ProfileCodec.MAsString(jsonobject, "description", 4000);
                   ProfileCodec.MAsString(jsonobject, "author", 160);
                   ProfileCodec.MAsString(jsonobject, "minecraftVersion", 40);
-                  ProfileCodec.MAsString(jsonobject, "version", 40);
+                  ProfileCodec.MAsString(jsonobject, "larpVersion", 40);
                   arraylist.add(jsonobject.deepCopy());
                }
 

@@ -15,7 +15,7 @@ public final class CelestialEffectEngine {
    private static final double p = 0.05;
    private final Random U;
    private final ParticleEmitterEngine M = new ParticleEmitterEngine();
-   private final ParticleEmitterConfig o = new ParticleEmitterConfig();
+   private final x4 o = new x4();
    private final CelestialEffectEngine.Type_r[] X = new CelestialEffectEngine.Type_r[256];
    private final CelestialEffectEngine.Type_c[] r = new CelestialEffectEngine.Type_c[256];
    private int L;
@@ -61,7 +61,7 @@ public final class CelestialEffectEngine {
          celestialeffectengine$type_c.i = 0;
       }
 
-      this.M.JDoubleOps();
+      this.M.JAsVoid();
       this.L = this.b = this.G = this.F = this.I = this.g = 0;
       this.Q = this.x = this.T = 0.0;
       this.N = null;
@@ -69,7 +69,7 @@ public final class CelestialEffectEngine {
       this.l = false;
    }
 
-   public void mAsVoid(class_243 arg1, CelestialEffectEngine.Type_i arg2, boolean arg3, BlockRaycastHelper.Type_a arg4) {
+   public void mAsVoid(class_243 arg1, CelestialEffectEngine.Type_i arg2, boolean arg3, lq.Type_a arg4) {
       if (this.C != null && (this.C.style != arg2.style || this.N.method_1025(arg1) > 4096.0)) {
          this.ZAsVoid();
       }
@@ -100,13 +100,13 @@ public final class CelestialEffectEngine {
                && celestialeffectengine$type_r.D == null
                && !(celestialeffectengine$type_r.d > celestialeffectengine$type_r.H + 0.15)) {
                double d0 = celestialeffectengine$type_r.E.method_1033() * arg2.speed;
-               double PDoubleOps = Math.min(celestialeffectengine$type_r.A, celestialeffectengine$type_r.H + 7.5 / Math.max(0.01, d0));
+               double d1 = Math.min(celestialeffectengine$type_r.A, celestialeffectengine$type_r.H + 7.5 / Math.max(0.01, d0));
                class_243 class_243 = celestialeffectengine$type_r.m;
                class_243 class_243x = celestialeffectengine$type_r.m
-                  .method_1019(celestialeffectengine$type_r.E.method_1021((PDoubleOps - celestialeffectengine$type_r.H) * arg2.speed));
+                  .method_1019(celestialeffectengine$type_r.E.method_1021((d1 - celestialeffectengine$type_r.H) * arg2.speed));
                this.F++;
                celestialeffectengine$type_r.D = arg4.HAsLq_Type_l(class_243, class_243x);
-               celestialeffectengine$type_r.d = PDoubleOps;
+               celestialeffectengine$type_r.d = d1;
                if (celestialeffectengine$type_r.D != null) {
                   celestialeffectengine$type_r.t = celestialeffectengine$type_r.H + class_243.method_1022(celestialeffectengine$type_r.D.point()) / d0;
                }
@@ -130,7 +130,7 @@ public final class CelestialEffectEngine {
                && celestialeffectengine$type_r1.H >= celestialeffectengine$type_r1.A * 0.62) {
                celestialeffectengine$type_r1.I = true;
                if (celestialeffectengine$type_r1.e > 0.65) {
-                  this.Obf_863015af(celestialeffectengine$type_r1);
+                  this.TAsVoid(celestialeffectengine$type_r1);
                   celestialeffectengine$type_r1.A = Math.min(celestialeffectengine$type_r1.A, celestialeffectengine$type_r1.H + 0.28);
                }
             }
@@ -160,7 +160,7 @@ public final class CelestialEffectEngine {
          int j1 = Math.min(928, Math.max(32, arg2.maximum * 3));
 
          for (int k = 0; k < j && this.M.UAsInt() < j1; k++) {
-            this.ItemStackHelper();
+            this.FAsVoid();
          }
       } else {
          for (int k1 = 0; k1 < j && this.L < i1; k1++) {
@@ -168,9 +168,9 @@ public final class CelestialEffectEngine {
          }
       }
 
-      Obf_258fd3b6.ItemStackHelper("Celestial active flights", this.L);
-      Obf_258fd3b6.ItemStackHelper("Celestial sprites", this.M.UAsInt());
-      Obf_258fd3b6.ItemStackHelper("Celestial terrain queries", this.F);
+      op.FAsVoid("Celestial active flights", this.L);
+      op.FAsVoid("Celestial sprites", this.M.UAsInt());
+      op.FAsVoid("Celestial terrain queries", this.F);
    }
 
    private void sAsVoid(int arg1) {
@@ -187,11 +187,11 @@ public final class CelestialEffectEngine {
       int i = this.C.style == CelestialEffectEngine.Type_z.METEOR_SHOWER ? 1 : 0;
       celestialeffectengine$type_r.k = this.C.impacts && this.U.nextDouble() < (i != 0 ? 0.23 : 0.16);
       double d0 = 0.65 + (this.U.nextDouble() - 0.5) * (i != 0 ? 0.17 : 0.08);
-      double PDoubleOps = this.C.wind;
+      double d1 = this.C.wind;
       celestialeffectengine$type_r.E = i != 0
          ? new class_243(Math.cos(d0) * (18.0 + this.U.nextDouble() * 7.0), -8.0 - this.U.nextDouble() * 4.0, Math.sin(d0) * (18.0 + this.U.nextDouble() * 7.0))
-            .method_1031(PDoubleOps, 0.0, PDoubleOps * 0.4)
-         : new class_243(PDoubleOps * 0.75, -10.0 - this.U.nextDouble() * 5.0, PDoubleOps * 0.3);
+            .method_1031(d1, 0.0, d1 * 0.4)
+         : new class_243(d1 * 0.75, -10.0 - this.U.nextDouble() * 5.0, d1 * 0.3);
       class_243 class_243 = this.N;
       double d2;
       if (i != 0) {
@@ -207,7 +207,7 @@ public final class CelestialEffectEngine {
          d2 = 16.0;
       }
 
-      celestialeffectengine$type_r.m = celestialeffectengine$type_r.S = AmbientParticles.iAsVec3d(
+      celestialeffectengine$type_r.m = celestialeffectengine$type_r.S = b9.iAsVec3d(
          class_243, celestialeffectengine$type_r.k ? Math.min(12.0, this.C.radius) : this.C.radius, d2, this.U
       );
       celestialeffectengine$type_r.H = 0.0;
@@ -224,18 +224,18 @@ public final class CelestialEffectEngine {
    private void uAsVoid() {
       this.o.M = 1;
       this.o.I = this.C.primary;
-      this.o.A = Obf_fb0f88b2.pAsInt(this.C.secondary, 0.55);
+      this.o.A = bg.pAsInt(this.C.secondary, 0.55);
       this.o.i = this.C.bloom;
       this.o.d = this.C.distance;
       this.o.Z = this.o.e = this.o.P = this.o.w = this.o.b = 0.0;
       this.o.a = this.o.D = this.o.L = this.o.J = this.o.V = 0.0;
       this.o.C = this.o.r = 0.0;
-      this.o.t = RDoubleOps.Type_r.FADE_IN_OUT;
-      this.o.o = RDoubleOps.Type_z.PULSE;
+      this.o.t = ay.Type_r.FADE_IN_OUT;
+      this.o.o = ay.Type_z.PULSE;
       this.o.q = ParticleEmitterEngine.Type_a.Glow;
    }
 
-   private void ItemStackHelper() {
+   private void FAsVoid() {
       this.uAsVoid();
       this.o.q = this.U.nextDouble() < 0.2 ? ParticleEmitterEngine.Type_a.Star : ParticleEmitterEngine.Type_a.Glow;
       this.o.x = 3.0;
@@ -247,15 +247,15 @@ public final class CelestialEffectEngine {
       this.o.C = 0.35 + this.U.nextDouble() * 0.5;
       this.o.r = 0.4 + this.U.nextDouble();
       this.o.S = 4.0 + this.U.nextDouble() * 4.0;
-      this.o.I = Obf_fb0f88b2.pAsInt(Obf_fb0f88b2.xAsInt(this.C.primary, this.C.secondary, this.U.nextDouble()), 0.4 + this.U.nextDouble() * 0.5);
+      this.o.I = bg.pAsInt(bg.xAsInt(this.C.primary, this.C.secondary, this.U.nextDouble()), 0.4 + this.U.nextDouble() * 0.5);
       int i = this.U.nextDouble() < 0.22 ? 1 : 0;
       this.M
          .pAsVoid(
-            AmbientParticles.iAsVec3d(this.N, i != 0 ? Math.min(3.0, this.C.radius * 0.16) : this.C.radius, i != 0 ? 4.0 : Math.min(20.0, this.C.radius), this.U), this.o
+            b9.iAsVec3d(this.N, i != 0 ? Math.min(3.0, this.C.radius * 0.16) : this.C.radius, i != 0 ? 4.0 : Math.min(20.0, this.C.radius), this.U), this.o
          );
    }
 
-   private void Obf_863015af(CelestialEffectEngine.Type_r arg1) {
+   private void TAsVoid(CelestialEffectEngine.Type_r arg1) {
       this.uAsVoid();
       this.o.q = ParticleEmitterEngine.Type_a.Spark;
       this.o.M = 3;
@@ -269,23 +269,23 @@ public final class CelestialEffectEngine {
       this.o.Z = arg1.E.field_1352 * 0.65;
       this.o.e = arg1.E.field_1351 * 0.65;
       this.o.P = arg1.E.field_1350 * 0.65;
-      this.o.t = RDoubleOps.Type_r.LINEAR;
-      this.o.o = RDoubleOps.Type_z.SHRINK;
+      this.o.t = ay.Type_r.LINEAR;
+      this.o.o = ay.Type_z.SHRINK;
       this.M.pAsVoid(arg1.m, this.o);
       this.g++;
    }
 
-   private void mAsVoid(BlockRaycastHelper.Type_l arg1, double arg2) {
+   private void mAsVoid(lq.Type_l arg1, double arg2) {
       this.uAsVoid();
       this.o.q = ParticleEmitterEngine.Type_a.Ring;
       this.o.y = arg1.normal();
       this.o.x = this.o.v = 0.42;
       this.o.p = Math.clamp(arg2 * 7.0, 0.12, 0.45);
       this.o.n = 0.015;
-      this.o.t = RDoubleOps.Type_r.HOLD_FADE;
-      this.o.o = RDoubleOps.Type_z.CONSTANT;
-      this.o.I = Obf_fb0f88b2.pAsInt(this.C.primary, 0.5);
-      this.o.A = Obf_fb0f88b2.pAsInt(this.C.secondary, 0.1);
+      this.o.t = ay.Type_r.HOLD_FADE;
+      this.o.o = ay.Type_z.CONSTANT;
+      this.o.I = bg.pAsInt(this.C.primary, 0.5);
+      this.o.A = bg.pAsInt(this.C.secondary, 0.1);
       class_243 class_243 = arg1.point().method_1019(arg1.normal().method_1021(0.012));
       this.M.pAsVoid(class_243, this.o);
       this.o.q = ParticleEmitterEngine.Type_a.Glow;
@@ -297,13 +297,13 @@ public final class CelestialEffectEngine {
       this.o.p = 1.0;
       this.o.e = 0.2;
       this.o.w = 0.35;
-      this.o.o = RDoubleOps.Type_z.SHRINK;
+      this.o.o = ay.Type_z.SHRINK;
       this.M.pAsVoid(class_243, this.o);
       this.I++;
    }
 
    public void aAsVoid(class_243 arg1, float arg2, class_4604 arg3) {
-      long i = Obf_258fd3b6.RAsLong();
+      long i = op.RAsLong();
       this.O = arg1;
       this.B = Math.clamp(arg2, 0.0F, 1.0F);
       this.b = 0;
@@ -315,23 +315,23 @@ public final class CelestialEffectEngine {
          for (int j = 0; j < this.L; j++) {
             CelestialEffectEngine.Type_r celestialeffectengine$type_r = this.X[j];
             class_243 class_243 = celestialeffectengine$type_r.S.method_35590(celestialeffectengine$type_r.m, this.B);
-            double PDoubleOps = Math.max(0.0, celestialeffectengine$type_r.H - 0.05 + this.B * 0.05);
+            double d1 = Math.max(0.0, celestialeffectengine$type_r.H - 0.05 + this.B * 0.05);
             double d2 = class_243.method_1022(arg1);
-            double d3 = nAsDouble(PDoubleOps, celestialeffectengine$type_r.A) * RDoubleOps.RDoubleOps((this.C.distance - d2) / Math.max(2.0, this.C.distance * 0.18)) * d0;
+            double d3 = nAsDouble(d1, celestialeffectengine$type_r.A) * ay.RAsDouble((this.C.distance - d2) / Math.max(2.0, this.C.distance * 0.18)) * d0;
             if (!(d3 < 0.005)) {
                int k = this.C.style == CelestialEffectEngine.Type_z.METEOR_SHOWER ? 1 : 0;
                class_243 class_243x = k != 0 && celestialeffectengine$type_r.P > 0
                   ? celestialeffectengine$type_r.o[celestialeffectengine$type_r.P - 1]
                   : class_243.method_1020(celestialeffectengine$type_r.E.method_1021(0.045 + celestialeffectengine$type_r.e * 0.025));
-               double VoidPredicate3 = Math.max(0.1, celestialeffectengine$type_r.r * 3.0);
-               if (arg3 == null || arg3.method_23093(new class_238(class_243, class_243x).method_1014(VoidPredicate3))) {
+               double d4 = Math.max(0.1, celestialeffectengine$type_r.r * 3.0);
+               if (arg3 == null || arg3.method_23093(new class_238(class_243, class_243x).method_1014(d4))) {
                   CelestialEffectEngine.Type_c celestialeffectengine$type_c = this.r[this.b++];
                   celestialeffectengine$type_c.y = celestialeffectengine$type_r.r;
                   celestialeffectengine$type_c.Q = k != 0;
-                  celestialeffectengine$type_c.G = Obf_fb0f88b2.pAsInt(
-                     Obf_fb0f88b2.xAsInt(this.C.primary, this.C.primary & 0xFF000000 | 16777215, k != 0 ? 0.55 : 0.18), d3 * (k != 0 ? 0.95 : 0.6)
+                  celestialeffectengine$type_c.G = bg.pAsInt(
+                     bg.xAsInt(this.C.primary, this.C.primary & 0xFF000000 | 16777215, k != 0 ? 0.55 : 0.18), d3 * (k != 0 ? 0.95 : 0.6)
                   );
-                  celestialeffectengine$type_c.J = Obf_fb0f88b2.pAsInt(this.C.secondary, d3 * (k != 0 ? 0.6 : 0.3));
+                  celestialeffectengine$type_c.J = bg.pAsInt(this.C.secondary, d3 * (k != 0 ? 0.6 : 0.3));
                   if (celestialeffectengine$type_c.G >>> 24 == 0 && celestialeffectengine$type_c.J >>> 24 == 0) {
                      this.b--;
                   } else {
@@ -350,15 +350,15 @@ public final class CelestialEffectEngine {
          }
 
          this.l = this.C.bloom && (this.b > 0 || this.M.yAsBoolean());
-         Obf_258fd3b6.ItemStackHelper("Celestial prepared flights", this.b);
-         Obf_258fd3b6.ItemStackHelper("Celestial ribbon segments", this.KAsInt());
-         Obf_258fd3b6.ItemStackHelper("Celestial culled flights", this.L - this.b);
-         Obf_258fd3b6.aAsVoid("Celestial prepare", i);
+         op.FAsVoid("Celestial prepared flights", this.b);
+         op.FAsVoid("Celestial ribbon segments", this.KAsInt());
+         op.FAsVoid("Celestial culled flights", this.L - this.b);
+         op.aAsVoid("Celestial prepare", i);
       }
    }
 
    public static double nAsDouble(double arg0, double arg2) {
-      return RDoubleOps.RDoubleOps(arg0 / 0.22) * RDoubleOps.RDoubleOps((arg2 - arg0) / 0.45);
+      return ay.RAsDouble(arg0 / 0.22) * ay.RAsDouble((arg2 - arg0) / 0.45);
    }
 
    public boolean lAsBoolean() {
@@ -371,8 +371,8 @@ public final class CelestialEffectEngine {
 
    public void EAsVoid(EffectGeometryRenderer arg1, boolean arg2) {
       if (!arg2 || this.l) {
-         this.M.ChunkRegionHelper(arg1, this.O, this.B, arg2);
-         arg1.blend(ParticleEmitterConfig.Type_g.ADDITIVE);
+         this.M.MAsVoid(arg1, this.O, this.B, arg2);
+         arg1.blend(x4.Type_g.ADDITIVE);
 
          for (int i = 0; i < this.b; i++) {
             CelestialEffectEngine.Type_c celestialeffectengine$type_c = this.r[i];
@@ -381,11 +381,11 @@ public final class CelestialEffectEngine {
                class_243 class_243 = celestialeffectengine$type_c.u[j - 1];
                class_243 class_243x = celestialeffectengine$type_c.u[j];
                double d0 = 1.0 - (j - 1.0) / (celestialeffectengine$type_c.i - 1);
-               double PDoubleOps = 1.0 - (double)j / (celestialeffectengine$type_c.i - 1);
+               double d1 = 1.0 - (double)j / (celestialeffectengine$type_c.i - 1);
                double d2 = celestialeffectengine$type_c.y * (celestialeffectengine$type_c.Q ? 0.08 + 0.92 * d0 : 1.0);
-               double d3 = celestialeffectengine$type_c.y * (celestialeffectengine$type_c.Q ? 0.08 + 0.92 * PDoubleOps : 0.2);
-               int k = Obf_fb0f88b2.pAsInt(Obf_fb0f88b2.xAsInt(celestialeffectengine$type_c.J, celestialeffectengine$type_c.G, d0), d0);
-               int l = Obf_fb0f88b2.pAsInt(Obf_fb0f88b2.xAsInt(celestialeffectengine$type_c.J, celestialeffectengine$type_c.G, PDoubleOps), PDoubleOps);
+               double d3 = celestialeffectengine$type_c.y * (celestialeffectengine$type_c.Q ? 0.08 + 0.92 * d1 : 0.2);
+               int k = bg.pAsInt(bg.xAsInt(celestialeffectengine$type_c.J, celestialeffectengine$type_c.G, d0), d0);
+               int l = bg.pAsInt(bg.xAsInt(celestialeffectengine$type_c.J, celestialeffectengine$type_c.G, d1), d1);
                arg1.ZAsVoid(
                   class_243.field_1352,
                   class_243.field_1351,
@@ -395,8 +395,8 @@ public final class CelestialEffectEngine {
                   class_243x.field_1350,
                   d2 * 3.0,
                   d3 * 3.0,
-                  Obf_fb0f88b2.pAsInt(k, 0.15),
-                  Obf_fb0f88b2.pAsInt(l, 0.15)
+                  bg.pAsInt(k, 0.15),
+                  bg.pAsInt(l, 0.15)
                );
                arg1.ZAsVoid(
                   class_243.field_1352,
@@ -420,8 +420,8 @@ public final class CelestialEffectEngine {
                      class_243x.field_1350,
                      d2 * 0.26,
                      d3 * 0.26,
-                     Obf_fb0f88b2.xAsInt(k, k & 0xFF000000 | 16777215, 0.75),
-                     Obf_fb0f88b2.xAsInt(l, l & 0xFF000000 | 16777215, 0.75)
+                     bg.xAsInt(k, k & 0xFF000000 | 16777215, 0.75),
+                     bg.xAsInt(l, l & 0xFF000000 | 16777215, 0.75)
                   );
                }
             }
@@ -443,7 +443,7 @@ public final class CelestialEffectEngine {
             }
          }
 
-         arg1.blend(ParticleEmitterConfig.Type_g.ALPHA);
+         arg1.blend(x4.Type_g.ALPHA);
       }
    }
 
@@ -538,7 +538,7 @@ public final class CelestialEffectEngine {
       double t;
       boolean k;
       boolean I;
-      BlockRaycastHelper.Type_l D;
+      lq.Type_l D;
    }
 
    public static enum Type_z {

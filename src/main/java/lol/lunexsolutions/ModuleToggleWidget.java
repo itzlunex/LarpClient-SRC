@@ -6,20 +6,20 @@ import net.minecraft.class_332;
 final class ModuleToggleWidget extends GuiWidget {
    private final String D;
    private final Module w;
-   private final W2 b;
+   private final w2 b;
 
    ModuleToggleWidget(String arg1, Module arg2) {
       this.D = arg1;
       this.w = arg2;
       this.F = 26;
-      this.b = new W2(arg2.isEnabled() ? 1.0 : 0.0);
+      this.b = new w2(arg2.isEnabled() ? 1.0 : 0.0);
    }
 
    @Override
    public void render(class_332 arg1, int arg2, int arg3) {
       String s = this.D.isEmpty() ? (this.w.isEnabled() ? "Enabled" : "Disabled") : this.D;
       double d0 = this.b.bAsDouble(this.w.isEnabled() ? 1.0 : 0.0, 180);
-      int i = Obf_fb0f88b2.xAsInt(AutoCloseableResource.W, Mi.readableAccent(AutoCloseableResource.tAsInt(this.k), AutoCloseableResource.m), d0);
+      int i = bg.xAsInt(bd.W, mi.readableAccent(bd.tAsInt(this.k), bd.m), d0);
       TextDrawing.Type_s textdrawing$type_s = TextDrawing.Type_s.HELP;
       TextDrawing.NAsVoid(
          arg1,

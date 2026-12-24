@@ -1,7 +1,7 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.LunexsetGrounded;
-import lol.lunexsolutions.Xo;
+import lol.lunexsolutions.p1;
+import lol.lunexsolutions.xo;
 import lol.lunexsolutions.module.ItemPhysic;
 import net.minecraft.class_10039;
 import net.minecraft.class_11659;
@@ -21,16 +21,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ItemEntityRendererMixin {
    @Inject(
       method = {"method_62470(Lnet/minecraft/class_1542;Lnet/minecraft/class_10039;F)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void I(class_1542 arg1, class_10039 arg2, float arg3, CallbackInfo arg4) {
-      ((LunexsetGrounded)arg2).lunex$setGrounded(arg1.method_24828());
-      ((LunexsetGrounded)arg2).lunex$setFloating(!arg1.method_24828() && arg1.method_5799());
+      ((p1)arg2).lunex$setGrounded(arg1.method_24828());
+      ((p1)arg2).lunex$setFloating(!arg1.method_24828() && arg1.method_5799());
    }
 
    @Inject(
       method = {"method_3996(Lnet/minecraft/class_10039;Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;Lnet/minecraft/class_12075;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_916;method_72986(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;ILnet/minecraft/class_10428;Lnet/minecraft/class_5819;Lnet/minecraft/class_238;)V"
       )}
@@ -44,10 +44,10 @@ public abstract class ItemEntityRendererMixin {
          float f2 = class_1542.method_27314(arg1.field_53328, arg1.field_53435);
          arg2.method_22907(class_7833.field_40716.rotation(-f2));
          arg2.method_46416(0.0F, -f - f1, 0.0F);
-         LunexsetGrounded LunexsetGrounded = (LunexsetGrounded)arg1;
-         Xo.Type_r Xo$type_r = ItemEntityRendererMixin.tAsXo_Type_r(
-            LunexsetGrounded.lunex$isGrounded(),
-            LunexsetGrounded.lunex$isFloating(),
+         p1 p1 = (p1)arg1;
+         xo.Type_r xo$type_r = xo.tAsXo_Type_r(
+            p1.lunex$isGrounded(),
+            p1.lunex$isFloating(),
             itemphysic.wAsBoolean(),
             arg1.field_53328,
             arg1.field_53435,
@@ -55,20 +55,20 @@ public abstract class ItemEntityRendererMixin {
             class_238.field_1321,
             class_238.field_1324
          );
-         arg2.method_22904(0.0, Xo$type_r.height(), 0.0);
-         if (Xo$type_r.billboard()) {
+         arg2.method_22904(0.0, xo$type_r.height(), 0.0);
+         if (xo$type_r.billboard()) {
             arg2.method_22907(arg4.field_63081);
             arg2.method_22905(1.1F, 1.1F, 1.0F);
          } else {
-            arg2.method_22907(class_7833.field_40716.rotation((float)Xo$type_r.yaw()));
-            arg2.method_22907(class_7833.field_40714.rotation((float)Xo$type_r.pitch()));
-            arg2.method_22907(class_7833.field_40718.rotation((float)Xo$type_r.roll()));
+            arg2.method_22907(class_7833.field_40716.rotation((float)xo$type_r.yaw()));
+            arg2.method_22907(class_7833.field_40714.rotation((float)xo$type_r.pitch()));
+            arg2.method_22907(class_7833.field_40718.rotation((float)xo$type_r.roll()));
          }
       }
    }
 
    @Mixin({class_10039.class})
-   public abstract static class qe256507c28a034f1 implements LunexsetGrounded {
+   public abstract static class qe256507c28a034f1 implements p1 {
       @Unique
       private boolean b;
       @Unique

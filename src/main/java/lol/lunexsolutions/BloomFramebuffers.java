@@ -13,7 +13,7 @@ public final class BloomFramebuffers implements AutoCloseable {
    private BloomFramebuffers.Type_k q;
 
    private static class_6367 FAsSimpleFramebuffer(String arg0, int arg1, int arg2, boolean arg3, BloomFramebuffers.Type_d arg4) {
-      return (class_6367)(arg4 == BloomFramebuffers.Type_d.RGBA16_FLOAT ? new Clas_6367Qc(arg0, arg1, arg2, arg3) : new class_6367(arg0, arg1, arg2, arg3));
+      return (class_6367)(arg4 == BloomFramebuffers.Type_d.RGBA16_FLOAT ? new qc(arg0, arg1, arg2, arg3) : new class_6367(arg0, arg1, arg2, arg3));
    }
 
    public BloomFramebuffers() {
@@ -34,27 +34,27 @@ public final class BloomFramebuffers implements AutoCloseable {
    }
 
    public void PAsVoid(int arg1, int arg2, int arg3, boolean arg4) {
-      this.ItemStackHelper(arg1, arg2, arg3, arg4 ? BloomFramebuffers.Type_b.MASK_AND_BLUR : BloomFramebuffers.Type_b.BLUR);
+      this.FAsVoid(arg1, arg2, arg3, arg4 ? BloomFramebuffers.Type_b.MASK_AND_BLUR : BloomFramebuffers.Type_b.BLUR);
    }
 
-   public void ItemStackHelper(int arg1, int arg2, int arg3, BloomFramebuffers.Type_b arg4) {
+   public void FAsVoid(int arg1, int arg2, int arg3, BloomFramebuffers.Type_b arg4) {
       BloomFramebuffers.Type_k bloomframebuffers$type_k = new BloomFramebuffers.Type_k(arg1, arg2, arg3, arg4);
       if (!bloomframebuffers$type_k.equals(this.q)) {
          this.close();
 
          try {
             if (arg4.V) {
-               this.u = this.k.jAsSimpleFramebuffer("lunex glow mask", arg1, arg2, arg4 != BloomFramebuffers.Type_b.LOCAL_MASK, this.A);
+               this.u = this.k.jAsSimpleFramebuffer("Larp glow mask", arg1, arg2, arg4 != BloomFramebuffers.Type_b.LOCAL_MASK, this.A);
             }
 
             if (arg4.j) {
                this.f = this.k
-                  .jAsSimpleFramebuffer("lunex blur ping", bloomframebuffers$type_k.scaledWidth(), bloomframebuffers$type_k.scaledHeight(), false, this.A);
+                  .jAsSimpleFramebuffer("Larp blur ping", bloomframebuffers$type_k.scaledWidth(), bloomframebuffers$type_k.scaledHeight(), false, this.A);
             }
 
             if (arg4.h) {
                this.y = this.k
-                  .jAsSimpleFramebuffer("lunex blur pong", bloomframebuffers$type_k.scaledWidth(), bloomframebuffers$type_k.scaledHeight(), false, this.A);
+                  .jAsSimpleFramebuffer("Larp blur pong", bloomframebuffers$type_k.scaledWidth(), bloomframebuffers$type_k.scaledHeight(), false, this.A);
             }
 
             this.q = bloomframebuffers$type_k;
@@ -68,7 +68,7 @@ public final class BloomFramebuffers implements AutoCloseable {
             throw runtimeexception1;
          }
 
-         ClientLog.XVoidOps("Render", "Framebuffers recreated {}x{}, scale=1/{}, mode={}", arg1, arg2, arg3, arg4);
+         ClientLog.XAsVoid("Render", "Framebuffers recreated {}x{}, scale=1/{}, mode={}", arg1, arg2, arg3, arg4);
       }
    }
 
@@ -81,7 +81,7 @@ public final class BloomFramebuffers implements AutoCloseable {
                if (gputexture != null) {
                   i += (long)gputexture.getWidth(0)
                      * gputexture.getHeight(0)
-                     * (class_6367 instanceof Clas_6367Qc && gputexture == class_6367.method_30277() ? 8 : gputexture.getFormat().pixelSize());
+                     * (class_6367 instanceof qc && gputexture == class_6367.method_30277() ? 8 : gputexture.getFormat().pixelSize());
                }
             }
          }

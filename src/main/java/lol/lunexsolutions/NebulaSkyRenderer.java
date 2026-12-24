@@ -19,27 +19,27 @@ public final class NebulaSkyRenderer extends SkyShaderEffect {
    }
 
    @Override
-   protected void load(Component_BL arg1) throws IOException {
+   protected void load(bl arg1) throws IOException {
       this.b = new class_1049(I);
       this.b.method_65857(this.b.method_65809(class_310.method_1551().method_1478()));
    }
 
    @Override
-   protected void advance(Component_BL arg1) {
+   protected void advance(bl arg1) {
       this.i = this.i + arg1.a * arg1.U.vAsFloat();
       this.T = (this.T + arg1.a * Math.toRadians(arg1.U.YAsFloat())) % 6.283185307179586;
    }
 
    @Override
-   protected void write(Component_BL arg1, ByteBuffer arg2) {
+   protected void write(bl arg1, ByteBuffer arg2) {
       CustomSky customsky = arg1.U;
       ThemePreset themepreset = customsky.YAsNv();
       fAsVoid(arg2, themepreset.zenith());
       fAsVoid(arg2, themepreset.horizon());
-      Obf_5819aee9(arg2, customsky.fAsFloat(), 0.0F, customsky.KAsFloat(), 0.0F);
-      Obf_5819aee9(arg2, customsky.VAsFloat(), customsky.ZAsFloat(), customsky.kAsFloat(), customsky.eAsFloat());
-      Obf_5819aee9(arg2, (float)this.i, (float)this.T, 0.0F, 0.0F);
-      Obf_5819aee9(arg2, customsky.XAsBoolean() ? 1.0F : 0.0F, customsky.yAsFloat(), customsky.xAsFloat(), 0.0F);
+      YAsVoid(arg2, customsky.fAsFloat(), 0.0F, customsky.KAsFloat(), 0.0F);
+      YAsVoid(arg2, customsky.VAsFloat(), customsky.ZAsFloat(), customsky.kAsFloat(), customsky.eAsFloat());
+      YAsVoid(arg2, (float)this.i, (float)this.T, 0.0F, 0.0F);
+      YAsVoid(arg2, customsky.XAsBoolean() ? 1.0F : 0.0F, customsky.yAsFloat(), customsky.xAsFloat(), 0.0F);
       fAsVoid(arg2, customsky.OAsInt());
    }
 

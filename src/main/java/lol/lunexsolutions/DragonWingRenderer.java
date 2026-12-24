@@ -52,10 +52,10 @@ public final class DragonWingRenderer {
       f7 = aAsFloat(f7, -5.0F, f3);
       f8 = aAsFloat(f8, 0.1F, f3);
       return new DragonWingRenderer.Type_n(
-         EntityDistanceCalc(f4) - (float)Math.cos(arg0) * 0.2F * f8,
-         EntityDistanceCalc(f5) + (float)Math.sin(arg0 - 0.6F) * 0.24F * f8,
-         EntityDistanceCalc(f6) - (float)(Math.sin(arg0) + 0.125) * 0.8F * f8,
-         EntityDistanceCalc(f7) - (float)(Math.sin(arg0 + 2.0F) + 0.5) * 0.75F * 0.6F * f8
+         CAsFloat(f4) - (float)Math.cos(arg0) * 0.2F * f8,
+         CAsFloat(f5) + (float)Math.sin(arg0 - 0.6F) * 0.24F * f8,
+         CAsFloat(f6) - (float)(Math.sin(arg0) + 0.125) * 0.8F * f8,
+         CAsFloat(f7) - (float)(Math.sin(arg0 + 2.0F) + 0.5) * 0.75F * 0.6F * f8
       );
    }
 
@@ -80,7 +80,7 @@ public final class DragonWingRenderer {
       return arg0 + (arg1 - arg0) * arg2;
    }
 
-   private static float EntityDistanceCalc(float arg0) {
+   private static float CAsFloat(float arg0) {
       return arg0 * 0.017453292F;
    }
 
@@ -121,7 +121,7 @@ public final class DragonWingRenderer {
          this.o.method_33425(0.0F, 0.0F, -arg1.tipZ());
       }
 
-      public static void TextStyleHelper(class_4587 arg0, int arg1, float arg2, boolean arg3) {
+      public static void SAsVoid(class_4587 arg0, int arg1, float arg2, boolean arg3) {
          arg0.method_46416(arg1 * 2.25F / 16.0F, DragonWingRenderer.oAsFloat(arg3) / 16.0F, DragonWingRenderer.YAsFloat(arg2) / 16.0F);
          float f = 0.15F * arg2;
          arg0.method_22905(f, f, f);
@@ -132,7 +132,7 @@ public final class DragonWingRenderer {
             arg1.method_22903();
 
             try {
-               TextStyleHelper(arg1, i, arg3, arg4);
+               SAsVoid(arg1, i, arg3, arg4);
                this.zAsModelPart(i).method_22699(arg1, arg2, arg5, class_4608.field_21444, arg6);
             } finally {
                arg1.method_22909();

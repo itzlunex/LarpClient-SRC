@@ -18,8 +18,8 @@ public final class RodAttemptState {
       return this.J != RodAttemptState.Type_o.IDLE;
    }
 
-   public void Obf_5819aee9(long arg1) {
-      this.QuaternionDoubleMath();
+   public void YAsVoid(long arg1) {
+      this.BAsVoid();
       this.e = true;
       this.z = arg1 + 250000000L;
    }
@@ -96,7 +96,7 @@ public final class RodAttemptState {
       }
    }
 
-   public void QuaternionDoubleMath() {
+   public void BAsVoid() {
       this.J = RodAttemptState.Type_o.IDLE;
       this.A = false;
       this.e = false;
@@ -113,7 +113,7 @@ public final class RodAttemptState {
       private int l = -1;
       private int p;
 
-      public void Obf_5819aee9(int arg1) {
+      public void YAsVoid(int arg1) {
          if (arg1 == this.l) {
             this.p = 0;
          } else if (++this.p >= 10) {

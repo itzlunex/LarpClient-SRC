@@ -76,39 +76,39 @@ public final class KeystrokesHud {
       if (A != class_310.field_1687) {
          s.clear();
          F.dAsVoid();
-         PetMaterialCache.dAsVoid();
+         J.dAsVoid();
          A = class_310.field_1687;
       }
 
       int j = uAsInt(arg1);
       int k = QAsInt(arg1);
-      GuiTextureDrawing.AAsVoid(arg0, arg2, arg3, j, k, 8.0F, Obf_fb0f88b2.Obf_fb0f88b2(-16119284, arg1.A.getValue() / 255.0));
+      GuiTextureDrawing.AAsVoid(arg0, arg2, arg3, j, k, 8.0F, bg.XAsInt(-16119284, arg1.A.getValue() / 255.0));
       MenuLogoLayout.yAsVoid(arg0, arg2, arg3, j, k, 8);
       class_315 class_315 = class_310.field_1690;
       boolean flag = arg1.E.getValue();
       int l = arg2 + yAsInt(arg1);
       int i1 = arg3 + yAsInt(arg1);
-      byte AuraEffectDispatcher = 25;
-      rAsVoid(arg0, flag ? "↑" : "W", null, PAsBoolean(class_315.field_1894, arg4), l + AuraEffectDispatcher, i1, 21, 21, d0);
-      i1 += AuraEffectDispatcher;
+      byte b0 = 25;
+      rAsVoid(arg0, flag ? "↑" : "W", null, PAsBoolean(class_315.field_1894, arg4), l + b0, i1, 21, 21, d0);
+      i1 += b0;
       rAsVoid(arg0, flag ? "←" : "A", null, PAsBoolean(class_315.field_1913, arg4), l, i1, 21, 21, d0);
-      rAsVoid(arg0, flag ? "↓" : "S", null, PAsBoolean(class_315.field_1881, arg4), l + AuraEffectDispatcher, i1, 21, 21, d0);
-      rAsVoid(arg0, flag ? "→" : "D", null, PAsBoolean(class_315.field_1849, arg4), l + AuraEffectDispatcher * 2, i1, 21, 21, d0);
-      i1 += AuraEffectDispatcher;
+      rAsVoid(arg0, flag ? "↓" : "S", null, PAsBoolean(class_315.field_1881, arg4), l + b0, i1, 21, 21, d0);
+      rAsVoid(arg0, flag ? "→" : "D", null, PAsBoolean(class_315.field_1849, arg4), l + b0 * 2, i1, 21, 21, d0);
+      i1 += b0;
       byte b1 = 71;
       if (arg1.c.getValue()) {
          int j1 = (b1 - 4) / 2;
          boolean flag1 = arg1.i.getValue();
          rAsVoid(arg0, "LMB", flag1 ? cAsInt(true) + " CPS" : null, PAsBoolean(class_315.field_1886, arg4), l, i1, j1, 21, d0);
          rAsVoid(arg0, "RMB", flag1 ? cAsInt(false) + " CPS" : null, PAsBoolean(class_315.field_1904, arg4), l + b1 - j1, i1, j1, 21, d0);
-         i1 += AuraEffectDispatcher;
+         i1 += b0;
       }
 
       if (arg1.n.getValue()) {
          float f = oAsFloat("Space", PAsBoolean(class_315.field_1903, arg4), d0);
          kAsVoid(arg0, l, i1, b1, 13, f);
          int k1 = Math.round(b1 * 0.3F);
-         GuiTextureDrawing.AAsVoid(arg0, l + (b1 - k1) / 2, i1 + 6 - 1, k1, 2.0F, 1.0F, Obf_fb0f88b2.xAsInt(-7697772, -1, f));
+         GuiTextureDrawing.AAsVoid(arg0, l + (b1 - k1) / 2, i1 + 6 - 1, k1, 2.0F, 1.0F, bg.xAsInt(-7697772, -1, f));
       }
    }
 
@@ -123,24 +123,24 @@ public final class KeystrokesHud {
    }
 
    private static void kAsVoid(class_332 arg0, int arg1, int arg2, int arg3, int arg4, float arg5) {
-      GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, arg3, arg4, 4.0F, Obf_fb0f88b2.Obf_fb0f88b2(-1, 0.055 * (1.0F - arg5)));
+      GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, arg3, arg4, 4.0F, bg.XAsInt(-1, 0.055 * (1.0F - arg5)));
       if (!(arg5 <= 0.01F)) {
-         RoundedShapePipeline.EmptyActionMarker(arg0, arg1, arg2, arg3, arg4, 4.0F, 6.0F * arg5, Obf_fb0f88b2.pAsInt(AutoCloseableResource.w, 0.45 * arg5), Obf_fb0f88b2.pAsInt(AutoCloseableResource.w, 0.45 * arg5));
-         GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, arg3, arg4, 4.0F, Obf_fb0f88b2.pAsInt(AutoCloseableResource.w, 0.9 * arg5));
+         RoundedShapePipeline.CAsVoid(arg0, arg1, arg2, arg3, arg4, 4.0F, 6.0F * arg5, bg.pAsInt(bd.w, 0.45 * arg5), bg.pAsInt(bd.w, 0.45 * arg5));
+         GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, arg3, arg4, 4.0F, bg.pAsInt(bd.w, 0.9 * arg5));
       }
    }
 
    private static void rAsVoid(class_332 arg0, String arg1, String arg2, boolean arg3, int arg4, int arg5, int arg6, int arg7, double arg8) {
       float f = oAsFloat(arg1, arg3, arg8);
       kAsVoid(arg0, arg4, arg5, arg6, arg7, f);
-      int i = Obf_fb0f88b2.xAsInt(AutoCloseableResource.e, -1, f);
+      int i = bg.xAsInt(bd.e, -1, f);
       double d0 = arg4 + arg6 / 2.0;
       if (arg2 == null) {
-         HudRenderer.fAsVoid(arg0, arg1, d0 - HudRenderer.WAsInt(arg1, 10.0) / 2.0, arg5 + (arg7 - 10) / 2.0, 10.0, i);
+         ww.fAsVoid(arg0, arg1, d0 - ww.WAsInt(arg1, 10.0) / 2.0, arg5 + (arg7 - 10) / 2.0, 10.0, i);
       } else {
-         double PDoubleOps = arg5 + (arg7 - 10 - 7) / 2.0;
-         HudRenderer.fAsVoid(arg0, arg1, d0 - HudRenderer.WAsInt(arg1, 10.0) / 2.0, PDoubleOps, 10.0, i);
-         HudRenderer.fAsVoid(arg0, arg2, d0 - HudRenderer.WAsInt(arg2, 7.0) / 2.0, PDoubleOps + 10.0, 7.0, Obf_fb0f88b2.xAsInt(-7697772, -1, f));
+         double d1 = arg5 + (arg7 - 10 - 7) / 2.0;
+         ww.fAsVoid(arg0, arg1, d0 - ww.WAsInt(arg1, 10.0) / 2.0, d1, 10.0, i);
+         ww.fAsVoid(arg0, arg2, d0 - ww.WAsInt(arg2, 7.0) / 2.0, d1 + 10.0, 7.0, bg.xAsInt(-7697772, -1, f));
       }
    }
 

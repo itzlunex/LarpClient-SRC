@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ClientWorldAddBlockBreakParticlesMixin {
    @Inject(
       method = {"method_31595(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void G(class_2338 arg1, class_2680 arg2, CallbackInfo arg3) {
@@ -25,7 +25,7 @@ public class ClientWorldAddBlockBreakParticlesMixin {
 
    @Inject(
       method = {"method_74254(Lnet/minecraft/class_2338;Lnet/minecraft/class_2350;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void K(class_2338 arg1, class_2350 arg2, CallbackInfo arg3) {

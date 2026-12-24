@@ -65,33 +65,33 @@ public final class EntityHaloEffect {
 
                if (P == null) {
                   WorldLabelLayout.DAsVoid(B);
-                  P = RenderSystem.getDevice().createBuffer(() -> "lunex entity halo parameters", 136, 32L);
-                  ClientLog.GenericVoidOps("SelfVisuals", "Outline pass initialized; full-resolution silhouette edges");
+                  P = RenderSystem.getDevice().createBuffer(() -> "Larp entity halo parameters", 136, 32L);
+                  ClientLog.GAsVoid("SelfVisuals", "Outline pass initialized; full-resolution silhouette edges");
                }
 
                class_310 class_310 = net.minecraft.class_310.method_1551();
                class_276 class_276 = class_310.method_1522();
-               F.ItemStackHelper(
+               F.FAsVoid(
                   class_276.field_1482,
                   class_276.field_1481,
                   2,
                   selfvisuals.k.getValue() ? BloomFramebuffers.Type_b.MASK_AND_BLUR : BloomFramebuffers.Type_b.MASK
                );
                if (i != 0) {
-                  long j = Obf_258fd3b6.RAsLong();
+                  long j = op.RAsLong();
                   WAsVoid();
                   CosmeticSubmissionHandler.AAsVoid(arg1, arg0, J, CosmeticSubmissionHandler.Type_n.MASK, -1, 1.0, true);
-                  PetMaterialCache.EmptyActionMarker();
+                  J.CAsVoid();
                   fAsVoid(gputextureview, gputextureview1);
-                  Obf_258fd3b6.aAsVoid("SelfVisuals outline mask", j);
-                  j = Obf_258fd3b6.RAsLong();
+                  op.aAsVoid("SelfVisuals outline mask", j);
+                  j = op.RAsLong();
                   pAsVoid(
                      selfvisuals.o.getValue(),
                      selfvisuals.b.getValue().floatValue(),
                      selfvisuals.C.getValue().floatValue(),
                      selfvisuals.k.getValue() ? 0.2F : 0.0F
                   );
-                  Obf_258fd3b6.aAsVoid("SelfVisuals outline composite", j);
+                  op.aAsVoid("SelfVisuals outline composite", j);
                }
             } catch (RuntimeException runtimeexception) {
                z = true;
@@ -104,7 +104,7 @@ public final class EntityHaloEffect {
             } finally {
                fAsVoid(gputextureview, gputextureview1);
                if (J != null) {
-                  PetMaterialCache.hAsVoid();
+                  J.hAsVoid();
                }
             }
          }
@@ -156,7 +156,7 @@ public final class EntityHaloEffect {
          memorystack.close();
       }
 
-      RenderPass renderpass = commandencoder.createRenderPass(() -> "lunex entity outline and halo", class_276.method_71639(), OptionalInt.empty());
+      RenderPass renderpass = commandencoder.createRenderPass(() -> "Larp entity outline and halo", class_276.method_71639(), OptionalInt.empty());
 
       try {
          renderpass.setPipeline(B);
@@ -190,7 +190,7 @@ public final class EntityHaloEffect {
       }
 
       if (J != null) {
-         PetMaterialCache.close();
+         J.close();
          J = null;
       }
    }

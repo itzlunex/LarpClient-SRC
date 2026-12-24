@@ -70,8 +70,8 @@ public final class ModuleMigrationNames {
       "Work with Sword",
       "Work with Totem",
       "Work with Fist",
-      "AuraEffectDispatcher Delay Min",
-      "AuraEffectDispatcher Delay Max",
+      "Switch Delay Min",
+      "Switch Delay Max",
       "Place Delay Min",
       "Place Delay Max",
       "Break Delay Min",
@@ -96,7 +96,7 @@ public final class ModuleMigrationNames {
    public static JsonObject oAsJsonObject(JsonObject arg0) {
       JsonObject jsonobject = arg0.deepCopy();
       JsonObject jsonobject1 = jsonobject.has("modules") ? jsonobject.getAsJsonObject("modules") : jsonobject;
-      PetGeometryBuilder.forEach(jsonobject1::remove);
+      b.forEach(jsonobject1::remove);
 
       for (String s : new String[]{"Base Finder", "SusChunkFinder"}) {
          if (jsonobject1.has(s) && jsonobject1.get(s).isJsonObject()) {
@@ -109,7 +109,7 @@ public final class ModuleMigrationNames {
                if (jsonelement != null && jsonelement.isJsonPrimitive() && jsonelement.getAsJsonPrimitive().isNumber()) {
                   double d0 = jsonelement.getAsDouble();
                   if (Double.isFinite(d0) && d0 > 60.0 && d0 <= i) {
-                     XVoidOps(jsonobject2, s1, jsonelement);
+                     XAsVoid(jsonobject2, s1, jsonelement);
                      jsonobject3.addProperty(s1, 60);
                   }
                }
@@ -125,21 +125,21 @@ public final class ModuleMigrationNames {
          JsonObject jsonobject13 = lAsJsonObject(jsonobject4);
          if (flag) {
             if (jsonobject4.has("enabled")) {
-               XVoidOps(jsonobject11, "AltLook Enabled", jsonobject4.get("enabled"));
+               XAsVoid(jsonobject11, "AltLook Enabled", jsonobject4.get("enabled"));
             }
 
             if (jsonobject4.has("keybind")) {
-               XVoidOps(jsonobject11, "AltLook Keybind", jsonobject4.get("keybind"));
+               XAsVoid(jsonobject11, "AltLook Keybind", jsonobject4.get("keybind"));
             }
 
             if (jsonobject13.has("Distance")) {
-               XVoidOps(jsonobject11, "AltLook Distance", jsonobject13.get("Distance"));
+               XAsVoid(jsonobject11, "AltLook Distance", jsonobject13.get("Distance"));
             }
          }
 
          for (String s5 : new String[]{"Sensitivity", "Smoothing"}) {
             if (jsonobject13.has(s5)) {
-               XVoidOps(jsonobject11, s5, jsonobject13.get(s5));
+               XAsVoid(jsonobject11, s5, jsonobject13.get(s5));
             }
 
             jsonobject12.remove(s5);
@@ -157,7 +157,7 @@ public final class ModuleMigrationNames {
 
          for (String s4 : new String[]{"LagComp", "PacketSpoof", "Backtrack"}) {
             if (jsonobject9.has(s4)) {
-               XVoidOps(jsonobject5, s4, jsonobject9.remove(s4));
+               XAsVoid(jsonobject5, s4, jsonobject9.remove(s4));
             }
          }
       }
@@ -170,14 +170,14 @@ public final class ModuleMigrationNames {
             String s2 = jsonobject10.get("Swing").getAsString();
             String s3 = Animations.KAsString(s2);
             if (!s2.equals(s3)) {
-               XVoidOps(jsonobject6, "Mode", jsonobject10.get("Swing"));
+               XAsVoid(jsonobject6, "Mode", jsonobject10.get("Swing"));
             }
          }
 
          Animations.QAsVoid(jsonobject10);
       }
 
-      GenericVoidOps(jsonobject1);
+      GAsVoid(jsonobject1);
       if (jsonobject1.has("Aim Assist") && jsonobject1.get("Aim Assist").isJsonObject()) {
          jsonobject1.add("Aim Assist", RAsJsonObject(jsonobject1.getAsJsonObject("Aim Assist")));
       }
@@ -226,7 +226,7 @@ public final class ModuleMigrationNames {
 
             jsonobject3.add("settings", jsonobject4);
             arg0.add("Aura", jsonobject3);
-            ClientLog.GenericVoidOps("Config", "Replaced KillAura with Aura; shared range, target and indicator values carried over");
+            ClientLog.GAsVoid("Config", "Replaced KillAura with Aura; shared range, target and indicator values carried over");
          }
 
          arg0.remove("KillAura");
@@ -249,7 +249,7 @@ public final class ModuleMigrationNames {
             jsonobject1.addProperty("Source", "Aura");
             jsonobject.add("settings", jsonobject1);
             arg0.add("TargetAura", jsonobject);
-            ClientLog.GenericVoidOps("Config", "Migrated KillAura.Indicator to TargetAura (explicit TargetAura settings take priority)");
+            ClientLog.GAsVoid("Config", "Migrated KillAura.Indicator to TargetAura (explicit TargetAura settings take priority)");
          } else {
             ClientLog.oAsVoid("Config", "Invalid legacy target indicator ignored");
          }
@@ -269,12 +269,12 @@ public final class ModuleMigrationNames {
          if (jsonprimitive1 != null || jsonprimitive2 != null) {
             if (jsonprimitive1 != null) {
                astring = c;
-               XVoidOps(jsonobject, astring[2], jsonobject1.remove(astring[2]));
+               XAsVoid(jsonobject, astring[2], jsonobject1.remove(astring[2]));
             }
 
             if (jsonprimitive2 != null) {
                astring = c;
-               XVoidOps(jsonobject, astring[0], jsonobject1.remove(astring[0]));
+               XAsVoid(jsonobject, astring[0], jsonobject1.remove(astring[0]));
             }
 
             astring = c;
@@ -307,12 +307,12 @@ public final class ModuleMigrationNames {
          String s1 = null;
 
          for (String s : List.of("Pet", "Realistic Pet")) {
-            if (jsonobject1.get(s) instanceof JsonPrimitive jsonprimitive1 && jsonprimitive1.isString() && ModuleArmorHud.contains(jsonprimitive1.getAsString())) {
+            if (jsonobject1.get(s) instanceof JsonPrimitive jsonprimitive1 && jsonprimitive1.isString() && a.contains(jsonprimitive1.getAsString())) {
                if (s.equals(i != 0 ? "Realistic Pet" : "Pet")) {
                   s1 = jsonprimitive1.getAsString();
                }
 
-               XVoidOps(jsonobject, s, jsonobject1.remove(s));
+               XAsVoid(jsonobject, s, jsonobject1.remove(s));
             }
          }
 
@@ -336,7 +336,7 @@ public final class ModuleMigrationNames {
             jsonobject2.add("settings", jsonobject3);
             arg0.add("Crypto Pets", jsonobject2);
             if (qAsBoolean(jsonobject)) {
-               XVoidOps(jsonobject, "Coin enabled", jsonobject.get("enabled"));
+               XAsVoid(jsonobject, "Coin enabled", jsonobject.get("enabled"));
                jsonobject.addProperty("enabled", false);
             }
          }
@@ -353,7 +353,7 @@ public final class ModuleMigrationNames {
             || jsonelement.getAsJsonPrimitive().isNumber() && !Double.isFinite(jsonelement.getAsDouble())) {
             ClientLog.oAsVoid("Config", "Invalid retired Aim Assist.Mode ignored");
          } else {
-            XVoidOps(jsonobject, "Mode", jsonelement);
+            XAsVoid(jsonobject, "Mode", jsonelement);
          }
       }
 
@@ -371,7 +371,7 @@ public final class ModuleMigrationNames {
             ClientLog.oAsVoid("Config", "Invalid retired Jesus.Mode ignored");
          }
       } else {
-         XVoidOps(jsonobject, "Mode", jsonelement);
+         XAsVoid(jsonobject, "Mode", jsonelement);
       }
 
       return jsonobject;
@@ -389,7 +389,7 @@ public final class ModuleMigrationNames {
                || jsonelement.getAsJsonPrimitive().isNumber() && !Double.isFinite(jsonelement.getAsDouble())) {
                ClientLog.oAsVoid("Config", "Invalid retired Player Model.{} ignored", s);
             } else {
-               XVoidOps(jsonobject, s, jsonelement);
+               XAsVoid(jsonobject, s, jsonelement);
             }
          }
       }
@@ -397,13 +397,13 @@ public final class ModuleMigrationNames {
       return jsonobject;
    }
 
-   private static void GenericVoidOps(JsonObject arg0) {
+   private static void GAsVoid(JsonObject arg0) {
       if (arg0.get("Animations") instanceof JsonObject jsonobject) {
          JsonObject jsonobject1 = eAsJsonObject(jsonobject);
-         int i = !PetMaterialCache.stream().anyMatch(jsonobject1::has) && !FontPreset.keySet().stream().anyMatch(jsonobject1::has) ? 0 : 1;
+         int i = !J.stream().anyMatch(jsonobject1::has) && !V.keySet().stream().anyMatch(jsonobject1::has) ? 0 : 1;
          if (i != 0 || qAsBoolean(jsonobject)) {
             HashMap hashmap = new HashMap();
-            FontPreset.forEach(
+            V.forEach(
                (arg2, var3x) -> hashmap.put(
                   arg2,
                   jsonobject1.get(arg2) instanceof JsonPrimitive jsonprimitive3 && jsonprimitive3.isNumber() && Double.isFinite(jsonprimitive3.getAsDouble())
@@ -422,12 +422,12 @@ public final class ModuleMigrationNames {
                ? 1
                : 0;
 
-            for (String s3 : Stream.concat(FontPreset.keySet().stream(), PetMaterialCache.stream()).sorted().toList()) {
+            for (String s3 : Stream.concat(V.keySet().stream(), J.stream()).sorted().toList()) {
                JsonElement jsonelement = jsonobject1.remove(s3);
                if (jsonelement instanceof JsonPrimitive jsonprimitive2
                   && jsonprimitive2.toString().length() <= 128
                   && (!jsonprimitive2.isNumber() || Double.isFinite(jsonprimitive2.getAsDouble()))) {
-                  XVoidOps(jsonobject, s3, jsonprimitive2);
+                  XAsVoid(jsonobject, s3, jsonprimitive2);
                } else if (jsonelement != null) {
                   ClientLog.oAsVoid("Config", "Invalid retired Animations.{} ignored", s3);
                }
@@ -453,7 +453,7 @@ public final class ModuleMigrationNames {
                jsonobject3.addProperty("keybind", -1);
                jsonobject3.add("settings", jsonobject2);
                arg0.add("ViewModel", jsonobject3);
-               ClientLog.GenericVoidOps("Config", "Moved SwingAnimation hand size and position to ViewModel; old values archived");
+               ClientLog.GAsVoid("Config", "Moved SwingAnimation hand size and position to ViewModel; old values archived");
             }
          }
       }
@@ -463,7 +463,7 @@ public final class ModuleMigrationNames {
       if (arg0.get("Crystal Optimizer") instanceof JsonObject jsonobject && jsonobject.get("settings") instanceof JsonObject jsonobject1) {
          for (String s : R) {
             if (jsonobject1.get(s) instanceof JsonPrimitive jsonprimitive) {
-               XVoidOps(jsonobject, s, jsonprimitive);
+               XAsVoid(jsonobject, s, jsonprimitive);
                jsonobject1.remove(s);
             }
          }
@@ -494,7 +494,7 @@ public final class ModuleMigrationNames {
                jsonobject6.addProperty("Activation Key", k);
             }
 
-            if ((jsonobject2 == jsonobject ? eAsJsonObject(jsonobject).get("Swap Back") : eAsJsonObject(jsonobject4).get("AuraEffectDispatcher Back")) instanceof JsonPrimitive jsonprimitive1
+            if ((jsonobject2 == jsonobject ? eAsJsonObject(jsonobject).get("Swap Back") : eAsJsonObject(jsonobject4).get("Switch Back")) instanceof JsonPrimitive jsonprimitive1
                && jsonprimitive1.isBoolean()) {
                jsonobject6.add("Swap Back", jsonprimitive1.deepCopy());
             }
@@ -505,7 +505,7 @@ public final class ModuleMigrationNames {
 
             jsonobject3.add("settings", jsonobject6);
             arg0.add("Lunge Swap", jsonobject3);
-            ClientLog.GenericVoidOps("Config", "Replaced AutoLunge and Spear Swap with Lunge Swap; toggle, binds and swap back carried over");
+            ClientLog.GAsVoid("Config", "Replaced AutoLunge and Spear Swap with Lunge Swap; toggle, binds and swap back carried over");
          }
 
          arg0.remove("AutoLunge");
@@ -576,13 +576,13 @@ public final class ModuleMigrationNames {
             && jsonobject1.get(arg2).isJsonPrimitive()
             && jsonobject1.get(arg2).getAsJsonPrimitive().isString()
             && jsonobject1.get(arg2).getAsString().equals(arg3)) {
-            XVoidOps(jsonobject, arg2, jsonobject1.get(arg2));
+            XAsVoid(jsonobject, arg2, jsonobject1.get(arg2));
             jsonobject1.addProperty(arg2, arg4);
          }
       }
    }
 
-   private static void XVoidOps(JsonObject arg0, String arg1, JsonElement arg2) {
+   private static void XAsVoid(JsonObject arg0, String arg1, JsonElement arg2) {
       if (!arg0.has("legacySettings")) {
          arg0.add("legacySettings", new JsonObject());
       }
@@ -629,11 +629,11 @@ public final class ModuleMigrationNames {
       }
 
       if (!arraylist.isEmpty()) {
-         ClientLog.GenericVoidOps("Config", "Ignored retired modules {}; original profile bytes retained until explicit save", arraylist);
+         ClientLog.GAsVoid("Config", "Ignored retired modules {}; original profile bytes retained until explicit save", arraylist);
       }
 
       if (!jsonobject.equals(arg1)) {
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "Config",
             "Migrated gameplay settings; retired values preserved in legacySettings. Unsupported combat variation/range claims retired; original values retained."
          );

@@ -1,6 +1,6 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31.q10394e4a3e75be25;
 
-import lol.lunexsolutions.Rj;
+import lol.lunexsolutions.rj;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -12,19 +12,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class BasePreviewRendererMixin {
    @Inject(
       method = {"drawInnerTooltip"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       require = 0
    )
    private void l(CallbackInfo arg1) {
-      Rj.NAsVoid(true);
+      rj.NAsVoid(true);
    }
 
    @Inject(
       method = {"drawInnerTooltip"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       require = 0
    )
    private void x(CallbackInfo arg1) {
-      Rj.NAsVoid(false);
+      rj.NAsVoid(false);
    }
 }

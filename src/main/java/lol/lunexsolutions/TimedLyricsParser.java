@@ -22,7 +22,7 @@ public final class TimedLyricsParser {
    public static TimedLyricsParser pAsX2(String arg0) {
       if (arg0 != null && arg0.length() <= 262144) {
          double d0 = 0.0;
-         Matcher matcher = FontPreset.matcher(arg0);
+         Matcher matcher = V.matcher(arg0);
          if (matcher.find()) {
             d0 = Math.clamp(Double.parseDouble(matcher.group(1)) / 1000.0, -60.0, 60.0);
          }
@@ -30,14 +30,14 @@ public final class TimedLyricsParser {
          ArrayList arraylist = new ArrayList();
 
          for (String s : arg0.split("\\R")) {
-            Matcher matcher1 = PetParticleEmitter.matcher(s);
+            Matcher matcher1 = d.matcher(s);
             ArrayList arraylist1 = new ArrayList();
             int i = 0;
 
             while (matcher1.find()) {
                if (Integer.parseInt(matcher1.group(2)) < 60) {
-                  double PDoubleOps = matcher1.group(3) == null ? 0.0 : Double.parseDouble("0." + matcher1.group(3));
-                  arraylist1.add(Integer.parseInt(matcher1.group(1)) * 60 + Integer.parseInt(matcher1.group(2)) + PDoubleOps);
+                  double d1 = matcher1.group(3) == null ? 0.0 : Double.parseDouble("0." + matcher1.group(3));
+                  arraylist1.add(Integer.parseInt(matcher1.group(1)) * 60 + Integer.parseInt(matcher1.group(2)) + d1);
                   i = matcher1.end();
                }
             }

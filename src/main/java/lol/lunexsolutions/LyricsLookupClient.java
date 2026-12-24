@@ -58,33 +58,33 @@ public final class LyricsLookupClient implements AutoCloseable {
       return URLEncoder.encode(arg0, StandardCharsets.UTF_8);
    }
 
-   public CompletableFuture<Mr> qAsCompletableFuture(MediaSessionMetadata arg1) {
+   public CompletableFuture<mr> qAsCompletableFuture(MediaSessionMetadata arg1) {
       return this.CAsCompletableFuture(URI.create(this.N.toString() + "?" + jAsURI(arg1).getRawQuery()))
          .thenCompose(
             arg2 -> {
-               Mr Mr = WAsMr((HttpResponse<byte[]>)arg2);
-               if (arg2.statusCode() != 404 && (arg2.statusCode() != 200 || Mr.timed() != null || Mr.status().equals("Instrumental track"))) {
-                  return CompletableFuture.completedFuture(Mr);
+               mr mr = WAsMr((HttpResponse<byte[]>)arg2);
+               if (arg2.statusCode() != 404 && (arg2.statusCode() != 200 || mr.timed() != null || mr.status().equals("Instrumental track"))) {
+                  return CompletableFuture.completedFuture(mr);
                } else {
                   URI uri = this.N.resolve("search?track_name=" + AAsString(arg1.title()) + "&artist_name=" + AAsString(arg1.artist()));
                   return CompletableFuture.<URI>supplyAsync(() -> uri, CompletableFuture.delayedExecutor(300L, TimeUnit.MILLISECONDS))
                      .thenCompose(this::CAsCompletableFuture)
                      .thenApply(var1xxx -> var1xxx.statusCode() == 200 ? YAsMr(var1xxx.body(), arg1) : WAsMr((HttpResponse<byte[]>)var1xxx))
-                     .exceptionally(arg0 -> Mr.unavailable("Lyrics lookup failed; retrying shortly", 30L))
+                     .exceptionally(arg0 -> mr.unavailable("Lyrics lookup failed; retrying shortly", 30L))
                      .thenApply(var1xx -> {
-                        if (var1xx.timed() == null && !Mr.plain().isEmpty()) {
+                        if (var1xx.timed() == null && !mr.plain().isEmpty()) {
                            int i = !var1xx.status().equals("Lyrics lookup rate limited") && !var1xx.status().equals("Lyrics provider busy; retrying shortly")
                               ? 0
                               : 1;
-                           return new Mr(null, Mr.plain(), i != 0 ? var1xx.status() + "; showing untimed lyrics" : Mr.status(), var1xx.retryAfterSeconds());
+                           return new mr(null, mr.plain(), i != 0 ? var1xx.status() + "; showing untimed lyrics" : mr.status(), var1xx.retryAfterSeconds());
                         } else {
-                           return (Mr)var1xx;
+                           return (mr)var1xx;
                         }
                      });
                }
             }
          )
-         .exceptionally(arg0 -> Mr.unavailable("Lyrics lookup failed; retrying shortly", 30L));
+         .exceptionally(arg0 -> mr.unavailable("Lyrics lookup failed; retrying shortly", 30L));
    }
 
    private CompletableFuture<HttpResponse<byte[]>> CAsCompletableFuture(URI arg1) {
@@ -96,26 +96,26 @@ public final class LyricsLookupClient implements AutoCloseable {
       return this.m.<byte[]>sendAsync(httprequest, arg0 -> new LyricsLookupClient.Type_b()).orTimeout(12L, TimeUnit.SECONDS);
    }
 
-   private static Mr WAsMr(HttpResponse<byte[]> arg0) {
+   private static mr WAsMr(HttpResponse<byte[]> arg0) {
       if (arg0.statusCode() == 429) {
-         return Mr.unavailable("Lyrics lookup rate limited", sAsLong(arg0.headers().firstValue("Retry-After").orElse("60")));
+         return mr.unavailable("Lyrics lookup rate limited", sAsLong(arg0.headers().firstValue("Retry-After").orElse("60")));
       } else if (arg0.statusCode() == 404) {
-         return Mr.unavailable("No lyrics found for this song", 600L);
+         return mr.unavailable("No lyrics found for this song", 600L);
       } else if (arg0.statusCode() == 503) {
-         return Mr.unavailable("Lyrics provider busy; retrying shortly", sAsLong(arg0.headers().firstValue("Retry-After").orElse("2")));
+         return mr.unavailable("Lyrics provider busy; retrying shortly", sAsLong(arg0.headers().firstValue("Retry-After").orElse("2")));
       } else {
          return arg0.statusCode() != 200
-            ? Mr.unavailable("Lyrics provider unavailable (HTTP " + arg0.statusCode() + ")", 30L)
+            ? mr.unavailable("Lyrics provider unavailable (HTTP " + arg0.statusCode() + ")", 30L)
             : yAsMr(new String(arg0.body(), StandardCharsets.UTF_8));
       }
    }
 
-   public static Mr YAsMr(byte[] arg0, MediaSessionMetadata arg1) {
+   public static mr YAsMr(byte[] arg0, MediaSessionMetadata arg1) {
       JsonArray jsonarray = JsonParser.parseString(new String(arg0, StandardCharsets.UTF_8)).getAsJsonArray();
       if (jsonarray.size() > 100) {
-         return Mr.unavailable("Lyrics provider returned too many matches", 30L);
+         return mr.unavailable("Lyrics provider returned too many matches", 30L);
       } else {
-         Mr Mr = null;
+         mr mr = null;
          double d0 = 1.7976931348623157E308;
 
          for (JsonElement jsonelement : jsonarray) {
@@ -124,17 +124,17 @@ public final class LyricsLookupClient implements AutoCloseable {
 
                try {
                   if (NAsBoolean(jsonobject, "trackName", arg1.title()) && NAsBoolean(jsonobject, "artistName", arg1.artist())) {
-                     double PDoubleOps = jsonobject.has("duration") && !jsonobject.get("duration").isJsonNull() ? jsonobject.get("duration").getAsDouble() : 0.0;
-                     if (Double.isFinite(PDoubleOps) && !(PDoubleOps <= 0.0)) {
+                     double d1 = jsonobject.has("duration") && !jsonobject.get("duration").isJsonNull() ? jsonobject.get("duration").getAsDouble() : 0.0;
+                     if (Double.isFinite(d1) && !(d1 <= 0.0)) {
                         int i = !arg1.album().isBlank() && NAsBoolean(jsonobject, "albumName", arg1.album()) ? 1 : 0;
-                        double d2 = arg1.duration() > 0.0 ? Math.abs(PDoubleOps - arg1.duration()) : 0.0;
+                        double d2 = arg1.duration() > 0.0 ? Math.abs(d1 - arg1.duration()) : 0.0;
                         if (arg1.duration() > 0.0 ? !(d2 > 2.0) : i != 0) {
-                           Mr mrx = yAsMr(jsonobject.toString());
+                           mr mrx = yAsMr(jsonobject.toString());
                            if (mrx.timed() != null || !mrx.plain().isEmpty()) {
                               double d3 = d2 + (i != 0 ? 0 : 10) + (mrx.timed() == null ? 100 : 0);
                               if (d3 < d0) {
                                  d0 = d3;
-                                 Mr = mrx;
+                                 mr = mrx;
                               }
                            }
                         }
@@ -145,7 +145,7 @@ public final class LyricsLookupClient implements AutoCloseable {
             }
          }
 
-         return Mr == null ? Mr.unavailable("No lyrics found for this song", 600L) : Mr;
+         return mr == null ? mr.unavailable("No lyrics found for this song", 600L) : mr;
       }
    }
 
@@ -164,15 +164,15 @@ public final class LyricsLookupClient implements AutoCloseable {
          .strip();
    }
 
-   public static Mr yAsMr(String arg0) {
+   public static mr yAsMr(String arg0) {
       JsonObject jsonobject = JsonParser.parseString(arg0).getAsJsonObject();
       if (jsonobject.has("instrumental") && jsonobject.get("instrumental").getAsBoolean()) {
-         return Mr.unavailable("Instrumental track", 600L);
+         return mr.unavailable("Instrumental track", 600L);
       } else {
          if (jsonobject.has("syncedLyrics") && !jsonobject.get("syncedLyrics").isJsonNull()) {
             TimedLyricsParser timedlyricsparser = TimedLyricsParser.pAsX2(jsonobject.get("syncedLyrics").getAsString());
             if (!timedlyricsparser.wAsList().isEmpty()) {
-               return new Mr(timedlyricsparser, List.of(), "Synced lyrics", 0L);
+               return new mr(timedlyricsparser, List.of(), "Synced lyrics", 0L);
             }
          }
 
@@ -187,11 +187,11 @@ public final class LyricsLookupClient implements AutoCloseable {
                .map(var0x -> var0x.codePointCount(0, var0x.length()) > 96 ? var0x.substring(0, var0x.offsetByCodePoints(0, 96)) : var0x)
                .toList();
             if (!list.isEmpty()) {
-               return new Mr(null, list, "Lyrics available without timing", 0L);
+               return new mr(null, list, "Lyrics available without timing", 0L);
             }
          }
 
-         return Mr.unavailable("No lyrics found for this song", 600L);
+         return mr.unavailable("No lyrics found for this song", 600L);
       }
    }
 

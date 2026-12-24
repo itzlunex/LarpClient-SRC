@@ -60,12 +60,12 @@ public final class FlameParticles {
 
       if (class_310.field_1724 != null) {
          class_243 class_243 = class_310.field_1724.method_73189();
-         if (w != null && StartupPresentation.method_1025(class_243) > 64.0) {
+         if (w != null && w.method_1025(class_243) > 64.0) {
             for (FlameParticles.Type_k flameparticles$type_k : t) {
                flameparticles$type_k.QAsVoid();
             }
 
-            ClientLog.XVoidOps("FlameHands", "Cleared histories after player relocation");
+            ClientLog.XAsVoid("FlameHands", "Cleared histories after player relocation");
          }
 
          w = class_243;
@@ -98,8 +98,8 @@ public final class FlameParticles {
                Vector3f vector3f = new Vector3f((float)class_243.field_1352, (float)class_243.field_1351, (float)class_243.field_1350)
                   .rotate(new Quaternionf(class_4184.method_23767()).conjugate());
                FlameParticles.Type_z flameparticles$type_z = flamehands.nAsLh_Type_z();
-               flameparticles$type_k.TextStyleHelper(
-                  JDoubleOps.RDoubleOps(), class_4184.method_19330(), class_4184.method_19329(), vector3f.x, vector3f.y, vector3f.z, arg3, flameparticles$type_z
+               flameparticles$type_k.SAsVoid(
+                  mb.RAsDouble(), class_4184.method_19330(), class_4184.method_19329(), vector3f.x, vector3f.y, vector3f.z, arg3, flameparticles$type_z
                );
                double[] adouble = flameparticles$type_k.RAsDoubleArray2(arg1.method_23760().method_23761(), flameparticles$type_z);
                if (adouble.length == 0) {
@@ -110,7 +110,7 @@ public final class FlameParticles {
                   .method_73483(
                      new class_4587(), FlameParticles.Type_t.qAsRenderLayer(flamehands.t.pAsBoolean("Glow")), (var1x, var2x) -> nAsVoid(adouble, var1x, var2x)
                   );
-               Obf_258fd3b6.Obf_5819aee9("Flame hand particles", adouble.length / 6);
+               op.YAsVoid("Flame hand particles", adouble.length / 6);
             } catch (RuntimeException runtimeexception) {
                for (FlameParticles.Type_k flameparticles$type_k1 : t) {
                   flameparticles$type_k1.QAsVoid();
@@ -195,7 +195,7 @@ public final class FlameParticles {
          this.T = 0.0;
       }
 
-      public void TextStyleHelper(double arg1, float arg3, float arg4, float arg5, float arg6, float arg7, boolean arg8, FlameParticles.Type_z arg9) {
+      public void SAsVoid(double arg1, float arg3, float arg4, float arg5, float arg6, float arg7, boolean arg8, FlameParticles.Type_z arg9) {
          if (!Double.isFinite(arg1)) {
             this.QAsVoid();
          } else if (Double.isFinite(this.Q) && !(arg1 < this.Q) && !(arg1 - this.Q > 0.25)) {
@@ -320,7 +320,7 @@ public final class FlameParticles {
       private static final class_1921 y = GAsRenderLayer("glow", FlameParticles.P);
 
       private static class_1921 GAsRenderLayer(String arg0, class_2960 arg1) {
-         return class_1921.method_75940("lunex_flame_hand_" + arg0, class_12247.method_75927(h).method_75934("Sampler0", arg1).method_75938());
+         return class_1921.method_75940("larp_flame_hand_" + arg0, class_12247.method_75927(h).method_75934("Sampler0", arg1).method_75938());
       }
 
       private static class_1921 qAsRenderLayer(boolean arg0) {
@@ -331,7 +331,7 @@ public final class FlameParticles {
          if (k != BloomQuality.J) {
             WorldLabelLayout.DAsVoid(h);
             k = BloomQuality.J;
-            ClientLog.XVoidOps("FlameHands", "Reference additive sprite material validated for resource generation {}", k);
+            ClientLog.XAsVoid("FlameHands", "Reference additive sprite material validated for resource generation {}", k);
          }
       }
    }

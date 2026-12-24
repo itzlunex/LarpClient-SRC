@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class EntityMoveMixin {
    @Inject(
       method = {"method_5784(Lnet/minecraft/class_1313;Lnet/minecraft/class_243;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void L(class_1313 arg1, class_243 arg2, CallbackInfo arg3) {

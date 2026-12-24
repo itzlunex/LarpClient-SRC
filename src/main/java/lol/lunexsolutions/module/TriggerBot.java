@@ -1,9 +1,11 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.BoxOptionalMath;
-import lol.lunexsolutions.BooleanTickGate;
+import lol.lunexsolutions.o5;
+import lol.lunexsolutions.pa;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.class_1297;
@@ -16,7 +18,7 @@ public class TriggerBot extends Module {
    private final NumberSetting a = this.addSetting(new NumberSetting("Delay", "Attack delay (ticks)", 0.0, 0.0, 10.0, 1.0));
    private final BooleanSetting j = this.addSetting(new BooleanSetting("Players Only", "Only attack players", false));
    private final BooleanSetting E = this.addSetting(new BooleanSetting("Smart Delay", "Wait for attack cooldown", true));
-   private final BooleanTickGate U = new BooleanTickGate();
+   private final pa U = new pa();
    private class_1297 c;
    private String I = "Waiting for a target";
    private long z;
@@ -34,51 +36,51 @@ public class TriggerBot extends Module {
    @Override
    public void onDisable() {
       this.uAsVoid("Waiting for a target");
-      ClientLog.XVoidOps("TriggerBot", "Released target and queued attack");
+      ClientLog.XAsVoid("TriggerBot", "Released target and queued attack");
    }
 
    private void uAsVoid(String arg1) {
       this.c = null;
-      this.U.RenderKStage();
-      b_.RenderKStage(this);
+      this.U.KAsVoid();
+      b_.KAsVoid(this);
       this.VAsVoid(arg1);
    }
 
    public TriggerBot() {
-      super("TriggerBot", "Attack the entity you aim AtEStateHelper", Category.COMBAT, -1);
+      super("TriggerBot", "Attack the entity you aim at", Category.COMBAT, -1);
    }
 
    @Override
    public void onTick() {
-      if (true) {
-         if (((this.JAsBoolean()) != 0 ? 1 : 0) == 0) {
+      if (RecoveredRuntimeOperations.m2(131) == 34960751) {
+         if (RecoveredRuntimeOperations.m4(this.JAsBoolean(), 0, 1989871379) == 0) {
             this.uAsVoid("Paused: input unavailable");
          } else {
             class_1297 class_1297 = this.LAsEntity();
-            if (((this.aAsBoolean(class_1297)) != 0 ? 1 : 0) == 0) {
+            if (RecoveredRuntimeOperations.m4(this.aAsBoolean(class_1297), 0, 18107355) == 0) {
                this.uAsVoid("Waiting for a target");
             } else {
-               String s = b_.MAsString(class_1297, Lunexheadles.field_1724.method_55755(), Lunexheadles.field_1724.method_5720());
+               String s = b_.MAsString(class_1297, mc.field_1724.method_55755(), mc.field_1724.method_5720());
                if (s != null) {
                   this.uAsVoid("Waiting: " + s);
                } else {
                   this.c = class_1297;
-                  if (((this.U.bAsBoolean(class_1297, Lunexheadles.field_1687.method_75260(), this.a.getValue().intValue())) != 0 ? 1 : 0)
+                  if (RecoveredRuntimeOperations.m4(this.U.bAsBoolean(class_1297, mc.field_1687.method_75260(), this.a.getValue().intValue()), 0, 615139553)
                      == 0) {
                      this.VAsVoid("Waiting for delay");
-                  } else if (((this.E.getValue()) == 0 ? 1 : 0) == 0 && !b_.VAsBoolean()) {
+                  } else if (RecoveredRuntimeOperations.m4(this.E.getValue(), 0, 1753579033) == 0 && !b_.VAsBoolean()) {
                      this.VAsVoid("Waiting for attack cooldown");
                   } else {
                      this.VAsVoid("Ready");
                      b_.tAsVoid(
                         this,
                         class_1297,
-                        Lunexheadles.field_1724.method_55755(),
+                        mc.field_1724.method_55755(),
                         this.E.getValue(),
                         () -> this.JAsBoolean() && this.c == class_1297 && this.aAsBoolean(class_1297),
                         1,
                         () -> {
-                           this.U.JDoubleOps(class_1297, Lunexheadles.field_1687.method_75260());
+                           this.U.JAsVoid(class_1297, mc.field_1687.method_75260());
                            this.VAsVoid("Attacked " + class_1297.method_5477().getString());
                         },
                         var1x -> this.VAsVoid("Waiting: " + var1x)
@@ -93,28 +95,28 @@ public class TriggerBot extends Module {
    private boolean JAsBoolean() {
       return this.isInGame()
          && b_.jAsBoolean()
-         && Lunexheadles.method_1569()
-         && Lunexheadles.method_18506() == null
-         && !Lunexheadles.field_1724.method_6115()
-         && !Lunexheadles.field_1690.field_1904.method_1434();
+         && mc.method_1569()
+         && mc.method_18506() == null
+         && !mc.field_1724.method_6115()
+         && !mc.field_1690.field_1904.method_1434();
    }
 
    private boolean aAsBoolean(class_1297 arg1) {
       return arg1 instanceof class_1309 class_1309
          && class_1309.method_5805()
          && !arg1.method_31481()
-         && arg1.method_73183() == Lunexheadles.field_1687
-         && arg1 != Lunexheadles.field_1724
+         && arg1.method_73183() == mc.field_1687
+         && arg1 != mc.field_1724
          && (!this.j.getValue() || arg1 instanceof class_1657);
    }
 
    private class_1297 LAsEntity() {
-      class_243 class_243 = Lunexheadles.field_1724.method_33571();
-      class_243 class_243x = Lunexheadles.field_1724.method_5720();
-      double d0 = Lunexheadles.field_1724.method_55755();
+      class_243 class_243 = mc.field_1724.method_33571();
+      class_243 class_243x = mc.field_1724.method_5720();
+      double d0 = mc.field_1724.method_55755();
       class_243 class_243xx = class_243.method_1019(class_243x.method_1021(d0));
       return jAsEntity(
-         Lunexheadles.field_1724, class_243, class_243x, d0, Lunexheadles.field_1687.method_8335(Lunexheadles.field_1724, new class_238(class_243, class_243xx).method_1014(1.0))
+         mc.field_1724, class_243, class_243x, d0, mc.field_1687.method_8335(mc.field_1724, new class_238(class_243, class_243xx).method_1014(1.0))
       );
    }
 
@@ -128,12 +130,12 @@ public class TriggerBot extends Module {
             && !class_1297x.method_7325()
             && !class_1297x.method_31481()
             && class_1297x.method_5668() != arg0.method_5668()) {
-            Optional optional = BoxOptionalMath.iAsOptional(arg1, arg2, class_1297x.method_5829(), arg3);
+            Optional optional = o5.iAsOptional(arg1, arg2, class_1297x.method_5829(), arg3);
             if (!optional.isEmpty()) {
-               double PDoubleOps = arg1.method_1025((class_243)optional.get());
-               if (PDoubleOps < d0) {
+               double d1 = arg1.method_1025((class_243)optional.get());
+               if (d1 < d0) {
                   class_1297 = class_1297x;
-                  d0 = PDoubleOps;
+                  d0 = d1;
                }
             }
          }
@@ -148,18 +150,18 @@ public class TriggerBot extends Module {
          long i = System.nanoTime() / 1000000L;
          if (i - this.z >= 1000L) {
             this.z = i;
-            ClientLog.XVoidOps("TriggerBot", "{}", arg1);
+            ClientLog.XAsVoid("TriggerBot", "{}", arg1);
          }
       }
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(132) != 1970679829) {
+         throw new AuthorizationChangedException();
       } else {
          this.uAsVoid("Waiting for a target");
-         ClientLog.XVoidOps(
+         ClientLog.XAsVoid(
             "TriggerBot", "Fresh body-ray trigger active; delay={}, cooldown={}, players={}", this.a.getValue(), this.E.getValue(), this.j.getValue()
          );
       }

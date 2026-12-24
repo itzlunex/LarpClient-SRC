@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 
 public final class ItemPhysic extends Module {
@@ -21,10 +23,10 @@ public final class ItemPhysic extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(322) != 1869096446) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.GenericVoidOps("ItemPhysic", "Dropped-item render choreography enabled; native physics retained");
+         ClientLog.GAsVoid("ItemPhysic", "Dropped-item render choreography enabled; native physics retained");
       }
    }
 }

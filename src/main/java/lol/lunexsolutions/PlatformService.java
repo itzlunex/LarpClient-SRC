@@ -64,7 +64,7 @@ public final class PlatformService {
          CompletableFuture completablefuture = this.o.cAsCompletableFuture("/api/status", false);
          this.h = completablefuture.thenApply(var1x -> {
             this.V = ProfileShareCodec.AAsWv_Type_m((JsonObject)var1x);
-            ClientLog.XVoidOps("Status", "Service status received");
+            ClientLog.XAsVoid("Status", "Service status received");
             return (JsonObject)var1x;
          });
          this.h.whenComplete((arg2, arg3) -> {
@@ -127,7 +127,7 @@ public final class PlatformService {
       return profilesharecodec$type_m != null
             && profilesharecodec$type_m.authIssue()
             && (authexception.vAsInt() == 401 || authexception.vAsInt() == 503 || authexception.GAsString().equals("NETWORK"))
-         ? authexception.getMessage() + " lunex authentication is currently reporting a service issue."
+         ? authexception.getMessage() + " Larp authentication is currently reporting a service issue."
          : authexception.getMessage();
    }
 }

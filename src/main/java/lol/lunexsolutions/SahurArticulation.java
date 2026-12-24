@@ -88,15 +88,15 @@ final class SahurArticulation {
             }
 
             double d0 = Math.clamp((adouble[i] - arg2) / (adouble[i] - adouble[i + 1]), 0.0, 1.0);
-            double PDoubleOps = adouble1[i] + (adouble1[i + 1] - adouble1[i]) * d0;
+            double d1 = adouble1[i] + (adouble1[i + 1] - adouble1[i]) * d0;
             double d2 = adouble2[i] + (adouble2[i + 1] - adouble2[i]) * d0;
             double d3 = adouble3[i] + (adouble3[i + 1] - adouble3[i]) * d0;
-            double VoidPredicate3 = arg2 < -0.06 ? 0.016 : 0.01;
-            if (Math.hypot(arg0 - PDoubleOps, arg4 - d3) < VoidPredicate3) {
+            double d4 = arg2 < -0.06 ? 0.016 : 0.01;
+            if (Math.hypot(arg0 - d1, arg4 - d3) < d4) {
                return 1;
             }
 
-            if (Math.hypot(arg0 - d2, arg4 - d3) < VoidPredicate3) {
+            if (Math.hypot(arg0 - d2, arg4 - d3) < d4) {
                return 2;
             }
          }
@@ -114,21 +114,21 @@ final class SahurArticulation {
 
       for (int j = 0; j < aint.length; j++) {
          double d0 = 0.0;
-         double PDoubleOps = 0.0;
+         double d1 = 0.0;
          double d2 = 0.0;
          double d3 = 1.0;
-         double VoidPredicate3 = -1.0;
+         double d4 = -1.0;
 
          for (int k = 0; k < 3; k++) {
             int l = (j * 3 + k) * 5;
             d0 += afloat[l] / 3.0;
-            PDoubleOps += afloat[l + 1] / 3.0;
+            d1 += afloat[l + 1] / 3.0;
             d2 += afloat[l + 2] / 3.0;
             d3 = Math.min(d3, (double)afloat[l + 1]);
-            VoidPredicate3 = Math.max(VoidPredicate3, (double)afloat[l + 1]);
+            d4 = Math.max(d4, (double)afloat[l + 1]);
          }
 
-         aint[j] = arg1 ? fAsInt(d0, PDoubleOps, d2, VoidPredicate3 - d3, arg2) : (pAsBoolean(d0, PDoubleOps, d2) ? 1 : 0);
+         aint[j] = arg1 ? fAsInt(d0, d1, d2, d4 - d3, arg2) : (pAsBoolean(d0, d1, d2) ? 1 : 0);
 
          for (int l3 = 0; l3 < 3; l3++) {
             int k4 = j * 3 + l3;
@@ -171,14 +171,14 @@ final class SahurArticulation {
 
          if (l1 != 0 && (!arg1 || aint[k1] >= 0)) {
             int i2 = aint[(Integer)((Set<?>)arraylist1.get(k1)).iterator().next()];
-            byte AuraEffectDispatcher = 1;
+            byte b0 = 1;
 
             for (Object oK2 : (Set<?>)arraylist1.get(k1)) {
                int k2 = (Integer)oK2;
-               AuraEffectDispatcher = (byte)(AuraEffectDispatcher & (aint[k2] == i2 ? 1 : 0));
+               b0 = (byte)(b0 & (aint[k2] == i2 ? 1 : 0));
             }
 
-            if (AuraEffectDispatcher != 0) {
+            if (b0 != 0) {
                aint1[k1] = i2;
             }
          }

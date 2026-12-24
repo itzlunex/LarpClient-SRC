@@ -113,8 +113,8 @@ final class ClientAccountState implements AutoCloseable {
             );
          }
 
-         SessionManager.GenericVoidOps();
-         ClientLog.GenericVoidOps("Accounts", "Game account changed; existing client license retained, authenticated={}", SessionManager.HAsBoolean());
+         SessionManager.GAsVoid();
+         ClientLog.GAsVoid("Accounts", "Game account changed; existing client license retained, authenticated={}", SessionManager.HAsBoolean());
 
          try {
             arg1.method_24288();
@@ -122,7 +122,7 @@ final class ClientAccountState implements AutoCloseable {
             ClientLog.oAsVoid("Accounts", "Window title refresh failed ({}); account switch completed", runtimeexception.getClass().getSimpleName());
          }
 
-         ClientLog.GenericVoidOps("Accounts", "Account applied; profile, signing, privacy, friends and Realms refreshed");
+         ClientLog.GAsVoid("Accounts", "Account applied; profile, signing, privacy, friends and Realms refreshed");
       } else {
          throw new IllegalStateException("Account switching requires the main menu.");
       }

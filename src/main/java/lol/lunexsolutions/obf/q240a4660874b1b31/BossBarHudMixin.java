@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class BossBarHudMixin {
    @Inject(
       method = {"method_1796(Lnet/minecraft/class_332;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void m(class_332 arg1, CallbackInfo arg2) {

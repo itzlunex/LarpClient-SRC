@@ -1,11 +1,13 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.obf.q240a4660874b1b31.ClientPlayerEntityAccessor;
 import lol.lunexsolutions.obf.q240a4660874b1b31.HandledScreenAccessor;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.VisualInventory;
-import lol.lunexsolutions.MxAStateHelper;
-import lol.lunexsolutions.AuraCombatState;
+import lol.lunexsolutions.mx;
+import lol.lunexsolutions.p5;
 import java.util.Set;
 import net.minecraft.class_10185;
 import net.minecraft.class_1703;
@@ -46,30 +48,30 @@ public final class HoverTotem extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(235) != 1931350064) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.XVoidOps("HoverTotem", "Ready for native container hover swaps; AutoTotem has priority");
+         ClientLog.XAsVoid("HoverTotem", "Ready for native container hover swaps; AutoTotem has priority");
       }
    }
 
    @Override
    public void onTick() {
-      if (true
+      if (RecoveredRuntimeOperations.m2(236) == 52861372
          && this.isInGame()
-         && Lunexheadles.field_1761 != null
-         && Lunexheadles.field_1724.method_5805()
-         && ((Lunexheadles.field_1724.method_7325()) != 0 ? 1 : 0) == 0
-         && !Lunexheadles.field_1724.method_56992()
-         && !AuraCombatState.oAsBoolean()
-         && ((Lunexheadles.method_1569()) == 0 ? 1 : 0) == 0
-         && Lunexheadles.field_1755 instanceof class_465 class_465
+         && mc.field_1761 != null
+         && mc.field_1724.method_5805()
+         && RecoveredRuntimeOperations.m4(mc.field_1724.method_7325(), 0, 344854345) == 0
+         && !mc.field_1724.method_56992()
+         && !p5.oAsBoolean()
+         && RecoveredRuntimeOperations.m4(mc.method_1569(), 0, 2119118953) == 0
+         && mc.field_1755 instanceof class_465 class_465
          && !AutoTotem.NAsBoolean()) {
-         ClientPlayerEntityAccessor clientplayerentityaccessor = (ClientPlayerEntityAccessor)Lunexheadles.field_1724;
-         class_10185 class_10185 = clientplayerentityaccessor.lastSentInput();
+         ClientPlayerEntityAccessor clientplayerentityaccessor = (ClientPlayerEntityAccessor)mc.field_1724;
+         class_10185 class_10185 = clientplayerentityaccessor.lunexLastSentInput();
          if (class_10185 != null
-            && MxAStateHelper.uAsBoolean(
-               clientplayerentityaccessor.wasSprinting(),
+            && mx.uAsBoolean(
+               clientplayerentityaccessor.lunexWasSprinting(),
                class_10185.comp_3159(),
                class_10185.comp_3160(),
                class_10185.comp_3161(),
@@ -78,35 +80,35 @@ public final class HoverTotem extends Module {
                class_10185.comp_3164()
             )) {
             class_1703 class_1703 = class_465.method_17577();
-            if (class_1703 == Lunexheadles.field_1724.field_7512
-               && class_1703.method_7597(Lunexheadles.field_1724)
+            if (class_1703 == mc.field_1724.field_7512
+               && class_1703.method_7597(mc.field_1724)
                && class_1703.method_34255().method_7960()
-               && Lunexheadles.field_1724.field_7498.method_34255().method_7960()) {
-               class_1735 class_1735 = ((HandledScreenAccessor)class_465).hoveredSlot();
+               && mc.field_1724.field_7498.method_34255().method_7960()) {
+               class_1735 class_1735 = ((HandledScreenAccessor)class_465).lunexHoveredSlot();
                class_1735 class_1735x = XAsSlot(class_1703, class_1735);
-               if (class_1735x != null && class_1735x.method_7682() && !class_1735x.method_55059() && class_1735x.method_7674(Lunexheadles.field_1724)) {
+               if (class_1735x != null && class_1735x.method_7682() && !class_1735x.method_55059() && class_1735x.method_7674(mc.field_1724)) {
                   int i = this.G.getValue().intValue();
-                  int j = class_1735x.field_7871 == Lunexheadles.field_1724.method_31548() ? class_1735x.method_34266() : -1;
-                  MxAStateHelper.Type_a MxAStateHelper$type_a = MxAStateHelper.rAsMx_Type_a(
+                  int j = class_1735x.field_7871 == mc.field_1724.method_31548() ? class_1735x.method_34266() : -1;
+                  mx.Type_a mx$type_a = mx.rAsMx_Type_a(
                      class_1735x.field_7874,
                      class_1735x.method_7677().method_31574(class_1802.field_8288),
                      j,
-                     Lunexheadles.field_1724.method_6079().method_31574(class_1802.field_8288),
+                     mc.field_1724.method_6079().method_31574(class_1802.field_8288),
                      this.c.getValue(),
                      i,
-                     Lunexheadles.field_1724.method_31548().method_5438(i - 1).method_31574(class_1802.field_8288)
+                     mc.field_1724.method_31548().method_5438(i - 1).method_31574(class_1802.field_8288)
                   );
-                  if (MxAStateHelper$type_a != null && this.LAsBoolean(class_1703, MxAStateHelper$type_a.button())) {
-                     class_1799 class_1799 = Lunexheadles.field_1724.method_31548().method_5438(MxAStateHelper$type_a.button());
+                  if (mx$type_a != null && this.LAsBoolean(class_1703, mx$type_a.button())) {
+                     class_1799 class_1799 = mc.field_1724.method_31548().method_5438(mx$type_a.button());
                      if (class_1799.method_7960()
                         || class_1735x.method_7680(class_1799)
-                           && ((class_1799.method_7947()) <= (class_1735x.method_7676(class_1799)) ? 1 : 0) != 0) {
-                        Lunexheadles.field_1761.method_2906(class_1703.field_7763, MxAStateHelper$type_a.menuSlot(), MxAStateHelper$type_a.button(), class_1713.field_7791, Lunexheadles.field_1724);
-                        ClientLog.XVoidOps(
+                           && RecoveredRuntimeOperations.m4(class_1799.method_7947(), class_1735x.method_7676(class_1799), 1482147098) != 0) {
+                        mc.field_1761.method_2906(class_1703.field_7763, mx$type_a.menuSlot(), mx$type_a.button(), class_1713.field_7791, mc.field_1724);
+                        ClientLog.XAsVoid(
                            "HoverTotem",
                            "Swapped hovered menu slot {} to {} in container {}",
-                           MxAStateHelper$type_a.menuSlot(),
-                           ((MxAStateHelper$type_a.button()) != (40) ? 1 : 0) == 0 ? "offhand" : "hotbar " + (MxAStateHelper$type_a.button() + 1),
+                           mx$type_a.menuSlot(),
+                           RecoveredRuntimeOperations.m4(mx$type_a.button(), 40, 128909177) == 0 ? "offhand" : "hotbar " + (mx$type_a.button() + 1),
                            class_1703.field_7763
                         );
                      }
@@ -141,7 +143,7 @@ public final class HoverTotem extends Module {
    private boolean LAsBoolean(class_1703 arg1, int arg2) {
       if (arg2 != 40 && VisualInventory.jAsBoolean()) {
          for (class_1735 class_1735 : arg1.field_7761) {
-            if (class_1735.field_7871 == Lunexheadles.field_1724.method_31548() && class_1735.method_34266() == arg2) {
+            if (class_1735.field_7871 == mc.field_1724.method_31548() && class_1735.method_34266() == arg2) {
                class_1735 class_1735x = VisualInventory.eAsSlot(arg1, class_1735);
                return class_1735x.field_7874 == class_1735.field_7874
                   && !VisualInventory.YAsBoolean(class_1735x)

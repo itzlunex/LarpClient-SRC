@@ -2,7 +2,7 @@ package lol.lunexsolutions.obf.q240a4660874b1b31.qd011e4617e5613bc.qf250714c26c9
 
 import lol.lunexsolutions.PlayerJointTransforms;
 import lol.lunexsolutions.WalkStyle;
-import lol.lunexsolutions.RestoreWalkRig;
+import lol.lunexsolutions.b2;
 import net.minecraft.class_10055;
 import net.minecraft.class_1306;
 import net.minecraft.class_4587;
@@ -14,21 +14,21 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin({class_591.class})
-public abstract class PlayerEntityModelMixin implements RestoreWalkRig {
+public abstract class PlayerEntityModelMixin implements b2 {
    @Unique
    private PlayerJointTransforms l;
 
    @Unique
    @Override
-   public void restoreWalkRig() {
+   public void lunexRestoreWalkRig() {
       if (this.l != null) {
-         this.l.TextStyleHelper();
+         this.l.SAsVoid();
       }
    }
 
    @Unique
    @Override
-   public void applyJoints(float[] arg1, class_10055 arg2) {
+   public void lunexApplyJoints(float[] arg1, class_10055 arg2) {
       if (this.l == null) {
          this.l = new PlayerJointTransforms((class_591)(Object)this);
       }
@@ -38,17 +38,17 @@ public abstract class PlayerEntityModelMixin implements RestoreWalkRig {
 
    @Inject(
       method = {"method_62110(Lnet/minecraft/class_10055;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void o(class_10055 arg1, CallbackInfo arg2) {
       if (this.l != null) {
-         this.l.TextStyleHelper();
+         this.l.SAsVoid();
       }
    }
 
    @Inject(
       method = {"method_72859(Lnet/minecraft/class_10055;Lnet/minecraft/class_1306;Lnet/minecraft/class_4587;)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void y(class_10055 arg1, class_1306 arg2, class_4587 arg3, CallbackInfo arg4) {
       if (this.l != null) {
@@ -58,7 +58,7 @@ public abstract class PlayerEntityModelMixin implements RestoreWalkRig {
 
    @Inject(
       method = {"method_62110(Lnet/minecraft/class_10055;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void W(class_10055 arg1, CallbackInfo arg2) {
       WalkStyle walkstyle = WalkStyle.xAsWalkStyle();

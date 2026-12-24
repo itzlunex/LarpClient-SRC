@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ArmorFeatureRendererMixin {
    @Inject(
       method = {"method_17157(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;ILnet/minecraft/class_10034;FF)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void O(class_4587 arg1, class_11659 arg2, int arg3, class_10034 arg4, float arg5, float arg6, CallbackInfo arg7) {

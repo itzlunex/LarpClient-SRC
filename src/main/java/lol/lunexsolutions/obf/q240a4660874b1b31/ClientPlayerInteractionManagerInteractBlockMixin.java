@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class ClientPlayerInteractionManagerInteractBlockMixin {
    @Inject(
       method = {"method_2896(Lnet/minecraft/class_746;Lnet/minecraft/class_1268;Lnet/minecraft/class_3965;)Lnet/minecraft/class_1269;"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void Q(class_746 arg1, class_1268 arg2, class_3965 arg3, CallbackInfoReturnable<class_1269> arg4) {
@@ -33,7 +33,7 @@ public class ClientPlayerInteractionManagerInteractBlockMixin {
 
    @Inject(
       method = {"method_2905(Lnet/minecraft/class_1657;Lnet/minecraft/class_1297;Lnet/minecraft/class_1268;)Lnet/minecraft/class_1269;"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void X(class_1657 arg1, class_1297 arg2, class_1268 arg3, CallbackInfoReturnable<class_1269> arg4) {
@@ -44,7 +44,7 @@ public class ClientPlayerInteractionManagerInteractBlockMixin {
 
    @Inject(
       method = {"method_2917(Lnet/minecraft/class_1657;Lnet/minecraft/class_1297;Lnet/minecraft/class_3966;Lnet/minecraft/class_1268;)Lnet/minecraft/class_1269;"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void i(class_1657 arg1, class_1297 arg2, class_3966 arg3, class_1268 arg4, CallbackInfoReturnable<class_1269> arg5) {

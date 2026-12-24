@@ -18,17 +18,17 @@ public final class ChunkLightCapture {
    private static class_638 B;
    private static boolean l;
 
-   public static void EmptyActionMarker() {
+   public static void CAsVoid() {
       if (!l) {
          l = true;
          ClientWorldEvents.AFTER_CLIENT_WORLD_CHANGE.register((AfterClientWorldChange)(arg0, arg1) -> HAsS(arg1));
          ClientChunkEvents.CHUNK_UNLOAD.register((Unload)(arg0, arg1) -> {
             if (arg0 == B) {
-               q.GenericVoidOps(arg1.method_12004().method_8324());
+               q.GAsVoid(arg1.method_12004().method_8324());
             }
          });
          ClientPlayConnectionEvents.DISCONNECT.register((Disconnect)(arg0, arg1) -> {
-            q.Obf_5819aee9();
+            q.YAsVoid();
             B = null;
          });
       }
@@ -36,7 +36,7 @@ public final class ChunkLightCapture {
 
    public static s HAsS(class_638 arg0) {
       if (arg0 != B) {
-         q.Obf_5819aee9();
+         q.YAsVoid();
          B = arg0;
       }
 

@@ -1,14 +1,16 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.BloomQuality;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.EffectGeometryRenderer;
 import lol.lunexsolutions.WeaponTrailRenderer;
-import lol.lunexsolutions.AutoCloseableResource;
-import lol.lunexsolutions.DcStateHelper;
-import lol.lunexsolutions.JDoubleOps;
-import lol.lunexsolutions.EfectName;
-import lol.lunexsolutions.BooleanIntCounter;
+import lol.lunexsolutions.bd;
+import lol.lunexsolutions.dc;
+import lol.lunexsolutions.mb;
+import lol.lunexsolutions.qn;
+import lol.lunexsolutions.x9;
 import java.util.List;
 import net.minecraft.class_12075;
 import net.minecraft.class_1268;
@@ -16,7 +18,7 @@ import net.minecraft.class_1799;
 import net.minecraft.class_243;
 import net.minecraft.class_310;
 
-public final class AstralWeaponTrails extends Module implements EfectName {
+public final class AstralWeaponTrails extends Module implements qn {
    private static AstralWeaponTrails O;
    private final ModeSetting Q = this.addSetting(new ModeSetting("Style", "Energy ribbon appearance", "Astral", "Astral", "Prismatic", "Void"));
    private final NumberSetting B = this.addSetting(new NumberSetting("Trail Duration", "Seconds of recent blade motion", 0.28, 0.1, 0.7, 0.02));
@@ -43,7 +45,7 @@ public final class AstralWeaponTrails extends Module implements EfectName {
       this.w.visibleWhen(() -> !this.n.getValue());
       this.Q.onChanged(arg0 -> {
          WeaponTrailRenderer.LAsVoid();
-         ClientLog.XVoidOps("WeaponTrails", "Style changed to {}; history reset", arg0);
+         ClientLog.XAsVoid("WeaponTrails", "Style changed to {}; history reset", arg0);
       });
       this.z.onChanged(arg0 -> WeaponTrailRenderer.LAsVoid());
    }
@@ -60,31 +62,31 @@ public final class AstralWeaponTrails extends Module implements EfectName {
       return List.of(this.n, this.N, this.w, this.U);
    }
 
-   public List<Setting<?>> BlockPosListUtils() {
+   public List<Setting<?>> CAsList() {
       return List.of(this.K, this.z, this.k);
    }
 
    public int lAsInt() {
-      return Math.max(16, BooleanIntCounter.jAsInt(64));
+      return Math.max(16, x9.jAsInt(64));
    }
 
-   public DcStateHelper.Type_c vAsDc_Type_c() {
-      return new DcStateHelper.Type_c(
+   public dc.Type_c vAsDc_Type_c() {
+      return new dc.Type_c(
          this.Q.getValue(),
          this.B.getValue(),
          this.c.getValue(),
          this.R.getValue(),
-         this.n.getValue() ? AutoCloseableResource.w : this.N.getValue(),
-         this.n.getValue() ? AutoCloseableResource.Q : this.w.getValue(),
-         this.U.getValue() && BooleanIntCounter.K != BloomQuality.Type_w.Off,
+         this.n.getValue() ? bd.w : this.N.getValue(),
+         this.n.getValue() ? bd.Q : this.w.getValue(),
+         this.U.getValue() && x9.K != BloomQuality.Type_w.Off,
          this.K.getValue(),
          this.k.getValue(),
-         BooleanIntCounter.kAsBoolean() ? 3 : 2
+         x9.kAsBoolean() ? 3 : 2
       );
    }
 
    public boolean JAsBoolean(class_1799 arg1) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(296) == 179834750) {
          class_310 class_310 = getMc();
          return this.isRuntimeActive()
             && this.z.getValue()
@@ -106,12 +108,12 @@ public final class AstralWeaponTrails extends Module implements EfectName {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(297) != 1959260483) {
+         throw new AuthorizationChangedException();
       } else {
          this.clear();
-         ClientLog.GenericVoidOps(
-            "WeaponTrails", "Enabled {}; native sword layer and articulated knife blade capture, two hands, AtEStateHelper most 128 retained samples", this.Q.getValue()
+         ClientLog.GAsVoid(
+            "WeaponTrails", "Enabled {}; native sword layer and articulated knife blade capture, two hands, at most 128 retained samples", this.Q.getValue()
          );
       }
    }
@@ -123,7 +125,7 @@ public final class AstralWeaponTrails extends Module implements EfectName {
 
    @Override
    public void tick(class_310 arg1) {
-      if (this.isEnabled() && true && !Halloween.bAsBoolean()) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(298) == 1563112088 && !Halloween.bAsBoolean()) {
          if (!this.isRuntimeActive()) {
             this.clear();
          } else {
@@ -140,25 +142,25 @@ public final class AstralWeaponTrails extends Module implements EfectName {
                class_243 class_243 = arg1.field_1724.method_73189();
                if (this.I != null && this.I.method_1025(class_243) > 64.0) {
                   WeaponTrailRenderer.LAsVoid();
-                  ClientLog.XVoidOps("WeaponTrails", "Cleared blade history after player relocation");
+                  ClientLog.XAsVoid("WeaponTrails", "Cleared blade history after player relocation");
                }
 
                this.I = class_243;
                int i = arg1.field_1724.method_31548().method_67532();
                if (this.G != i) {
-                  WeaponTrailRenderer.Obf_863015af(class_1268.field_5808);
+                  WeaponTrailRenderer.TAsVoid(class_1268.field_5808);
                }
 
                this.G = i;
                if (!SwordModels.PAsBoolean(arg1.field_1724.method_6047())) {
-                  WeaponTrailRenderer.Obf_863015af(class_1268.field_5808);
+                  WeaponTrailRenderer.TAsVoid(class_1268.field_5808);
                }
 
                if (!SwordModels.PAsBoolean(arg1.field_1724.method_6079())) {
-                  WeaponTrailRenderer.Obf_863015af(class_1268.field_5810);
+                  WeaponTrailRenderer.TAsVoid(class_1268.field_5810);
                }
 
-               WeaponTrailRenderer.PAsVoid(JDoubleOps.dAsDouble(), this.B.getValue());
+               WeaponTrailRenderer.PAsVoid(mb.dAsDouble(), this.B.getValue());
             } else {
                WeaponTrailRenderer.LAsVoid();
             }
@@ -168,19 +170,19 @@ public final class AstralWeaponTrails extends Module implements EfectName {
 
    @Override
    public void prepare(float arg1, class_12075 arg2) {
-      if (this.isEnabled() && false) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(299) != 619471805) {
       }
    }
 
    @Override
    public void render(EffectGeometryRenderer arg1, boolean arg2) {
-      if (this.isEnabled() && false) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(300) != 996097572) {
       }
    }
 
    @Override
    public boolean glowing() {
-      return this.isEnabled() && true ? false : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(301) == 1333293093 ? false : false;
    }
 
    @Override

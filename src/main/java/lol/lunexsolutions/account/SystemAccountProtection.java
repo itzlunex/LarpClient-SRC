@@ -24,7 +24,7 @@ public final class SystemAccountProtection implements AccountVault.Protection {
    public byte[] protect(byte[] arg1) throws AccountVault.Failure {
       try {
          if (Platform.isWindows()) {
-            return envelope(1, Crypt32Util.cryptProtectData(arg1, CONTEXT, 1, "lunex Minecraft accounts", null));
+            return envelope(1, Crypt32Util.cryptProtectData(arg1, CONTEXT, 1, "Larp Minecraft accounts", null));
          } else {
             String s = UUID.randomUUID().toString();
             if (Platform.isMac()) {
@@ -128,7 +128,7 @@ public final class SystemAccountProtection implements AccountVault.Protection {
             Pointer pointer3 = nativelibrary.getFunction("CFDataCreate").invokePointer(new Object[]{null, arg1, new NativeLong(arg1.length)});
             arraylist.add(pointer3);
             biconsumer.accept("kSecValueData", pointer3);
-            biconsumer.accept("kSecAttrLabel", (Pointer)function.apply("lunex Minecraft accounts"));
+            biconsumer.accept("kSecAttrLabel", (Pointer)function.apply("Larp Minecraft accounts"));
             int k = nativelibrary1.getFunction("SecItemAdd").invokeInt(new Object[]{pointer, null});
             if (k != 0) {
                throw unavailable();
@@ -190,7 +190,7 @@ public final class SystemAccountProtection implements AccountVault.Protection {
             int j = nativelibrary.getFunction("secret_password_store_sync")
                .invokeInt(
                   new Object[]{
-                     pointer, "default", "lunex Minecraft accounts", Base64.getEncoder().encodeToString(arg1), pointer1, pointerbyreference, "vault", arg0, null
+                     pointer, "default", "Larp Minecraft accounts", Base64.getEncoder().encodeToString(arg1), pointer1, pointerbyreference, "vault", arg0, null
                   }
                );
             if (j == 0 || pointerbyreference.getValue() != null) {

@@ -1,6 +1,6 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.PlayerActionHandler;
+import lol.lunexsolutions.pk;
 import lol.lunexsolutions.module.Mace;
 import net.minecraft.class_1297;
 import net.minecraft.class_1657;
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ClientPlayerInteractionManagerAttackEntityMixin2 {
    @Inject(
       method = {"method_2918(Lnet/minecraft/class_1657;Lnet/minecraft/class_1297;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_636;method_2911()V"
       )},
@@ -29,14 +29,14 @@ public abstract class ClientPlayerInteractionManagerAttackEntityMixin2 {
          && arg1 instanceof class_746 class_746
          && mace != null
          && mace.isRuntimeActive()
-         && !PlayerActionHandler.BAsBoolean(class_746)) {
+         && !pk.BAsBoolean(class_746)) {
          mace.LAsVoid(class_746, arg2);
       }
    }
 
    @Inject(
       method = {"method_2918(Lnet/minecraft/class_1657;Lnet/minecraft/class_1297;)V"},
-      AtEStateHelper = {@At("TAIL")},
+      at = {@At("TAIL")},
       require = 1,
       allow = 1
    )

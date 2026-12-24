@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class ClientPlayerEntityGetActiveItemSpeedMultiplierMixin {
    @Inject(
       method = {"method_75410()F"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void C(CallbackInfoReturnable<Float> arg1) {

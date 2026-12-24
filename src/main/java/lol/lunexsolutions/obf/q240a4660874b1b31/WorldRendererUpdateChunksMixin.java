@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class WorldRendererUpdateChunksMixin {
    @WrapOperation(
       method = {"method_3269(Lnet/minecraft/class_4184;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_7172;method_41753()Ljava/lang/Object;"
       )}

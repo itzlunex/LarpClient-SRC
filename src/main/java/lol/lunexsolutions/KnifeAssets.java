@@ -25,7 +25,7 @@ public final class KnifeAssets {
    }
 
    public static KnifeMesh lAsDe(KnifeType arg0) {
-      return A ? PetAnimationController.get(arg0) : null;
+      return A ? e.get(arg0) : null;
    }
 
    public static KnifeMesh RAsDe(KnifeType arg0, boolean arg1) {
@@ -34,21 +34,21 @@ public final class KnifeAssets {
 
    public static void LAsVoid() {
       A = false;
-      PetAnimationController.clear();
+      e.clear();
       S = null;
 
       for (KnifeType knifetype : KnifeType.values()) {
          try {
-            PetAnimationController.put(knifetype, KnifeMesh.read(KnifeAssets.class.getResourceAsStream("/assets/lunexsolutions/knives/" + knifetype.q + ".bin")));
+            e.put(knifetype, KnifeMesh.read(KnifeAssets.class.getResourceAsStream("/assets/lunexsolutions/knives/" + knifetype.q + ".bin")));
          } catch (IOException ioexception1) {
             ClientLog.lAsVoid("SwordModels", "Cannot load " + knifetype.q + "; retaining vanilla sword", ioexception1);
          }
       }
 
       try {
-         S = KnifeMesh.read(KnifeAssets.class.getResourceAsStream("/assets/lunexsolutions/knives/dress_watch_slim.bin")).sharing(PetAnimationController.get(KnifeType.WATCH), "case");
+         S = KnifeMesh.read(KnifeAssets.class.getResourceAsStream("/assets/lunexsolutions/knives/dress_watch_slim.bin")).sharing(e.get(KnifeType.WATCH), "case");
       } catch (IOException ioexception) {
-         PetAnimationController.remove(KnifeType.WATCH);
+         e.remove(KnifeType.WATCH);
          ClientLog.lAsVoid("SwordModels", "Cannot load slim watch; retaining vanilla sword", ioexception);
       }
 
@@ -65,7 +65,7 @@ public final class KnifeAssets {
 
                class_1043 class_1043;
                try {
-                  class_1043 = new class_1043(() -> "AppearanceSync knife " + s, class_1011);
+                  class_1043 = new class_1043(() -> "Lunex knife " + s, class_1011);
                } catch (RuntimeException runtimeexception2) {
                   class_1011.close();
                   throw runtimeexception2;
@@ -80,9 +80,9 @@ public final class KnifeAssets {
             }
          }
 
-         ClientLog.XVoidOps("SwordModels", "Galaxy blade layers loaded: {}", String.join(", ", Y));
+         ClientLog.XAsVoid("SwordModels", "Galaxy blade layers loaded: {}", String.join(", ", Y));
       } catch (RuntimeException | IOException ioexception3) {
-         PetAnimationController.keySet().removeIf(arg0 -> !arg0.XAsBoolean());
+         e.keySet().removeIf(arg0 -> !arg0.XAsBoolean());
          ClientLog.lAsVoid("SwordModels", "Cannot load the galaxy blade finish; using vanilla swords for coated knives", ioexception3);
       }
 
@@ -96,12 +96,12 @@ public final class KnifeAssets {
 
             class_1043 class_1043;
             try {
-               KnifeMesh knifemesh = PetAnimationController.get(knifetype1);
+               KnifeMesh knifemesh = e.get(knifetype1);
                if (knifemesh != null && !knifetype1.XAsBoolean()) {
-                  PetAnimationController.put(knifetype1, knifemesh.shaded(class_1011.method_4307(), class_1011.method_4323(), class_1011::method_61940));
+                  e.put(knifetype1, knifemesh.shaded(class_1011.method_4307(), class_1011.method_4323(), class_1011::method_61940));
                }
 
-               class_1043 = new class_1043(() -> "AppearanceSync " + knifetype1.q, class_1011);
+               class_1043 = new class_1043(() -> "Lunex " + knifetype1.q, class_1011);
             } catch (RuntimeException runtimeexception3) {
                class_1011.close();
                throw runtimeexception3;
@@ -114,31 +114,31 @@ public final class KnifeAssets {
                throw runtimeexception;
             }
          } catch (RuntimeException | IOException ioexception2) {
-            PetAnimationController.remove(knifetype1);
+            e.remove(knifetype1);
             ClientLog.lAsVoid("SwordModels", "Cannot load " + knifetype1.q + " texture; using vanilla sword", ioexception2);
          }
       }
 
       A = true;
-      if (!PetAnimationController.containsKey(KnifeType.WATCH)) {
+      if (!e.containsKey(KnifeType.WATCH)) {
          S = null;
       }
 
-      for (Entry entry : PetAnimationController.entrySet()) {
+      for (Entry entry : e.entrySet()) {
          if (!((KnifeType)entry.getKey()).XAsBoolean()) {
             int j = ((KnifeMesh)entry.getValue()).parts().stream().mapToInt(arg0 -> arg0.vertices().length / 8).sum();
-            ClientLog.XVoidOps(
+            ClientLog.XAsVoid(
                "SwordModels",
                "{}: {} vertices, native palm fit Y={} Z={}, cached bevel shading",
                ((KnifeType)entry.getKey()).X,
                j,
-               Switch2.mAsFloat((KnifeType)entry.getKey()),
-               Switch2.SAsFloat((KnifeType)entry.getKey())
+               bu.mAsFloat((KnifeType)entry.getKey()),
+               bu.SAsFloat((KnifeType)entry.getKey())
             );
          }
       }
 
-      ClientLog.GenericVoidOps("SwordModels", "Loaded {} sword models and textures", PetAnimationController.size());
+      ClientLog.GAsVoid("SwordModels", "Loaded {} sword models and textures", e.size());
    }
 
    private KnifeAssets() {

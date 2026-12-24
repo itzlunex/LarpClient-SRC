@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class EntityIsGlowingMixin {
    @Inject(
       method = {"method_5851()Z"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private void S(CallbackInfoReturnable<Boolean> arg1) {

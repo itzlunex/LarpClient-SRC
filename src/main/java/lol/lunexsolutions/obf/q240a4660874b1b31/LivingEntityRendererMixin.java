@@ -22,14 +22,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class LivingEntityRendererMixin<T extends class_1309, S extends class_10042, M extends class_583<? super S>> {
    @Inject(
       method = {"method_62355(Lnet/minecraft/class_1309;Lnet/minecraft/class_10042;F)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void B(T arg1, S arg2, float arg3, CallbackInfo arg4) {
       try {
          Chams chams = Chams.mAsChams();
          int i = chams == null ? 0 : chams.uAsInt(arg1);
          if (i == 0) {
-            i = ESP.IntegerHelper(arg1);
+            i = ESP.HAsInt(arg1);
          }
 
          if (i != 0) {

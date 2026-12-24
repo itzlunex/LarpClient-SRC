@@ -39,9 +39,9 @@ public final class IslandLyricsPreview {
             int i = timedlyricsparser.hAsInt(d0);
             String s1 = timedlyricsparser.yAsString(i, d0);
             if (!s1.isBlank()) {
-               double PDoubleOps = timedlyricsparser.wAsList().get(i).seconds();
+               double d1 = timedlyricsparser.wAsList().get(i).seconds();
                double d2 = i + 1 < timedlyricsparser.wAsList().size() ? timedlyricsparser.wAsList().get(i + 1).seconds() : mediasessionmetadata.duration();
-               double d3 = Math.clamp((d0 - PDoubleOps) / Math.clamp(d2 - PDoubleOps, 0.2, 18.0), 0.0, 1.0);
+               double d3 = Math.clamp((d0 - d1) / Math.clamp(d2 - d1, 0.2, 18.0), 0.0, 1.0);
                return new IslandLyricsPreview.Type_a(IslandLyricsPreview.Type_m.LYRIC, s1, "l" + s + "\u001f" + i, true, d3);
             }
          }
@@ -59,17 +59,17 @@ public final class IslandLyricsPreview {
       return zAsOb_Type_a(arg1, arg2).kind != IslandLyricsPreview.Type_m.IDLE || this.Y.h >= 0.02F;
    }
 
-   public void ChunkRegionHelper() {
+   public void MAsVoid() {
       this.L = this.E = IslandLyricsPreview.Type_a.IDLE;
-      this.d.EmptyActionMarker(44.0F);
-      this.I.EmptyActionMarker(14.0F);
-      this.t.EmptyActionMarker(0.0F);
-      this.Y.EmptyActionMarker(0.0F);
+      this.d.CAsVoid(44.0F);
+      this.I.CAsVoid(14.0F);
+      this.t.CAsVoid(0.0F);
+      this.Y.CAsVoid(0.0F);
       this.O = this.s = 0L;
       this.j = 0.0;
    }
 
-   public void Obf_863015af(class_332 arg1, int arg2, int arg3, int arg4, LyricsController.Type_r arg5, long arg6) {
+   public void TAsVoid(class_332 arg1, int arg2, int arg3, int arg4, LyricsController.Type_r arg5, long arg6) {
       float f = this.s == 0L ? 0.0F : Math.min(0.05F, (float)(arg6 - this.s) / 1.0E9F);
       this.s = arg6;
       IslandLyricsPreview.Type_a islandlyricspreview$type_a = zAsOb_Type_a(arg5, arg6);
@@ -78,7 +78,7 @@ public final class IslandLyricsPreview {
          this.L = islandlyricspreview$type_a;
          this.O = arg6;
          if (islandlyricspreview$type_a.kind == IslandLyricsPreview.Type_m.LYRIC) {
-            this.t.EmptyActionMarker(0.0F);
+            this.t.CAsVoid(0.0F);
          }
       } else {
          this.L = islandlyricspreview$type_a;
@@ -125,24 +125,24 @@ public final class IslandLyricsPreview {
       int j = arg3 + (20 - arg6) / 2;
       int k = arg6 / 2;
 
-      try (AutoCloseableQg AutoCloseableQg = lol.lunexsolutions.AutoCloseableQg.nAsQg(Math.clamp(arg7, 0.0F, 1.0F))) {
-         RoundedShapePipeline.EmptyActionMarker(arg1, i, j, arg5, arg6, k, 3.0F, 805306368, 805306368);
+      try (qg qg = lol.lunexsolutions.qg.nAsQg(Math.clamp(arg7, 0.0F, 1.0F))) {
+         RoundedShapePipeline.CAsVoid(arg1, i, j, arg5, arg6, k, 3.0F, 805306368, 805306368);
          RoundedShapePipeline.nAsVoid(arg1, i, j, arg5, arg6, k, MenuLogoLayout.zAsInt());
          arg1.method_44379(i + 2, j, i + arg5 - 2, j + arg6);
 
          try {
             if (arg8 < 1.0F && this.E.kind != IslandLyricsPreview.Type_m.IDLE) {
-               try (AutoCloseableQg qgx = AutoCloseableQg.nAsQg((1.0F - arg8) * 0.5)) {
+               try (qg qgx = qg.nAsQg((1.0F - arg8) * 0.5)) {
                   int l = Math.round(arg8 * 3.0F);
                   this.kAsVoid(arg1, this.E, i - l, j, arg5, arg6, arg11, 0.0F, 1.0F);
                   this.kAsVoid(arg1, this.E, i + l, j, arg5, arg6, arg11, 0.0F, 1.0F);
                }
             }
 
-            try (AutoCloseableQg qgx = AutoCloseableQg.nAsQg(arg8)) {
+            try (qg qgx = qg.nAsQg(arg8)) {
                if (this.L.kind == IslandLyricsPreview.Type_m.IDLE) {
                   double d0 = 0.5 + 0.5 * Math.sin(arg11 / 9.0E8);
-                  PAsVoid(arg1, i + arg5 / 2.0F, j + arg6 / 2.0F, 2.2F, Obf_fb0f88b2.pAsInt(AutoCloseableResource.w, 0.55 + 0.35 * d0));
+                  PAsVoid(arg1, i + arg5 / 2.0F, j + arg6 / 2.0F, 2.2F, bg.pAsInt(bd.w, 0.55 + 0.35 * d0));
                } else {
                   this.kAsVoid(arg1, this.L, i, j, arg5, arg6, arg11, arg10, arg9);
                }
@@ -167,13 +167,13 @@ public final class IslandLyricsPreview {
             if (arg10 < 1.0F) {
                EAsVoid(arg1, arg2.text, i - arg9, d0, arg10);
             } else {
-               HudRenderer.fAsVoid(arg1, arg2.text, i - arg9, d0, 10.0, -1250068);
+               ww.fAsVoid(arg1, arg2.text, i - arg9, d0, 10.0, -1250068);
             }
          } finally {
             arg1.method_44380();
          }
       } else {
-         HudRenderer.fAsVoid(arg1, HudSdfAtlas.bAsString(arg2.text, j, 10.0), i, d0, 10.0, -4671294);
+         ww.fAsVoid(arg1, HudSdfAtlas.bAsString(arg2.text, j, 10.0), i, d0, 10.0, -4671294);
       }
    }
 
@@ -188,8 +188,8 @@ public final class IslandLyricsPreview {
          float f2 = HudSdfAtlas.jAsFloat(s, 10.0);
          float f3 = Math.clamp((arg6 - (f1 + f2 / 2.0F) / f * 0.5F) / 0.5F, 0.0F, 1.0F);
          if (f3 > 0.0F && !Character.isWhitespace(j)) {
-            try (AutoCloseableQg AutoCloseableQg = lol.lunexsolutions.AutoCloseableQg.nAsQg(f3)) {
-               HudRenderer.fAsVoid(arg0, s, arg2 + f1, arg4 + 4.0F * (1.0F - GAsFloat(f3)), 10.0, -1250068);
+            try (qg qg = lol.lunexsolutions.qg.nAsQg(f3)) {
+               ww.fAsVoid(arg0, s, arg2 + f1, arg4 + 4.0F * (1.0F - GAsFloat(f3)), 10.0, -1250068);
             }
          }
 
@@ -220,7 +220,7 @@ public final class IslandLyricsPreview {
 
          try {
             arg0.method_51448().translate(arg1 + i * 3.5F, arg2 - f / 2.0F);
-            RoundedShapePipeline.nAsVoid(arg0, 0.0F, 0.0F, 2.0F, Math.max(2, Math.round(f)), 1.0F, Obf_fb0f88b2.pAsInt(AutoCloseableResource.w, 0.95));
+            RoundedShapePipeline.nAsVoid(arg0, 0.0F, 0.0F, 2.0F, Math.max(2, Math.round(f)), 1.0F, bg.pAsInt(bd.w, 0.95));
          } finally {
             arg0.method_51448().popMatrix();
          }
@@ -272,7 +272,7 @@ public final class IslandLyricsPreview {
          return this.h;
       }
 
-      void EmptyActionMarker(float arg1) {
+      void CAsVoid(float arg1) {
          this.h = arg1;
          this.G = 0.0F;
       }

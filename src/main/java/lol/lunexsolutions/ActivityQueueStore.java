@@ -21,7 +21,7 @@ import java.util.function.Supplier;
 public final class ActivityQueueStore implements AutoCloseable {
    private final Path l;
    private final Consumer<String> d;
-   private final ExecutorService G = Executors.newSingleThreadExecutor(arg0 -> new Thread(arg0, "lunex-activity-IO"));
+   private final ExecutorService G = Executors.newSingleThreadExecutor(arg0 -> new Thread(arg0, "Larp-activity-IO"));
    private final AtomicReference<JsonObject> F = new AtomicReference<>();
    private boolean a;
    private boolean H;
@@ -68,12 +68,12 @@ public final class ActivityQueueStore implements AutoCloseable {
          this.F.set(arg1.deepCopy());
          if (!this.a) {
             this.a = true;
-            this.G.execute(this::ItemStackHelper);
+            this.G.execute(this::FAsVoid);
          }
       }
    }
 
-   private void ItemStackHelper() {
+   private void FAsVoid() {
       while (true) {
          JsonObject jsonobject;
          synchronized (this) {

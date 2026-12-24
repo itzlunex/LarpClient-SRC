@@ -47,8 +47,8 @@ public class ActivationScreen extends class_437 {
       }
    }
 
-   protected void method_25426() {
-      this.TextStyleHelper();
+   public void method_25426() {
+      this.SAsVoid();
    }
 
    public void method_25394(class_332 arg1, int arg2, int arg3, float arg4) {
@@ -62,7 +62,7 @@ public class ActivationScreen extends class_437 {
    }
 
    public void method_25393() {
-      this.TextStyleHelper();
+      this.SAsVoid();
    }
 
    static ActivationScreen.Type_k LAsPu_Type_k(Object arg0, Object arg1, boolean arg2) {
@@ -73,11 +73,11 @@ public class ActivationScreen extends class_437 {
       }
    }
 
-   private void TextStyleHelper() {
+   private void SAsVoid() {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       if (SessionManager.HAsBoolean() && class_310.field_1755 == this) {
          ActivationScreen.Type_k activationscreen$type_k = LAsPu_Type_k(this.j, class_310.field_1687, this.b != null);
-         ClientLog.GenericVoidOps("Auth", "Authentication complete; returning to {}", activationscreen$type_k);
+         ClientLog.GAsVoid("Auth", "Authentication complete; returning to {}", activationscreen$type_k);
 
          class_310.method_1507((class_437)(switch (activationscreen$type_k) {
             case WORKSPACE -> this.b;

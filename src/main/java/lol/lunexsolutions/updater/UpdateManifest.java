@@ -27,8 +27,8 @@ public final class UpdateManifest {
    public static final int MAX_DOCUMENT_BYTES = 131072;
    public static final long MAX_ARTIFACT_BYTES = 134217728L;
    private static final long MAX_INTEGER = 9007199254740991L;
-   private static final String AUTHORITY_DOMAIN = "lunex update keys v1\n";
-   private static final String RELEASE_DOMAIN = "lunex release v1\n";
+   private static final String AUTHORITY_DOMAIN = "Larp update keys v1\n";
+   private static final String RELEASE_DOMAIN = "Larp release v1\n";
 
    private UpdateManifest() {
    }
@@ -44,7 +44,7 @@ public final class UpdateManifest {
          Map map = keys(StrictJson.child(jsonobject, "keys"));
          JsonObject jsonobject1 = StrictJson.object(arg0);
          StrictJson.fields(jsonobject1, "authority", "release");
-         JsonObject jsonobject2 = signed(StrictJson.child(jsonobject1, "authority"), map, "lunex update keys v1\n");
+         JsonObject jsonobject2 = signed(StrictJson.child(jsonobject1, "authority"), map, "Larp update keys v1\n");
          StrictJson.fields(jsonobject2, "schema", "type", "version", "issuedAt", "expiresAt", "keys");
          schema(jsonobject2);
          if (!StrictJson.string(jsonobject2, "type", 32).equals("release-keys")) {
@@ -58,7 +58,7 @@ public final class UpdateManifest {
                long k = StrictJson.number(jsonobject2, "expiresAt", 1L, 9007199254740991L);
                time(j, k, arg4.getEpochSecond(), 31622400L);
                Map map1 = keys(StrictJson.child(jsonobject2, "keys"));
-               JsonObject jsonobject3 = signed(StrictJson.child(jsonobject1, "release"), map1, "lunex release v1\n");
+               JsonObject jsonobject3 = signed(StrictJson.child(jsonobject1, "release"), map1, "Larp release v1\n");
                UpdateManifest.Release updatemanifest$release = release(jsonobject3);
                time(updatemanifest$release.issuedAt(), updatemanifest$release.expiresAt(), arg4.getEpochSecond(), 2678400L);
                if (updatemanifest$release.issuedAt() < j || updatemanifest$release.expiresAt() > k) {

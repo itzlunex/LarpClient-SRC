@@ -3,8 +3,8 @@ package lol.lunexsolutions.obf.q240a4660874b1b31;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.LunexSolutions;
 import lol.lunexsolutions.StartupPresentation;
-import lol.lunexsolutions.DoubleHistoryWindow;
-import lol.lunexsolutions.Oy;
+import lol.lunexsolutions.o2;
+import lol.lunexsolutions.oy;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.class_1060;
 import net.minecraft.class_310;
@@ -42,7 +42,7 @@ public class SplashOverlayMixin {
 
    @Inject(
       method = {"method_18819(Lnet/minecraft/class_1060;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private static void P(class_1060 arg0, CallbackInfo arg1) {
       try {
@@ -53,7 +53,7 @@ public class SplashOverlayMixin {
          arg0.method_4615(StartupPresentation.t);
          arg0.method_4615(StartupPresentation.m);
          b = false;
-         LoggerFactory.getLogger("lunex/Startup").warn("Intro assets unavailable; vanilla startup fallback retained", runtimeexception);
+         LoggerFactory.getLogger("Larp/Startup").warn("Intro assets unavailable; vanilla startup fallback retained", runtimeexception);
       }
 
       B = StartupPresentation.gAsW_Type_a(FabricLoader.getInstance().getConfigDir().resolve("lunexsolutions/menu.json")).motion();
@@ -61,18 +61,18 @@ public class SplashOverlayMixin {
 
    @Inject(
       method = {"<init>"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void x(CallbackInfo arg1) {
       this.t = !this.field_18219 && !LunexSolutions.F;
       if (!this.t) {
-         ClientLog.XVoidOps("Loading", "Resource reload overlay hidden; vanilla completion retained");
+         ClientLog.XAsVoid("Loading", "Resource reload overlay hidden; vanilla completion retained");
       }
    }
 
    @Inject(
       method = {"method_74218()Z"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void J(CallbackInfoReturnable<Boolean> arg1) {
@@ -83,7 +83,7 @@ public class SplashOverlayMixin {
 
    @Inject(
       method = {"method_74217()V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void Y(CallbackInfo arg1) {
       if (this.field_17771 >= 0L && this.field_18217.method_18506() == ((Object)this) && (!this.t || b)) {
@@ -91,18 +91,18 @@ public class SplashOverlayMixin {
             long i = System.nanoTime();
             if (!this.a) {
                this.a = true;
-               DoubleHistoryWindow.W.NAsVoid(i);
-               ClientLog.GenericVoidOps("Startup", "Resources ready; finishing logo/title intro before menu reveal");
+               o2.W.NAsVoid(i);
+               ClientLog.GAsVoid("Startup", "Resources ready; finishing logo/title intro before menu reveal");
             }
 
-            if (!DoubleHistoryWindow.W.SAsBoolean(i, B)) {
+            if (!o2.W.SAsBoolean(i, B)) {
                return;
             }
 
             this.field_18217.method_1531().method_4615(StartupPresentation.t);
             this.field_18217.method_1531().method_4615(StartupPresentation.m);
             LunexSolutions.F = true;
-            ClientLog.GenericVoidOps("Startup", "Black intro complete; destination visible and input released");
+            ClientLog.GAsVoid("Startup", "Black intro complete; destination visible and input released");
          }
 
          this.field_18217.method_18502(null);
@@ -111,7 +111,7 @@ public class SplashOverlayMixin {
 
    @Inject(
       method = {"method_25394(Lnet/minecraft/class_332;IIF)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void C(class_332 arg1, int arg2, int arg3, float arg4, CallbackInfo arg5) {
@@ -126,13 +126,13 @@ public class SplashOverlayMixin {
       } else if (b) {
          arg5.cancel();
          long i = System.nanoTime();
-         DoubleHistoryWindow DoubleHistoryWindow = lol.lunexsolutions.DoubleHistoryWindow.W;
-         if (DoubleHistoryWindow.RAsO2_Type_u(i, B) == lol.lunexsolutions.DoubleHistoryWindow.Type_u.STARTUP) {
-            ClientLog.GenericVoidOps("Startup", "Black intro started; logo spin, soft glow and typewriter title");
+         o2 o2 = lol.lunexsolutions.o2.W;
+         if (o2.RAsO2_Type_u(i, B) == lol.lunexsolutions.o2.Type_u.STARTUP) {
+            ClientLog.GAsVoid("Startup", "Black intro started; logo spin, soft glow and typewriter title");
          }
 
-         DoubleHistoryWindow.rAsVoid(i);
-         if (DoubleHistoryWindow.nAsDouble(i, B) > 0.0) {
+         o2.rAsVoid(i);
+         if (o2.nAsDouble(i, B) > 0.0) {
             class_437 class_437 = this.field_18217.field_1755;
             if (class_437 != null) {
                class_437.method_47413(arg1, -1, -1, arg4);
@@ -143,7 +143,7 @@ public class SplashOverlayMixin {
             arg1.method_71048();
          }
 
-         Oy.AAsVoid(arg1, i, B);
+         oy.AAsVoid(arg1, i, B);
       }
    }
 }

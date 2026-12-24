@@ -26,11 +26,11 @@ public final class EmoteCatalog {
    }
 
    public static String[] wAsStringArray() {
-      String[] astring = new String[PetGeometryBuilder.size() + 1];
+      String[] astring = new String[b.size() + 1];
       astring[0] = "Empty";
 
-      for (int i = 0; i < PetGeometryBuilder.size(); i++) {
-         astring[i + 1] = PetGeometryBuilder.get(i).label();
+      for (int i = 0; i < b.size(); i++) {
+         astring[i + 1] = b.get(i).label();
       }
 
       return astring;
@@ -47,7 +47,7 @@ public final class EmoteCatalog {
    }
 
    public static EmotecraftJsonReader pAsNh(EmoteCatalog.Type_a arg0) {
-      EmotecraftJsonReader emotecraftjsonreader = PetShadowBaker.get(arg0.label());
+      EmotecraftJsonReader emotecraftjsonreader = m.get(arg0.label());
       if (emotecraftjsonreader != null) {
          return emotecraftjsonreader;
       } else {
@@ -59,7 +59,7 @@ public final class EmoteCatalog {
                }
 
                EmotecraftJsonReader emotecraftjsonreader1 = EmotecraftJsonReader.nAsNh(new InputStreamReader(inputstream, StandardCharsets.UTF_8), arg0.loop());
-               ClientLog.XVoidOps(
+               ClientLog.XAsVoid(
                   "Emotes",
                   "Loaded {} by {}: ticks {}..{}, loop={} from {}, ignored={}",
                   arg0.label(),
@@ -70,7 +70,7 @@ public final class EmoteCatalog {
                   emotecraftjsonreader1.i,
                   emotecraftjsonreader1.EAsSet()
                );
-               PetShadowBaker.put(arg0.label(), emotecraftjsonreader1);
+               m.put(arg0.label(), emotecraftjsonreader1);
                emotecraftjsonreader2 = emotecraftjsonreader1;
             }
 

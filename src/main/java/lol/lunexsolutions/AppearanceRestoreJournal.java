@@ -97,7 +97,7 @@ public final class AppearanceRestoreJournal {
          JsonObject jsonobject1 = new JsonObject();
          jsonobject1.addProperty("enabled", appearancerestorejournal$type_q.module.isEnabled());
          JsonObject jsonobject2 = new JsonObject();
-         appearancerestorejournal$type_q.values.keySet().forEach(var1x -> jsonobject2.add(var1x.getName(), Aura.toJsonTree(var1x.getValue())));
+         appearancerestorejournal$type_q.values.keySet().forEach(var1x -> jsonobject2.add(var1x.getName(), n.toJsonTree(var1x.getValue())));
          jsonobject1.add("settings", jsonobject2);
          jsonobject.add(appearancerestorejournal$type_q.module.getName(), jsonobject1);
       }
@@ -205,7 +205,7 @@ public final class AppearanceRestoreJournal {
                }
             }
 
-            ClientLog.GenericVoidOps("Israel mode", arg1 ? "Enabled four cosmetics; previous choices saved locally" : "Disabled; previous cosmetic choices restored");
+            ClientLog.GAsVoid("Israel mode", arg1 ? "Enabled four cosmetics; previous choices saved locally" : "Disabled; previous cosmetic choices restored");
             return true;
          } catch (RuntimeException runtimeexception4) {
             ClientLog.lAsVoid("Israel mode", "Could not change cosmetic preset; restore journal retained where needed", runtimeexception4);
@@ -239,7 +239,7 @@ public final class AppearanceRestoreJournal {
                   throw runtimeexception1;
                }
 
-               ClientLog.GenericVoidOps("Israel mode", "Resumed local cosmetic preset for {}", this.S);
+               ClientLog.GAsVoid("Israel mode", "Resumed local cosmetic preset for {}", this.S);
                return true;
             }
          } catch (RuntimeException runtimeexception2) {

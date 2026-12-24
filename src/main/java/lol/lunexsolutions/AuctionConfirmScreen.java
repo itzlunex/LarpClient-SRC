@@ -91,10 +91,10 @@ public final class AuctionConfirmScreen extends class_476 {
          .method_10852(class_2561.method_43470(s).method_27692(class_124.field_1068));
    }
 
-   protected void method_62000(class_9930 arg1) {
+   public void method_62000(class_9930 arg1) {
    }
 
-   private void Obf_863015af() {
+   private void TAsVoid() {
       ((class_1707)this.field_2797).method_34254(class_1799.field_8037);
       this.field_22787.method_1507(null);
       FakeSpawnerController.ZAsMa().lAsVoid(this.L);
@@ -103,7 +103,7 @@ public final class AuctionConfirmScreen extends class_476 {
    public void method_25394(class_332 arg1, int arg2, int arg3, float arg4) {
       if (!this.E.method_7960() && System.currentTimeMillis() >= this.v) {
          if (this.T) {
-            this.Obf_863015af();
+            this.TAsVoid();
             return;
          }
 
@@ -124,7 +124,7 @@ public final class AuctionConfirmScreen extends class_476 {
             int k = this.field_2800 + class_1735.field_7872;
             if (!(arg1.comp_4798() < j) && !(arg1.comp_4798() >= j + 16) && !(arg1.comp_4799() < k) && !(arg1.comp_4799() >= k + 16)) {
                if (i == 11) {
-                  this.Obf_863015af();
+                  this.TAsVoid();
                   return true;
                }
 
@@ -155,11 +155,11 @@ public final class AuctionConfirmScreen extends class_476 {
       }
    }
 
-   protected void method_2383(class_1735 arg1, int arg2, int arg3, class_1713 arg4) {
+   public void method_2383(class_1735 arg1, int arg2, int arg3, class_1713 arg4) {
    }
 
    public void method_25419() {
-      this.Obf_863015af();
+      this.TAsVoid();
    }
 
    public void method_25432() {

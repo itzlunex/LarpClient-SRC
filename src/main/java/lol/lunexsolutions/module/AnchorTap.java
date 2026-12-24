@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.BlockPlacementController;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.b_;
@@ -29,13 +31,13 @@ public final class AnchorTap extends Module {
    private final ModeSetting H = this.addSetting(
       new ModeSetting("Rotation", "Visible turns the real view; Crosshair waits for your aim", "Visible", "Visible", "Crosshair")
    );
-   private final BooleanSetting h = this.addSetting(new BooleanSetting("Auto AuraEffectDispatcher", "Use hotbar items and restore the selected slot after each step", true));
+   private final BooleanSetting h = this.addSetting(new BooleanSetting("Auto Switch", "Use hotbar items and restore the selected slot after each step", true));
    private AnchorTap.Type_z D = AnchorTap.Type_z.IDLE;
    private class_2338 u;
    private boolean e;
    private long J;
    private long T;
-   private String c = "Aim AtEStateHelper an anchor and press Use";
+   private String c = "Aim at an anchor and press Use";
 
    public AnchorTap() {
       super("AnchorTap", "Charge and explode an anchor with the use key", Category.COMBAT, -1);
@@ -43,14 +45,14 @@ public final class AnchorTap extends Module {
    }
 
    public static boolean YAsBoolean() {
-      if (N != null && Aura.isEnabled() && true) {
+      if (N != null && N.isEnabled() && RecoveredRuntimeOperations.m2(211) == 1014528142) {
          AnchorTap anchortap = N;
          if (anchortap != null && anchortap.isRuntimeActive() && b_.jAsBoolean()) {
             return anchortap.D != AnchorTap.Type_z.IDLE
                ? true
-               : Lunexheadles.field_1765 instanceof class_3965 class_3965
-                  && Lunexheadles.field_1690.field_1904.method_1434()
-                  && Lunexheadles.field_1687.method_8320(class_3965.method_17777()).method_27852(class_2246.field_23152);
+               : mc.field_1765 instanceof class_3965 class_3965
+                  && mc.field_1690.field_1904.method_1434()
+                  && mc.field_1687.method_8320(class_3965.method_17777()).method_27852(class_2246.field_23152);
          } else {
             return false;
          }
@@ -76,30 +78,30 @@ public final class AnchorTap extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(212) == 645682456) {
          BlockPlacementController.WAsVoid(this);
-         if (b_.jAsBoolean() && Lunexheadles.method_1569()) {
-            boolean flag = Lunexheadles.field_1690.field_1904.method_1434();
+         if (b_.jAsBoolean() && mc.method_1569()) {
+            boolean flag = mc.field_1690.field_1904.method_1434();
             if (flag
-               && ((this.e) ? 1 : 0) == 0
+               && RecoveredRuntimeOperations.m4(this.e, 0, 1344998551) == 0
                && this.D == AnchorTap.Type_z.IDLE
-               && Lunexheadles.field_1765 instanceof class_3965 class_3965
-               && Lunexheadles.field_1687.method_8320(class_3965.method_17777()).method_27852(class_2246.field_23152)) {
+               && mc.field_1765 instanceof class_3965 class_3965
+               && mc.field_1687.method_8320(class_3965.method_17777()).method_27852(class_2246.field_23152)) {
                this.u = class_3965.method_17777().method_10062();
                this.D = AnchorTap.Type_z.CHARGE;
-               this.J = Lunexheadles.field_1687.method_75260();
+               this.J = mc.field_1687.method_75260();
                this.T = 0L;
-               ClientLog.XVoidOps("AnchorTap", "Anchor cycle started AtEStateHelper {}", this.u);
+               ClientLog.XAsVoid("AnchorTap", "Anchor cycle started at {}", this.u);
             }
 
             this.e = flag;
             if (this.D != AnchorTap.Type_z.IDLE && this.u != null) {
-               long i = Lunexheadles.field_1687.method_75260();
-               if (Lunexheadles.field_1687.method_22340(this.u) && !Lunexheadles.field_1724.method_6115()) {
+               long i = mc.field_1687.method_75260();
+               if (mc.field_1687.method_22340(this.u) && !mc.field_1724.method_6115()) {
                   if (i - this.J > 40L) {
                      this.eAsVoid("Anchor response timed out");
                   } else if (i >= this.T) {
-                     class_2680 class_2680 = Lunexheadles.field_1687.method_8320(this.u);
+                     class_2680 class_2680 = mc.field_1687.method_8320(this.u);
                      boolean flag1 = class_2680.method_27852(class_2246.field_23152);
                      switch (this.D) {
                         case CHARGE:
@@ -116,8 +118,8 @@ public final class AnchorTap extends Module {
                            this.ZAsVoid(
                               class_1802.field_8801,
                               AnchorTap.Type_z.WAIT_CHARGE,
-                              () -> Lunexheadles.field_1687.method_8320(this.u).method_27852(class_2246.field_23152)
-                                 && (Integer)Lunexheadles.field_1687.method_8320(this.u).method_11654(class_4969.field_23153) == 0
+                              () -> mc.field_1687.method_8320(this.u).method_27852(class_2246.field_23152)
+                                 && (Integer)mc.field_1687.method_8320(this.u).method_11654(class_4969.field_23153) == 0
                            );
                            break;
                         case WAIT_CHARGE:
@@ -137,7 +139,7 @@ public final class AnchorTap extends Module {
 
                            class_2338 class_2338 = this.tAsBlockPos();
                            if (!BlockPlacementController.jAsBoolean(class_2338)) {
-                              class_2680 class_2680x = Lunexheadles.field_1687.method_8320(class_2338);
+                              class_2680 class_2680x = mc.field_1687.method_8320(class_2338);
                               if (!class_2680x.method_27852(class_2246.field_10540)
                                  && !class_2680x.method_27852(class_2246.field_22423)
                                  && !class_2680x.method_27852(class_2246.field_9987)) {
@@ -149,12 +151,12 @@ public final class AnchorTap extends Module {
                               return;
                            }
 
-                           if (Lunexheadles.field_1724.method_5829().method_994(new class_238(class_2338))) {
+                           if (mc.field_1724.method_5829().method_994(new class_238(class_2338))) {
                               this.eAsVoid("No safe shield position outside your body");
                               return;
                            }
 
-                           if (((BlockPlacementController.qAsInt(class_1802.field_8281, this.h.getValue())) != (-1) ? 1 : 0) == 0) {
+                           if (RecoveredRuntimeOperations.m4(BlockPlacementController.qAsInt(class_1802.field_8281, this.h.getValue()), -1, 915646442) == 0) {
                               this.eAsVoid("Safe Anchor requires hotbar obsidian");
                               return;
                            }
@@ -168,16 +170,16 @@ public final class AnchorTap extends Module {
                               this.h.getValue(),
                               () -> this.D == AnchorTap.Type_z.SHIELD
                                  && this.cAsBoolean()
-                                 && !Lunexheadles.field_1724.method_5829().method_994(new class_238(class_2338)),
+                                 && !mc.field_1724.method_5829().method_994(new class_238(class_2338)),
                               var1x -> {
                                  if (var1x) {
-                                    this.T = Lunexheadles.field_1687.method_75260() + Math.max(1, this.m.getValue().intValue());
+                                    this.T = mc.field_1687.method_75260() + Math.max(1, this.m.getValue().intValue());
                                     this.c = "Waiting for obsidian shield";
                                  }
                               }
                            );
                            if (!flag2) {
-                              this.c = "Aim AtEStateHelper a reachable shield support";
+                              this.c = "Aim at a reachable shield support";
                            }
                            break;
                         case EXPLODE:
@@ -186,13 +188,13 @@ public final class AnchorTap extends Module {
                               return;
                            }
 
-                           if ((Boolean)Lunexheadles.field_1687.method_75728().method_75697(class_12206.field_63757, this.u)) {
+                           if ((Boolean)mc.field_1687.method_75728().method_75697(class_12206.field_63757, this.u)) {
                               this.eAsVoid("Anchors set spawn here; detonation skipped");
                               return;
                            }
 
-                           if (Lunexheadles.field_1724.method_6079().method_31574(class_1802.field_8801)
-                              && (((Integer)class_2680.method_11654(class_4969.field_23153)) >= (4) ? 1 : 0) == 0) {
+                           if (mc.field_1724.method_6079().method_31574(class_1802.field_8801)
+                              && RecoveredRuntimeOperations.m4((Integer)class_2680.method_11654(class_4969.field_23153), 4, 1425760635) == 0) {
                               this.c = "Move offhand glowstone before detonation";
                               return;
                            }
@@ -208,10 +210,10 @@ public final class AnchorTap extends Module {
                               AnchorTap.Type_z.WAIT_REMOVE,
                               () -> this.cAsBoolean()
                                  && (
-                                    !Lunexheadles.field_1724.method_6079().method_31574(class_1802.field_8801)
-                                       || (Integer)Lunexheadles.field_1687.method_8320(this.u).method_11654(class_4969.field_23153) == 4
+                                    !mc.field_1724.method_6079().method_31574(class_1802.field_8801)
+                                       || (Integer)mc.field_1687.method_8320(this.u).method_11654(class_4969.field_23153) == 4
                                  )
-                                 && !(Boolean)Lunexheadles.field_1687.method_75728().method_75697(class_12206.field_63757, this.u)
+                                 && !(Boolean)mc.field_1687.method_75728().method_75697(class_12206.field_63757, this.u)
                            );
                            break;
                         case WAIT_REMOVE:
@@ -231,7 +233,7 @@ public final class AnchorTap extends Module {
                               return;
                            }
 
-                           if (((BlockPlacementController.qAsInt(class_1802.field_23141, this.h.getValue())) != (-1) ? 1 : 0) == 0) {
+                           if (RecoveredRuntimeOperations.m4(BlockPlacementController.qAsInt(class_1802.field_23141, this.h.getValue()), -1, 525538334) == 0) {
                               this.eAsVoid("Replacement anchor missing from hotbar");
                               return;
                            }
@@ -251,7 +253,7 @@ public final class AnchorTap extends Module {
                               }
                            );
                            if (!flag3) {
-                              this.c = "Aim AtEStateHelper a reachable replacement support";
+                              this.c = "Aim at a reachable replacement support";
                            }
                            break;
                         case WAIT_REPLACE:
@@ -273,7 +275,7 @@ public final class AnchorTap extends Module {
    }
 
    private class_2338 tAsBlockPos() {
-      class_243 class_243 = Lunexheadles.field_1724.method_73189().method_1020(net.minecraft.class_243.method_24953(this.u));
+      class_243 class_243 = mc.field_1724.method_73189().method_1020(net.minecraft.class_243.method_24953(this.u));
       class_2350 dir = Math.abs(class_243.field_1352) > Math.abs(class_243.field_1350)
          ? (class_243.field_1352 >= 0.0 ? class_2350.field_11034 : class_2350.field_11039)
          : (class_243.field_1350 >= 0.0 ? class_2350.field_11035 : class_2350.field_11043);
@@ -282,18 +284,18 @@ public final class AnchorTap extends Module {
 
    private boolean cAsBoolean() {
       return this.u != null
-         && Lunexheadles.field_1687.method_8320(this.u).method_27852(class_2246.field_23152)
-         && (Integer)Lunexheadles.field_1687.method_8320(this.u).method_11654(class_4969.field_23153) > 0;
+         && mc.field_1687.method_8320(this.u).method_27852(class_2246.field_23152)
+         && (Integer)mc.field_1687.method_8320(this.u).method_11654(class_4969.field_23153) > 0;
    }
 
    private class_1792 iAsItem() {
-      class_1799 class_1799 = Lunexheadles.field_1724.method_6047();
+      class_1799 class_1799 = mc.field_1724.method_6047();
       if (!class_1799.method_31574(class_1802.field_8801)) {
          return class_1799.method_7909();
       } else {
          if (this.h.getValue()) {
             for (int i = 0; i < 9; i++) {
-               class_1799 class_1799x = Lunexheadles.field_1724.method_31548().method_5438(i);
+               class_1799 class_1799x = mc.field_1724.method_31548().method_5438(i);
                if (!class_1799x.method_31574(class_1802.field_8801)) {
                   return class_1799x.method_7909();
                }
@@ -320,28 +322,28 @@ public final class AnchorTap extends Module {
             var2xx -> {
                if (var2xx) {
                   this.aAsVoid(arg2);
-                  this.T = Lunexheadles.field_1687.method_75260() + Math.max(1, this.m.getValue().intValue());
+                  this.T = mc.field_1687.method_75260() + Math.max(1, this.m.getValue().intValue());
                } else {
                   this.c = "Anchor interaction rejected; retrying";
                }
             }
          );
          if (!flag) {
-            this.c = "Aim AtEStateHelper the anchor within native reach";
+            this.c = "Aim at the anchor within native reach";
          }
       }
    }
 
    private void aAsVoid(AnchorTap.Type_z arg1) {
       this.D = arg1;
-      this.J = Lunexheadles.field_1687.method_75260();
+      this.J = mc.field_1687.method_75260();
       this.c = arg1.name().toLowerCase().replace('_', ' ');
    }
 
    private void eAsVoid(String arg1) {
       BlockPlacementController.WAsVoid(this);
       if (this.D != AnchorTap.Type_z.IDLE) {
-         ClientLog.XVoidOps("AnchorTap", "{}", arg1);
+         ClientLog.XAsVoid("AnchorTap", "{}", arg1);
       }
 
       this.D = AnchorTap.Type_z.IDLE;
@@ -353,12 +355,12 @@ public final class AnchorTap extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(213) != 517097075) {
+         throw new AuthorizationChangedException();
       } else {
-         this.e = Lunexheadles.field_1724 != null && Lunexheadles.field_1690.field_1904.method_1434();
-         this.eAsVoid("Aim AtEStateHelper an anchor and press Use");
-         ClientLog.XVoidOps("AnchorTap", "Anchor use handler active");
+         this.e = mc.field_1724 != null && mc.field_1690.field_1904.method_1434();
+         this.eAsVoid("Aim at an anchor and press Use");
+         ClientLog.XAsVoid("AnchorTap", "Anchor use handler active");
       }
    }
 

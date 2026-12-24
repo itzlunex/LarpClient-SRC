@@ -1,8 +1,10 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
-import lol.lunexsolutions.Obf_75d43e31;
-import lol.lunexsolutions.ModuleKeyBinding;
+import lol.lunexsolutions.da;
+import lol.lunexsolutions.r6;
 import java.util.Set;
 import net.minecraft.class_10255;
 import net.minecraft.class_243;
@@ -28,7 +30,7 @@ public final class BoatFly extends Module {
       new BooleanSetting("Anti Kick", "Dip slightly every 2 seconds in open air so a vanilla server does not kick you for floating", true)
    );
    private class_10255 J;
-   private Obf_75d43e31 t;
+   private da t;
    private double N;
    private long a;
    private int O;
@@ -56,11 +58,11 @@ public final class BoatFly extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(468) != 1149875280) {
+         throw new AuthorizationChangedException();
       } else {
          this.LAsVoid(null);
-         ClientLog.XVoidOps(
+         ClientLog.XAsVoid(
             "BoatFly",
             "Enabled: speed {} b/s, vertical {} b/s, fall {} b/s, smoothing {}, anti kick {}",
             this.L.getValue(),
@@ -74,9 +76,9 @@ public final class BoatFly extends Module {
 
    @Override
    public void onTick() {
-      if (true
+      if (RecoveredRuntimeOperations.m2(469) == 493885296
          && this.J != null
-         && (!this.isInGame() || Lunexheadles.field_1724.method_5854() != this.J || this.J.method_5642() != Lunexheadles.field_1724)) {
+         && (!this.isInGame() || mc.field_1724.method_5854() != this.J || this.J.method_5642() != mc.field_1724)) {
          this.LAsVoid("Left the boat");
       }
    }
@@ -87,7 +89,7 @@ public final class BoatFly extends Module {
    }
 
    public static boolean SAsBoolean(class_10255 arg0) {
-      if (E != null && PetAnimationController.isEnabled() && true) {
+      if (E != null && E.isEnabled() && RecoveredRuntimeOperations.m2(470) == 1722622923) {
          BoatFly boatfly = E;
          if (boatfly != null && boatfly.isRuntimeActive() && arg0 != null) {
             try {
@@ -131,26 +133,26 @@ public final class BoatFly extends Module {
       if (arg1 != this.J) {
          this.LAsVoid(this.J == null ? null : "Changed boats");
          this.J = arg1;
-         this.t = new Obf_75d43e31();
+         this.t = new da();
          this.N = arg1.method_23318();
-         ClientLog.XVoidOps("BoatFly", "Flying {} AtEStateHelper {}", arg1.method_5477().getString(), arg1.method_24515().method_23854());
+         ClientLog.XAsVoid("BoatFly", "Flying {} at {}", arg1.method_5477().getString(), arg1.method_24515().method_23854());
       }
 
       this.a++;
       this.t.kAsVoid(arg1.method_23318() - this.N, arg1.field_36331 || !this.vAsBoolean(arg1));
       this.N = arg1.method_23318();
-      class_315 class_315 = Lunexheadles.field_1690;
-      int i = Lunexheadles.field_1755 == null && ModuleKeyBinding.VAsBoolean() ? 1 : 0;
-      class_243 class_243 = i != 0 ? ModuleKeyBinding.JAsVec3d() : net.minecraft.class_243.field_1353;
-      int j = i == 0 ? 0 : (class_315.field_1903.method_1434() ? 1 : 0) - (ModuleKeyBinding.pAsBoolean(class_315.field_1867) ? 1 : 0);
+      class_315 class_315 = mc.field_1690;
+      int i = mc.field_1755 == null && r6.VAsBoolean() ? 1 : 0;
+      class_243 class_243 = i != 0 ? r6.JAsVec3d() : net.minecraft.class_243.field_1353;
+      int j = i == 0 ? 0 : (class_315.field_1903.method_1434() ? 1 : 0) - (r6.pAsBoolean(class_315.field_1867) ? 1 : 0);
       int k = this.t.JAsInt();
       class_243 class_243x = this.t
-         .Obf_75d43e31(class_243, this.L.getValue() / 20.0, this.r.getValue().intValue(), j, this.T.getValue() / 20.0, this.j.getValue() / 20.0, this.A.getValue());
+         .TAsVec3d(class_243, this.L.getValue() / 20.0, this.r.getValue().intValue(), j, this.T.getValue() / 20.0, this.j.getValue() / 20.0, this.A.getValue());
       if (this.t.JAsInt() == 1 && k == 0) {
-         ClientLog.XVoidOps("BoatFly", "Anti Kick dip after {} floating ticks; later dips are not logged", 40);
+         ClientLog.XAsVoid("BoatFly", "Anti Kick dip after {} floating ticks; later dips are not logged", 40);
       }
 
-      arg1.method_36456(Lunexheadles.field_1724.method_36454());
+      arg1.method_36456(mc.field_1724.method_36454());
       arg1.method_18799(class_243x);
       int l = this.t.eAsVec3d().method_1027() > 1.0E-4 ? 1 : 0;
       arg1.method_64490(l != 0, l != 0);
@@ -171,7 +173,7 @@ public final class BoatFly extends Module {
 
    private void LAsVoid(String arg1) {
       if (this.J != null && arg1 != null) {
-         ClientLog.XVoidOps("BoatFly", "{} after {} ticks: {} anti kick dips, {} server corrections", arg1, this.a, this.t == null ? 0 : this.t.JAsInt(), this.O);
+         ClientLog.XAsVoid("BoatFly", "{} after {} ticks: {} anti kick dips, {} server corrections", arg1, this.a, this.t == null ? 0 : this.t.JAsInt(), this.O);
       }
 
       this.J = null;

@@ -1,6 +1,7 @@
 package lol.lunexsolutions.module;
 
-import lol.lunexsolutions.ModuleKeyBinding;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
+import lol.lunexsolutions.r6;
 import java.util.Set;
 import net.minecraft.class_243;
 
@@ -17,8 +18,8 @@ public final class AirStuck extends Module {
    }
 
    public boolean wAsBoolean() {
-      return this.isEnabled() && true
-         ? this.isRuntimeActive() && this.isInGame() && ModuleKeyBinding.VAsBoolean() && !Lunexheadles.field_1724.method_5765()
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(117) == 329570240
+         ? this.isRuntimeActive() && this.isInGame() && r6.VAsBoolean() && !mc.field_1724.method_5765()
          : false;
    }
 
@@ -34,8 +35,8 @@ public final class AirStuck extends Module {
 
    @Override
    public void onTick() {
-      if (true && ((this.wAsBoolean()) == 0 ? 1 : 0) == 0) {
-         Lunexheadles.field_1724.method_18799(class_243.field_1353);
+      if (RecoveredRuntimeOperations.m2(118) == 1239640262 && RecoveredRuntimeOperations.m4(this.wAsBoolean(), 0, 159000130) == 0) {
+         mc.field_1724.method_18799(class_243.field_1353);
       }
    }
 

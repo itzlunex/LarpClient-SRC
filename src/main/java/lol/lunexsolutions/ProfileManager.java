@@ -29,7 +29,7 @@ public final class ProfileManager {
    private final Path I;
    private final Path N;
    private final Path t;
-   private final PreferenceSaveQueue ModuleNumberSeting = new PreferenceSaveQueue(ProfileManager::rAsVoid);
+   private final PreferenceSaveQueue sf = new PreferenceSaveQueue(ProfileManager::rAsVoid);
    private String n = "Default";
    private String o;
    private ClientPreferences x = new ClientPreferences();
@@ -158,7 +158,7 @@ public final class ProfileManager {
             this.x.a = bloomquality$type_w;
             return false;
          } else {
-            BooleanIntCounter.K = arg1;
+            x9.K = arg1;
             return true;
          }
       }
@@ -168,7 +168,7 @@ public final class ProfileManager {
       SettingShortcuts settingshortcuts = this.x.k.VAsXn();
       this.x.k.bAsVoid(arg1, arg2, arg3);
       if (this.jAsBoolean()) {
-         ClientLog.GenericVoidOps("Input", "Setting shortcut {}.{} set to code {}", arg1.getName(), arg2.getName(), arg3);
+         ClientLog.GAsVoid("Input", "Setting shortcut {}.{} set to code {}", arg1.getName(), arg2.getName(), arg3);
          return true;
       } else {
          this.x.k = settingshortcuts;
@@ -178,7 +178,7 @@ public final class ProfileManager {
 
    public boolean jAsBoolean() {
       try {
-         this.ModuleNumberSeting.lAsVoid(this.I.resolve("menu.json"), PetUniformBinder.toJson(this.x.tAsJsonObject()));
+         this.sf.lAsVoid(this.I.resolve("menu.json"), u.toJson(this.x.tAsJsonObject()));
          return true;
       } catch (IOException ioexception) {
          ClientLog.lAsVoid("Menu", "Could not save local interface preferences", ioexception);
@@ -187,7 +187,7 @@ public final class ProfileManager {
    }
 
    public void NAsVoid() {
-      this.ModuleNumberSeting.PAsVoid(this.I.resolve("menu.json"), PetUniformBinder.toJson(this.x.tAsJsonObject()));
+      this.sf.PAsVoid(this.I.resolve("menu.json"), u.toJson(this.x.tAsJsonObject()));
    }
 
    public void QAsVoid() {
@@ -202,19 +202,19 @@ public final class ProfileManager {
             return;
          }
 
-         this.ModuleNumberSeting.PAsVoid(this.VAsPath(this.n), s);
-         this.ModuleNumberSeting.PAsVoid(this.t, this.n);
+         this.sf.PAsVoid(this.VAsPath(this.n), s);
+         this.sf.PAsVoid(this.t, this.n);
          this.NAsVoid();
       }
    }
 
    public String dAsString() {
-      return this.ModuleNumberSeting.iAsString();
+      return this.sf.iAsString();
    }
 
    public void hAsVoid() {
       try {
-         this.ModuleNumberSeting.close();
+         this.sf.close();
       } catch (IOException ioexception) {
          ClientLog.lAsVoid("Config", "Final preference flush failed", ioexception);
       }
@@ -236,7 +236,7 @@ public final class ProfileManager {
    }
 
    public synchronized void pAsVoid(String arg1, String arg2) throws IOException {
-      this.ModuleNumberSeting.tAsVoid();
+      this.sf.tAsVoid();
       Path path = this.VAsPath(arg1);
       Path path1 = this.VAsPath(arg2);
       if (!arg1.equals(arg2)) {
@@ -274,14 +274,14 @@ public final class ProfileManager {
             this.n = arg2;
          }
 
-         this.x.QuaternionDoubleMath(arg1, arg2);
+         this.x.BAsVoid(arg1, arg2);
          this.jAsBoolean();
-         ClientLog.GenericVoidOps("Config", "Renamed profile {} to {}", arg1, arg2);
+         ClientLog.GAsVoid("Config", "Renamed profile {} to {}", arg1, arg2);
       }
    }
 
    public synchronized void bAsVoid(String arg1) throws IOException {
-      this.ModuleNumberSeting.tAsVoid();
+      this.sf.tAsVoid();
       if (this.n.equals(arg1)) {
          throw new IOException("Load another profile before deleting the current one");
       } else {
@@ -290,7 +290,7 @@ public final class ProfileManager {
             Files.delete(path);
             this.x.oAsVoid(arg1);
             this.jAsBoolean();
-            ClientLog.GenericVoidOps("Config", "Deleted profile {}", arg1);
+            ClientLog.GAsVoid("Config", "Deleted profile {}", arg1);
          } else {
             throw new IOException("Unsafe profile path");
          }
@@ -338,7 +338,7 @@ public final class ProfileManager {
             return list;
          }
       } catch (IOException ioexception) {
-         ClientLog.lAsVoid("Config", "Cannot list profiles AtEStateHelper " + this.N, ioexception);
+         ClientLog.lAsVoid("Config", "Cannot list profiles at " + this.N, ioexception);
          return List.of();
       }
    }
@@ -353,19 +353,19 @@ public final class ProfileManager {
 
    public boolean kAsBoolean(String arg1) {
       try {
-         this.ModuleNumberSeting.tAsVoid();
+         this.sf.tAsVoid();
          Path path = this.VAsPath(arg1);
          rAsVoid(path, BAsString(this.MAsJsonObject()));
          rAsVoid(this.t, arg1);
          this.x.v.HAsVoid(this.n, arg1);
-         this.x.E.JDoubleOps(this.n, arg1);
+         this.x.E.JAsVoid(this.n, arg1);
          this.n = arg1;
          this.o = null;
          if (this.x.v.uAsBoolean() || this.x.E.RAsBoolean()) {
             this.jAsBoolean();
          }
 
-         ClientLog.GenericVoidOps("Config", "Saved {}", path);
+         ClientLog.GAsVoid("Config", "Saved {}", path);
          return true;
       } catch (Exception exception) {
          ClientLog.lAsVoid("Config", "Failed to save profile " + arg1, exception);
@@ -375,7 +375,7 @@ public final class ProfileManager {
 
    public boolean EAsBoolean(String arg1) {
       try {
-         this.ModuleNumberSeting.tAsVoid();
+         this.sf.tAsVoid();
          Path path = this.VAsPath(arg1);
          if (!Files.exists(path)) {
             ClientLog.oAsVoid("Config", "Profile not found: {}", path);
@@ -386,7 +386,7 @@ public final class ProfileManager {
             rAsVoid(this.t, arg1);
 
             try {
-               this.EmptyActionMarker(jsonobject);
+               this.CAsVoid(jsonobject);
             } catch (RuntimeException runtimeexception) {
                rAsVoid(this.t, s);
                throw runtimeexception;
@@ -396,7 +396,7 @@ public final class ProfileManager {
             this.o = null;
             this.x.oAsVoid(arg1, System.currentTimeMillis());
             this.jAsBoolean();
-            ClientLog.GenericVoidOps("Config", "Loaded {}", path);
+            ClientLog.GAsVoid("Config", "Loaded {}", path);
             return true;
          }
       } catch (Exception exception) {
@@ -405,7 +405,7 @@ public final class ProfileManager {
       }
    }
 
-   public void TextStyleHelper(String arg1) {
+   public void SAsVoid(String arg1) {
       try {
          this.bAsVoid(arg1);
       } catch (Exception exception) {
@@ -414,7 +414,7 @@ public final class ProfileManager {
    }
 
    public void IAsVoid() {
-      ClientLog.GenericVoidOps("Config", "Configuration directory: {}", this.I);
+      ClientLog.GAsVoid("Config", "Configuration directory: {}", this.I);
       this.AAsVoid();
 
       try {
@@ -439,8 +439,8 @@ public final class ProfileManager {
          } else {
             Path path = this.I.resolve("modules.json");
             if (Files.exists(path)) {
-               this.EmptyActionMarker(this.wAsJsonObject(path));
-               ClientLog.GenericVoidOps("Config", "Migrated legacy {} to schema 2", path);
+               this.CAsVoid(this.wAsJsonObject(path));
+               ClientLog.GAsVoid("Config", "Migrated legacy {} to schema 2", path);
                this.lAsVoid();
             }
          }
@@ -451,7 +451,7 @@ public final class ProfileManager {
       }
 
       SoftParticlePipeline.S = this.x.O;
-      BooleanIntCounter.K = this.x.a;
+      x9.K = this.x.a;
       this.IAsVoid(xAsList());
    }
 
@@ -464,7 +464,7 @@ public final class ProfileManager {
             }
 
             Files.createDirectories(this.N);
-            Path path = Files.createTempFile(this.N, "lunex-recovery-", ".tmp");
+            Path path = Files.createTempFile(this.N, "larp-recovery-", ".tmp");
 
             try {
                Files.writeString(path, BAsString(this.MAsJsonObject()));
@@ -484,7 +484,7 @@ public final class ProfileManager {
 
                rAsVoid(this.t, s1);
                this.x.v.HAsVoid(this.n, s1);
-               this.x.E.JDoubleOps(this.n, s1);
+               this.x.E.JAsVoid(this.n, s1);
                this.n = s1;
                this.o = null;
                this.jAsBoolean();
@@ -516,13 +516,13 @@ public final class ProfileManager {
       } catch (RuntimeException runtimeexception) {
          Path path = arg1.resolveSibling(arg1.getFileName() + ".invalid-" + System.currentTimeMillis());
          Files.copy(arg1, path);
-         ClientLog.lAsVoid("Config", "Malformed JSON preserved AtEStateHelper " + path, runtimeexception);
+         ClientLog.lAsVoid("Config", "Malformed JSON preserved at " + path, runtimeexception);
          throw runtimeexception;
       }
    }
 
    public JsonObject aAsJsonObject(String arg1) throws IOException {
-      this.ModuleNumberSeting.tAsVoid();
+      this.sf.tAsVoid();
       Path path = this.VAsPath(arg1);
       if (!Files.isSymbolicLink(path) && !Files.isSymbolicLink(this.N) && Files.size(path) <= 131072L) {
          return this.wAsJsonObject(path);
@@ -540,7 +540,7 @@ public final class ProfileManager {
    }
 
    private synchronized void wAsVoid(String arg1, JsonObject arg2, boolean arg3, boolean arg4) throws IOException {
-      this.ModuleNumberSeting.tAsVoid();
+      this.sf.tAsVoid();
       arg2 = arg4 ? ProfileCodec.FAsJsonObject(arg2) : ProfileCodec.aAsJsonObject(arg2);
       Path path = this.VAsPath(arg1);
       if (!Files.isSymbolicLink(this.N) && !Files.isSymbolicLink(path)) {
@@ -552,7 +552,7 @@ public final class ProfileManager {
                rAsVoid(path, s);
             } else {
                Files.createDirectories(this.N);
-               Path path1 = Files.createTempFile(this.N, "lunex-import-", ".tmp");
+               Path path1 = Files.createTempFile(this.N, "larp-import-", ".tmp");
 
                try {
                   Files.writeString(path1, s);
@@ -562,7 +562,7 @@ public final class ProfileManager {
                }
             }
 
-            ClientLog.XVoidOps("Config", "Imported profile saved locally");
+            ClientLog.XAsVoid("Config", "Imported profile saved locally");
          }
       } else {
          throw new IOException("Unsafe profile path");
@@ -575,7 +575,7 @@ public final class ProfileManager {
 
    private static String BAsString(JsonObject arg0) {
       ProfileCodec.FAsJsonObject(arg0);
-      String s = PetUniformBinder.toJson(arg0);
+      String s = u.toJson(arg0);
       return s.getBytes(StandardCharsets.UTF_8).length <= 131072 ? s : arg0.toString();
    }
 
@@ -611,7 +611,7 @@ public final class ProfileManager {
          JsonObject jsonobject3 = new JsonObject();
 
          for (Setting setting : module.getSettings()) {
-            jsonobject3.add(setting.getName(), PetUniformBinder.toJsonTree(setting.getValue()));
+            jsonobject3.add(setting.getName(), u.toJsonTree(setting.getValue()));
          }
 
          jsonobject2.add("settings", jsonobject3);
@@ -628,8 +628,8 @@ public final class ProfileManager {
       return jsonobject;
    }
 
-   private void EmptyActionMarker(JsonObject arg1) {
-      this.ChunkRegionHelper(arg1, xAsList());
+   private void CAsVoid(JsonObject arg1) {
+      this.MAsVoid(arg1, xAsList());
    }
 
    private static List<Module> xAsList() {
@@ -637,20 +637,20 @@ public final class ProfileManager {
       return lunexsolutions == null ? List.of() : lunexsolutions.mAsF().NAsList();
    }
 
-   void ChunkRegionHelper(JsonObject arg1, List<Module> arg2) {
+   void MAsVoid(JsonObject arg1, List<Module> arg2) {
       JsonObject jsonobject = ProfileCodec.FAsJsonObject(arg1);
       ModuleMigrationNames.qAsVoid(arg1, jsonobject);
       JsonObject jsonobject1 = jsonobject.has("modules") ? jsonobject.getAsJsonObject("modules") : jsonobject;
       this.x.v.yAsVoid(arg2, this::jAsBoolean);
       this.x.E.uAsVoid(arg2, this::jAsBoolean);
       if (jsonobject.has("ui")) {
-         GuiWorkspace.Obf_863015af(jsonobject.getAsJsonObject("ui"));
+         GuiWorkspace.TAsVoid(jsonobject.getAsJsonObject("ui"));
       } else {
          GuiWorkspace.m++;
       }
 
       if (!jsonobject.has("schema")) {
-         ClientLog.GenericVoidOps("Config", "Reading legacy module configuration");
+         ClientLog.GAsVoid("Config", "Reading legacy module configuration");
       }
 
       CustomSkySettings.wAsVoid(jsonobject1);
@@ -692,12 +692,12 @@ public final class ProfileManager {
 
       this.A = jsonobject.deepCopy();
       this.U = this.QAsJsonObject(arg2);
-      ClientLog.GenericVoidOps("Config", "Applied supported profile values; unfamiliar values retained for future saves");
+      ClientLog.GAsVoid("Config", "Applied supported profile values; unfamiliar values retained for future saves");
    }
 
    private static void rAsVoid(Path arg0, String arg1) throws IOException {
       Files.createDirectories(arg0.getParent());
-      Path path = Files.createTempFile(arg0.getParent(), "lunex-", ".tmp");
+      Path path = Files.createTempFile(arg0.getParent(), "larp-", ".tmp");
 
       try {
          Files.writeString(path, arg1);

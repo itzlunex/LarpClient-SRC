@@ -6,9 +6,9 @@ import lol.lunexsolutions.FakeSpawnerTransaction;
 import lol.lunexsolutions.RealStackExemptions;
 import lol.lunexsolutions.Sha256Digest;
 import lol.lunexsolutions.ShopPurchaseController;
-import lol.lunexsolutions.PetLightSampler;
-import lol.lunexsolutions.ItemEntityPickup;
-import lol.lunexsolutions.W0;
+import lol.lunexsolutions.o;
+import lol.lunexsolutions.r2;
+import lol.lunexsolutions.w0;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import java.util.HashMap;
@@ -42,7 +42,7 @@ public abstract class ClientPlayNetworkHandlerOnItemPickupAnimationMixin {
 
    @WrapOperation(
       method = {"method_11150(Lnet/minecraft/class_2775;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_638;method_8486(DDDLnet/minecraft/class_3414;Lnet/minecraft/class_3419;FFZ)V"
       )}
@@ -72,7 +72,7 @@ public abstract class ClientPlayNetworkHandlerOnItemPickupAnimationMixin {
 
    @Inject(
       method = {"method_11150(Lnet/minecraft/class_2775;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void M(class_2775 arg1, CallbackInfo arg2) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
@@ -81,16 +81,16 @@ public abstract class ClientPlayNetworkHandlerOnItemPickupAnimationMixin {
          && class_310.field_1687 != null
          && arg1.method_11912() == class_310.field_1724.method_5628()
          && class_310.field_1687.method_8469(arg1.method_11915()) instanceof class_1542 class_1542) {
-         ItemEntityPickup.tAsVoid(class_1542);
+         r2.tAsVoid(class_1542);
          if (Sha256Digest.RAsBoolean(class_1542.method_6983())) {
-            RealStackExemptions.TextStyleHelper(class_1542.method_6983(), arg1.method_11913());
+            RealStackExemptions.SAsVoid(class_1542.method_6983(), arg1.method_11913());
          }
       }
    }
 
    @Inject(
       method = {"method_11153(Lnet/minecraft/class_2649;)V", "method_11109(Lnet/minecraft/class_2653;)V", "method_61188(Lnet/minecraft/class_9835;)V", "method_61187(Lnet/minecraft/class_9834;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void C(CallbackInfo arg1) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
@@ -99,13 +99,13 @@ public abstract class ClientPlayNetworkHandlerOnItemPickupAnimationMixin {
          if (class_310.field_1724 != null) {
             for (int i = 0; i < class_310.field_1724.method_31548().method_5439(); i++) {
                class_1799 class_1799 = class_310.field_1724.method_31548().method_5438(i);
-               if (W0.dAsBoolean(class_1799)) {
+               if (w0.dAsBoolean(class_1799)) {
                   this.Y.put(i, class_1799.method_7972());
                }
             }
 
             class_1799 class_1799 = class_310.field_1724.field_7512.method_34255();
-            if (W0.dAsBoolean(class_1799)) {
+            if (w0.dAsBoolean(class_1799)) {
                this.Y.put(-1, class_1799.method_7972());
             }
          }
@@ -121,7 +121,7 @@ public abstract class ClientPlayNetworkHandlerOnItemPickupAnimationMixin {
                ? class_310.field_1724.field_7512.method_34255()
                : class_310.field_1724.method_31548().method_5438(entry.getKey());
             if (class_1799.method_31577(class_1799, entry.getValue()) && class_1799.method_7947() <= entry.getValue().method_7947()) {
-               W0.HAsVoid(class_1799, true);
+               w0.HAsVoid(class_1799, true);
             }
          }
 
@@ -131,20 +131,20 @@ public abstract class ClientPlayNetworkHandlerOnItemPickupAnimationMixin {
 
    @Inject(
       method = {"method_11153(Lnet/minecraft/class_2649;)V", "method_11109(Lnet/minecraft/class_2653;)V", "method_61188(Lnet/minecraft/class_9835;)V", "method_61187(Lnet/minecraft/class_9834;)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void c(CallbackInfo arg1) {
       this.w();
       FakeSpawnerController.ZAsMa().gAsVoid();
       FakeSpawnerTransaction.cAsVoid();
       FakeSpawnerController.ZAsMa().PAsVoid();
-      ShopPurchaseController.Obf_5819aee9();
+      ShopPurchaseController.YAsVoid();
       RealStackExemptions.yAsVoid();
    }
 
    @Inject(
       method = {"method_43596(Lnet/minecraft/class_7439;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void z(class_7439 arg1, CallbackInfo arg2) {
@@ -159,7 +159,7 @@ public abstract class ClientPlayNetworkHandlerOnItemPickupAnimationMixin {
 
    @Inject(
       method = {"method_45724(Lnet/minecraft/class_7827;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void Q(class_7827 arg1, CallbackInfo arg2) {
@@ -174,7 +174,7 @@ public abstract class ClientPlayNetworkHandlerOnItemPickupAnimationMixin {
 
    @Inject(
       method = {"method_34076(Lnet/minecraft/class_5894;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void O(class_5894 arg1, CallbackInfo arg2) {
@@ -185,7 +185,7 @@ public abstract class ClientPlayNetworkHandlerOnItemPickupAnimationMixin {
 
    @Inject(
       method = {"method_17587(Lnet/minecraft/class_3944;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void Z(class_3944 arg1, CallbackInfo arg2) {
@@ -196,7 +196,7 @@ public abstract class ClientPlayNetworkHandlerOnItemPickupAnimationMixin {
 
    @Inject(
       method = {"method_11146(Lnet/minecraft/class_2767;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void J(class_2767 arg1, CallbackInfo arg2) {
@@ -210,7 +210,7 @@ public abstract class ClientPlayNetworkHandlerOnItemPickupAnimationMixin {
 
    @Inject(
       method = {"method_11125(Lnet/minecraft/class_2765;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void g(class_2765 arg1, CallbackInfo arg2) {

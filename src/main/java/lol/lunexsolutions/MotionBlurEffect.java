@@ -89,14 +89,14 @@ public final class MotionBlurEffect {
                p.close();
                Q = Q & J.f != null;
             } else {
-               PetMaterialCache.close();
+               J.close();
                Q = false;
                if (Math.max(Math.abs(M), Math.abs(k)) * f6 < 0.02F) {
                   return;
                }
             }
 
-            long k = Obf_258fd3b6.RAsLong();
+            long k = op.RAsLong();
             String s = "resources";
 
             try {
@@ -105,13 +105,13 @@ public final class MotionBlurEffect {
                      WorldLabelLayout.DAsVoid(renderpipeline);
                   }
 
-                  O = RenderSystem.getDevice().createBuffer(() -> "lunex MotionBlur parameters", 136, 96L);
-                  ClientLog.GenericVoidOps("MotionBlur", "Motion blur shaders loaded");
+                  O = RenderSystem.getDevice().createBuffer(() -> "Larp MotionBlur parameters", 136, 96L);
+                  ClientLog.GAsVoid("MotionBlur", "Motion blur shaders loaded");
                }
 
                class_276 class_276 = class_310.method_1522();
                CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
-               float f7 = (float)Math.tan(Math.toRadians(XVoidOps.pAsFloat()) / 2.0);
+               float f7 = (float)Math.tan(Math.toRadians(w3.pAsFloat()) / 2.0);
                MemoryStack memorystack = MemoryStack.stackPush();
 
                try {
@@ -152,10 +152,10 @@ public final class MotionBlurEffect {
                      Q = false;
                   }
 
-                  PetMaterialCache.ItemStackHelper(class_276.field_1482, class_276.field_1481, 1, BloomFramebuffers.Type_b.BLUR);
+                  J.FAsVoid(class_276.field_1482, class_276.field_1481, 1, BloomFramebuffers.Type_b.BLUR);
                   u = class_276.field_1482;
                   j = class_276.field_1481;
-                  RenderPass renderpass = commandencoder.createRenderPass(() -> "lunex MotionBlur accumulate", J.y.method_71639(), OptionalInt.empty());
+                  RenderPass renderpass = commandencoder.createRenderPass(() -> "Larp MotionBlur accumulate", J.y.method_71639(), OptionalInt.empty());
 
                   try {
                      renderpass.setPipeline(a);
@@ -185,7 +185,7 @@ public final class MotionBlurEffect {
                   J.f = class_6367;
                   Q = true;
                   s = "present";
-                  RenderPass renderpass1 = commandencoder.createRenderPass(() -> "lunex MotionBlur present", class_276.method_71639(), OptionalInt.empty());
+                  RenderPass renderpass1 = commandencoder.createRenderPass(() -> "Larp MotionBlur present", class_276.method_71639(), OptionalInt.empty());
 
                   try {
                      renderpass1.setPipeline(MotionBlurEffect.s);
@@ -209,9 +209,9 @@ public final class MotionBlurEffect {
                   }
                } else {
                   s = "streak";
-                  p.ItemStackHelper(class_276.field_1482, class_276.field_1481, 1, BloomFramebuffers.Type_b.COLOR);
+                  p.FAsVoid(class_276.field_1482, class_276.field_1481, 1, BloomFramebuffers.Type_b.COLOR);
                   BloomQuality.aAsVoid(WorldLabelLayout.u, class_276, p.f);
-                  RenderPass renderpass2 = commandencoder.createRenderPass(() -> "lunex MotionBlur streaks", class_276.method_71639(), OptionalInt.empty());
+                  RenderPass renderpass2 = commandencoder.createRenderPass(() -> "Larp MotionBlur streaks", class_276.method_71639(), OptionalInt.empty());
 
                   try {
                      renderpass2.setPipeline(c);
@@ -250,11 +250,11 @@ public final class MotionBlurEffect {
                   runtimeexception1
                );
             } finally {
-               Obf_258fd3b6.aAsVoid("MotionBlur", k);
+               op.aAsVoid("MotionBlur", k);
             }
          }
       } else {
-         EmptyActionMarker();
+         CAsVoid();
       }
    }
 
@@ -282,7 +282,7 @@ public final class MotionBlurEffect {
       return new Matrix4f().rotateX((float)Math.toRadians(arg1)).rotateY((float)Math.toRadians(arg0) + 3.1415927F);
    }
 
-   private static void EmptyActionMarker() {
+   private static void CAsVoid() {
       Q = false;
       W = false;
       k = 0.0F;
@@ -290,11 +290,11 @@ public final class MotionBlurEffect {
    }
 
    public static void QAsVoid() {
-      EmptyActionMarker();
+      CAsVoid();
 
       try {
          p.close();
-         PetMaterialCache.close();
+         J.close();
       } finally {
          if (O != null) {
             O.close();

@@ -20,7 +20,7 @@ public abstract class HandledScreenMixin {
 
    @Inject(
       method = {"method_2385(Lnet/minecraft/class_332;Lnet/minecraft/class_1735;II)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void b(class_332 arg1, class_1735 arg2, int arg3, int arg4, CallbackInfo arg5) {
       GUIAnimation guianimation = GUIAnimation.kAsGUIAnimation();
@@ -36,7 +36,7 @@ public abstract class HandledScreenMixin {
 
    @Inject(
       method = {"method_2385(Lnet/minecraft/class_332;Lnet/minecraft/class_1735;II)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void T(class_332 arg1, class_1735 arg2, int arg3, int arg4, CallbackInfo arg5) {
       if (this.I) {

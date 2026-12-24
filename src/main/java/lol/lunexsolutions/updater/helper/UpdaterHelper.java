@@ -54,12 +54,12 @@ public final class UpdaterHelper {
                }
                Set<String> set = switch (s) {
                   case "setup" -> Set.of("--game-dir", "--jar", "--loader-version");
-                  case "apply-after-exit" -> Set.of("--game-dir", "--jar", "--loader-version", "--pid", "--started-AtEStateHelper");
+                  case "apply-after-exit" -> Set.of("--game-dir", "--jar", "--loader-version", "--pid", "--started-at");
                   default -> Set.of("--game-dir");
                };
                if (!map.keySet().equals(set)) {
                   throw new UpdaterHelper.UsageFailure(
-                     "setup requires --game-dir, --jar and --loader-version; apply-after-exit also requires --pid and --started-AtEStateHelper; apply/restore require only --game-dir"
+                     "setup requires --game-dir, --jar and --loader-version; apply-after-exit also requires --pid and --started-at; apply/restore require only --game-dir"
                   );
                } else {
                   Installer installer = fixtureInstaller;
@@ -85,21 +85,21 @@ public final class UpdaterHelper {
                      case "setup" -> installer.setup(path, Path.of(map.get("--jar")), map.get("--loader-version"));
                      case "apply" -> installer.apply(path);
                      case "apply-after-exit" -> installer.installAfterExit(
-                        path, Path.of(map.get("--jar")), map.get("--loader-version"), positive(map.get("--pid")), positive(map.get("--started-AtEStateHelper")), EXIT_WAIT
+                        path, Path.of(map.get("--jar")), map.get("--loader-version"), positive(map.get("--pid")), positive(map.get("--started-at")), EXIT_WAIT
                      );
                      default -> installer.restore(path);
                   };
-                  System.out.println("[lunex/Updates] " + installer$result.message());
+                  System.out.println("[Larp/Updates] " + installer$result.message());
                   if (installer$result == Installer.Result.RECOVERED) {
-                     System.err.println("[lunex/Updates] Stop this launch and rerun the requested helper operation before starting Minecraft.");
+                     System.err.println("[Larp/Updates] Stop this launch and rerun the requested helper operation before starting Minecraft.");
                      return 2;
                   } else {
                      if (s.equals("setup")) {
-                        System.out.println("[lunex/Updates] Configure a waiting pre-launch command explicitly. Unverified launchers use manual updates.");
+                        System.out.println("[Larp/Updates] Configure a waiting pre-launch command explicitly. Unverified launchers use manual updates.");
                      }
 
                      if (s.equals("restore")) {
-                        System.out.println("[lunex/Updates] Restored only the local JAR. Check configuration downgrade compatibility before launch.");
+                        System.out.println("[Larp/Updates] Restored only the local JAR. Check configuration downgrade compatibility before launch.");
                      }
 
                      return 0;
@@ -109,8 +109,8 @@ public final class UpdaterHelper {
          }
       } catch (Exception exception) {
          System.err
-            .println("[lunex/Updates] Refused: " + (exception instanceof UpdaterHelper.UsageFailure ? exception.getMessage() : Installer.safeMessage(exception)));
-         System.err.println("[lunex/Updates] Close Minecraft, keep the staged files and backup, then resolve the reported stage and retry.");
+            .println("[Larp/Updates] Refused: " + (exception instanceof UpdaterHelper.UsageFailure ? exception.getMessage() : Installer.safeMessage(exception)));
+         System.err.println("[Larp/Updates] Close Minecraft, keep the staged files and backup, then resolve the reported stage and retry.");
          return 1;
       }
    }

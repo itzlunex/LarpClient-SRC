@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.IslandLyricsPreview;
 import lol.lunexsolutions.LyricsController;
@@ -25,11 +27,11 @@ public final class IslandLyrics extends Module {
    }
 
    public static boolean cAsBoolean() {
-      return N != null && Aura.isOperational();
+      return N != null && N.isOperational();
    }
 
    public static boolean tAsBoolean() {
-      return N != null && Aura.isEnabled() && true ? N != null && Aura.yAsBoolean() : false;
+      return N != null && N.isEnabled() && RecoveredRuntimeOperations.m2(305) == 24598585 ? N != null && N.yAsBoolean() : false;
    }
 
    @Override
@@ -39,19 +41,19 @@ public final class IslandLyrics extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(306) != 1741438880) {
+         throw new AuthorizationChangedException();
       } else {
          this.eAsVoid();
          this.s = LyricsController.oAsWk(this);
-         ClientLog.GenericVoidOps("IslandLyrics", "Island Lyrics enabled; whole cue lines in the HUD element, shared Spotify worker");
+         ClientLog.GAsVoid("IslandLyrics", "Island Lyrics enabled; whole cue lines in the HUD element, shared Spotify worker");
       }
    }
 
    @Override
    public void onDisable() {
       this.eAsVoid();
-      ClientLog.XVoidOps("IslandLyrics", "Released the shared Spotify worker and reset the pill");
+      ClientLog.XAsVoid("IslandLyrics", "Released the shared Spotify worker and reset the pill");
    }
 
    private void eAsVoid() {
@@ -60,11 +62,11 @@ public final class IslandLyrics extends Module {
          this.s = null;
       }
 
-      this.D.ChunkRegionHelper();
+      this.D.MAsVoid();
    }
 
    public boolean yAsBoolean() {
-      return this.isEnabled() && true
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(307) == 580417797
          ? this.isRuntimeActive() && this.s != null && this.D.oAsBoolean(this.s.kAsWk_Type_r(), System.nanoTime())
          : false;
    }
@@ -74,7 +76,7 @@ public final class IslandLyrics extends Module {
       if (arg5) {
          this.D.NAsVoid(arg1, arg2, arg3, arg4, i);
       } else if (this.isRuntimeActive() && this.s != null) {
-         this.D.Obf_863015af(arg1, arg2, arg3, arg4, this.s.kAsWk_Type_r(), i);
+         this.D.TAsVoid(arg1, arg2, arg3, arg4, this.s.kAsWk_Type_r(), i);
       }
    }
 }

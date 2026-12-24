@@ -31,7 +31,7 @@ public final class CloudRequestContext {
    }
 
    void gAsVoid(Builder arg1) {
-      arg1.header("Authorization", "Bearer " + this.h).header("x-lunex-hwid", this.N).header("x-minecraft-username", this.H);
+      arg1.header("Authorization", "Bearer " + this.h).header("x-larp-hwid", this.N).header("x-minecraft-username", this.H);
    }
 
    void yAsVoid(Builder arg1, String arg2, URI arg3, byte[] arg4) {
@@ -42,7 +42,7 @@ public final class CloudRequestContext {
          String s1 = DeviceIdentityStore.fAsString();
          String s2 = String.join(
             "\n",
-            "lunex-api-v1",
+            "larp-api-v1",
             arg2.toUpperCase(Locale.ROOT),
             arg3.getRawPath() + (arg3.getRawQuery() == null ? "" : "?" + arg3.getRawQuery()),
             DeviceIdentityStore.yAsString(this.h),
@@ -52,7 +52,7 @@ public final class CloudRequestContext {
             s,
             s1
          );
-         arg1.header("x-lunex-timestamp", s).header("x-lunex-nonce", s1).header("x-lunex-signature", DeviceIdentityStore.FAsW1().zAsString(s2));
+         arg1.header("x-larp-timestamp", s).header("x-larp-nonce", s1).header("x-larp-signature", DeviceIdentityStore.FAsW1().zAsString(s2));
       } catch (GeneralSecurityException | IOException ioexception) {
          throw new AuthException(401, "UNAUTHENTICATED");
       }

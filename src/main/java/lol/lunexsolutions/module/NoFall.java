@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.class_1132;
@@ -21,11 +23,11 @@ public class NoFall extends Module {
    }
 
    public static boolean UAsBoolean(boolean arg0) {
-      if (e != null && PetAnimationController.isEnabled() && true) {
+      if (e != null && e.isEnabled() && RecoveredRuntimeOperations.m2(424) == 2010982728) {
          class_746 class_746 = getMc().field_1724;
          return arg0
             || e != null
-               && PetAnimationController.isRuntimeActive()
+               && e.isRuntimeActive()
                && class_746 != null
                && class_746.method_5805()
                && class_746.field_6017 > 2.0
@@ -47,8 +49,8 @@ public class NoFall extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(425) != 1756439813) {
+         throw new AuthorizationChangedException();
       } else {
          this.A++;
       }
@@ -61,10 +63,10 @@ public class NoFall extends Module {
 
    @Override
    public void onTick() {
-      if (true && this.isInGame()) {
-         class_1132 class_1132 = Lunexheadles.method_1576();
+      if (RecoveredRuntimeOperations.m2(426) == 548208141 && this.isInGame()) {
+         class_1132 class_1132 = mc.method_1576();
          if (class_1132 != null) {
-            UUID uuid = Lunexheadles.field_1724.method_5667();
+            UUID uuid = mc.field_1724.method_5667();
             int i = this.A;
             class_1132.execute(() -> {
                class_3222 class_3222 = class_1132.method_3760().method_14602(uuid);

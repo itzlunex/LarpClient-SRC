@@ -6,13 +6,13 @@ import net.minecraft.class_11909;
 import net.minecraft.class_332;
 import net.minecraft.class_437;
 
-public abstract class WorkspacePanel extends GuiPanel implements Atmosphere {
+public abstract class WorkspacePanel extends GuiPanel implements xs {
    protected final class_437 e;
    protected int S;
    protected int L;
    protected int r;
    protected int R;
-   private final W2 J = new W2(0.0);
+   private final w2 J = new w2(0.0);
    private boolean j;
    private boolean F;
    private long K;
@@ -30,15 +30,15 @@ public abstract class WorkspacePanel extends GuiPanel implements Atmosphere {
       return true;
    }
 
-   protected GuiWidgetQh AAsQh(String arg1, Runnable arg2, int arg3, int arg4, int arg5) {
-      GuiWidgetQh GuiWidgetQh = new GuiWidgetQh(arg1, "", arg2);
-      GuiWidgetQh.bounds(arg3, arg4, arg5);
-      GuiWidgetQh.F = 24;
-      this.Q.add(GuiWidgetQh);
-      return GuiWidgetQh;
+   protected qh AAsQh(String arg1, Runnable arg2, int arg3, int arg4, int arg5) {
+      qh qh = new qh(arg1, "", arg2);
+      qh.bounds(arg3, arg4, arg5);
+      qh.F = 24;
+      this.Q.add(qh);
+      return qh;
    }
 
-   protected void EmptyActionMarker(int arg1, int arg2) {
+   protected void CAsVoid(int arg1, int arg2) {
       this.r = Math.min(arg1, this.field_22789 - 24);
       this.R = Math.min(arg2, this.field_22790 - 24);
       this.S = (this.field_22789 - this.r) / 2;
@@ -53,7 +53,7 @@ public abstract class WorkspacePanel extends GuiPanel implements Atmosphere {
 
       double d0 = LunexSolutions.CAsLunexSolutions().fAsBo().yAsN7().Z ? this.J.bAsDouble(1.0, 260) : 1.0;
       if (this.F) {
-         d0 = this.s * (1.0 - W2.Type_e.CUBIC_IN.zAsDouble((System.nanoTime() - this.K) / 1.6E8));
+         d0 = this.s * (1.0 - w2.Type_e.CUBIC_IN.zAsDouble((System.nanoTime() - this.K) / 1.6E8));
       }
 
       this.g = d0;
@@ -61,14 +61,14 @@ public abstract class WorkspacePanel extends GuiPanel implements Atmosphere {
       arg1.method_51448().pushMatrix();
       arg1.method_51448().translate(0.0F, (float)this.W);
       GuiDrawing.bAsVoid(arg1, this.S, this.L, this.r, this.R);
-      GuiDrawing.EmptyActionMarker(arg1, this.S, this.L, this.r, this.R, 7, Obf_fb0f88b2.pAsInt(-451076058, d0));
+      GuiDrawing.CAsVoid(arg1, this.S, this.L, this.r, this.R, 7, bg.pAsInt(-451076058, d0));
    }
 
    protected void drawControls(class_332 arg1, int arg2, int arg3) {
       for (GuiWidget guiwidget : this.Q) {
          if (guiwidget.Y) {
-            if (guiwidget instanceof GuiWidgetQh GuiWidgetQh) {
-               GuiWidgetQh.c = this.g;
+            if (guiwidget instanceof qh qh) {
+               qh.c = this.g;
             }
 
             if (this.F) {

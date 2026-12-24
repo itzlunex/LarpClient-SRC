@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class CloudRendererMixin {
    @Inject(
       method = {"method_62168(ILnet/minecraft/class_4063;FLnet/minecraft/class_243;JF)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void S(int arg1, class_4063 arg2, float arg3, class_243 arg4, long arg5, float arg7, CallbackInfo arg8) {

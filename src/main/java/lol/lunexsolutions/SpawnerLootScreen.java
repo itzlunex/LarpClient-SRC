@@ -70,7 +70,7 @@ public class SpawnerLootScreen extends class_476 {
       this.c = arg4 == null ? null : arg4.method_10062();
    }
 
-   protected void method_62000(class_9930 arg1) {
+   public void method_62000(class_9930 arg1) {
    }
 
    public void method_25394(class_332 arg1, int arg2, int arg3, float arg4) {
@@ -91,7 +91,7 @@ public class SpawnerLootScreen extends class_476 {
       }
    }
 
-   protected void method_2385(class_332 arg1, class_1735 arg2, int arg3, int arg4) {
+   public void method_2385(class_332 arg1, class_1735 arg2, int arg3, int arg4) {
       if (this.P >= 54 && arg2.field_7874 == this.P && !this.I.method_7960()) {
          class_1735 class_1735 = new class_1735(h, 0, arg2.field_7873, arg2.field_7872);
          class_1735.field_7874 = arg2.field_7874;
@@ -116,7 +116,7 @@ public class SpawnerLootScreen extends class_476 {
                      int j1 = !this.field_22787.field_1690.field_1832.method_1434() && !this.field_22787.field_1724.method_5715() ? 0 : 1;
                      int k1 = j1 != 0
                         ? fakespawnercontroller.yAsInt(class_1735.method_7677().method_7909(), class_1735.method_7677().method_7947())
-                        : fakespawnercontroller.IntegerHelper(
+                        : fakespawnercontroller.HAsInt(
                            class_1735.method_7677().method_7909(), arg1.method_74245() == 1 ? 1 : class_1735.method_7677().method_7947()
                         );
                      if (k1 > 0) {
@@ -162,7 +162,7 @@ public class SpawnerLootScreen extends class_476 {
       }
    }
 
-   protected void method_2383(class_1735 arg1, int arg2, int arg3, class_1713 arg4) {
+   public void method_2383(class_1735 arg1, int arg2, int arg3, class_1713 arg4) {
    }
 
    public void method_25419() {

@@ -1,7 +1,7 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
 import lol.lunexsolutions.ClientLog;
-import lol.lunexsolutions.TypeSxt;
+import lol.lunexsolutions.xt;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import java.util.Arrays;
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin({class_11246.class})
-public abstract class GuiRenderStateMixin implements TypeSxt.Type_e {
+public abstract class GuiRenderStateMixin implements xt.Type_e {
    @Unique
    private static final int R = 4;
    @Shadow
@@ -27,7 +27,7 @@ public abstract class GuiRenderStateMixin implements TypeSxt.Type_e {
    @Unique
    private final int[] C = new int[4];
    @Unique
-   private final TypeSxt.Type_s[] D = new TypeSxt.Type_s[4];
+   private final xt.Type_s[] D = new xt.Type_s[4];
    @Unique
    private final boolean[] y = new boolean[4];
    @Unique
@@ -38,7 +38,7 @@ public abstract class GuiRenderStateMixin implements TypeSxt.Type_e {
    private static boolean r;
 
    @Override
-   public void warpBegin(TypeSxt.Type_s arg1, boolean arg2) {
+   public void lunexWarpBegin(xt.Type_s arg1, boolean arg2) {
       if (this.S == 4) {
          this.K++;
          if (!r) {
@@ -55,7 +55,7 @@ public abstract class GuiRenderStateMixin implements TypeSxt.Type_e {
    }
 
    @Override
-   public void warpEnd() {
+   public void lunexWarpEnd() {
       if (this.K > 0) {
          this.K--;
       } else if (this.S > 0) {
@@ -65,7 +65,7 @@ public abstract class GuiRenderStateMixin implements TypeSxt.Type_e {
 
    @Inject(
       method = {"method_70926()V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void O(CallbackInfo arg1) {
       Arrays.fill(this.D, null);
@@ -74,7 +74,7 @@ public abstract class GuiRenderStateMixin implements TypeSxt.Type_e {
 
    @WrapOperation(
       method = {"method_71074(Ljava/util/function/Consumer;Lnet/minecraft/class_11246$class_11325;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Ljava/util/List;get(I)Ljava/lang/Object;"
       )}
@@ -90,9 +90,9 @@ public abstract class GuiRenderStateMixin implements TypeSxt.Type_e {
       }
 
       if (i < 0) {
-         TypeSxt.ZAsVoid(-1, null, false);
+         xt.ZAsVoid(-1, null, false);
       } else {
-         TypeSxt.ZAsVoid(arg2 - this.V[i], this.D[i], this.y[i]);
+         xt.ZAsVoid(arg2 - this.V[i], this.D[i], this.y[i]);
       }
 
       return arg3.call(new Object[]{arg1, arg2});
@@ -100,9 +100,9 @@ public abstract class GuiRenderStateMixin implements TypeSxt.Type_e {
 
    @Inject(
       method = {"method_71074(Ljava/util/function/Consumer;Lnet/minecraft/class_11246$class_11325;)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void K(CallbackInfo arg1) {
-      TypeSxt.ZAsVoid(-1, null, false);
+      xt.ZAsVoid(-1, null, false);
    }
 }

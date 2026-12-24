@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public final class HeldItemRendererMixin {
    @Inject(
       method = {"method_3233(Lnet/minecraft/class_1309;Lnet/minecraft/class_1799;Lnet/minecraft/class_811;Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;I)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void m(class_1309 arg1, class_1799 arg2, class_811 arg3, class_4587 arg4, class_11659 arg5, int arg6, CallbackInfo arg7) {
       if (arg1 == class_310.method_1551().field_1724 && arg3.method_29998() && !arg2.method_7960()) {
@@ -29,7 +29,7 @@ public final class HeldItemRendererMixin {
 
    @Inject(
       method = {"method_3219(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;IFFLnet/minecraft/class_1306;)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void T(class_4587 arg1, class_11659 arg2, int arg3, float arg4, float arg5, class_1306 arg6, CallbackInfo arg7) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
@@ -41,7 +41,7 @@ public final class HeldItemRendererMixin {
 
    @Inject(
       method = {"method_3216(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;ILnet/minecraft/class_1306;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_4587;method_22909()V",
          shift = Shift.BEFORE

@@ -1,5 +1,6 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.module.AnchorTap;
 import lol.lunexsolutions.module.AutoCrystal;
 import lol.lunexsolutions.module.Criticals;
@@ -48,15 +49,15 @@ public final class b_ {
    }
 
    public static boolean nAsBoolean(Module arg0) {
-      XVoidOps();
+      XAsVoid();
       return tAsBoolean(arg0) && (R == null || R.equals(arg0.getName()));
    }
 
    public static boolean VAsBoolean(Module arg0, Runnable arg1, BooleanSupplier arg2) {
-      if (false) {
+      if (RecoveredRuntimeOperations.m2(1) != 346232552) {
          return false;
       } else {
-         XVoidOps();
+         XAsVoid();
          if (arg0 != null
             && arg0.isRuntimeActive()
             && jAsBoolean()
@@ -83,22 +84,22 @@ public final class b_ {
    }
 
    public static boolean ZAsBoolean(Module arg0, class_1297 arg1, double arg2) {
-      XVoidOps();
+      XAsVoid();
       if (arg0 != null && arg1 != null && arg0.isRuntimeActive() && K == null && !F && LAsBoolean(arg0.getName(), arg1) && nAsBoolean(arg1, arg2)) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          b_.Type_c b_$type_c = new b_.Type_c(arg0, arg1, arg2, false, () -> true, 1);
-         GenericVoidOps(b_$type_c);
-         return PlayerActionHandler.BAsBoolean(class_310.field_1724);
+         GAsVoid(b_$type_c);
+         return pk.BAsBoolean(class_310.field_1724);
       } else {
          return false;
       }
    }
 
    public static boolean WAsBoolean(Module arg0, class_1297 arg1, Runnable arg2) {
-      if (false) {
+      if (RecoveredRuntimeOperations.m2(2) != 1903838149) {
          return false;
       } else {
-         XVoidOps();
+         XAsVoid();
          if (arg0 != null && arg1 != null && arg0.isRuntimeActive() && tAsBoolean(arg0) && K == null && !F && YAsBoolean(arg0.getName(), arg1)) {
             f = true;
 
@@ -116,7 +117,7 @@ public final class b_ {
    }
 
    public static boolean DAsBoolean(Module arg0, class_1297 arg1, Runnable arg2) {
-      XVoidOps();
+      XAsVoid();
       if (arg0 != null && arg1 != null && arg0.isRuntimeActive() && tAsBoolean(arg0) && y.contains(arg1.method_5628())) {
          f = true;
 
@@ -140,7 +141,7 @@ public final class b_ {
       if (!jAsBoolean()) {
          return false;
       } else {
-         XVoidOps();
+         XAsVoid();
          if (c) {
             return true;
          } else if (AnchorTap.YAsBoolean()) {
@@ -169,11 +170,11 @@ public final class b_ {
    }
 
    public static boolean jAsBoolean() {
-      return PAsBoolean() && !AuraCombatState.oAsBoolean();
+      return PAsBoolean() && !p5.oAsBoolean();
    }
 
    public static boolean tAsBoolean(Module arg0) {
-      return fAsBoolean(arg0) && !AuraCombatState.oAsBoolean();
+      return fAsBoolean(arg0) && !p5.oAsBoolean();
    }
 
    public static boolean fAsBoolean(Module arg0) {
@@ -185,16 +186,16 @@ public final class b_ {
    }
 
    public static boolean NAsBoolean() {
-      return !JumpFX.isEmpty() || !s.isEmpty() || K != null;
+      return !L.isEmpty() || !s.isEmpty() || K != null;
    }
 
-   public static void RenderKStage() {
-      JumpFX.clear();
+   public static void KAsVoid() {
+      L.clear();
       s.clear();
-      XVoidOps();
+      XAsVoid();
    }
 
-   private static void XVoidOps() {
+   private static void XAsVoid() {
       class_638 class_638 = class_310.method_1551().field_1687;
       if (class_638 != null) {
          uAsVoid(class_638.method_75260());
@@ -211,9 +212,9 @@ public final class b_ {
    }
 
    public static void AAsVoid() {
-      EntityPacketProjection.tAsVoid();
+      db.tAsVoid();
       BlockPlacementController.dAsVoid();
-      JumpFX.clear();
+      L.clear();
       s.clear();
       F = false;
       c = false;
@@ -224,8 +225,8 @@ public final class b_ {
       f = false;
    }
 
-   public static void RenderKStage(Module arg0) {
-      JumpFX.removeIf(arg1 -> arg1.source == arg0);
+   public static void KAsVoid(Module arg0) {
+      L.removeIf(arg1 -> arg1.source == arg0);
       s.removeIf(arg1 -> arg1.source == arg0);
       if (K != null && K.source == arg0) {
          K = null;
@@ -233,19 +234,19 @@ public final class b_ {
    }
 
    public static void zAsVoid(Module arg0, class_1297 arg1, double arg2, boolean arg4, BooleanSupplier arg5) {
-      QuaternionDoubleMath(arg0, arg1, arg2, arg4, arg5, 1);
+      BAsVoid(arg0, arg1, arg2, arg4, arg5, 1);
    }
 
-   public static void QuaternionDoubleMath(Module arg0, class_1297 arg1, double arg2, boolean arg4, BooleanSupplier arg5, int arg6) {
-      JumpFX.add(new b_.Type_c(arg0, arg1, arg2, arg4, arg5, arg6));
+   public static void BAsVoid(Module arg0, class_1297 arg1, double arg2, boolean arg4, BooleanSupplier arg5, int arg6) {
+      L.add(new b_.Type_c(arg0, arg1, arg2, arg4, arg5, arg6));
    }
 
    public static void zAsVoid(Module arg0, class_1297 arg1, double arg2, BooleanSupplier arg4, Supplier<float[]> arg5, Runnable arg6) {
-      JumpFX.add(new b_.Type_c(arg0, arg1, arg2, false, arg4, 1, arg5, arg6, var0x -> {}));
+      L.add(new b_.Type_c(arg0, arg1, arg2, false, arg4, 1, arg5, arg6, var0x -> {}));
    }
 
    public static double HAsDouble(class_1297 arg0) {
-      return BoxOptionalMath.lAsDouble(class_310.method_1551().field_1724.method_33571(), arg0.method_5829());
+      return o5.lAsDouble(class_310.method_1551().field_1724.method_33571(), arg0.method_5829());
    }
 
    public static boolean nAsBoolean(class_1297 arg0, double arg1) {
@@ -254,7 +255,7 @@ public final class b_ {
    }
 
    public static void tAsVoid(Module arg0, class_1297 arg1, double arg2, boolean arg4, BooleanSupplier arg5, int arg6, Runnable arg7, Consumer<String> arg8) {
-      JumpFX.add(new b_.Type_c(arg0, arg1, arg2, arg4, arg5, arg6, null, arg7, arg8));
+      L.add(new b_.Type_c(arg0, arg1, arg2, arg4, arg5, arg6, null, arg7, arg8));
    }
 
    public static boolean VAsBoolean() {
@@ -288,11 +289,11 @@ public final class b_ {
             if (HAsDouble(arg0) > d0 + 1.0E-7) {
                return "range";
             } else {
-               Optional optional = BoxOptionalMath.iAsOptional(class_243, arg3, arg0.method_5829(), d0);
+               Optional optional = o5.iAsOptional(class_243, arg3, arg0.method_5829(), d0);
                if (optional.isEmpty()) {
                   return "alignment";
                } else {
-                  return QAsBoolean(arg0, class_243, (class_243)optional.get(), BlockPosListUtils(arg0, class_243)) ? null : "obstruction";
+                  return QAsBoolean(arg0, class_243, (class_243)optional.get(), CAsList(arg0, class_243)) ? null : "obstruction";
                }
             }
          } else {
@@ -301,7 +302,7 @@ public final class b_ {
       }
    }
 
-   private static List<class_1297> BlockPosListUtils(class_1297 arg0, class_243 arg1) {
+   private static List<class_1297> CAsList(class_1297 arg0, class_243 arg1) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       return class_310.field_1687.method_8335(class_310.field_1724, arg0.method_5829().method_991(new class_238(arg1, arg1)).method_1014(1.0));
    }
@@ -313,7 +314,7 @@ public final class b_ {
          return false;
       } else {
          for (class_1297 class_1297 : arg3) {
-            if (class_1297 != arg0 && class_1297.method_5863() && !class_1297.method_7325() && BoxOptionalMath.EAsBoolean(arg1, arg2, class_1297.method_5829())) {
+            if (class_1297 != arg0 && class_1297.method_5863() && !class_1297.method_7325() && o5.EAsBoolean(arg1, arg2, class_1297.method_5829())) {
                return false;
             }
          }
@@ -338,7 +339,7 @@ public final class b_ {
             .method_17742(new class_3959(class_243, class_243x, class_3960.field_17559, class_242.field_1348, class_310.field_1724));
          if (class_3965.method_17783() == class_240.field_1332 && class_3965.method_17777().equals(arg0)) {
             for (class_1297 class_1297 : class_310.field_1687.method_8335(class_310.field_1724, new class_238(class_243, class_243x).method_1014(1.0))) {
-               if (class_1297.method_5863() && !class_1297.method_7325() && BoxOptionalMath.EAsBoolean(class_243, class_3965.method_17784(), class_1297.method_5829())) {
+               if (class_1297.method_5863() && !class_1297.method_7325() && o5.EAsBoolean(class_243, class_3965.method_17784(), class_1297.method_5829())) {
                   return null;
                }
             }
@@ -353,9 +354,9 @@ public final class b_ {
    public static Optional<class_243> nAsOptional(class_1297 arg0, double arg1, class_243 arg3, class_243 arg4) {
       if (jAsBoolean() && arg0 != null && !(HAsDouble(arg0) > arg1 + 1.0E-7)) {
          class_243 class_243 = class_310.method_1551().field_1724.method_33571();
-         List list = BlockPosListUtils(arg0, class_243);
-         return lol.lunexsolutions.PetSpriteBatch.bAsOptional(arg0.method_5829(), class_243, arg3, arg4, var5xx -> {
-            Optional optional = BoxOptionalMath.iAsOptional(class_243, var5xx.method_1020(class_243), arg0.method_5829(), arg1);
+         List list = CAsList(arg0, class_243);
+         return lol.lunexsolutions.c.bAsOptional(arg0.method_5829(), class_243, arg3, arg4, var5xx -> {
+            Optional optional = o5.iAsOptional(class_243, var5xx.method_1020(class_243), arg0.method_5829(), arg1);
             return optional.isPresent() && QAsBoolean(arg0, class_243, (class_243)optional.get(), list);
          });
       } else {
@@ -390,7 +391,7 @@ public final class b_ {
    }
 
    public static void wAsVoid() {
-      XVoidOps();
+      XAsVoid();
       if (jAsBoolean()) {
          AutoCrystal autocrystal = AutoCrystal.vAsAutoCrystal();
          if (autocrystal != null) {
@@ -421,17 +422,17 @@ public final class b_ {
    }
 
    public static void aAsVoid() {
-      if (true) {
-         XVoidOps();
-         if (SAsBoolean() && !AuraCombatState.oAsBoolean()) {
+      if (RecoveredRuntimeOperations.m2(3) == 891384928) {
+         XAsVoid();
+         if (SAsBoolean() && !p5.oAsBoolean()) {
             if (!PAsBoolean()) {
-               JumpFX.clear();
+               L.clear();
                K = null;
                BlockPlacementController.dAsVoid();
             }
 
             class_310 class_310 = net.minecraft.class_310.method_1551();
-            JumpFX.sort(Comparator.<b_.Type_c>comparingInt(var0x -> bAsInt(var0x.source.getName())).reversed());
+            L.sort(Comparator.<b_.Type_c>comparingInt(var0x -> bAsInt(var0x.source.getName())).reversed());
             if (K != null) {
                int i = !s.stream()
                         .anyMatch(
@@ -440,20 +441,20 @@ public final class b_ {
                      && xAsBoolean(K)
                      && Criticals.dAsBoolean()
                      && (class_310.field_1724.field_6012 == j || !class_310.field_1724.method_24828())
-                     && JumpFX.stream().noneMatch(var0x -> xAsBoolean(var0x) && bAsInt(iAsString(var0x)) > bAsInt(iAsString(K)))
+                     && L.stream().noneMatch(var0x -> xAsBoolean(var0x) && bAsInt(iAsString(var0x)) > bAsInt(iAsString(K)))
                   ? 1
                   : 0;
-               switch (Obf_fb9b64dc.Obf_fb9b64dc(class_310.field_1724.field_6012 - j, i != 0, Criticals.yAsBoolean())) {
+               switch (mk.UAsMk_Type_g(class_310.field_1724.field_6012 - j, i != 0, Criticals.yAsBoolean())) {
                   case CANCEL:
                      K.rejected.accept("critical delay cancelled");
                      K = null;
                      break;
                   case READY:
-                     GenericVoidOps(K);
+                     GAsVoid(K);
                      K = null;
                      break;
                   case WAIT:
-                     JumpFX.clear();
+                     L.clear();
                      s.clear();
                      return;
                }
@@ -474,11 +475,11 @@ public final class b_ {
                      break;
                   }
 
-                  GenericVoidOps(b_$type_c);
+                  GAsVoid(b_$type_c);
                }
             }
 
-            JumpFX.clear();
+            L.clear();
             if (K == null && !F) {
                for (b_.Type_p b_$type_p : List.copyOf(s)) {
                   if (tAsBoolean(b_$type_p.source)
@@ -521,8 +522,8 @@ public final class b_ {
       }
    }
 
-   private static void GenericVoidOps(b_.Type_c arg0) {
-      if (true && xAsBoolean(arg0) && y.size() < arg0.limit && YAsBoolean(iAsString(arg0), arg0.target)) {
+   private static void GAsVoid(b_.Type_c arg0) {
+      if (RecoveredRuntimeOperations.m2(4) == 1358265262 && xAsBoolean(arg0) && y.size() < arg0.limit && YAsBoolean(iAsString(arg0), arg0.target)) {
          class_310 class_310 = net.minecraft.class_310.method_1551();
          int i = arg0.aim != null ? 1 : 0;
          f = true;
@@ -580,7 +581,7 @@ public final class b_ {
       } else if (!nAsBoolean(arg0, 1.7976931348623157E308)) {
          return false;
       } else {
-         XVoidOps();
+         XAsVoid();
          if (K != null) {
             return false;
          } else {

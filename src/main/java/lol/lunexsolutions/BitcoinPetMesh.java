@@ -54,7 +54,7 @@ public final class BitcoinPetMesh {
          arg2,
          arg4,
          class_1921.method_75940(
-            "lunex_" + arg1 + "_pet", class_12247.method_75927(T).method_75934("Sampler0", KAsIdentifier("models/pets/" + arg1 + "/albedo.png")).method_75938()
+            "larp_" + arg1 + "_pet", class_12247.method_75927(T).method_75934("Sampler0", KAsIdentifier("models/pets/" + arg1 + "/albedo.png")).method_75938()
          ),
          arg0 + " triangles"
       );
@@ -88,7 +88,7 @@ public final class BitcoinPetMesh {
             WorldLabelLayout.DAsVoid(T);
             V = bitcoinmeshreader$type_g;
             I = BloomQuality.J;
-            ClientLog.XVoidOps("Pets", "Crypto coins ready: {} faces, {} triangles, resource generation {}", h.size(), FontPreset.triangles(), I);
+            ClientLog.XAsVoid("Pets", "Crypto coins ready: {} faces, {} triangles, resource generation {}", h.size(), V.triangles(), I);
          } catch (IOException ioexception) {
             throw new IllegalStateException("Crypto coin asset load failed; reload resources to retry", ioexception);
          }
@@ -118,15 +118,15 @@ public final class BitcoinPetMesh {
 
    public static void rAsVoid(EffectGeometryRenderer arg0, BitcoinPetMesh.Type_w arg1, Matrix4f arg2) {
       if (NAsBoolean()) {
-         arg0.TextStyleHelper(arg1.type(), arg2, FontPreset.vertices(), FontPreset.colors());
-         Obf_258fd3b6.ItemStackHelper(arg1.profile(), FontPreset.triangles());
+         arg0.SAsVoid(arg1.type(), arg2, V.vertices(), V.colors());
+         op.FAsVoid(arg1.profile(), V.triangles());
       }
    }
 
    public static void uAsVoid(EffectGeometryRenderer arg0, BitcoinPetMesh.Type_w arg1, class_243 arg2, Quaternionfc arg3, float arg4) {
       if (NAsBoolean()) {
-         arg0.oAsVoid(arg1.type(), arg2, arg3, arg4, FontPreset.vertices(), FontPreset.colors());
-         Obf_258fd3b6.ItemStackHelper(arg1.profile(), FontPreset.triangles());
+         arg0.oAsVoid(arg1.type(), arg2, arg3, arg4, V.vertices(), V.colors());
+         op.FAsVoid(arg1.profile(), V.triangles());
       }
    }
 

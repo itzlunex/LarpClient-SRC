@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ClientPlayerInteractionManagerAttackEntityMixin3 {
    @Inject(
       method = {"method_2918(Lnet/minecraft/class_1657;Lnet/minecraft/class_1297;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void b(class_1657 arg1, class_1297 arg2, CallbackInfo arg3) {
-      CrystalOptimizer.PlayerActionHandler(arg1, arg2);
+      CrystalOptimizer.OAsVoid(arg1, arg2);
    }
 }

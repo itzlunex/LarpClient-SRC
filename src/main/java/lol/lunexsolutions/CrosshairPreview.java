@@ -48,7 +48,7 @@ public final class CrosshairPreview {
 
             arg0.o = crosshairpreview$type_y;
             arg0.y = null;
-            ClientLog.XVoidOps("Crosshair", "Prepared {} mask AtEStateHelper {} pixels per GUI unit", arg1.style(), arg1.scale());
+            ClientLog.XAsVoid("Crosshair", "Prepared {} mask at {} pixels per GUI unit", arg1.style(), arg1.scale());
          }
 
          return arg0.o;
@@ -61,29 +61,29 @@ public final class CrosshairPreview {
       if (arg7 >>> 24 != 0) {
          CrosshairPreview.Type_z crosshairpreview$type_z = arg11 ? V : A;
          double d0 = class_310.method_1551().method_22683().method_4495();
-         double PDoubleOps = CrosshairShape.uAsDouble(Math.hypot(arg0.method_51448().m00(), arg0.method_51448().m01()) * d0);
-         CrosshairShape.Type_b crosshairshape$type_b = new CrosshairShape.Type_b(arg3, arg4, arg5, arg8, PDoubleOps, arg6);
+         double d1 = CrosshairShape.uAsDouble(Math.hypot(arg0.method_51448().m00(), arg0.method_51448().m01()) * d0);
+         CrosshairShape.Type_b crosshairshape$type_b = new CrosshairShape.Type_b(arg3, arg4, arg5, arg8, d1, arg6);
          CrosshairPreview.Type_y crosshairpreview$type_y = sAsMw_Type_y(crosshairpreview$type_z, crosshairshape$type_b);
          if (crosshairpreview$type_y == null) {
             int i = Math.min(arg4, arg5 + 1);
-            GuiTextureDrawing.EmptyActionMarker(arg0, arg1 - i, arg2, 2 * i + 1, 1, arg7);
-            GuiTextureDrawing.EmptyActionMarker(arg0, arg1, arg2 - i, 1, 2 * i + 1, arg7);
+            GuiTextureDrawing.CAsVoid(arg0, arg1 - i, arg2, 2 * i + 1, 1, arg7);
+            GuiTextureDrawing.CAsVoid(arg0, arg1, arg2 - i, 1, 2 * i + 1, arg7);
          } else {
             arg0.method_51448().pushMatrix();
 
             try {
                arg0.method_51448().translate(arg1, arg2);
-               double VoidPredicate3 = crosshairpreview$type_y.Z % 2 == 0 ? 0.0 : 0.5;
+               double d4 = crosshairpreview$type_y.Z % 2 == 0 ? 0.0 : 0.5;
                double d2 = arg0.method_51448().m20() * d0;
                double d3 = arg0.method_51448().m21() * d0;
-               arg0.method_51448().translateLocal((float)((Math.round(d2 - VoidPredicate3) + VoidPredicate3 - d2) / d0), (float)((Math.round(d3 - VoidPredicate3) + VoidPredicate3 - d3) / d0));
+               arg0.method_51448().translateLocal((float)((Math.round(d2 - d4) + d4 - d2) / d0), (float)((Math.round(d3 - d4) + d4 - d3) / d0));
                if (arg9 != 0.0) {
                   arg0.method_51448().rotate((float)arg9);
                }
 
-               arg0.method_51448().scale((float)(1.0 / PDoubleOps));
+               arg0.method_51448().scale((float)(1.0 / d1));
                arg0.method_51448().translate(-crosshairpreview$type_y.Z / 2.0F, -crosshairpreview$type_y.n / 2.0F);
-               Obf_863015af(arg0, crosshairpreview$type_z.u, crosshairpreview$type_y, arg7, arg8);
+               TAsVoid(arg0, crosshairpreview$type_z.u, crosshairpreview$type_y, arg7, arg8);
             } finally {
                arg0.method_51448().popMatrix();
             }
@@ -118,7 +118,7 @@ public final class CrosshairPreview {
                arg3.height(),
                arg3.width(),
                arg3.height(),
-               AutoCloseableQg.iAsInt(arg5 | 16777215)
+               qg.iAsInt(arg5 | 16777215)
             );
          } finally {
             arg0.method_51448().popMatrix();
@@ -128,16 +128,16 @@ public final class CrosshairPreview {
 
    public static int hAsInt(CrosshairSettings.Type_i arg0, int arg1, boolean arg2) {
       double d0 = 2.0 * arg1 / Math.max(arg0.width(), arg0.height());
-      double PDoubleOps = arg2 ? Math.hypot(arg0.width(), arg0.height()) * d0 / 2.0 : arg1;
-      return (int)Math.ceil(PDoubleOps + 1.0);
+      double d1 = arg2 ? Math.hypot(arg0.width(), arg0.height()) * d0 / 2.0 : arg1;
+      return (int)Math.ceil(d1 + 1.0);
    }
 
-   private static void Obf_863015af(class_332 arg0, class_2960 arg1, CrosshairPreview.Type_y arg2, int arg3, boolean arg4) {
+   private static void TAsVoid(class_332 arg0, class_2960 arg1, CrosshairPreview.Type_y arg2, int arg3, boolean arg4) {
       if (arg4) {
-         arg0.method_25293(class_10799.field_56883, arg1, 0, 0, 0.0F, arg2.n, arg2.Z, arg2.n, arg2.Z, arg2.n, arg2.Z, arg2.n * 2, AutoCloseableQg.iAsInt(arg3 & 0xFF000000));
+         arg0.method_25293(class_10799.field_56883, arg1, 0, 0, 0.0F, arg2.n, arg2.Z, arg2.n, arg2.Z, arg2.n, arg2.Z, arg2.n * 2, qg.iAsInt(arg3 & 0xFF000000));
       }
 
-      arg0.method_25293(class_10799.field_56883, arg1, 0, 0, 0.0F, 0.0F, arg2.Z, arg2.n, arg2.Z, arg2.n, arg2.Z, arg2.n * 2, AutoCloseableQg.iAsInt(arg3));
+      arg0.method_25293(class_10799.field_56883, arg1, 0, 0, 0.0F, 0.0F, arg2.Z, arg2.n, arg2.Z, arg2.n, arg2.Z, arg2.n * 2, qg.iAsInt(arg3));
    }
 
    private static final class Type_y extends class_10537 {

@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class LivingEntityRendererGetMixColorMixin {
    @Inject(
       method = {"method_62484(Lnet/minecraft/class_10042;)I"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private void p(class_10042 arg1, CallbackInfoReturnable<Integer> arg2) {

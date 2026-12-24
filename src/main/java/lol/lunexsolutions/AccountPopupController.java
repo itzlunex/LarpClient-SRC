@@ -22,7 +22,7 @@ public final class AccountPopupController {
    private static final int L = 20;
    private final class_437 O;
    private final MicrosoftAccounts g = MicrosoftAccounts.INSTANCE;
-   private final W2 S = new W2(0.0);
+   private final w2 S = new w2(0.0);
    private final TextInputWidget k;
    private final TextInputWidget j;
    private final TextInputWidget Z;
@@ -47,9 +47,9 @@ public final class AccountPopupController {
    public AccountPopupController(class_437 arg1) {
       this.O = arg1;
       this.k = new TextInputWidget("Paste access token", var1x -> this.N = "", 8192).OAsQq().MAsQq(this::AAsVoid);
-      this.j = new TextInputWidget("Proxy host:port", this::lAsVoid, 300).MAsQq(this::Obf_863015af);
-      this.Z = new TextInputWidget("Username (optional)", var1x -> this.N = "", 255).MAsQq(this::Obf_863015af);
-      this.P = new TextInputWidget("Password (optional)", var1x -> this.N = "", 255).OAsQq().MAsQq(this::Obf_863015af);
+      this.j = new TextInputWidget("Proxy host:port", this::lAsVoid, 300).MAsQq(this::TAsVoid);
+      this.Z = new TextInputWidget("Username (optional)", var1x -> this.N = "", 255).MAsQq(this::TAsVoid);
+      this.P = new TextInputWidget("Password (optional)", var1x -> this.N = "", 255).OAsQq().MAsQq(this::TAsVoid);
    }
 
    public boolean yAsBoolean() {
@@ -268,7 +268,7 @@ public final class AccountPopupController {
       return arraylist;
    }
 
-   private List<AccountPopupController.Type_e> BlockPosListUtils(
+   private List<AccountPopupController.Type_e> CAsList(
       AccountPopupController.Type_w arg1, AccountPopupController.Type_m arg2, List<AccountPopupController.Type_y> arg3, int arg4
    ) {
       ArrayList arraylist = new ArrayList();
@@ -301,7 +301,7 @@ public final class AccountPopupController {
                      arraylist.add(
                         new AccountPopupController.Type_e(
                            new MenuLayout.Type_c(j - (accountpopupcontroller$type_y.saved() ? 124 : 56), menulayout$type_c2.y() + 4, 56, 24),
-                           i != 0 ? "Use" : "AuraEffectDispatcher",
+                           i != 0 ? "Use" : "Switch",
                            () -> {
                               if (i != 0) {
                                  if (accountpopupcontroller$type_y.id().equals(D)) {
@@ -401,7 +401,7 @@ public final class AccountPopupController {
             break;
          case TOKEN:
             List list3 = eAsList(menulayout$type_c, 3);
-            arraylist.add(new AccountPopupController.Type_e((MenuLayout.Type_c)list3.get(0), "Paste", this::XVoidOps, false, false, 0));
+            arraylist.add(new AccountPopupController.Type_e((MenuLayout.Type_c)list3.get(0), "Paste", this::XAsVoid, false, false, 0));
             arraylist.add(new AccountPopupController.Type_e((MenuLayout.Type_c)list3.get(1), "Sign in", this::AAsVoid, false, false, 0));
             arraylist.add(
                new AccountPopupController.Type_e(
@@ -422,7 +422,7 @@ public final class AccountPopupController {
             }
 
             List list8 = eAsList(menulayout$type_c, 2);
-            arraylist.add(new AccountPopupController.Type_e((MenuLayout.Type_c)list8.get(0), "Save and use", this::Obf_863015af, false, false, 0));
+            arraylist.add(new AccountPopupController.Type_e((MenuLayout.Type_c)list8.get(0), "Save and use", this::TAsVoid, false, false, 0));
             arraylist.add(
                new AccountPopupController.Type_e(
                   (MenuLayout.Type_c)list8.get(1), "Cancel", () -> this.bAsVoid(AccountPopupController.Type_s.PROXIES), false, false, 0
@@ -490,7 +490,7 @@ public final class AccountPopupController {
       AccountPopupController.Type_m accountpopupcontroller$type_m = this.BAsQ2_Type_m();
       if (TAsBoolean(accountpopupcontroller$type_m)) {
          List list = this.lAsList(
-            accountpopupcontroller$type_m, this.BlockPosListUtils(this.hAsQ2_Type_w(accountpopupcontroller$type_m, 0), accountpopupcontroller$type_m, List.of(), -1)
+            accountpopupcontroller$type_m, this.CAsList(this.hAsQ2_Type_w(accountpopupcontroller$type_m, 0), accountpopupcontroller$type_m, List.of(), -1)
          );
          this.A = list.indexOf(this.JAsList(accountpopupcontroller$type_m).getFirst());
          this.zAsVoid(list);
@@ -519,20 +519,20 @@ public final class AccountPopupController {
       }
    }
 
-   private void XVoidOps() {
+   private void XAsVoid() {
       String s = class_310.method_1551().field_1774.method_1460();
       this.k.W = "";
       this.k.y = true;
       this.k.HAsVoid(s);
       AccountPopupController.Type_m accountpopupcontroller$type_m = this.BAsQ2_Type_m();
       List list = this.lAsList(
-         accountpopupcontroller$type_m, this.BlockPosListUtils(this.hAsQ2_Type_w(accountpopupcontroller$type_m, 0), accountpopupcontroller$type_m, List.of(), -1)
+         accountpopupcontroller$type_m, this.CAsList(this.hAsQ2_Type_w(accountpopupcontroller$type_m, 0), accountpopupcontroller$type_m, List.of(), -1)
       );
       this.A = list.indexOf(this.k);
       this.zAsVoid(list);
    }
 
-   private void Obf_863015af() {
+   private void TAsVoid() {
       if (this.BAsQ2_Type_m() == AccountPopupController.Type_m.PROXY_FORM) {
          ProxyValidation proxyvalidation;
          try {
@@ -590,18 +590,18 @@ public final class AccountPopupController {
                }
             }
 
-            List<AccountPopupController.Type_e> list2 = this.BlockPosListUtils(accountpopupcontroller$type_w, accountpopupcontroller$type_m, list, i);
+            List<AccountPopupController.Type_e> list2 = this.CAsList(accountpopupcontroller$type_w, accountpopupcontroller$type_m, list, i);
             List list1 = TAsBoolean(accountpopupcontroller$type_m) ? this.lAsList(accountpopupcontroller$type_m, list2) : List.of();
             boolean flag1 = LunexSolutions.CAsLunexSolutions().fAsBo().yAsN7().Z;
             double d0 = flag1 ? this.S.bAsDouble(1.0, 140) : 1.0;
             MenuLayout.Type_c menulayout$type_c = accountpopupcontroller$type_w.panel();
             String s = this.eAsString(accountpopupcontroller$type_m);
             arg1.method_71048();
-            GuiDrawing.EmptyActionMarker(
-               arg1, menulayout$type_c.x(), menulayout$type_c.y(), menulayout$type_c.width(), menulayout$type_c.height(), 5, Obf_fb0f88b2.pAsInt(-99347436, d0)
+            GuiDrawing.CAsVoid(
+               arg1, menulayout$type_c.x(), menulayout$type_c.y(), menulayout$type_c.width(), menulayout$type_c.height(), 5, bg.pAsInt(-99347436, d0)
             );
             GuiDrawing.wAsVoid(
-               arg1, menulayout$type_c.x(), menulayout$type_c.y(), menulayout$type_c.width(), menulayout$type_c.height(), 5, Obf_fb0f88b2.pAsInt(-13290187, d0)
+               arg1, menulayout$type_c.x(), menulayout$type_c.y(), menulayout$type_c.width(), menulayout$type_c.height(), 5, bg.pAsInt(-13290187, d0)
             );
             arg1.method_44379(
                menulayout$type_c.x(),
@@ -619,14 +619,14 @@ public final class AccountPopupController {
                      int i1 = l1;
                      int j1 = l != 0 && list2.stream().anyMatch(var1x -> var1x.line() == i1) ? 1 : 0;
                      if (l != 0) {
-                        GuiDrawing.EmptyActionMarker(
+                        GuiDrawing.CAsVoid(
                            arg1,
                            menulayout$type_c1.x(),
                            menulayout$type_c1.y(),
                            menulayout$type_c1.width(),
                            menulayout$type_c1.height(),
                            3,
-                           Obf_fb0f88b2.pAsInt(-14342875, d0)
+                           bg.pAsInt(-14342875, d0)
                         );
                      }
 
@@ -647,16 +647,16 @@ public final class AccountPopupController {
                         TextDrawing.LAsString(accountpopupcontroller$type_y.name(), menulayout$type_c1.width() - k1),
                         menulayout$type_c1.x() + 8,
                         menulayout$type_c1.y() + 11,
-                        Obf_fb0f88b2.pAsInt(accountpopupcontroller$type_y.current() ? AutoCloseableResource.u : AutoCloseableResource.e, d0),
+                        bg.pAsInt(accountpopupcontroller$type_y.current() ? bd.u : bd.e, d0),
                         accountpopupcontroller$type_y.current() ? TextDrawing.Type_x.MEDIUM : TextDrawing.Type_x.REGULAR
                      );
                      if (!s1.isEmpty() && j1 == 0) {
-                        TextDrawing.EmptyActionMarker(
+                        TextDrawing.CAsVoid(
                            arg1,
                            s1,
                            menulayout$type_c1.x() + menulayout$type_c1.width() - 8 - TextDrawing.nAsInt(s1),
                            menulayout$type_c1.y() + 11,
-                           Obf_fb0f88b2.pAsInt("Expired".equals(s1) ? -24915 : AutoCloseableResource.W, d0)
+                           bg.pAsInt("Expired".equals(s1) ? -24915 : bd.W, d0)
                         );
                      }
                   }
@@ -665,8 +665,8 @@ public final class AccountPopupController {
                      int i2 = accountpopupcontroller$type_w.capacity() * 32;
                      int k2 = Math.max(8, i2 * accountpopupcontroller$type_w.capacity() / list.size());
                      int l2 = (i2 - k2) * this.a / (list.size() - accountpopupcontroller$type_w.capacity());
-                     GuiTextureDrawing.EmptyActionMarker(
-                        arg1, menulayout$type_c.x() + menulayout$type_c.width() - 3, menulayout$type_c.y() + 6 + l2, 1, k2, Obf_fb0f88b2.pAsInt(AutoCloseableResource.e, d0)
+                     GuiTextureDrawing.CAsVoid(
+                        arg1, menulayout$type_c.x() + menulayout$type_c.width() - 3, menulayout$type_c.y() + 6 + l2, 1, k2, bg.pAsInt(bd.e, d0)
                      );
                   }
 
@@ -678,25 +678,25 @@ public final class AccountPopupController {
                         accountpopupcontroller$type_w.footer().y() - accountpopupcontroller$type_w.statusHeight() + 1,
                         menulayout$type_c.width() - 20,
                         2,
-                        this.pAsBoolean(accountpopupcontroller$type_m) ? -24915 : AutoCloseableResource.W,
+                        this.pAsBoolean(accountpopupcontroller$type_m) ? -24915 : bd.W,
                         d0
                      );
                   }
 
-                  GuiTextureDrawing.EmptyActionMarker(
+                  GuiTextureDrawing.CAsVoid(
                      arg1,
                      menulayout$type_c.x() + 6,
                      accountpopupcontroller$type_w.footer().y() - 3,
                      menulayout$type_c.width() - 12,
                      1,
-                     Obf_fb0f88b2.pAsInt(-13619152, d0)
+                     bg.pAsInt(-13619152, d0)
                   );
                } else if (!TAsBoolean(accountpopupcontroller$type_m)) {
                   if (accountpopupcontroller$type_m == AccountPopupController.Type_m.CODE) {
-                     ZAsVoid(arg1, "Microsoft sign-in", menulayout$type_c.x() + 10, menulayout$type_c.y() + 12, menulayout$type_c.width() - 20, 1, AutoCloseableResource.u, d0);
-                     ZAsVoid(arg1, "microsoft.com/link", menulayout$type_c.x() + 10, menulayout$type_c.y() + 30, menulayout$type_c.width() - 20, 1, AutoCloseableResource.e, d0);
+                     ZAsVoid(arg1, "Microsoft sign-in", menulayout$type_c.x() + 10, menulayout$type_c.y() + 12, menulayout$type_c.width() - 20, 1, bd.u, d0);
+                     ZAsVoid(arg1, "microsoft.com/link", menulayout$type_c.x() + 10, menulayout$type_c.y() + 30, menulayout$type_c.width() - 20, 1, bd.e, d0);
                      TextDrawing.uAsVoid(
-                        arg1, this.g.code(), menulayout$type_c.x() + menulayout$type_c.width() / 2, menulayout$type_c.y() + 49, Obf_fb0f88b2.pAsInt(AutoCloseableResource.u, d0)
+                        arg1, this.g.code(), menulayout$type_c.x() + menulayout$type_c.width() / 2, menulayout$type_c.y() + 49, bg.pAsInt(bd.u, d0)
                      );
                      ZAsVoid(
                         arg1,
@@ -705,12 +705,12 @@ public final class AccountPopupController {
                         menulayout$type_c.y() + 69,
                         menulayout$type_c.width() - 20,
                         2,
-                        AutoCloseableResource.e,
+                        bd.e,
                         d0
                      );
                   } else if (accountpopupcontroller$type_m == AccountPopupController.Type_m.RESET) {
                      ZAsVoid(
-                        arg1, "Start a new saved list?", menulayout$type_c.x() + 10, menulayout$type_c.y() + 12, menulayout$type_c.width() - 20, 1, AutoCloseableResource.u, d0
+                        arg1, "Start a new saved list?", menulayout$type_c.x() + 10, menulayout$type_c.y() + 12, menulayout$type_c.width() - 20, 1, bd.u, d0
                      );
                      ZAsVoid(
                         arg1,
@@ -719,7 +719,7 @@ public final class AccountPopupController {
                         menulayout$type_c.y() + 34,
                         menulayout$type_c.width() - 20,
                         3,
-                        AutoCloseableResource.e,
+                        bd.e,
                         d0
                      );
                   } else {
@@ -738,7 +738,7 @@ public final class AccountPopupController {
                               )
                               / 10
                         ),
-                        this.g.error() ? -24915 : AutoCloseableResource.e,
+                        this.g.error() ? -24915 : bd.e,
                         d0
                      );
                   }
@@ -752,7 +752,7 @@ public final class AccountPopupController {
                      menulayout$type_c.y() + 10,
                      menulayout$type_c.width() - 20,
                      1,
-                     AutoCloseableResource.u,
+                     bd.u,
                      d0
                   );
                   if (k != 0) {
@@ -763,7 +763,7 @@ public final class AccountPopupController {
                         menulayout$type_c.y() + 24,
                         menulayout$type_c.width() - 20,
                         2,
-                        AutoCloseableResource.e,
+                        bd.e,
                         d0
                      );
                   }
@@ -782,18 +782,18 @@ public final class AccountPopupController {
                         accountpopupcontroller$type_w.footer().y() - 4 - 20,
                         menulayout$type_c.width() - 20,
                         2,
-                        this.pAsBoolean(accountpopupcontroller$type_m) ? -24915 : AutoCloseableResource.W,
+                        this.pAsBoolean(accountpopupcontroller$type_m) ? -24915 : bd.W,
                         d0
                      );
                   }
 
-                  GuiTextureDrawing.EmptyActionMarker(
+                  GuiTextureDrawing.CAsVoid(
                      arg1,
                      menulayout$type_c.x() + 6,
                      accountpopupcontroller$type_w.footer().y() - 3,
                      menulayout$type_c.width() - 12,
                      1,
-                     Obf_fb0f88b2.pAsInt(-13619152, d0)
+                     bg.pAsInt(-13619152, d0)
                   );
                }
 
@@ -803,20 +803,20 @@ public final class AccountPopupController {
                   int i3 = this.T && this.FAsBoolean(accountpopupcontroller$type_m, list2, list1, j2) ? 1 : 0;
                   int j3 = !this.T && WAsBoolean(menulayout$type_c2, arg2, arg3) ? 1 : 0;
                   if (accountpopupcontroller$type_e1.selected() || i3 != 0 || j3 != 0) {
-                     GuiDrawing.EmptyActionMarker(
+                     GuiDrawing.CAsVoid(
                         arg1,
                         menulayout$type_c2.x(),
                         menulayout$type_c2.y(),
                         menulayout$type_c2.width(),
                         menulayout$type_c2.height(),
                         3,
-                        Obf_fb0f88b2.pAsInt(accountpopupcontroller$type_e1.selected() ? -13882324 : -13421773, d0)
+                        bg.pAsInt(accountpopupcontroller$type_e1.selected() ? -13882324 : -13421773, d0)
                      );
                   }
 
                   if (i3 != 0) {
                      GuiDrawing.wAsVoid(
-                        arg1, menulayout$type_c2.x(), menulayout$type_c2.y(), menulayout$type_c2.width(), menulayout$type_c2.height(), 3, Obf_fb0f88b2.pAsInt(AutoCloseableResource.e, d0)
+                        arg1, menulayout$type_c2.x(), menulayout$type_c2.y(), menulayout$type_c2.width(), menulayout$type_c2.height(), 3, bg.pAsInt(bd.e, d0)
                      );
                   }
 
@@ -831,15 +831,15 @@ public final class AccountPopupController {
                            menulayout$type_c2.y() + (menulayout$type_c2.height() - 9.0F * f) / 2.0F
                         );
                      arg1.method_51448().scale(f, f);
-                     TextDrawing.EmptyActionMarker(
+                     TextDrawing.CAsVoid(
                         arg1,
                         accountpopupcontroller$type_e1.label(),
                         0,
                         0,
-                        Obf_fb0f88b2.pAsInt(
+                        bg.pAsInt(
                            accountpopupcontroller$type_e1.destructive()
                               ? -24915
-                              : (!accountpopupcontroller$type_e1.selected() && j3 == 0 && i3 == 0 ? AutoCloseableResource.e : AutoCloseableResource.u),
+                              : (!accountpopupcontroller$type_e1.selected() && j3 == 0 && i3 == 0 ? bd.e : bd.u),
                            d0
                         )
                      );
@@ -887,7 +887,7 @@ public final class AccountPopupController {
       List list = class_310.field_1772.method_1728(TextDrawing.ZAsText(arg1, TextDrawing.Type_x.REGULAR), arg4);
 
       for (int i = 0; i < Math.min(arg5, list.size()); i++) {
-         arg0.method_51430(class_310.field_1772, (class_5481)list.get(i), arg2, arg3 + i * 10, Obf_fb0f88b2.pAsInt(arg6, arg7), false);
+         arg0.method_51430(class_310.field_1772, (class_5481)list.get(i), arg2, arg3 + i * 10, bg.pAsInt(arg6, arg7), false);
       }
    }
 
@@ -915,7 +915,7 @@ public final class AccountPopupController {
                }
             }
 
-            List list1 = this.BlockPosListUtils(accountpopupcontroller$type_w, accountpopupcontroller$type_m, list, i);
+            List list1 = this.CAsList(accountpopupcontroller$type_w, accountpopupcontroller$type_m, list, i);
 
             for (Object _o : list1) {
                AccountPopupController.Type_e accountpopupcontroller$type_e = (AccountPopupController.Type_e)_o;
@@ -1010,7 +1010,7 @@ public final class AccountPopupController {
             if (JAsBoolean(accountpopupcontroller$type_m)) {
                this.B = Math.clamp((long)this.B, 0, list.size());
                int l = list.size() + 1;
-               int i1 = NAsInt(this.BlockPosListUtils(accountpopupcontroller$type_w, accountpopupcontroller$type_m, list, this.B), this.B);
+               int i1 = NAsInt(this.CAsList(accountpopupcontroller$type_w, accountpopupcontroller$type_m, list, this.B), this.B);
                if (i == 264 || i == 265) {
                   this.B = Math.floorMod(this.B + (i == 265 ? -1 : 1), l);
                   this.U = 0;
@@ -1029,7 +1029,7 @@ public final class AccountPopupController {
                   } else {
                      this.B = Math.floorMod(this.B - 1, l);
                      this.q = null;
-                     this.U = Math.max(0, NAsInt(this.BlockPosListUtils(accountpopupcontroller$type_w, accountpopupcontroller$type_m, list, this.B), this.B) - 1);
+                     this.U = Math.max(0, NAsInt(this.CAsList(accountpopupcontroller$type_w, accountpopupcontroller$type_m, list, this.B), this.B) - 1);
                   }
                } else if (i == 268) {
                   this.B = 0;
@@ -1055,7 +1055,7 @@ public final class AccountPopupController {
                   accountpopupcontroller$type_w = this.hAsQ2_Type_w(accountpopupcontroller$type_m, list.size());
                   int j1 = 0;
 
-                  for (Object _o : this.BlockPosListUtils(
+                  for (Object _o : this.CAsList(
                      accountpopupcontroller$type_w, accountpopupcontroller$type_m, list, this.B
                   )) {
                      AccountPopupController.Type_e accountpopupcontroller$type_e1 = (AccountPopupController.Type_e)_o;
@@ -1068,7 +1068,7 @@ public final class AccountPopupController {
 
                return true;
             } else {
-               List list1 = this.BlockPosListUtils(accountpopupcontroller$type_w, accountpopupcontroller$type_m, list, -1);
+               List list1 = this.CAsList(accountpopupcontroller$type_w, accountpopupcontroller$type_m, list, -1);
                if (TAsBoolean(accountpopupcontroller$type_m)) {
                   List list2 = this.lAsList(accountpopupcontroller$type_m, list1);
                   this.A = Math.clamp((long)this.A, 0, list2.size() - 1);

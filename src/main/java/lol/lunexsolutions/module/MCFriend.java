@@ -1,5 +1,6 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.class_1657;
@@ -18,21 +19,21 @@ public class MCFriend extends Module {
 
    @Override
    public void onTick() {
-      if (true && this.isInGame()) {
-         long i = Lunexheadles.method_22683().method_4490();
-         int j = ((GLFW.glfwGetMouseButton(i, 2)) != (1) ? 1 : 0) == 0 ? 1 : 0;
-         if (!((j) ? 1 : 0) == 0 && ((this.x) ? 1 : 0) == 0 && Lunexheadles.field_1755 == null) {
-            class_239 class_239 = Lunexheadles.field_1765;
-            if (!((class_239 instanceof class_3966) ? 1 : 0) == 0) {
+      if (RecoveredRuntimeOperations.m2(487) == 716419153 && this.isInGame()) {
+         long i = mc.method_22683().method_4490();
+         int j = RecoveredRuntimeOperations.m4(GLFW.glfwGetMouseButton(i, 2), 1, 1638644616) == 0 ? 1 : 0;
+         if (RecoveredRuntimeOperations.m4(j, 0, 1313242666) == 0 && RecoveredRuntimeOperations.m4(this.x, 0, 1636300950) == 0 && mc.field_1755 == null) {
+            class_239 class_239 = mc.field_1765;
+            if (RecoveredRuntimeOperations.m4(class_239 instanceof class_3966, 0, 387173579) == 0) {
                class_3966 class_3966 = (class_3966)class_239;
                if (class_3966.method_17782() instanceof class_1657 class_1657) {
                   String s = class_1657.method_5477().getString();
                   if (this.Q.contains(s)) {
                      this.Q.remove(s);
-                     Lunexheadles.field_1724.method_7353(class_2561.method_43470("§8[§d§lLunex§8] §cRemoved friend: §f" + s), true);
+                     mc.field_1724.method_7353(class_2561.method_43470("§8[§d§lLunex§8] §cRemoved friend: §f" + s), true);
                   } else {
                      this.Q.add(s);
-                     Lunexheadles.field_1724.method_7353(class_2561.method_43470("§8[§d§lLunex§8] §aAdded friend: §f" + s), true);
+                     mc.field_1724.method_7353(class_2561.method_43470("§8[§d§lLunex§8] §aAdded friend: §f" + s), true);
                   }
                }
             }

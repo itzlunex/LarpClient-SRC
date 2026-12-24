@@ -1,8 +1,8 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.Lunexheadles;
-import lol.lunexsolutions.Mj;
-import lol.lunexsolutions.LunexmarkSkinInfo;
+import lol.lunexsolutions.mc;
+import lol.lunexsolutions.mj;
+import lol.lunexsolutions.xk;
 import net.minecraft.class_10055;
 import net.minecraft.class_591;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin({class_591.class})
-public abstract class PlayerEntityModelMixin implements LunexmarkSkinInfo {
+public abstract class PlayerEntityModelMixin implements xk {
    private static final String E = "setupAnim(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)V";
    @Unique
    private boolean r;
@@ -26,7 +26,7 @@ public abstract class PlayerEntityModelMixin implements LunexmarkSkinInfo {
 
    @Inject(
       method = {"method_62110(Lnet/minecraft/class_10055;)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void f(class_10055 arg1, CallbackInfo arg2) {
       if (this.w) {
@@ -37,11 +37,11 @@ public abstract class PlayerEntityModelMixin implements LunexmarkSkinInfo {
 
    @Inject(
       method = {"method_62110(Lnet/minecraft/class_10055;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void h(class_10055 arg1, CallbackInfo arg2) {
-      Lunexheadles Lunexheadles = (Lunexheadles)arg1;
-      if (Mj.gAsBoolean((class_591)(Object)this, this.r, Lunexheadles.lunex$headless(), Lunexheadles.lunex$korblox())) {
+      mc mc = (mc)arg1;
+      if (mj.gAsBoolean((class_591)(Object)this, this.r, mc.lunex$headless(), mc.lunex$korblox())) {
          this.w = true;
       }
    }

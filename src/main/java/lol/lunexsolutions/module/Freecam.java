@@ -1,12 +1,14 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.obf.q240a4660874b1b31.ClientPlayNetworkHandlerAccessor;
 import lol.lunexsolutions.obf.q240a4660874b1b31.WorldRendererAccessor;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.KeybindNames;
 import lol.lunexsolutions.SessionManager;
-import lol.lunexsolutions.MovementInputVec;
-import lol.lunexsolutions.AuraCombatState;
+import lol.lunexsolutions.ot;
+import lol.lunexsolutions.p5;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.class_10185;
@@ -39,11 +41,11 @@ public class Freecam extends Module {
    private final ModeSetting H = this.addSetting(
       new ModeSetting("Activation", "Toggle the module key or keep it held to use Freecam", "Toggle", "Toggle", "Hold")
    );
-   private final MovementInputVec M = new MovementInputVec();
+   private final ot M = new ot();
    private static Freecam E;
    private class_746 B;
    private class_638 A;
-   private MovementInputVec.Type_s K;
+   private ot.Type_s K;
    private boolean g;
    private boolean Q;
    private boolean P;
@@ -65,7 +67,7 @@ public class Freecam extends Module {
       this.C.onChanged(arg1 -> this.M.sAsVoid());
       this.i.onChanged(arg1 -> {
          if (!arg1) {
-            this.M.EmptyActionMarker();
+            this.M.CAsVoid();
          }
       });
       this.H.onChanged(arg1 -> {
@@ -84,7 +86,7 @@ public class Freecam extends Module {
    }
 
    public boolean IAsBoolean() {
-      if (!this.isEnabled() || false) {
+      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(476) != 97848165) {
          return false;
       } else if (this.eAsBoolean() && this.OAsBoolean()) {
          this.P = true;
@@ -117,7 +119,7 @@ public class Freecam extends Module {
       }
    }
 
-   public static void XVoidOps() {
+   public static void XAsVoid() {
       Freecam freecam = E;
       if (freecam != null && freecam.eAsBoolean() && freecam.isEnabled()) {
          class_310 class_310 = getMc();
@@ -147,18 +149,18 @@ public class Freecam extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(477) != 625798345) {
+         throw new AuthorizationChangedException();
       } else {
          class_310 class_310 = getMc();
          this.B = class_310.field_1724;
          this.A = class_310.field_1687;
-         AuraCombatState.jAsVoid(AuraCombatState.Type_u.FREECAM);
-         this.M.PlayerActionHandler(MovementInputVec.tAsPlayerInput(xAsPlayerInput(), this.B.field_3913.field_54155), this.B.method_5715(), this.i.getValue());
-         this.TextStyleHelper(true);
+         p5.jAsVoid(p5.Type_u.FREECAM);
+         this.M.OAsVoid(ot.tAsPlayerInput(xAsPlayerInput(), this.B.field_3913.field_54155), this.B.method_5715(), this.i.getValue());
+         this.SAsVoid(true);
          this.VAsVoid();
          this.mAsVoid();
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "Freecam",
             "Detached camera acquired; activation={}, speed={}, smooth={}, carry={}, body keys={}",
             this.H.getValue(),
@@ -167,7 +169,7 @@ public class Freecam extends Module {
             this.i.getValue(),
             this.T.getValue()
          );
-         ClientLog.XVoidOps("Freecam", "Terrain visibility starts from loaded columns in view, including across unloaded camera chunks");
+         ClientLog.XAsVoid("Freecam", "Terrain visibility starts from loaded columns in view, including across unloaded camera chunks");
       }
    }
 
@@ -196,43 +198,43 @@ public class Freecam extends Module {
          this.A = null;
          this.K = null;
          this.M.DAsVoid();
-         AuraCombatState.GenericVoidOps(AuraCombatState.Type_u.FREECAM);
+         p5.GAsVoid(p5.Type_u.FREECAM);
          if (class_310.field_1687 != null) {
-            ((WorldRendererAccessor)class_310.field_1769).occlusionGraph().method_52817();
+            ((WorldRendererAccessor)class_310.field_1769).lunexOcclusionGraph().method_52817();
          }
 
-         ClientLog.GenericVoidOps("Freecam", "Released camera, body input and chunk view");
+         ClientLog.GAsVoid("Freecam", "Released camera, body input and chunk view");
       }
    }
 
    @Override
    public void onTick() {
-      if (true) {
-         XVoidOps();
+      if (RecoveredRuntimeOperations.m2(478) == 1521808251) {
+         XAsVoid();
          if (this.isRuntimeActive()) {
-            AuraCombatState.jAsVoid(AuraCombatState.Type_u.FREECAM);
-            this.TextStyleHelper(false);
+            p5.jAsVoid(p5.Type_u.FREECAM);
+            this.SAsVoid(false);
             this.VAsVoid();
-            AuraCombatState.DAsVoid(this.M.bAsDouble(this.C.getValue(), this.t.getValue()), this.d.getValue(), this.F.getValue());
+            p5.DAsVoid(this.M.bAsDouble(this.C.getValue(), this.t.getValue()), this.d.getValue(), this.F.getValue());
             this.mAsVoid();
          }
       }
    }
 
    public static boolean yAsBoolean() {
-      return E != null && PetAnimationController.isEnabled() && true ? AuraCombatState.oAsBoolean() : false;
+      return E != null && E.isEnabled() && RecoveredRuntimeOperations.m2(479) == 15618984 ? p5.oAsBoolean() : false;
    }
 
    public static boolean bAsBoolean() {
-      return E != null && PetAnimationController.isEnabled() && true ? E != null && E.q.getValue() : false;
+      return E != null && E.isEnabled() && RecoveredRuntimeOperations.m2(480) == 1148369412 ? E != null && E.q.getValue() : false;
    }
 
    public static boolean oAsBoolean() {
-      return E != null && PetAnimationController.isEnabled() && true ? E != null && E.V.getValue() : false;
+      return E != null && E.isEnabled() && RecoveredRuntimeOperations.m2(481) == 985539093 ? E != null && E.V.getValue() : false;
    }
 
    public static class_10185 yAsPlayerInput(class_10185 arg0) {
-      if (E != null && PetAnimationController.isEnabled() && true) {
+      if (E != null && E.isEnabled() && RecoveredRuntimeOperations.m2(482) == 1373777572) {
          Freecam freecam = E;
          class_310 class_310 = net.minecraft.class_310.method_1551();
          return freecam != null && class_310.field_1755 == null && class_310.method_1569()
@@ -256,11 +258,11 @@ public class Freecam extends Module {
       );
    }
 
-   private void TextStyleHelper(boolean arg1) {
+   private void SAsVoid(boolean arg1) {
       if (this.B != null) {
          this.M
             .jAsVoid(
-               MovementInputVec.tAsPlayerInput(xAsPlayerInput(), this.B.field_3913.field_54155),
+               ot.tAsPlayerInput(xAsPlayerInput(), this.B.field_3913.field_54155),
                this.i.getValue(),
                this.T.getValue(),
                this.B.method_5715(),
@@ -283,7 +285,7 @@ public class Freecam extends Module {
       }
    }
 
-   public static void QuaternionDoubleMath() {
+   public static void BAsVoid() {
       if (E != null) {
          E.g = false;
       }
@@ -292,27 +294,27 @@ public class Freecam extends Module {
    private void mAsVoid() {
       if (this.A != null && this.B != null) {
          class_1923 class_1923 = this.B.method_31476();
-         MovementInputVec.Type_s MovementInputVec$type_s = MovementInputVec.yAsOt_Type_s(AuraCombatState.dAsVec3d(1.0F), class_1923.field_9181, class_1923.field_9180, this.Y.getValue().intValue(), this.GAsInt());
+         ot.Type_s ot$type_s = ot.yAsOt_Type_s(p5.dAsVec3d(1.0F), class_1923.field_9181, class_1923.field_9180, this.Y.getValue().intValue(), this.GAsInt());
          class_631 class_631 = this.A.method_2935();
-         class_631.method_20317(MovementInputVec$type_s.x(), MovementInputVec$type_s.z());
-         class_631.method_20180(MovementInputVec$type_s.radius());
-         if (!MovementInputVec$type_s.equals(this.K)) {
-            ((WorldRendererAccessor)getMc().field_1769).occlusionGraph().method_52817();
-            this.K = MovementInputVec$type_s;
+         class_631.method_20317(ot$type_s.x(), ot$type_s.z());
+         class_631.method_20180(ot$type_s.radius());
+         if (!ot$type_s.equals(this.K)) {
+            ((WorldRendererAccessor)getMc().field_1769).lunexOcclusionGraph().method_52817();
+            this.K = ot$type_s;
          }
       }
    }
 
    private int GAsInt() {
-      return this.B == null ? getMc().field_1690.method_38521() : ((ClientPlayNetworkHandlerAccessor)this.B.field_3944).serverChunkRadius();
+      return this.B == null ? getMc().field_1690.method_38521() : ((ClientPlayNetworkHandlerAccessor)this.B.field_3944).lunexServerChunkRadius();
    }
 
    public static boolean QAsBoolean(double arg0) {
-      if (E != null && PetAnimationController.isEnabled() && true) {
+      if (E != null && E.isEnabled() && RecoveredRuntimeOperations.m2(483) == 2126193865) {
          Freecam freecam = E;
          class_310 class_310 = net.minecraft.class_310.method_1551();
          if (freecam != null
-            && AuraCombatState.oAsBoolean()
+            && p5.oAsBoolean()
             && freecam.x.getValue()
             && class_310.field_1755 == null
             && class_310.method_18506() == null
@@ -324,7 +326,7 @@ public class Freecam extends Module {
                   freecam.C.setClampedValue(freecam.C.getValue() * (arg0 > 0.0 ? 1.2 : 0.8333333333333334));
                }
 
-               ClientLog.XVoidOps("Freecam", "Wheel camera speed={}", freecam.M.bAsDouble(freecam.C.getValue(), freecam.t.getValue()));
+               ClientLog.XAsVoid("Freecam", "Wheel camera speed={}", freecam.M.bAsDouble(freecam.C.getValue(), freecam.t.getValue()));
                return true;
             }
          } else {

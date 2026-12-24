@@ -21,7 +21,7 @@ public abstract class AbstractBlockRenderContextMixin {
       method = {"shouldDrawSide"},
       require = 0,
       remap = false,
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          ordinal = 0,
          target = "Lnet/minecraft/class_2680;method_26173(Lnet/minecraft/class_2350;)Lnet/minecraft/class_265;",

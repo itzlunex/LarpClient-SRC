@@ -1,6 +1,6 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.AuraCombatState;
+import lol.lunexsolutions.p5;
 import lol.lunexsolutions.module.CustomCrosshair;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.class_329;
@@ -15,18 +15,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class InGameHudMixin {
    @ModifyExpressionValue(
       method = {"method_1736(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_5498;method_31034()Z"
       )}
    )
    private boolean J(boolean arg1) {
-      return AuraCombatState.oAsBoolean() || arg1;
+      return p5.oAsBoolean() || arg1;
    }
 
    @Inject(
       method = {"method_1736(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void Z(class_332 arg1, class_9779 arg2, CallbackInfo arg3) {

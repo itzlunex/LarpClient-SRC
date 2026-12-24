@@ -1,8 +1,9 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.HandEffectRenderer;
-import lol.lunexsolutions.AutoCloseableResource;
-import lol.lunexsolutions.JDoubleOps;
+import lol.lunexsolutions.bd;
+import lol.lunexsolutions.mb;
 import java.awt.Color;
 import java.util.List;
 import java.util.Locale;
@@ -41,8 +42,8 @@ public final class EchoHand extends Module {
       this.I.visibleWhen(this::oAsBoolean);
       this.p.visibleWhen(() -> this.oAsBoolean() && this.I.getValue().equals("Custom"));
       this.D.visibleWhen(this::oAsBoolean);
-      this.L.onChanged(arg0 -> HandEffectRenderer.RenderKStage());
-      this.t.onChanged(arg0 -> HandEffectRenderer.RenderKStage());
+      this.L.onChanged(arg0 -> HandEffectRenderer.KAsVoid());
+      this.t.onChanged(arg0 -> HandEffectRenderer.KAsVoid());
    }
 
    private NumberSetting qAsNumberSetting(String arg1, double arg2, double arg4, double arg6, double arg8, boolean arg10) {
@@ -83,8 +84,8 @@ public final class EchoHand extends Module {
          String s = this.I.getValue();
 
          return switch (s) {
-            case "Client" -> -436207616 | AutoCloseableResource.w & 16777215;
-            case "Rainbow" -> -436207616 | Color.HSBtoRGB((float)(JDoubleOps.RDoubleOps() / 4.0 % 1.0), 0.72F, 1.0F) & 16777215;
+            case "Client" -> -436207616 | bd.w & 16777215;
+            case "Rainbow" -> -436207616 | Color.HSBtoRGB((float)(mb.RAsDouble() / 4.0 % 1.0), 0.72F, 1.0F) & 16777215;
             default -> this.p.getValue();
          };
       }
@@ -92,12 +93,12 @@ public final class EchoHand extends Module {
 
    @Override
    public void onDisable() {
-      HandEffectRenderer.RenderKStage();
+      HandEffectRenderer.KAsVoid();
    }
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(269) == 697248471) {
          HandEffectRenderer.hAsVoid();
       }
    }

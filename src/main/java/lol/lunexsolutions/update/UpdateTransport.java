@@ -34,8 +34,8 @@ final class UpdateTransport implements AutoCloseable {
    static final URI ORIGIN = URI.create("https://lunexsolutions.com");
    private final URI origin;
    private final UpdateTransport.Signer signer;
-   private final ExecutorService network = Executors.newFixedThreadPool(2, UpdateService.threads("lunex-update-http"));
-   private final ScheduledExecutorService deadlines = Executors.newSingleThreadScheduledExecutor(UpdateService.threads("lunex-update-deadline"));
+   private final ExecutorService network = Executors.newFixedThreadPool(2, UpdateService.threads("larp-update-http"));
+   private final ScheduledExecutorService deadlines = Executors.newSingleThreadScheduledExecutor(UpdateService.threads("larp-update-deadline"));
    private final HttpClient http;
 
    UpdateTransport(UpdateTransport.Signer arg1) {
@@ -157,7 +157,7 @@ final class UpdateTransport implements AutoCloseable {
                throw new IOException(
                   i != 401 && i != 403
                      ? (i == 429 ? "Update service is busy. Try again later" : "Update server returned HTTP " + i)
-                     : "Sign in with an active lunex license to download this update"
+                     : "Sign in with an active Larp license to download this update"
                );
             }
 

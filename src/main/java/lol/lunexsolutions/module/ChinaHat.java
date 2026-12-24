@@ -1,6 +1,8 @@
 package lol.lunexsolutions.module;
 
 import com.google.gson.JsonObject;
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ChinaHatFireRenderer;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.CosmeticSubmissionHandler;
@@ -8,10 +10,10 @@ import lol.lunexsolutions.EffectDrawBuffers;
 import lol.lunexsolutions.EffectGeometryRenderer;
 import lol.lunexsolutions.HatMeshLoader;
 import lol.lunexsolutions.HornsMeshRenderer;
-import lol.lunexsolutions.AutoCloseableResource;
-import lol.lunexsolutions.Obf_fb0f88b2;
-import lol.lunexsolutions.JDoubleOps;
-import lol.lunexsolutions.ParticleEmitterConfig;
+import lol.lunexsolutions.bd;
+import lol.lunexsolutions.bg;
+import lol.lunexsolutions.mb;
+import lol.lunexsolutions.x4;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -112,11 +114,11 @@ public final class ChinaHat extends Module {
    }
 
    private ChinaHat.Type_y FAsChinaHat_Type_y() {
-      int i = this.t.getValue() ? AutoCloseableResource.w : this.w.getValue();
+      int i = this.t.getValue() ? bd.w : this.w.getValue();
       return new ChinaHat.Type_y(
-         this.U.getValue() ? AutoCloseableResource.Q : this.u.getValue(),
+         this.U.getValue() ? bd.Q : this.u.getValue(),
          i,
-         this.t.getValue() ? HornsMeshRenderer.lAsInt(AutoCloseableResource.w) : this.X.getValue(),
+         this.t.getValue() ? HornsMeshRenderer.lAsInt(bd.w) : this.X.getValue(),
          this.p.getValue(),
          this.L.getValue()
       );
@@ -136,10 +138,10 @@ public final class ChinaHat extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(281) != 817437973) {
+         throw new AuthorizationChangedException();
       } else {
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "ChinaHat", "Cosmetic enabled; mode={}, cached geometry, depth tested; Kippah, Crown, Halo and Horns follow vanilla head pose", this.g.getValue()
          );
       }
@@ -149,8 +151,8 @@ public final class ChinaHat extends Module {
       JsonObject jsonobject = new JsonObject();
       jsonobject.addProperty("version", 1);
       jsonobject.addProperty("enabled", this.isOperational() && this.g.pAsBoolean("Cone"));
-      jsonobject.addProperty("top", this.x.getValue() ? AutoCloseableResource.w : this.I.getValue());
-      jsonobject.addProperty("rim", this.x.getValue() ? AutoCloseableResource.Q : this.P.getValue());
+      jsonobject.addProperty("top", this.x.getValue() ? bd.w : this.I.getValue());
+      jsonobject.addProperty("rim", this.x.getValue() ? bd.Q : this.P.getValue());
       jsonobject.addProperty("radius", this.Q.getValue());
       jsonobject.addProperty("height", this.o.getValue());
       jsonobject.addProperty("offset", this.R.getValue());
@@ -160,14 +162,14 @@ public final class ChinaHat extends Module {
    }
 
    public ChinaHat.Type_a VAsChinaHat_Type_a() {
-      if (!this.isEnabled() || false) {
+      if (!this.isEnabled() || RecoveredRuntimeOperations.m2(282) != 87034598) {
          return null;
       } else if (!this.isOperational() || !this.z.getValue()) {
          return null;
       } else if (this.gAsBoolean()) {
          double d2 = this.e.getValue();
-         double PDoubleOps = (0.23999999463558197 + ChinaHatFireRenderer.NAsDouble(1.0, this.L.getValue()) * this.p.getValue()) * d2;
-         return new ChinaHat.Type_a(false, d2, Math.max(HornsMeshRenderer.XAsDouble(d2), PDoubleOps), 0.0, -1, 0, false, null, this.FAsChinaHat_Type_y());
+         double d1 = (0.23999999463558197 + ChinaHatFireRenderer.NAsDouble(1.0, this.L.getValue()) * this.p.getValue()) * d2;
+         return new ChinaHat.Type_a(false, d2, Math.max(HornsMeshRenderer.XAsDouble(d2), d1), 0.0, -1, 0, false, null, this.FAsChinaHat_Type_y());
       } else {
          HatMeshLoader.Type_l hatmeshloader$type_l = this.OAsNu_Type_l();
          if (hatmeshloader$type_l != null) {
@@ -176,7 +178,7 @@ public final class ChinaHat extends Module {
                this.e.getValue(),
                HatMeshLoader.LAsDouble(hatmeshloader$type_l, this.e.getValue()),
                0.0,
-               Obf_fb0f88b2.Obf_fb0f88b2(16777215, this.C.getValue()),
+               bg.XAsInt(16777215, this.C.getValue()),
                0,
                false,
                hatmeshloader$type_l
@@ -189,8 +191,8 @@ public final class ChinaHat extends Module {
                   this.T.getValue(),
                   this.j.getValue(),
                   this.E.getValue(),
-                  Obf_fb0f88b2.Obf_fb0f88b2(this.Y.getValue(), d0),
-                  Obf_fb0f88b2.Obf_fb0f88b2(this.D.getValue(), d0),
+                  bg.XAsInt(this.Y.getValue(), d0),
+                  bg.XAsInt(this.D.getValue(), d0),
                   this.G.getValue()
                )
                : new ChinaHat.Type_a(
@@ -198,8 +200,8 @@ public final class ChinaHat extends Module {
                   this.Q.getValue(),
                   this.o.getValue(),
                   this.R.getValue(),
-                  Obf_fb0f88b2.Obf_fb0f88b2(this.x.getValue() ? AutoCloseableResource.w : this.I.getValue(), d0),
-                  Obf_fb0f88b2.Obf_fb0f88b2(this.x.getValue() ? AutoCloseableResource.Q : this.P.getValue(), d0),
+                  bg.XAsInt(this.x.getValue() ? bd.w : this.I.getValue(), d0),
+                  bg.XAsInt(this.x.getValue() ? bd.Q : this.P.getValue(), d0),
                   this.G.getValue()
                );
          }
@@ -226,9 +228,9 @@ public final class ChinaHat extends Module {
       this.c = -1L;
    }
 
-   public void PlayerActionHandler(float arg1) {
-      if (this.isEnabled() && true) {
-         if (this.y != null && this.y != Lunexheadles.field_1687) {
+   public void OAsVoid(float arg1) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(283) == 1793692195) {
+         if (this.y != null && this.y != mc.field_1687) {
             this.K.clear();
          }
 
@@ -247,15 +249,15 @@ public final class ChinaHat extends Module {
             ChinaHat.Type_y chinahat$type_y = hornsmeshrenderer$type_s == null ? null : this.FAsChinaHat_Type_y();
             int i = 0;
 
-            for (class_742 class_742 : Lunexheadles.field_1687.method_18456()) {
+            for (class_742 class_742 : mc.field_1687.method_18456()) {
                if ((
-                     class_742 == Lunexheadles.field_1724
-                        ? this.isOperational() && this.z.getValue() && !Lunexheadles.field_1690.method_31044().method_31034()
+                     class_742 == mc.field_1724
+                        ? this.isOperational() && this.z.getValue() && !mc.field_1690.method_31044().method_31034()
                         : this.isOperational() && this.l.getValue()
                   )
                   && jsonobject.get("enabled").getAsBoolean()) {
-                  int j = Obf_fb0f88b2.Obf_fb0f88b2(jsonobject.get("top").getAsInt(), jsonobject.get("opacity").getAsDouble());
-                  int k = Obf_fb0f88b2.Obf_fb0f88b2(jsonobject.get("rim").getAsInt(), jsonobject.get("opacity").getAsDouble());
+                  int j = bg.XAsInt(jsonobject.get("top").getAsInt(), jsonobject.get("opacity").getAsDouble());
+                  int k = bg.XAsInt(jsonobject.get("rim").getAsInt(), jsonobject.get("opacity").getAsDouble());
                   if (class_742.method_5805()
                      && !class_742.method_5767()
                      && !class_742.method_7325()
@@ -263,9 +265,9 @@ public final class ChinaHat extends Module {
                      && !class_742.method_6128()
                      && !class_742.method_20448()
                      && !class_742.method_6113()
-                     && !(class_742.method_5858(Lunexheadles.field_1724) > 2304.0)) {
+                     && !(class_742.method_5858(mc.field_1724) > 2304.0)) {
                      if (this.gAsBoolean()) {
-                        if (hornsmeshrenderer$type_s != null && (class_742 == Lunexheadles.field_1724 || i++ < 16)) {
+                        if (hornsmeshrenderer$type_s != null && (class_742 == mc.field_1724 || i++ < 16)) {
                            ChinaHatFireRenderer chinahatfirerenderer = this.K
                               .computeIfAbsent(class_742.method_5628(), arg0 -> new ChinaHatFireRenderer(arg0.intValue()));
                            arraylist.add(
@@ -286,7 +288,7 @@ public final class ChinaHat extends Module {
                            );
                         }
                      } else if (hatmeshloader$type_l != null) {
-                        if (class_742 == Lunexheadles.field_1724 || i++ < 16) {
+                        if (class_742 == mc.field_1724 || i++ < 16) {
                            arraylist.add(
                               new ChinaHat.Type_k(
                                  false,
@@ -295,7 +297,7 @@ public final class ChinaHat extends Module {
                                  this.e.getValue(),
                                  0.0,
                                  0.0,
-                                 Obf_fb0f88b2.Obf_fb0f88b2(16777215, this.C.getValue()),
+                                 bg.XAsInt(16777215, this.C.getValue()),
                                  0,
                                  false,
                                  hatmeshloader$type_l,
@@ -305,7 +307,7 @@ public final class ChinaHat extends Module {
                            );
                         }
                      } else if (flag) {
-                        if (class_742 == Lunexheadles.field_1724 || i++ < 16) {
+                        if (class_742 == mc.field_1724 || i++ < 16) {
                            double d0 = this.J.getValue();
                            arraylist.add(
                               new ChinaHat.Type_k(
@@ -315,8 +317,8 @@ public final class ChinaHat extends Module {
                                  this.T.getValue(),
                                  this.j.getValue(),
                                  this.E.getValue(),
-                                 Obf_fb0f88b2.Obf_fb0f88b2(this.Y.getValue(), d0),
-                                 Obf_fb0f88b2.Obf_fb0f88b2(this.D.getValue(), d0),
+                                 bg.XAsInt(this.Y.getValue(), d0),
+                                 bg.XAsInt(this.D.getValue(), d0),
                                  this.G.getValue()
                               )
                            );
@@ -342,7 +344,7 @@ public final class ChinaHat extends Module {
                }
             }
 
-            this.y = Lunexheadles.field_1687;
+            this.y = mc.field_1687;
             this.f = List.copyOf(arraylist);
             this.K.values().removeIf(var1x -> arraylist.stream().noneMatch(var1xxx -> var1xxx.fire == var1x));
          }
@@ -350,18 +352,18 @@ public final class ChinaHat extends Module {
    }
 
    public void LAsVoid(EffectGeometryRenderer arg1, float arg2) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(284) == 1404292797) {
          this.A++;
-         if (this.y == Lunexheadles.field_1687) {
-            arg1.blend(ParticleEmitterConfig.Type_g.ALPHA);
-            double d0 = JDoubleOps.RDoubleOps();
-            byte AuraEffectDispatcher = 0;
+         if (this.y == mc.field_1687) {
+            arg1.blend(x4.Type_g.ALPHA);
+            double d0 = mb.RAsDouble();
+            byte b0 = 0;
 
             for (ChinaHat.Type_k chinahat$type_k : this.f) {
                if (chinahat$type_k.horns != null) {
-                  if (AuraEffectDispatcher != 0
+                  if (b0 != 0
                      || (
-                           AuraEffectDispatcher = (byte)(
+                           b0 = (byte)(
                               HornsMeshRenderer.XAsBoolean(chinahat$type_k.horns.horn(), chinahat$type_k.horns.fire(), chinahat$type_k.horns.core()) ? 1 : 0
                            )
                         )
@@ -419,11 +421,11 @@ public final class ChinaHat extends Module {
    }
 
    public boolean jAsBoolean() {
-      return this.isEnabled() && true ? this.isOperational() && this.y == Lunexheadles.field_1687 && this.c == this.A : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(285) == 128554034 ? this.isOperational() && this.y == mc.field_1687 && this.c == this.A : false;
    }
 
    public void QAsVoid(EffectGeometryRenderer arg1, EffectDrawBuffers arg2) {
-      if (this.isEnabled() && true && this.jAsBoolean()) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(286) == 496106894 && this.jAsBoolean()) {
          for (ChinaHat.Type_k chinahat$type_k : this.f) {
             if (chinahat$type_k.fire != null && chinahat$type_k.fire.q == this.A) {
                arg1.ZAsVoid(chinahat$type_k.fire.M, chinahat$type_k.radius);
@@ -436,7 +438,7 @@ public final class ChinaHat extends Module {
             }
          }
 
-         arg2.EmptyActionMarker();
+         arg2.CAsVoid();
       }
    }
 

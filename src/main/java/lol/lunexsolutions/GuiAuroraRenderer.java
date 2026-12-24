@@ -68,9 +68,9 @@ public final class GuiAuroraRenderer {
                if (R == null || R.field_1482 != i || R.field_1481 != j) {
                   gAsVoid();
                   WorldLabelLayout.DAsVoid(GuiAuroraRenderer.i);
-                  R = new class_6367("lunex ClickGUI aurora", i, j, false);
-                  l = RenderSystem.getDevice().createBuffer(() -> "lunex aurora parameters", 136, 112L);
-                  ClientLog.XVoidOps("GUI", "Aurora backdrop target {}x{}", i, j);
+                  R = new class_6367("Larp ClickGUI aurora", i, j, false);
+                  l = RenderSystem.getDevice().createBuffer(() -> "Larp aurora parameters", 136, 112L);
+                  ClientLog.XAsVoid("GUI", "Aurora backdrop target {}x{}", i, j);
                }
 
                long k = System.nanoTime();
@@ -86,7 +86,7 @@ public final class GuiAuroraRenderer {
                         std140builder.putVec4(vector4f);
                      }
 
-                     commandencoder.writeToBuffer(JumpFX.slice(), std140builder.get());
+                     commandencoder.writeToBuffer(l.slice(), std140builder.get());
                   } catch (Throwable throwable3) {
                      if (memorystack != null) {
                         try {
@@ -103,11 +103,11 @@ public final class GuiAuroraRenderer {
                      memorystack.close();
                   }
 
-                  RenderPass renderpass = commandencoder.createRenderPass(() -> "lunex ClickGUI aurora", R.method_71639(), OptionalInt.empty());
+                  RenderPass renderpass = commandencoder.createRenderPass(() -> "Larp ClickGUI aurora", R.method_71639(), OptionalInt.empty());
 
                   try {
                      renderpass.setPipeline(GuiAuroraRenderer.i);
-                     renderpass.setUniform("AuroraParameters", JumpFX.slice());
+                     renderpass.setUniform("AuroraParameters", l.slice());
                      renderpass.draw(0, 3);
                   } catch (Throwable throwable2) {
                      if (renderpass != null) {
@@ -142,7 +142,7 @@ public final class GuiAuroraRenderer {
                         1.0F,
                         1.0F,
                         0.0F,
-                        Obf_fb0f88b2.Obf_fb0f88b2(-1, arg3),
+                        bg.XAsInt(-1, arg3),
                         arg0.field_44659.method_70863()
                      )
                   );
@@ -165,8 +165,8 @@ public final class GuiAuroraRenderer {
 
    public static Vector4f[] tAsVector4fArray(int arg0, int arg1, float arg2, int arg3, int arg4, boolean arg5, GuiAuroraRenderer.Type_d arg6, double arg7) {
       float f = (float)Math.clamp(arg7, 0.0, 1.0) * (arg5 ? 0.73F : 1.0F);
-      int i = Obf_fb0f88b2.xAsInt(arg3, arg4, 0.5);
-      int j = Obf_fb0f88b2.xAsInt(arg3, -1, 0.35);
+      int i = bg.xAsInt(arg3, arg4, 0.5);
+      int j = bg.xAsInt(arg3, -1, 0.35);
       float f1 = (float)Math.clamp(Math.max(kAsDouble(arg3), kAsDouble(arg4)) / 0.5, 0.0, 1.0);
       float f2 = arg5 ? 0.12F + 0.14F * f1 : 0.14F + 0.18F * f1;
       return new Vector4f[]{
@@ -198,7 +198,7 @@ public final class GuiAuroraRenderer {
       }
 
       if (l != null) {
-         JumpFX.close();
+         l.close();
          l = null;
       }
 

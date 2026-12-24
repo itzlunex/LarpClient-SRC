@@ -1,5 +1,7 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.TextDrawing;
 import java.util.ArrayList;
@@ -9,14 +11,14 @@ import java.util.stream.Stream;
 public class HUD extends Module {
    public final ModeSetting T = this.addSetting(new ModeSetting("HUD Font", "Font used by every HUD overlay", "Inter", "Inter", "SF Pro", "Minecraft"));
    public final TextSetting O = this.addSetting(new TextSetting("Staff Names", "Donut account names, comma separated; blank uses the reference list", ""));
-   private final BooleanSetting B = this.addSetting(new BooleanSetting("Watermark", "Show AppearanceSync watermark", true));
+   private final BooleanSetting B = this.addSetting(new BooleanSetting("Watermark", "Show Lunex watermark", true));
    private final BooleanSetting S = this.addSetting(new BooleanSetting("Module List", "Show active modules", true));
    private final BooleanSetting Y = this.addSetting(new BooleanSetting("Info Panel", "Show coords/fps/ping etc", true));
    private final BooleanSetting R = this.addSetting(new BooleanSetting("Keybinds", "Show active module keybinds", true));
    private final BooleanSetting u = this.addSetting(new BooleanSetting("Potions", "Show active potion effects", false));
    private final BooleanSetting f = this.addSetting(new BooleanSetting("Armor", "Show armor display", true));
    public final BooleanSetting k = this.addSetting(new BooleanSetting("Speed", "Show the speed graph", false));
-   public final BooleanSetting K = this.addSetting(new BooleanSetting("Inventory", "Show the lunex inventory widget", false));
+   public final BooleanSetting K = this.addSetting(new BooleanSetting("Inventory", "Show the Larp inventory widget", false));
    public final BooleanSetting x = this.addSetting(new BooleanSetting("Cooldowns", "Show item cooldowns", false));
    public final BooleanSetting U = this.addSetting(new BooleanSetting("Radar", "Show nearby players", false));
    public final BooleanSetting o = this.addSetting(new BooleanSetting("Keystrokes", "Show movement keys and mouse buttons as they are pressed", false));
@@ -60,11 +62,11 @@ public class HUD extends Module {
    private final BooleanSetting Q = this.addSetting(new BooleanSetting("Light Sweep", "Faint light band crossing every HUD panel", true));
    private static HUD t;
 
-   public List<Setting<?>> BoxListHelper() {
+   public List<Setting<?>> GAsList() {
       return List.of(this.P, this.b, this.D);
    }
 
-   public List<Setting<?>> BlockPosListUtils() {
+   public List<Setting<?>> CAsList() {
       return List.of(this.c, this.n, this.i, this.E, this.L, this.A);
    }
 
@@ -82,13 +84,13 @@ public class HUD extends Module {
 
    public List<Setting<?>> LAsList(String arg1) {
       List list = switch (arg1) {
-         case "speed" -> this.BoxListHelper();
+         case "speed" -> this.GAsList();
          case "keybinds" -> List.of(this.H, this.I);
          case "inventory" -> List.of(this.G, this.I);
          case "cooldowns" -> List.of(this.V, this.I);
          case "staffs" -> List.of(this.I);
          case "keystrokes" -> {
-            ArrayList arraylist = new ArrayList<>(this.BlockPosListUtils());
+            ArrayList arraylist = new ArrayList<>(this.CAsList());
             arraylist.add(this.I);
             yield List.copyOf(arraylist);
          }
@@ -102,11 +104,11 @@ public class HUD extends Module {
    }
 
    public boolean VAsBoolean() {
-      return this.isEnabled() && true ? this.isOperational() && this.k.getValue() : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(358) == 1734432567 ? this.isOperational() && this.k.getValue() : false;
    }
 
    public boolean fAsBoolean(String arg1) {
-      if (this.isEnabled() && true) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(359) == 1117951808) {
          if (this.isOperational()) {
             switch (arg1) {
                case "inventory":
@@ -149,8 +151,8 @@ public class HUD extends Module {
       super("HUD", "Choose on-screen information", Category.RENDER, -1);
       t = this;
       this.T.onChanged(arg0 -> {
-         TextDrawing.XVoidOps();
-         ClientLog.GenericVoidOps("HUD", "HUD font changed to {}", arg0);
+         TextDrawing.XAsVoid();
+         ClientLog.GAsVoid("HUD", "HUD font changed to {}", arg0);
       });
 
       for (Setting setting : List.of(this.r, this.X, this.v, this.h, this.a)) {
@@ -163,7 +165,7 @@ public class HUD extends Module {
       this.p.visibleWhen(this.U::getValue);
       this.s.visibleWhen(this.U::getValue);
 
-      for (Setting setting2 : this.BlockPosListUtils()) {
+      for (Setting setting2 : this.CAsList()) {
          setting2.visibleWhen(this.o::getValue);
       }
 
@@ -173,7 +175,7 @@ public class HUD extends Module {
          setting3.visibleWhen(() -> false);
       }
 
-      for (Setting setting4 : this.BoxListHelper()) {
+      for (Setting setting4 : this.GAsList()) {
          setting4.visibleWhen(this.k::getValue);
       }
 
@@ -184,8 +186,8 @@ public class HUD extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(360) != 2036076434) {
+         throw new AuthorizationChangedException();
       }
    }
 
@@ -198,26 +200,26 @@ public class HUD extends Module {
    }
 
    public boolean RAsBoolean() {
-      return this.isEnabled() && true ? this.isOperational() && this.B.getValue() : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(361) == 1917509125 ? this.isOperational() && this.B.getValue() : false;
    }
 
    public boolean UAsBoolean() {
-      return this.isEnabled() && true ? this.isOperational() && this.S.getValue() : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(362) == 728092685 ? this.isOperational() && this.S.getValue() : false;
    }
 
    public boolean zAsBoolean() {
-      return this.isEnabled() && true ? this.isOperational() && this.Y.getValue() : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(363) == 341539365 ? this.isOperational() && this.Y.getValue() : false;
    }
 
    public boolean cAsBoolean() {
-      return this.isEnabled() && true ? this.isOperational() && this.R.getValue() : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(364) == 1815438244 ? this.isOperational() && this.R.getValue() : false;
    }
 
    public boolean rAsBoolean() {
-      return this.isEnabled() && true ? this.isOperational() && this.u.getValue() : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(365) == 1333483233 ? this.isOperational() && this.u.getValue() : false;
    }
 
    public boolean BAsBoolean() {
-      return this.isEnabled() && true ? this.isOperational() && this.f.getValue() : false;
+      return this.isEnabled() && RecoveredRuntimeOperations.m2(366) == 2081889770 ? this.isOperational() && this.f.getValue() : false;
    }
 }

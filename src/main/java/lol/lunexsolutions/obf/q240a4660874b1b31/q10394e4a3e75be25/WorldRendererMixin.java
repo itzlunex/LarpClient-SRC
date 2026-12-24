@@ -1,7 +1,7 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31.q10394e4a3e75be25;
 
 import lol.lunexsolutions.FakeSpawnerController;
-import lol.lunexsolutions.XVoidOps;
+import lol.lunexsolutions.w3;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -49,7 +49,7 @@ public abstract class WorldRendererMixin {
                   .removeIf(
                      var2x -> fakespawnercontroller.vAsBoolean(var2x.field_62673)
                         && !class_827.method_3563()
-                        && !XVoidOps.BAsFrustum().method_23093(new class_238(var2x.field_62673))
+                        && !w3.BAsFrustum().method_23093(new class_238(var2x.field_62673))
                   );
 
                for (class_11954 class_11954 : arg3.field_62646) {
@@ -67,7 +67,7 @@ public abstract class WorldRendererMixin {
                      class_827 class_827x = this.field_27741.method_3550(class_2586);
                      if (class_827x != null
                         && class_827x.method_33892(class_2586, arg1.method_71156())
-                        && (class_827x.method_3563() || XVoidOps.BAsFrustum().method_23093(new class_238(class_2338)))) {
+                        && (class_827x.method_3563() || w3.BAsFrustum().method_23093(new class_238(class_2338)))) {
                         if (longopenhashset.contains(class_2338.method_10063())) {
                            j++;
                         } else {

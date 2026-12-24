@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class InGameHudRenderPlayerListMixin {
    @ModifyExpressionValue(
       method = {"method_55804(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_304;method_1434()Z"
       )}

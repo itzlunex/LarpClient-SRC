@@ -22,7 +22,7 @@ final class PreferenceSaveQueue implements AutoCloseable {
    PreferenceSaveQueue(PreferenceSaveQueue.Type_l arg1) {
       this.Y = arg1;
       this.M = new ScheduledThreadPoolExecutor(1, arg0 -> {
-         Thread thread = new Thread(arg0, "lunex preferences");
+         Thread thread = new Thread(arg0, "Larp preferences");
          thread.setDaemon(true);
          return thread;
       });
@@ -33,8 +33,8 @@ final class PreferenceSaveQueue implements AutoCloseable {
    synchronized void PAsVoid(Path arg1, String arg2) {
       if (this.U) {
          try {
-            this.Y.TextStyleHelper(arg1, arg2);
-            ClientLog.GenericVoidOps("Config", "Save requested after shutdown began; wrote {} directly", arg1.getFileName());
+            this.Y.SAsVoid(arg1, arg2);
+            ClientLog.GAsVoid("Config", "Save requested after shutdown began; wrote {} directly", arg1.getFileName());
          } catch (RuntimeException | IOException ioexception) {
             this.r = "Save failed while closing; see the Config log.";
             ClientLog.lAsVoid("Config", "Save after shutdown failed for " + arg1.getFileName(), ioexception);
@@ -62,7 +62,7 @@ final class PreferenceSaveQueue implements AutoCloseable {
 
       for (Entry<Path, String> entry : linkedhashmap.entrySet()) {
          try {
-            this.Y.TextStyleHelper(entry.getKey(), entry.getValue());
+            this.Y.SAsVoid(entry.getKey(), entry.getValue());
          } catch (RuntimeException | IOException ioexception) {
             synchronized (this) {
                this.d.putIfAbsent(entry.getKey(), entry.getValue());
@@ -87,7 +87,7 @@ final class PreferenceSaveQueue implements AutoCloseable {
       synchronized (this) {
          if (this.U) {
             this.d.remove(arg1);
-            this.Y.TextStyleHelper(arg1, arg2);
+            this.Y.SAsVoid(arg1, arg2);
             return;
          }
       }
@@ -97,7 +97,7 @@ final class PreferenceSaveQueue implements AutoCloseable {
             this.d.remove(arg1);
          }
 
-         this.Y.TextStyleHelper(arg1, arg2);
+         this.Y.SAsVoid(arg1, arg2);
          return null;
       }));
       synchronized (this) {
@@ -152,6 +152,6 @@ final class PreferenceSaveQueue implements AutoCloseable {
 
    @FunctionalInterface
    interface Type_l {
-      void TextStyleHelper(Path arg1, String arg2) throws IOException;
+      void SAsVoid(Path arg1, String arg2) throws IOException;
    }
 }

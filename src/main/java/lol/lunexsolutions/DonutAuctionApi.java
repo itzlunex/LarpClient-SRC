@@ -52,7 +52,7 @@ public final class DonutAuctionApi {
                String s2 = NAsString(s);
                if (s2 != null && !s2.equals(FakeSpawner.kAsFakeSpawner().PAsString())) {
                   FakeSpawner fakespawner = FakeSpawner.kAsFakeSpawner();
-                  fakespawner.PlayerActionHandler(s2);
+                  fakespawner.OAsVoid(s2);
                   fakespawner.IAsVoid();
                   yAsVoid("DonutSMP API token captured", class_124.field_1060);
                }
@@ -79,7 +79,7 @@ public final class DonutAuctionApi {
       String s = GAsString(arg1);
       if (!s.isEmpty()) {
          DonutAuctionApi.Type_i donutauctionapi$type_i = this.O.get(s);
-         if (donutauctionapi$type_i != null && System.currentTimeMillis() - donutauctionapi$type_i.AtEStateHelper() < 10000L) {
+         if (donutauctionapi$type_i != null && System.currentTimeMillis() - donutauctionapi$type_i.at() < 10000L) {
             arg2.accept(donutauctionapi$type_i.price());
          } else {
             for (DonutAuctionApi.Type_n donutauctionapi$type_n : this.J) {
@@ -252,7 +252,7 @@ public final class DonutAuctionApi {
       }
    }
 
-   private record Type_i(long price, long AtEStateHelper) {
+   private record Type_i(long price, long at) {
    }
 
    private record Type_n(String term, Consumer<Long> onResult) {

@@ -245,7 +245,7 @@ public final class TerrainMaterialClassifier {
    }
 
    public static void QAsVoid(class_1922 arg0, class_2338 arg1, class_3610 arg2) {
-      PetUniformBinder.remove();
+      U.remove();
       if (s && !WetReflectionEffect.NAsBoolean() && arg2.method_15767(class_3486.field_15517)) {
          short short1;
          if (VolumetricWaterEngine.LAsBoolean(arg1)) {
@@ -261,17 +261,17 @@ public final class TerrainMaterialClassifier {
             );
          }
 
-         PetUniformBinder.set(Integer.valueOf(short1));
+         U.set(Integer.valueOf(short1));
       }
    }
 
    public static int iAsInt(int arg0) {
-      Integer integer = PetUniformBinder.get();
+      Integer integer = U.get();
       return integer == null ? arg0 : arg0 & 16777215 | integer << 24;
    }
 
    public static void gAsVoid() {
-      PetUniformBinder.remove();
+      U.remove();
    }
 
    private static int hAsInt(class_2680 arg0) {
@@ -283,7 +283,7 @@ public final class TerrainMaterialClassifier {
       } else if ((s.endsWith("_log") || s.endsWith("_stem")) && !s.startsWith("stripped_")) {
          return 4;
       } else {
-         return !StartupPresentation.contains(s)
+         return !W.contains(s)
                && !s.endsWith("_sapling")
                && !arg0.method_26164(class_3481.field_20339)
                && !arg0.method_26164(class_3481.field_20341)
@@ -304,13 +304,13 @@ public final class TerrainMaterialClassifier {
          class_2339 class_2339 = arg3.method_25503();
          int i = 0;
          if (arg1 == 1) {
-            byte AuraEffectDispatcher;
-            for (AuraEffectDispatcher = 0; i < 24; i++) {
+            byte b0;
+            for (b0 = 0; i < 24; i++) {
                class_2339.method_10100(0, -1, 0);
                class_2680 class_2680 = arg2.method_8320(class_2339);
                if (hAsInt(class_2680) == 4) {
                   i++;
-                  AuraEffectDispatcher = 1;
+                  b0 = 1;
                   break;
                }
 
@@ -319,7 +319,7 @@ public final class TerrainMaterialClassifier {
                }
             }
 
-            if (AuraEffectDispatcher == 0) {
+            if (b0 == 0) {
                return -1.0F;
             }
          } else {

@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin({class_10538.class})
 public interface PlayerSkinTextureDownloaderInvoker {
    @Invoker("method_65863")
-   static class_1011 processSkin(class_1011 arg0, String arg1) {
+   static class_1011 lunexProcessSkin(class_1011 arg0, String arg1) {
       throw new AssertionError("Mixin invoker");
    }
 }

@@ -33,7 +33,7 @@ public final class TextSetting extends Setting<String> {
 
          return arg0;
       } else {
-         throw new IllegalArgumentException("Expected plain text of AtEStateHelper most 128 characters");
+         throw new IllegalArgumentException("Expected plain text of at most 128 characters");
       }
    }
 

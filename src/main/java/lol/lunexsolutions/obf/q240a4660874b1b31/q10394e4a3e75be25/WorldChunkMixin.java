@@ -21,7 +21,7 @@ public abstract class WorldChunkMixin {
 
    @Redirect(
       method = {"method_12208(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2586;", "method_12204(Lnet/minecraft/class_2338;Lnet/minecraft/class_2487;)Lnet/minecraft/class_2586;", "method_12007(Lnet/minecraft/class_2586;)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_2818;method_8320(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2680;"
       )}

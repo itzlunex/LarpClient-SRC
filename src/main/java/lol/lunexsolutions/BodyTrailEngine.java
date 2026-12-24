@@ -13,10 +13,10 @@ public final class BodyTrailEngine {
    private final Map<Integer, BodyTrailEngine.Type_l> Z = new LinkedHashMap<>();
    private long S;
    private boolean J;
-   private ParticleEmitterConfig.Type_g s = ParticleEmitterConfig.Type_g.ADDITIVE;
+   private x4.Type_g s = x4.Type_g.ADDITIVE;
    public BodyTrailEngine.Type_i l = BodyTrailEngine.Type_i.AURA;
    public RibbonTrailEngine.Type_b R = RibbonTrailEngine.Type_b.TAPER_TAIL;
-   public RDoubleOps.Type_r b = RDoubleOps.Type_r.LINEAR;
+   public ay.Type_r b = ay.Type_r.LINEAR;
    public double U = 1.2;
    public double x = 0.12;
    public boolean v = true;
@@ -25,9 +25,9 @@ public final class BodyTrailEngine {
    public int c;
 
    public BodyTrailEngine() {
-      this.w = AutoCloseableResource.w;
-      this.c = AutoCloseableResource.Q;
-      ClientLog.GenericVoidOps("Trails", "Body trail engine initialized: {} sources, {} points per source", 16, 128);
+      this.w = bd.w;
+      this.c = bd.Q;
+      ClientLog.GAsVoid("Trails", "Body trail engine initialized: {} sources, {} points per source", 16, 128);
    }
 
    public boolean gAsBoolean() {
@@ -85,15 +85,15 @@ public final class BodyTrailEngine {
          double d0 = bodytrailengine$type_l.x;
          if (bodytrailengine$type_l.O > 0) {
             int i = (bodytrailengine$type_l.Q + bodytrailengine$type_l.O - 1) % 128;
-            double PDoubleOps = bodytrailengine$type_l.e[i].method_1025(arg2);
-            if (PDoubleOps > 64.0) {
+            double d1 = bodytrailengine$type_l.e[i].method_1025(arg2);
+            if (d1 > 64.0) {
                bodytrailengine$type_l.Q = bodytrailengine$type_l.O = 0;
             } else {
-               if (PDoubleOps < 4.0E-4 && Math.abs(bodytrailengine$type_l.b[i] - arg3) < 0.02) {
+               if (d1 < 4.0E-4 && Math.abs(bodytrailengine$type_l.b[i] - arg3) < 0.02) {
                   return;
                }
 
-               d0 += Math.sqrt(PDoubleOps);
+               d0 += Math.sqrt(d1);
             }
          }
 
@@ -113,8 +113,8 @@ public final class BodyTrailEngine {
 
    public void ZAsVoid(class_243 arg1, float arg2) {
       this.J = false;
-      this.s = this.l == BodyTrailEngine.Type_i.SILK ? ParticleEmitterConfig.Type_g.ALPHA : ParticleEmitterConfig.Type_g.ADDITIVE;
-      double d0 = JDoubleOps.RDoubleOps();
+      this.s = this.l == BodyTrailEngine.Type_i.SILK ? x4.Type_g.ALPHA : x4.Type_g.ADDITIVE;
+      double d0 = mb.RAsDouble();
 
       for (BodyTrailEngine.Type_l bodytrailengine$type_l : this.Z.values()) {
          bodytrailengine$type_l.W = false;
@@ -132,10 +132,10 @@ public final class BodyTrailEngine {
                   this.VAsVoid(bodytrailengine$type_l, arg1, d0);
                   break;
                case HELIX:
-                  this.GenericVoidOps(bodytrailengine$type_l, arg1, d0);
+                  this.GAsVoid(bodytrailengine$type_l, arg1, d0);
                   break;
                case STARDUST:
-                  this.QuaternionDoubleMath(bodytrailengine$type_l, arg1, d0);
+                  this.BAsVoid(bodytrailengine$type_l, arg1, d0);
             }
 
             for (int i = 0; i < bodytrailengine$type_l.o; i++) {
@@ -158,7 +158,7 @@ public final class BodyTrailEngine {
 
    public void EAsVoid(EffectGeometryRenderer arg1, boolean arg2) {
       if (!arg2 || this.v) {
-         long i = Obf_258fd3b6.RAsLong();
+         long i = op.RAsLong();
          arg1.blend(this.s);
 
          for (BodyTrailEngine.Type_l bodytrailengine$type_l : this.Z.values()) {
@@ -166,7 +166,7 @@ public final class BodyTrailEngine {
                for (int j = 0; j < bodytrailengine$type_l.o; j++) {
                   if (bodytrailengine$type_l.M[j]) {
                      if (bodytrailengine$type_l.F[j] >= 0.0) {
-                        arg1.ChunkRegionHelper(bodytrailengine$type_l.g[j], bodytrailengine$type_l.F[j]);
+                        arg1.MAsVoid(bodytrailengine$type_l.g[j], bodytrailengine$type_l.F[j]);
                      } else {
                         arg1.hAsVoid(bodytrailengine$type_l.g[j], bodytrailengine$type_l.Y[j]);
                      }
@@ -175,7 +175,7 @@ public final class BodyTrailEngine {
             }
          }
 
-         arg1.blend(ParticleEmitterConfig.Type_g.ADDITIVE);
+         arg1.blend(x4.Type_g.ADDITIVE);
 
          for (BodyTrailEngine.Type_l bodytrailengine$type_l1 : this.Z.values()) {
             if (bodytrailengine$type_l1.W) {
@@ -189,7 +189,7 @@ public final class BodyTrailEngine {
                      class_243.field_1350,
                      d0,
                      0.0,
-                     Obf_fb0f88b2.pAsInt(k, 0.32),
+                     bg.pAsInt(k, 0.32),
                      ParticleEmitterEngine.Type_a.Glow,
                      0.0,
                      0.0,
@@ -201,7 +201,7 @@ public final class BodyTrailEngine {
                      class_243.field_1350,
                      d0 * 0.32,
                      0.0,
-                     Obf_fb0f88b2.xAsInt(k, k & 0xFF000000 | 16777215, 0.7),
+                     bg.xAsInt(k, k & 0xFF000000 | 16777215, 0.7),
                      ParticleEmitterEngine.Type_a.Glow,
                      0.0,
                      0.0,
@@ -211,8 +211,8 @@ public final class BodyTrailEngine {
             }
          }
 
-         arg1.blend(ParticleEmitterConfig.Type_g.ALPHA);
-         Obf_258fd3b6.aAsVoid("Body Trails", i);
+         arg1.blend(x4.Type_g.ALPHA);
+         op.aAsVoid("Body Trails", i);
       }
    }
 
@@ -227,35 +227,35 @@ public final class BodyTrailEngine {
             class_243 class_243 = arg1.e[k];
             class_243 class_243x = arg1.e[l];
             double d0 = arg1.b[l];
-            double PDoubleOps = arg1.R[l];
+            double d1 = arg1.R[l];
             double d2 = arg1.T[l];
             if (j == arg1.O - 1 && arg1.s[l] == this.S) {
                class_243x = class_243.method_35590(class_243x, arg2);
                d0 = arg1.b[k] + (d0 - arg1.b[k]) * arg2;
-               PDoubleOps = arg1.R[k] + (PDoubleOps - arg1.R[k]) * arg2;
+               d1 = arg1.R[k] + (d1 - arg1.R[k]) * arg2;
                d2 = arg1.T[k] + (d2 - arg1.T[k]) * arg2;
             }
 
             double d3 = this.YAsDouble(arg1.s[k], arg2);
-            double VoidPredicate3 = this.YAsDouble(arg1.s[l], arg2);
+            double d4 = this.YAsDouble(arg1.s[l], arg2);
             if (j == 1) {
-               this.ChunkRegionHelper(arg1, class_243, arg1.b[k], arg1.R[k], d3, arg1.T[k]);
+               this.MAsVoid(arg1, class_243, arg1.b[k], arg1.R[k], d3, arg1.T[k]);
             }
 
             if (i > 1) {
                class_243 class_243xx = j > 1 ? arg1.e[(arg1.Q + j - 2) % 128] : class_243.method_1019(class_243.method_1020(class_243x));
                class_243 class_243xxx = j < arg1.O - 1 ? arg1.e[(arg1.Q + j + 1) % 128] : class_243x.method_1019(class_243x.method_1020(class_243));
-               arg1.S.QuaternionDoubleMath(class_243xx, class_243, class_243x, class_243xxx);
+               arg1.S.BAsVoid(class_243xx, class_243, class_243x, class_243xxx);
             }
 
             for (int j1 = 1; j1 <= i; j1++) {
                double d6 = (double)j1 / i;
-               this.ChunkRegionHelper(
+               this.MAsVoid(
                   arg1,
                   i == 1 ? class_243x : arg1.S.hAsVec3d(d6),
                   arg1.b[k] + (d0 - arg1.b[k]) * d6,
-                  arg1.R[k] + (PDoubleOps - arg1.R[k]) * d6,
-                  d3 + (VoidPredicate3 - d3) * d6,
+                  arg1.R[k] + (d1 - arg1.R[k]) * d6,
+                  d3 + (d4 - d3) * d6,
                   arg1.T[k] + (d2 - arg1.T[k]) * d6
                );
             }
@@ -265,10 +265,10 @@ public final class BodyTrailEngine {
 
          for (int i1 = 0; i1 < arg1.p; i1++) {
             class_243 class_243xxx = arg1.D[Math.min(i1 + 1, arg1.p - 1)].method_1020(arg1.D[Math.max(i1 - 1, 0)]);
-            double Obf_37bd83b7 = Math.sqrt(class_243xxx.field_1352 * class_243xxx.field_1352 + class_243xxx.field_1350 * class_243xxx.field_1350);
-            class_243 class_243xxxx = Obf_37bd83b7 < 1.0E-6
+            double d5 = Math.sqrt(class_243xxx.field_1352 * class_243xxx.field_1352 + class_243xxx.field_1350 * class_243xxx.field_1350);
+            class_243 class_243xxxx = d5 < 1.0E-6
                ? (class_243xx != null ? class_243xx : new class_243(1.0, 0.0, 0.0))
-               : new class_243(-class_243xxx.field_1350 / Obf_37bd83b7, 0.0, class_243xxx.field_1352 / Obf_37bd83b7);
+               : new class_243(-class_243xxx.field_1350 / d5, 0.0, class_243xxx.field_1352 / d5);
             if (class_243xx != null && class_243xxxx.method_1026(class_243xx) < 0.0) {
                class_243xxxx = class_243xxxx.method_1021(-1.0);
             }
@@ -279,7 +279,7 @@ public final class BodyTrailEngine {
       }
    }
 
-   private void ChunkRegionHelper(BodyTrailEngine.Type_l arg1, class_243 arg2, double arg3, double arg5, double arg7, double arg9) {
+   private void MAsVoid(BodyTrailEngine.Type_l arg1, class_243 arg2, double arg3, double arg5, double arg7, double arg9) {
       int i = arg1.p++;
       arg1.D[i] = arg2;
       arg1.r[i] = arg3;
@@ -301,13 +301,13 @@ public final class BodyTrailEngine {
 
          for (int j = 0; j < arg1.p; j++) {
             double d0 = arg1.J[j];
-            double PDoubleOps = arg1.r[j];
+            double d1 = arg1.r[j];
             double d2 = arg1.n[j];
             double d3 = 1.0 - d0;
-            double VoidPredicate3 = PDoubleOps * adouble[i] + Math.sin(d2 * 2.4 + i * 2.1 - arg3 * 1.6) * 0.09 * PDoubleOps * d3;
-            double Obf_37bd83b7 = Math.cos(d2 * 1.8 + i * 1.7 - arg3 * 1.2) * 0.16 * d3;
-            int k = Obf_fb0f88b2.xAsInt(this.aAsInt(d0), Obf_fb0f88b2.xAsInt(this.w, this.c, 0.5), i * 0.18);
-            this.kAsVoid(ribboncapacity$type_v, arg1, j, VoidPredicate3, Obf_37bd83b7, this.x * 1.15 * this.SAsDouble(d0), k, 0.9 * this.b.fAsDouble(1.0 - d0), arg2);
+            double d4 = d1 * adouble[i] + Math.sin(d2 * 2.4 + i * 2.1 - arg3 * 1.6) * 0.09 * d1 * d3;
+            double d5 = Math.cos(d2 * 1.8 + i * 1.7 - arg3 * 1.2) * 0.16 * d3;
+            int k = bg.xAsInt(this.aAsInt(d0), bg.xAsInt(this.w, this.c, 0.5), i * 0.18);
+            this.kAsVoid(ribboncapacity$type_v, arg1, j, d4, d5, this.x * 1.15 * this.SAsDouble(d0), k, 0.9 * this.b.fAsDouble(1.0 - d0), arg2);
          }
       }
    }
@@ -320,12 +320,12 @@ public final class BodyTrailEngine {
 
          for (int j = 0; j < arg1.p; j++) {
             double d0 = arg1.J[j];
-            double PDoubleOps = arg1.r[j];
+            double d1 = arg1.r[j];
             double d2 = Math.min(1.0, this.SAsDouble(d0));
-            double d3 = i == 0 ? PDoubleOps * 0.97 : PDoubleOps * 0.04;
-            double VoidPredicate3 = PDoubleOps * 0.5;
-            double Obf_37bd83b7 = VoidPredicate3 + (d3 - VoidPredicate3) * (0.25 + 0.75 * d2);
-            this.kAsVoid(ribboncapacity$type_v, arg1, j, Obf_37bd83b7, 0.0, this.x * 0.55 * this.SAsDouble(d0), this.aAsInt(d0), this.b.fAsDouble(1.0 - d0), arg2);
+            double d3 = i == 0 ? d1 * 0.97 : d1 * 0.04;
+            double d4 = d1 * 0.5;
+            double d5 = d4 + (d3 - d4) * (0.25 + 0.75 * d2);
+            this.kAsVoid(ribboncapacity$type_v, arg1, j, d5, 0.0, this.x * 0.55 * this.SAsDouble(d0), this.aAsInt(d0), this.b.fAsDouble(1.0 - d0), arg2);
          }
       }
    }
@@ -337,11 +337,11 @@ public final class BodyTrailEngine {
          RibbonCapacity.Type_v ribboncapacity$type_v = this.nAsRn_Type_v(arg1, 0.0, false);
 
          for (int i = 0; i < arg1.p; i++) {
-            double PDoubleOps = arg1.J[i];
+            double d1 = arg1.J[i];
             double d2 = arg1.r[i];
-            double d3 = PDoubleOps * PDoubleOps;
+            double d3 = d1 * d1;
             this.kAsVoid(
-               ribboncapacity$type_v, arg1, i, d2 * (0.55 + d0 * 0.32 * d3), 0.0, d2 * 0.42 * d3, this.aAsInt(PDoubleOps), 0.13 * this.b.fAsDouble(1.0 - PDoubleOps), arg2
+               ribboncapacity$type_v, arg1, i, d2 * (0.55 + d0 * 0.32 * d3), 0.0, d2 * 0.42 * d3, this.aAsInt(d1), 0.13 * this.b.fAsDouble(1.0 - d1), arg2
             );
          }
       }
@@ -350,20 +350,20 @@ public final class BodyTrailEngine {
          RibbonCapacity.Type_v ribboncapacity$type_v2 = this.nAsRn_Type_v(arg1, -1.0, true);
 
          for (int i1 = 0; i1 < arg1.p; i1++) {
-            double Obf_37bd83b7 = arg1.J[i1];
+            double d5 = arg1.J[i1];
             double d6 = arg1.r[i1];
-            double Obf_e9a65e8b = arg1.n[i1];
-            double d8 = 1.0 - Obf_37bd83b7;
-            double d9 = Obf_e9a65e8b * 3.0 + j * 3.141592653589793 - arg3 * 3.0;
+            double d7 = arg1.n[i1];
+            double d8 = 1.0 - d5;
+            double d9 = d7 * 3.0 + j * 3.141592653589793 - arg3 * 3.0;
             this.kAsVoid(
                ribboncapacity$type_v2,
                arg1,
                i1,
                d6 * 0.55 + Math.cos(d9) * 0.22 * d6 * d8,
                Math.sin(d9) * 0.3 * d8,
-               this.x * 0.4 * this.SAsDouble(Obf_37bd83b7),
-               Obf_fb0f88b2.xAsInt(this.aAsInt(Obf_37bd83b7), this.c, 0.3),
-               0.8 * this.b.fAsDouble(1.0 - Obf_37bd83b7),
+               this.x * 0.4 * this.SAsDouble(d5),
+               bg.xAsInt(this.aAsInt(d5), this.c, 0.3),
+               0.8 * this.b.fAsDouble(1.0 - d5),
                arg2
             );
          }
@@ -372,16 +372,16 @@ public final class BodyTrailEngine {
       RibbonCapacity.Type_v ribboncapacity$type_v1 = this.nAsRn_Type_v(arg1, -1.0, true);
 
       for (int k = 0; k < arg1.p; k++) {
-         double VoidPredicate3 = arg1.J[k];
+         double d4 = arg1.J[k];
          this.kAsVoid(
             ribboncapacity$type_v1,
             arg1,
             k,
             arg1.r[k] * 0.55,
             0.0,
-            this.x * 2.2 * this.SAsDouble(VoidPredicate3),
-            this.aAsInt(VoidPredicate3),
-            (0.4 + 0.6 * VoidPredicate3) * this.b.fAsDouble(1.0 - VoidPredicate3),
+            this.x * 2.2 * this.SAsDouble(d4),
+            this.aAsInt(d4),
+            (0.4 + 0.6 * d4) * this.b.fAsDouble(1.0 - d4),
             arg2
          );
       }
@@ -390,7 +390,7 @@ public final class BodyTrailEngine {
       this.rAsVoid(arg1, arg1.D[l].method_1031(0.0, arg1.r[l] * 0.55, 0.0), this.w, arg1.r[l] * 0.3, arg2);
    }
 
-   private void GenericVoidOps(BodyTrailEngine.Type_l arg1, class_243 arg2, double arg3) {
+   private void GAsVoid(BodyTrailEngine.Type_l arg1, class_243 arg2, double arg3) {
       RibbonCapacity.Type_v ribboncapacity$type_v = this.nAsRn_Type_v(arg1, 0.0, false);
 
       for (int i = 0; i < arg1.p; i++) {
@@ -413,23 +413,23 @@ public final class BodyTrailEngine {
          class_243 class_243 = null;
 
          for (int j = 0; j < arg1.p; j++) {
-            double PDoubleOps = arg1.J[j];
+            double d1 = arg1.J[j];
             double d2 = arg1.r[j];
             double d3 = arg1.n[j];
-            double VoidPredicate3 = 0.6 + 0.4 * PDoubleOps;
-            double Obf_37bd83b7 = d3 * 2.4 + l * 3.141592653589793 - arg3 * 2.4;
-            double d6 = 0.46 * d2 * VoidPredicate3;
-            double Obf_e9a65e8b = Math.max(arg1.l[j] * 0.8, 0.45) * VoidPredicate3;
-            int k = l == 0 ? this.aAsInt(PDoubleOps) : Obf_fb0f88b2.xAsInt(this.w, this.c, PDoubleOps);
+            double d4 = 0.6 + 0.4 * d1;
+            double d5 = d3 * 2.4 + l * 3.141592653589793 - arg3 * 2.4;
+            double d6 = 0.46 * d2 * d4;
+            double d7 = Math.max(arg1.l[j] * 0.8, 0.45) * d4;
+            int k = l == 0 ? this.aAsInt(d1) : bg.xAsInt(this.w, this.c, d1);
             this.kAsVoid(
                ribboncapacity$type_v1,
                arg1,
                j,
-               d2 * 0.5 + Math.cos(Obf_37bd83b7) * d6,
-               Math.sin(Obf_37bd83b7) * Obf_e9a65e8b,
-               this.x * 0.75 * this.SAsDouble(PDoubleOps),
+               d2 * 0.5 + Math.cos(d5) * d6,
+               Math.sin(d5) * d7,
+               this.x * 0.75 * this.SAsDouble(d1),
                k,
-               this.b.fAsDouble(1.0 - PDoubleOps),
+               this.b.fAsDouble(1.0 - d1),
                arg2
             );
             class_243 = ribboncapacity$type_v1.W[ribboncapacity$type_v1.B - 1];
@@ -441,7 +441,7 @@ public final class BodyTrailEngine {
       }
    }
 
-   private void QuaternionDoubleMath(BodyTrailEngine.Type_l arg1, class_243 arg2, double arg3) {
+   private void BAsVoid(BodyTrailEngine.Type_l arg1, class_243 arg2, double arg3) {
       this.ZAsVoid(arg1, arg2, 4, 0.07, 7.0, 3.0, arg3, true);
    }
 
@@ -449,17 +449,17 @@ public final class BodyTrailEngine {
       for (int i = 0; i < arg3; i++) {
          RibbonCapacity.Type_v ribboncapacity$type_v = this.nAsRn_Type_v(arg1, 0.0, false);
          double d0 = (i + 0.5) / arg3;
-         double PDoubleOps = Math.abs(d0 * 2.0 - 1.0);
-         double d2 = arg12 ? 0.55 + 0.45 * PDoubleOps * PDoubleOps : 1.0;
+         double d1 = Math.abs(d0 * 2.0 - 1.0);
+         double d2 = arg12 ? 0.55 + 0.45 * d1 * d1 : 1.0;
 
          for (int j = 0; j < arg1.p; j++) {
             double d3 = arg1.J[j];
-            double VoidPredicate3 = arg1.r[j];
-            double Obf_37bd83b7 = arg1.n[j];
+            double d4 = arg1.r[j];
+            double d5 = arg1.n[j];
             double d6 = 0.3 + 0.7 * Math.min(1.0, this.SAsDouble(d3));
-            double Obf_e9a65e8b = VoidPredicate3 * 0.5 + (d0 - 0.5) * VoidPredicate3 * d6;
-            double d8 = arg6 == 0.0 ? 1.0 : 0.7 + 0.3 * Math.sin(Obf_37bd83b7 * arg6 - arg10 * arg8 + i * 0.9);
-            this.kAsVoid(ribboncapacity$type_v, arg1, j, Obf_e9a65e8b, 0.0, 2.0 * VoidPredicate3 / arg3 * d6, this.aAsInt(d3), arg4 * d2 * d8 * this.b.fAsDouble(1.0 - d3), arg2);
+            double d7 = d4 * 0.5 + (d0 - 0.5) * d4 * d6;
+            double d8 = arg6 == 0.0 ? 1.0 : 0.7 + 0.3 * Math.sin(d5 * arg6 - arg10 * arg8 + i * 0.9);
+            this.kAsVoid(ribboncapacity$type_v, arg1, j, d7, 0.0, 2.0 * d4 / arg3 * d6, this.aAsInt(d3), arg4 * d2 * d8 * this.b.fAsDouble(1.0 - d3), arg2);
          }
       }
    }
@@ -486,7 +486,7 @@ public final class BodyTrailEngine {
       class_243 class_243xx = new class_243(
          class_243x.field_1352 + class_243.field_1352 * arg6, class_243x.field_1351 + arg4, class_243x.field_1350 + class_243.field_1350 * arg6
       );
-      arg1.bAsVoid(class_243xx, Math.max(0.0, arg8), Obf_fb0f88b2.pAsInt(arg10, Math.clamp(arg11, 0.0, 1.0) * sAsDouble(class_243xx, arg13)));
+      arg1.bAsVoid(class_243xx, Math.max(0.0, arg8), bg.pAsInt(arg10, Math.clamp(arg11, 0.0, 1.0) * sAsDouble(class_243xx, arg13)));
    }
 
    private void rAsVoid(BodyTrailEngine.Type_l arg1, class_243 arg2, int arg3, double arg4, class_243 arg6) {
@@ -494,17 +494,17 @@ public final class BodyTrailEngine {
       if (!(d0 <= 0.0) && arg1.G < arg1.I.length) {
          int i = arg1.G++;
          arg1.I[i] = arg2;
-         arg1.V[i] = Obf_fb0f88b2.pAsInt(arg3, d0);
+         arg1.V[i] = bg.pAsInt(arg3, d0);
          arg1.m[i] = arg4;
       }
    }
 
    static double sAsDouble(class_243 arg0, class_243 arg1) {
-      return RDoubleOps.RDoubleOps((arg0.method_1022(arg1) - 0.6) / 1.4);
+      return ay.RAsDouble((arg0.method_1022(arg1) - 0.6) / 1.4);
    }
 
    private int aAsInt(double arg1) {
-      return Obf_fb0f88b2.xAsInt(this.c, this.w, arg1);
+      return bg.xAsInt(this.c, this.w, arg1);
    }
 
    private double SAsDouble(double arg1) {

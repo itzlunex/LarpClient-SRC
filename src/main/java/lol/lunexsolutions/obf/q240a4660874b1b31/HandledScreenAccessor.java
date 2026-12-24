@@ -8,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin({class_465.class})
 public interface HandledScreenAccessor {
    @Accessor("field_2787")
-   class_1735 hoveredSlot();
+   class_1735 lunexHoveredSlot();
 }

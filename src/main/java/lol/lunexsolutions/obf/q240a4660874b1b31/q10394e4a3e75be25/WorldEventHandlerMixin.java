@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class WorldEventHandlerMixin {
    @WrapOperation(
       method = {"method_62194(ILnet/minecraft/class_2338;I)V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_2248;method_9531(I)Lnet/minecraft/class_2680;",
          ordinal = 0

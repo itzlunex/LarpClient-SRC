@@ -1,5 +1,7 @@
 package lol.lunexsolutions;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.module.BooleanSetting;
 import lol.lunexsolutions.module.Category;
 import lol.lunexsolutions.module.ModeSetting;
@@ -39,8 +41,8 @@ public final class WetGround extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(535) != 2405278) {
+         throw new AuthorizationChangedException();
       } else {
          WetReflectionEffect.gAsVoid();
       }
@@ -48,6 +50,6 @@ public final class WetGround extends Module {
 
    @Override
    public void onDisable() {
-      WetReflectionEffect.PlayerActionHandler();
+      WetReflectionEffect.OAsVoid();
    }
 }

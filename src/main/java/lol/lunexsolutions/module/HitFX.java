@@ -1,14 +1,16 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.ParticleEmitterEngine;
 import lol.lunexsolutions.SharedRenderEffects;
 import lol.lunexsolutions.WorldColorPostEffect;
-import lol.lunexsolutions.RDoubleOps;
-import lol.lunexsolutions.AutoCloseableResource;
-import lol.lunexsolutions.Obf_fb0f88b2;
-import lol.lunexsolutions.BlockRaycastHelper;
-import lol.lunexsolutions.ParticleEmitterConfig;
+import lol.lunexsolutions.ay;
+import lol.lunexsolutions.bd;
+import lol.lunexsolutions.bg;
+import lol.lunexsolutions.lq;
+import lol.lunexsolutions.x4;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.class_1309;
@@ -25,7 +27,7 @@ public final class HitFX extends Module {
    private final BooleanSetting T = this.addSetting(new BooleanSetting("Screen Impact", "Brief subtle exposure and edge pulse", false));
    private final NumberSetting f = this.addSetting(new NumberSetting("Ring Thickness", "Shockwave width", 0.045, 0.01, 0.2, 0.005));
    private class_243 o = class_243.field_1353;
-   private final ParticleEmitterConfig X = new ParticleEmitterConfig();
+   private final x4 X = new x4();
    private final ModeSetting H = this.addSetting(
       new ModeSetting(
          "Particle Type",
@@ -50,8 +52,8 @@ public final class HitFX extends Module {
    );
    private final NumberSetting w = this.addSetting(new NumberSetting("Distance", "Render distance", 64.0, 8.0, 128.0, 8.0));
    private final BooleanSetting s = this.addSetting(new BooleanSetting("Theme Colors", "Use the current theme palette", true));
-   private final ColorSetting G = this.addSetting(new ColorSetting("Color", "Start color", AutoCloseableResource.w));
-   private final ColorSetting E = this.addSetting(new ColorSetting("Gradient", "End color", AutoCloseableResource.Q));
+   private final ColorSetting G = this.addSetting(new ColorSetting("Color", "Start color", bd.w));
+   private final ColorSetting E = this.addSetting(new ColorSetting("Gradient", "End color", bd.Q));
    private final BooleanSetting A = this.addSetting(new BooleanSetting("Bloom", "Submit glow mask", true));
    private final BooleanSetting N = this.addSetting(new BooleanSetting("Particles", "Emit particles", true));
    private final BooleanSetting R = this.addSetting(new BooleanSetting("Hit Rings", "Expanding surface or airborne impact rings", true));
@@ -76,11 +78,11 @@ public final class HitFX extends Module {
    }
 
    public int lAsInt() {
-      return this.s.getValue() ? AutoCloseableResource.w : this.G.getValue();
+      return this.s.getValue() ? bd.w : this.G.getValue();
    }
 
    private int uAsInt() {
-      return this.s.getValue() ? AutoCloseableResource.Q : this.E.getValue();
+      return this.s.getValue() ? bd.Q : this.E.getValue();
    }
 
    private static NumberSetting fAsNumberSetting(String arg0, String arg1, double arg2, double arg4, double arg6, double arg8) {
@@ -113,8 +115,8 @@ public final class HitFX extends Module {
       this.G.visibleWhen(() -> !this.s.getValue());
       this.E.visibleWhen(() -> !this.s.getValue() && (this.R.getValue() || this.N.getValue() && !this.P.pAsBoolean("Bloom")));
       this.m.visibleWhen(() -> !this.s.getValue() && this.N.getValue() && this.P.pAsBoolean("Bloom"));
-      this.s.onChanged(arg0 -> ClientLog.GenericVoidOps("HitFX", "Theme colors: {}", arg0));
-      this.P.onChanged(arg0 -> ClientLog.GenericVoidOps("HitFX", "Preset changed: {}", arg0));
+      this.s.onChanged(arg0 -> ClientLog.GAsVoid("HitFX", "Theme colors: {}", arg0));
+      this.P.onChanged(arg0 -> ClientLog.GAsVoid("HitFX", "Preset changed: {}", arg0));
    }
 
    public Setting<?> tAsSetting() {
@@ -161,12 +163,12 @@ public final class HitFX extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(335) != 1204115779) {
+         throw new AuthorizationChangedException();
       } else {
          this.e = this.v = null;
          this.l = -1;
-         ClientLog.GenericVoidOps(
+         ClientLog.GAsVoid(
             "HitFX", "Impact style={}; contact-local bursts, surface/airborne rings and tumbling Heavy shards; particle counts retained", this.P.getValue()
          );
       }
@@ -174,8 +176,8 @@ public final class HitFX extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
-         if (this.isInGame() && ((this.P.pAsBoolean("Bloom")) != 0 ? 1 : 0) != 0) {
+      if (RecoveredRuntimeOperations.m2(336) == 1575834074) {
+         if (this.isInGame() && RecoveredRuntimeOperations.m4(this.P.pAsBoolean("Bloom"), 0, 600646419) != 0) {
             class_746 class_746 = this.getPlayer();
             if (this.e != class_746 || this.v != getMc().field_1687) {
                this.e = class_746;
@@ -183,8 +185,8 @@ public final class HitFX extends Module {
                this.l = -1;
             }
 
-            if (((class_746.field_6235) != (10) ? 1 : 0) == 0
-               && ((class_746.field_6012) == (this.l) ? 1 : 0) == 0) {
+            if (RecoveredRuntimeOperations.m4(class_746.field_6235, 10, 894864886) == 0
+               && RecoveredRuntimeOperations.m4(class_746.field_6012, this.l, 158786789) == 0) {
                this.l = class_746.field_6012;
                this.dAsVoid(class_746);
             }
@@ -196,67 +198,67 @@ public final class HitFX extends Module {
    }
 
    public void dAsVoid(class_1309 arg1) {
-      if (this.isEnabled() && true && !Halloween.bAsBoolean()) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(337) == 1199800102 && !Halloween.bAsBoolean()) {
          class_746 class_746 = this.getPlayer();
          class_243 class_243 = class_746 != null && class_746 != arg1 ? class_746.method_33571() : arg1.method_5829().method_1005();
          class_243 class_243x = class_746 != null && class_746 != arg1 ? class_746.method_5828(1.0F) : new class_243(0.0, 0.0, 1.0);
-         lol.lunexsolutions.PetMeshLoader k = lol.lunexsolutions.PetMeshLoader.sample(
-            arg1.method_5829(), class_243, class_243x, (arg0, var1x) -> BlockRaycastHelper.AAsLq_Type_l(getMc().field_1687, arg0, var1x)
+         lol.lunexsolutions.k k = lol.lunexsolutions.k.sample(
+            arg1.method_5829(), class_243, class_243x, (arg0, var1x) -> lq.AAsLq_Type_l(getMc().field_1687, arg0, var1x)
          );
-         this.RenderKStage(SharedRenderEffects.B, arg1.method_73189(), arg1.method_17681(), arg1.method_17682(), k);
+         this.KAsVoid(SharedRenderEffects.B, arg1.method_73189(), arg1.method_17681(), arg1.method_17682(), k);
       }
    }
 
    public void HAsVoid(ParticleEmitterEngine arg1, class_243 arg2, double arg3, double arg5, class_243 arg7) {
-      if (this.isEnabled() && true) {
-         this.RenderKStage(
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(338) == 948058469) {
+         this.KAsVoid(
             arg1,
             arg2,
             arg3,
             arg5,
-            new lol.lunexsolutions.PetMeshLoader(arg2.method_1031(0.0, arg5 * 0.5, 0.0), arg7, arg2.method_1031(0.0, 0.035, 0.0), new class_243(0.0, 1.0, 0.0))
+            new lol.lunexsolutions.k(arg2.method_1031(0.0, arg5 * 0.5, 0.0), arg7, arg2.method_1031(0.0, 0.035, 0.0), new class_243(0.0, 1.0, 0.0))
          );
       }
    }
 
-   public void RenderKStage(ParticleEmitterEngine arg1, class_243 arg2, double arg3, double arg5, lol.lunexsolutions.PetMeshLoader arg7) {
-      if (this.isEnabled() && true) {
+   public void KAsVoid(ParticleEmitterEngine arg1, class_243 arg2, double arg3, double arg5, lol.lunexsolutions.k arg7) {
+      if (this.isEnabled() && RecoveredRuntimeOperations.m2(339) == 1124039167) {
          this.o = arg7.normal();
          this.X.O = this.C.getValue().intValue();
          this.X.d = this.w.getValue();
          class_243 class_243 = arg7.point();
          this.X.K = 1;
-         this.X.B = ParticleEmitterConfig.Type_o.BOX;
+         this.X.B = x4.Type_o.BOX;
          this.X.z = this.X.c = Math.max(0.08, arg3 * 0.45);
          this.X.s = Math.min(0.4, arg5 * 0.22);
          this.X.I = this.lAsInt();
          this.X.A = this.uAsInt();
          this.X.i = this.A.getValue();
          this.X.N = 0.0;
-         this.X.E = ParticleEmitterConfig.Type_s.NONE;
+         this.X.E = x4.Type_s.NONE;
          this.X.h = arg7.groundY();
          this.X.y = arg7.ringNormal();
          this.X.G = this.X.Y = false;
          this.X.l = 1.0;
          this.X.T = 0.0 / 0.0;
          double d0 = this.Z.getValue() / 18.0;
-         double PDoubleOps = this.t.getValue() / 0.08;
+         double d1 = this.t.getValue() / 0.08;
          double d2 = this.B.getValue() / 0.8;
          boolean flag = this.P.pAsBoolean("Heavy");
          boolean flag1 = this.P.pAsBoolean("Petal");
          boolean flag2 = this.P.pAsBoolean("Energy");
          boolean flag3 = this.P.pAsBoolean("Spark");
-         this.X.H = flag2 ? ParticleEmitterConfig.Type_i.HITFX : ParticleEmitterConfig.Type_i.ParticleEmitterConfig;
+         this.X.H = flag2 ? x4.Type_i.HITFX : x4.Type_i.DEFAULT;
          if (this.N.getValue() && this.P.pAsBoolean("Bloom")) {
-            this.X.H = ParticleEmitterConfig.Type_i.BLOOM;
-            this.X.B = ParticleEmitterConfig.Type_o.POINT;
+            this.X.H = x4.Type_i.BLOOM;
+            this.X.B = x4.Type_o.POINT;
             this.X.q = ParticleEmitterEngine.Type_a.Glow;
             this.X.M = this.q.getValue().intValue();
             this.X.g = this.X.R = this.y.getValue() * 0.5;
             this.X.x = this.X.v = this.z.getValue();
             this.X.I = this.X.A = this.lAsInt();
             this.X.i = this.A.getValue();
-            this.X.j = ParticleEmitterConfig.Type_g.ADDITIVE;
+            this.X.j = x4.Type_g.ADDITIVE;
             this.X.w = this.x.getValue() * 20.0;
             this.X.Q = 1.0;
             this.X.b = 0.0;
@@ -266,15 +268,15 @@ public final class HitFX extends Module {
             this.X.L = this.X.f = this.X.J = 0.0;
             this.X.G = true;
             this.X.Y = !this.s.getValue() && this.m.getValue();
-            this.X.t = RDoubleOps.Type_r.LINEAR;
+            this.X.t = ay.Type_r.LINEAR;
             this.X.l = this.I.getValue();
-            this.X.o = RDoubleOps.Type_z.CONSTANT;
+            this.X.o = ay.Type_z.CONSTANT;
             this.X.T = Math.toRadians(20.0);
             this.X.V = Math.toRadians(80.0);
             arg1.pAsVoid(arg2.method_1031(0.0, arg5 * 0.5 + 0.1, 0.0), this.X);
          } else if (this.N.getValue() && this.P.pAsBoolean("Cash")) {
             this.tAsVoid(
-               arg1, class_243, ParticleEmitterEngine.Type_a.Cash, 18.0 * d0, 0.17 * PDoubleOps, 0.25 * PDoubleOps, 0.9 * d2, 1.5 * d2, 1.25, 1.15, 0.22, ParticleEmitterConfig.Type_g.ALPHA
+               arg1, class_243, ParticleEmitterEngine.Type_a.Cash, 18.0 * d0, 0.17 * d1, 0.25 * d1, 0.9 * d2, 1.5 * d2, 1.25, 1.15, 0.22, x4.Type_g.ALPHA
             );
          } else if (this.N.getValue()) {
             this.tAsVoid(
@@ -282,28 +284,28 @@ public final class HitFX extends Module {
                class_243,
                ParticleEmitterEngine.Type_a.Glow,
                (flag2 ? 10 : (!flag3 && !flag1 ? 6 : 4)) * d0,
-               0.065 * PDoubleOps,
-               0.13 * PDoubleOps,
+               0.065 * d1,
+               0.13 * d1,
                0.3 * d2,
                0.6 * d2,
                0.35,
                0.05,
                0.35,
-               ParticleEmitterConfig.Type_g.ADDITIVE
+               x4.Type_g.ADDITIVE
             );
             this.tAsVoid(
                arg1,
                class_243,
                ParticleEmitterEngine.Type_a.Spark,
                (flag1 ? 6 : (flag3 ? 36 : (flag ? 18 : (flag2 ? 12 : 8)))) * d0,
-               0.018 * PDoubleOps,
-               0.04 * PDoubleOps,
+               0.018 * d1,
+               0.04 * d1,
                0.28 * d2,
                0.55 * d2,
                flag ? 4.2 : 3.2,
                0.8,
                0.08,
-               ParticleEmitterConfig.Type_g.ADDITIVE
+               x4.Type_g.ADDITIVE
             );
             this.tAsVoid(
                arg1,
@@ -320,41 +322,41 @@ public final class HitFX extends Module {
                         )
                   ),
                (flag1 ? 52 : (flag ? 38 : (flag2 ? 34 : (flag3 ? 14 : 36)))) * d0,
-               (flag3 ? 0.025 : (flag ? 0.07 : 0.045)) * PDoubleOps,
-               (flag3 ? 0.065 : (flag ? 0.14 : 0.09)) * PDoubleOps,
+               (flag3 ? 0.025 : (flag ? 0.07 : 0.045)) * d1,
+               (flag3 ? 0.065 : (flag ? 0.14 : 0.09)) * d1,
                (flag3 ? 0.35 : 0.65) * d2,
                (flag3 ? 0.7 : 1.2) * d2,
                flag1 ? 0.65 : (flag ? 1.8 : 1.1),
                flag1 ? 0.15 : (flag ? 1.5 : 0.45),
                flag1 ? 0.35 : (flag2 ? 0.4 : 0.1),
-               ParticleEmitterConfig.Type_g.ALPHA
+               x4.Type_g.ALPHA
             );
          }
 
          if (this.N.getValue() && this.O.getValue() && !this.P.pAsBoolean("Bloom")) {
             this.tAsVoid(
-               arg1, class_243, ParticleEmitterEngine.Type_a.Streak, 6.0 * d0, 0.025 * PDoubleOps, 0.055 * PDoubleOps, 0.25 * d2, 0.5 * d2, 3.0, 0.1, 0.0, ParticleEmitterConfig.Type_g.ADDITIVE
+               arg1, class_243, ParticleEmitterEngine.Type_a.Streak, 6.0 * d0, 0.025 * d1, 0.055 * d1, 0.25 * d2, 0.5 * d2, 3.0, 0.1, 0.0, x4.Type_g.ADDITIVE
             );
          }
 
          if (this.R.getValue()) {
             this.X.G = this.X.Y = false;
-            this.X.E = ParticleEmitterConfig.Type_s.NONE;
+            this.X.E = x4.Type_s.NONE;
             this.X.N = 0.0;
             this.X.l = 1.0;
             this.X.T = 0.0 / 0.0;
-            this.X.H = flag2 ? ParticleEmitterConfig.Type_i.HITFX : ParticleEmitterConfig.Type_i.ParticleEmitterConfig;
+            this.X.H = flag2 ? x4.Type_i.HITFX : x4.Type_i.DEFAULT;
             this.X.I = this.lAsInt();
             this.X.A = this.uAsInt();
             this.X.i = this.A.getValue();
-            this.X.B = ParticleEmitterConfig.Type_o.POINT;
+            this.X.B = x4.Type_o.POINT;
             this.X.q = ParticleEmitterEngine.Type_a.Ring;
             this.X.M = 1;
             this.X.x = this.X.v = this.a.getValue();
             this.X.p = this.M.getValue() * this.U.getValue();
             this.X.n = this.f.getValue();
-            this.X.j = ParticleEmitterConfig.Type_g.ADDITIVE;
-            this.X.t = RDoubleOps.Type_r.QUICK_FADE;
+            this.X.j = x4.Type_g.ADDITIVE;
+            this.X.t = ay.Type_r.QUICK_FADE;
             arg1.pAsVoid(arg7.ring(), this.X);
             if (flag || flag2) {
                this.X.N = 0.075;
@@ -364,7 +366,7 @@ public final class HitFX extends Module {
          }
 
          if (this.T.getValue()) {
-            WorldColorPostEffect.EmptyActionMarker(this.lAsInt());
+            WorldColorPostEffect.CAsVoid(this.lAsInt());
          }
       }
    }
@@ -381,21 +383,21 @@ public final class HitFX extends Module {
       double arg14,
       double arg16,
       double arg18,
-      ParticleEmitterConfig.Type_g arg20
+      x4.Type_g arg20
    ) {
       int i = arg3 != ParticleEmitterEngine.Type_a.Spark && arg3 != ParticleEmitterEngine.Type_a.Streak ? 0 : 1;
       int j = arg3 == ParticleEmitterEngine.Type_a.Glow ? 1 : 0;
-      this.X.E = arg3 == ParticleEmitterEngine.Type_a.Shard ? ParticleEmitterConfig.Type_s.BOUNCE : ParticleEmitterConfig.Type_s.NONE;
+      this.X.E = arg3 == ParticleEmitterEngine.Type_a.Shard ? x4.Type_s.BOUNCE : x4.Type_s.NONE;
       this.X.N = j == 0 && i == 0 ? 0.025 : 0.0;
-      this.X.B = j != 0 ? ParticleEmitterConfig.Type_o.BOX : ParticleEmitterConfig.Type_o.SPHERE;
+      this.X.B = j != 0 ? x4.Type_o.BOX : x4.Type_o.SPHERE;
       this.X.b = arg3 == ParticleEmitterEngine.Type_a.Cash ? 0.65 : (arg3 == ParticleEmitterEngine.Type_a.Petal ? 0.35 : 0.15);
-      this.X.I = i != 0 ? Obf_fb0f88b2.xAsInt(this.lAsInt(), -1, 0.65) : Obf_fb0f88b2.Obf_fb0f88b2(this.lAsInt(), j != 0 ? 0.52 : 0.92);
-      this.X.A = Obf_fb0f88b2.Obf_fb0f88b2(this.uAsInt(), j != 0 ? 0.16 : 0.65);
+      this.X.I = i != 0 ? bg.xAsInt(this.lAsInt(), -1, 0.65) : bg.XAsInt(this.lAsInt(), j != 0 ? 0.52 : 0.92);
+      this.X.A = bg.XAsInt(this.uAsInt(), j != 0 ? 0.16 : 0.65);
       if (arg3 == ParticleEmitterEngine.Type_a.Cash) {
          this.X.I = this.X.A = -1;
       }
 
-      this.X.i = this.A.getValue() && arg20 == ParticleEmitterConfig.Type_g.ADDITIVE;
+      this.X.i = this.A.getValue() && arg20 == x4.Type_g.ADDITIVE;
       this.X.Q = i != 0 ? 0.65 : 1.0;
       double d0 = arg3 != ParticleEmitterEngine.Type_a.Spark && arg3 != ParticleEmitterEngine.Type_a.Streak ? 0.0 : arg14 * 0.95;
       this.X.Z = this.o.field_1352 * d0;
@@ -415,8 +417,8 @@ public final class HitFX extends Module {
       this.X.V = arg3 == ParticleEmitterEngine.Type_a.Cash
          ? 3.2
          : (arg3 == ParticleEmitterEngine.Type_a.Petal ? 2.1 : (arg3 == ParticleEmitterEngine.Type_a.Shard ? 5.0 : 3.0));
-      this.X.t = j != 0 ? RDoubleOps.Type_r.QUICK_FADE : RDoubleOps.Type_r.HOLD_FADE;
-      this.X.o = j != 0 ? RDoubleOps.Type_z.POP : (i != 0 ? RDoubleOps.Type_z.SHRINK : RDoubleOps.Type_z.CONSTANT);
+      this.X.t = j != 0 ? ay.Type_r.QUICK_FADE : ay.Type_r.HOLD_FADE;
+      this.X.o = j != 0 ? ay.Type_z.POP : (i != 0 ? ay.Type_z.SHRINK : ay.Type_z.CONSTANT);
       arg1.pAsVoid(arg2, this.X);
    }
 

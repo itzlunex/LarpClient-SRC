@@ -31,12 +31,12 @@ public final class WindowsMediaSessions implements DesktopMediaPlatform {
       } else if (Thread.currentThread().isVirtual()) {
          throw new IOException("Windows media sessions require the lyrics platform worker");
       } else {
-         byte AuraEffectDispatcher = 0;
+         byte b0 = 0;
 
          Object object;
          try {
             AAsVoid(WindowsMediaSessions.Type_b.ZAsFunction("RoInitialize").invokeInt(new Object[]{1}), "initialize WinRT");
-            AuraEffectDispatcher = 1;
+            b0 = 1;
             long i = System.nanoTime() + 4000000000L;
 
             try (
@@ -47,7 +47,7 @@ public final class WindowsMediaSessions implements DesktopMediaPlatform {
                WindowsMediaSessions.Type_p windowsmediasessions$type_p2 = windowsmediasessions$type_p1.KAsR1_Type_p(7, "enumerate media sessions");
             ) {
                if (!this.a) {
-                  ClientLog.GenericVoidOps("WorldLyrics", "Direct Windows media-session reader ready through JNA");
+                  ClientLog.GAsVoid("WorldLyrics", "Direct Windows media-session reader ready through JNA");
                   this.a = true;
                }
 
@@ -69,7 +69,7 @@ public final class WindowsMediaSessions implements DesktopMediaPlatform {
                            windowsmediasessions$type_p5.PAsLong(7),
                            windowsmediasessions$type_p5.PAsLong(10),
                            windowsmediasessions$type_p5.PAsLong(11),
-                           windowsmediasessions$type_p6.IntTableOps(7) == 4,
+                           windowsmediasessions$type_p6.TAsInt(7) == 4,
                            Instant.now(),
                            System.nanoTime()
                         );
@@ -83,7 +83,7 @@ public final class WindowsMediaSessions implements DesktopMediaPlatform {
          } catch (RuntimeException | LinkageError linkageerror) {
             throw new IOException("Windows Spotify media access failed; re-enable WorldLyrics to retry", linkageerror);
          } finally {
-            if (AuraEffectDispatcher != 0) {
+            if (b0 != 0) {
                WindowsMediaSessions.Type_b.ZAsFunction("RoUninitialize").invokeVoid(new Object[0]);
             }
          }
@@ -145,7 +145,7 @@ public final class WindowsMediaSessions implements DesktopMediaPlatform {
 
       WindowsMediaSessions.Type_p windowsmediasessions$type_p3;
       try {
-         int i = arg1.IntTableOps(7);
+         int i = arg1.TAsInt(7);
          if (i < 0 || i > 256) {
             throw new IOException("Too many Windows media sessions");
          }
@@ -158,7 +158,7 @@ public final class WindowsMediaSessions implements DesktopMediaPlatform {
                if (windowsmediasessions$type_p3.RAsString(6, 1024).toLowerCase(Locale.ROOT).contains("spotify")) {
                   int k;
                   try (WindowsMediaSessions.Type_p windowsmediasessions$type_p1 = windowsmediasessions$type_p3.KAsR1_Type_p(9, "read media playback")) {
-                     k = windowsmediasessions$type_p1.IntTableOps(7) == 4 ? 1 : 0;
+                     k = windowsmediasessions$type_p1.TAsInt(7) == 4 ? 1 : 0;
                   }
 
                   if (windowsmediasessions$type_p == null || k != 0) {
@@ -197,13 +197,13 @@ public final class WindowsMediaSessions implements DesktopMediaPlatform {
 
       WindowsMediaSessions.Type_p windowsmediasessions$type_p2;
       try (WindowsMediaSessions.Type_p windowsmediasessions$type_p1 = arg1.iAsR1_Type_p("00000036-0000-0000-C000-000000000046")) {
-         byte AuraEffectDispatcher = 0;
+         byte b0 = 0;
 
          try {
             while (true) {
                this.lAsVoid();
-               int i = windowsmediasessions$type_p1.IntTableOps(7);
-               AuraEffectDispatcher = (byte)(i != 0 ? 1 : 0);
+               int i = windowsmediasessions$type_p1.TAsInt(7);
+               b0 = (byte)(i != 0 ? 1 : 0);
                if (i == 1) {
                   windowsmediasessions$type_p2 = arg1.KAsR1_Type_p(8, "complete media request");
                   break;
@@ -214,7 +214,7 @@ public final class WindowsMediaSessions implements DesktopMediaPlatform {
                }
 
                if (i == 3) {
-                  int j = windowsmediasessions$type_p1.IntTableOps(8);
+                  int j = windowsmediasessions$type_p1.TAsInt(8);
                   throw new IOException("Windows Spotify media request failed (" + XAsString(j) + ")");
                }
 
@@ -229,11 +229,11 @@ public final class WindowsMediaSessions implements DesktopMediaPlatform {
                Thread.sleep(10L);
             }
          } finally {
-            if (AuraEffectDispatcher == 0) {
+            if (b0 == 0) {
                windowsmediasessions$type_p1.kAsInt(9);
             }
 
-            if (AuraEffectDispatcher != 0 || windowsmediasessions$type_p1.IntTableOps(7) != 0) {
+            if (b0 != 0 || windowsmediasessions$type_p1.TAsInt(7) != 0) {
                windowsmediasessions$type_p1.kAsInt(10);
             }
          }
@@ -261,14 +261,14 @@ public final class WindowsMediaSessions implements DesktopMediaPlatform {
    ) {
       if (!arg1.isBlank() && !arg2.isBlank()) {
          double d0 = Math.max(0.0, arg4 / 1.0E7);
-         double PDoubleOps = arg6 / 1.0E7;
+         double d1 = arg6 / 1.0E7;
          if (arg10) {
             double d2 = arg11.getEpochSecond() + arg11.getNano() / 1.0E9;
-            PDoubleOps += Math.max(0.0, d2 - (arg8 / 1.0E7 - 1.16444736E10));
+            d1 += Math.max(0.0, d2 - (arg8 / 1.0E7 - 1.16444736E10));
          }
 
-         PDoubleOps = Math.max(0.0, d0 > 0.0 ? Math.min(d0, PDoubleOps) : PDoubleOps);
-         return new MediaSessionMetadata(arg0, arg1, arg2, arg3, d0, PDoubleOps, arg10, arg12);
+         d1 = Math.max(0.0, d0 > 0.0 ? Math.min(d0, d1) : d1);
+         return new MediaSessionMetadata(arg0, arg1, arg2, arg3, d0, d1, arg10, arg12);
       } else {
          return null;
       }
@@ -335,7 +335,7 @@ public final class WindowsMediaSessions implements DesktopMediaPlatform {
          return this.KAsR1_Type_p(0, "query media request status", guid.getPointer());
       }
 
-      int IntTableOps(int arg1) throws IOException {
+      int TAsInt(int arg1) throws IOException {
          IntByReference intbyreference = new IntByReference();
          WindowsMediaSessions.AAsVoid(this.kAsInt(arg1, intbyreference), "read media value");
          return intbyreference.getValue();

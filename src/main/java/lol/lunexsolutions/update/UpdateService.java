@@ -29,7 +29,7 @@ public final class UpdateService implements AutoCloseable {
    private final Executor callbacks;
    private final Clock clock;
    private final BiConsumer<String, Throwable> log;
-   private final ExecutorService worker = Executors.newSingleThreadExecutor(threads("lunex-update-worker"));
+   private final ExecutorService worker = Executors.newSingleThreadExecutor(threads("larp-update-worker"));
    private final AtomicLong generation = new AtomicLong();
    static final String QUEUED_MESSAGE = "Update ready. It installs when you close Minecraft, and the next launch uses it.";
    private volatile UpdateService.Snapshot snapshot = new UpdateService.Snapshot(

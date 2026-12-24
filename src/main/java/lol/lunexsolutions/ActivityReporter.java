@@ -14,7 +14,7 @@ public final class ActivityReporter {
    private static ActivityReporter V;
    private final ActivityQueueStore w;
    private final CompletableFuture<JsonObject> C;
-   private M8 s;
+   private m8 s;
    private long v;
    private long I;
    private long h = -1L;
@@ -42,7 +42,7 @@ public final class ActivityReporter {
 
    public static void HAsVoid(class_310 arg0) {
       if (V != null) {
-         FontPreset.WAsVoid(arg0);
+         V.WAsVoid(arg0);
       }
    }
 
@@ -50,7 +50,7 @@ public final class ActivityReporter {
       if (!this.E && this.C.isDone()) {
          long i = RAsLong();
          if (this.s == null) {
-            this.s = new M8(
+            this.s = new m8(
                (var1x, var2x) -> this.w
                   .<CompletableFuture<JsonObject>>PAsCompletableFuture(
                      () -> {
@@ -72,7 +72,7 @@ public final class ActivityReporter {
                      }
                   )
                   .thenCompose(arg0 -> (CompletionStage<JsonObject>)arg0),
-               arg0 -> ClientLog.XVoidOps("Activity", arg0),
+               arg0 -> ClientLog.XAsVoid("Activity", arg0),
                this.C.join()
             );
          }
@@ -81,7 +81,7 @@ public final class ActivityReporter {
             this.v = i + 1000L;
             if (this.J != arg1.field_1687) {
                this.J = arg1.field_1687;
-               this.s.JDoubleOps();
+               this.s.JAsVoid();
             }
 
             class_642 class_642 = arg1.method_1558();
@@ -102,7 +102,7 @@ public final class ActivityReporter {
       if (activityreporter != null && activityreporter.s != null && class_310.field_1687 != null && class_310.field_1724 != null) {
          if (activityreporter.J != class_310.field_1687) {
             activityreporter.J = class_310.field_1687;
-            activityreporter.s.JDoubleOps();
+            activityreporter.s.JAsVoid();
          }
 
          if (class_310.field_1687.method_8469(arg0.comp_1267()) instanceof class_1657 class_1657 && class_1657 != class_310.field_1724) {
@@ -117,7 +117,7 @@ public final class ActivityReporter {
       if (activityreporter != null && activityreporter.s != null && class_310.field_1687 != null && arg0.method_11470() == 3) {
          if (activityreporter.J != class_310.field_1687) {
             activityreporter.J = class_310.field_1687;
-            activityreporter.s.JDoubleOps();
+            activityreporter.s.JAsVoid();
          }
 
          if (arg0.method_11469(class_310.field_1687) instanceof class_1657 class_1657 && class_1657 != class_310.field_1724) {

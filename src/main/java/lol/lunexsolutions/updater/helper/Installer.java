@@ -255,7 +255,7 @@ public final class Installer {
 
          if (installer$state.sequence == updatemanifest$release.sequence()
             && (!installer$state.releaseId.equals(updatemanifest$release.releaseId()) || !installer$state.sha256.equals(updatemanifest$release.sha256()))) {
-            throw fail("trust", "Conflicting release AtEStateHelper the retained sequence");
+            throw fail("trust", "Conflicting release at the retained sequence");
          }
 
          if (installer$registration.identity.buildId().equals(updatemanifest$release.buildId())) {
@@ -1060,7 +1060,7 @@ public final class Installer {
       if (abyte.length > 131072) {
          throw fail("state", "Update state file exceeds its size limit");
       } else {
-         Path pathx = Files.createTempFile(path.getParent(), ".lunex-state-", ".tmp");
+         Path pathx = Files.createTempFile(path.getParent(), ".larp-state-", ".tmp");
 
          try {
             regular(c, pathx);
@@ -1241,7 +1241,7 @@ public final class Installer {
                      }
 
                      if (ArtifactVerifier.containsOwnedMod(path)) {
-                        throw fail("duplicates", "Duplicate or nested lunex mod; remove the ambiguity manually");
+                        throw fail("duplicates", "Duplicate or nested Larp mod; remove the ambiguity manually");
                      }
                   }
                }

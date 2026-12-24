@@ -7,9 +7,9 @@ import net.minecraft.class_332;
 import org.joml.Matrix3x2fStack;
 
 public final class GuiTextureDrawing {
-   public static void EmptyActionMarker(class_332 arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
+   public static void CAsVoid(class_332 arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
       if (arg3 > 0 && arg4 > 0) {
-         arg0.method_25294(arg1, arg2, arg1 + arg3, arg2 + arg4, AutoCloseableQg.iAsInt(arg5));
+         arg0.method_25294(arg1, arg2, arg1 + arg3, arg2 + arg4, qg.iAsInt(arg5));
       }
    }
 
@@ -25,7 +25,7 @@ public final class GuiTextureDrawing {
             arg0.method_51448().rotate((float)Math.atan2(f1, f));
             arg0.method_51448().translate(-arg5 / 2.0F, -arg5 / 2.0F);
             arg0.method_51448().scale(f2 + arg5, arg5);
-            arg0.method_25294(0, 0, 1, 1, AutoCloseableQg.iAsInt(arg6));
+            arg0.method_25294(0, 0, 1, 1, qg.iAsInt(arg6));
          } finally {
             arg0.method_51448().popMatrix();
          }
@@ -50,12 +50,12 @@ public final class GuiTextureDrawing {
                   matrix3x2fstack.translate(arg1, f4).scale(arg3, 1.0F / f1);
                }
 
-               arg0.method_25294(0, 0, 1, 1, AutoCloseableQg.iAsInt(arg5));
+               arg0.method_25294(0, 0, 1, 1, qg.iAsInt(arg5));
             } finally {
                matrix3x2fstack.popMatrix();
             }
          } else {
-            EmptyActionMarker(arg0, arg1, arg2, arg4 ? 1 : arg3, arg4 ? arg3 : 1, arg5);
+            CAsVoid(arg0, arg1, arg2, arg4 ? 1 : arg3, arg4 ? arg3 : 1, arg5);
          }
       }
    }
@@ -65,14 +65,14 @@ public final class GuiTextureDrawing {
    }
 
    public static void pAsVoid(class_332 arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
-      EmptyActionMarker(arg0, arg1, arg2, arg3, 1, arg5);
-      EmptyActionMarker(arg0, arg1, arg2 + arg4 - 1, arg3, 1, arg5);
-      EmptyActionMarker(arg0, arg1, arg2, 1, arg4, arg5);
-      EmptyActionMarker(arg0, arg1 + arg3 - 1, arg2, 1, arg4, arg5);
+      CAsVoid(arg0, arg1, arg2, arg3, 1, arg5);
+      CAsVoid(arg0, arg1, arg2 + arg4 - 1, arg3, 1, arg5);
+      CAsVoid(arg0, arg1, arg2, 1, arg4, arg5);
+      CAsVoid(arg0, arg1 + arg3 - 1, arg2, 1, arg4, arg5);
    }
 
    public static void mAsVoid(class_332 arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
-      arg0.method_25296(arg1, arg2, arg1 + arg3, arg2 + arg4, AutoCloseableQg.iAsInt(arg5), AutoCloseableQg.iAsInt(arg6));
+      arg0.method_25296(arg1, arg2, arg1 + arg3, arg2 + arg4, qg.iAsInt(arg5), qg.iAsInt(arg6));
    }
 
    public static void RAsVoid(class_332 arg0, int arg1, int arg2, int arg3, int arg4) {
@@ -86,7 +86,7 @@ public final class GuiTextureDrawing {
 
       for (int j = 0; j <= i; j++) {
          double d0 = arg4 + (arg6 - arg4) * j / i;
-         EmptyActionMarker(arg0, arg1 + (int)(Math.cos(d0) * arg3), arg2 + (int)(Math.sin(d0) * arg3), 1, 1, arg8);
+         CAsVoid(arg0, arg1 + (int)(Math.cos(d0) * arg3), arg2 + (int)(Math.sin(d0) * arg3), 1, 1, arg8);
       }
    }
 
@@ -94,9 +94,9 @@ public final class GuiTextureDrawing {
       arg0.method_25302(class_10799.field_56883, arg1, arg2, arg3, 0.0F, 0.0F, arg4, arg5, arg6, arg7, arg6, arg7);
    }
 
-   public static void PlayerActionHandler(class_332 arg0, int arg1, int arg2, int arg3, int arg4) {
+   public static void OAsVoid(class_332 arg0, int arg1, int arg2, int arg3, int arg4) {
       GuiDrawing.bAsVoid(arg0, arg1, arg2, arg3, arg4);
-      GuiDrawing.PlayerActionHandler(arg0, arg1, arg2, arg3, arg4, AutoCloseableResource.l, AutoCloseableResource.M, 0.8);
+      GuiDrawing.OAsVoid(arg0, arg1, arg2, arg3, arg4, bd.l, bd.M, 0.8);
    }
 
    public static boolean ZAsBoolean(double arg0, double arg2, int arg4, int arg5, int arg6, int arg7) {

@@ -14,8 +14,8 @@ public final class EmoteWheelScreen extends class_437 {
    private static final int S = 32;
    private static final int q = 5;
    private final Emotes C;
-   private final W2 h = new W2(0.0);
-   private final W2[] X = new W2[]{new W2(0.0), new W2(0.0), new W2(0.0), new W2(0.0)};
+   private final w2 h = new w2(0.0);
+   private final w2[] X = new w2[]{new w2(0.0), new w2(0.0), new w2(0.0), new w2(0.0)};
    private int r = -1;
    private double g = 0.0 / 0.0;
    private float Z = 1.0F;
@@ -39,9 +39,9 @@ public final class EmoteWheelScreen extends class_437 {
 
    private void tAsVoid(double arg1, double arg3) {
       double d0 = arg1 - this.field_22789 / 2.0;
-      double PDoubleOps = arg3 - this.field_22790 / 2.0;
-      this.r = DAsInt(d0, PDoubleOps, 38.0F * this.Z);
-      this.g = this.r < 0 ? 0.0 / 0.0 : Math.atan2(PDoubleOps, d0);
+      double d1 = arg3 - this.field_22790 / 2.0;
+      this.r = DAsInt(d0, d1, 38.0F * this.Z);
+      this.g = this.r < 0 ? 0.0 / 0.0 : Math.atan2(d1, d0);
    }
 
    private void DAsVoid() {
@@ -53,7 +53,7 @@ public final class EmoteWheelScreen extends class_437 {
          } else if (this.r < 0 && this.C.qAsBoolean()) {
             this.C.kAsVoid("stopped from the wheel");
          } else {
-            ClientLog.XVoidOps("Emotes", "Wheel closed without an emote (slot {})", this.r < 0 ? "hub" : this.r + 1);
+            ClientLog.XAsVoid("Emotes", "Wheel closed without an emote (slot {})", this.r < 0 ? "hub" : this.r + 1);
          }
 
          this.method_25419();
@@ -99,7 +99,7 @@ public final class EmoteWheelScreen extends class_437 {
    }
 
    public void method_25420(class_332 arg1, int arg2, int arg3, float arg4) {
-      GuiTextureDrawing.EmptyActionMarker(arg1, 0, 0, this.field_22789, this.field_22790, Obf_fb0f88b2.Obf_fb0f88b2(-16777216, 0.25 * this.h.yAsDouble()));
+      GuiTextureDrawing.CAsVoid(arg1, 0, 0, this.field_22789, this.field_22790, bg.XAsInt(-16777216, 0.25 * this.h.yAsDouble()));
    }
 
    public void method_25394(class_332 arg1, int arg2, int arg3, float arg4) {
@@ -112,7 +112,7 @@ public final class EmoteWheelScreen extends class_437 {
       this.Z = (float)((0.9 + 0.1 * d0) * f);
       this.tAsVoid(arg2, arg3);
 
-      try (AutoCloseableQg AutoCloseableQg = lol.lunexsolutions.AutoCloseableQg.nAsQg(d0)) {
+      try (qg qg = lol.lunexsolutions.qg.nAsQg(d0)) {
          arg1.method_51448().pushMatrix();
 
          try {
@@ -136,31 +136,31 @@ public final class EmoteWheelScreen extends class_437 {
       boolean flag = "Empty".equals(arg3);
       EmoteCatalog.Type_a emotecatalog$type_a = EmoteCatalog.LAsA2_Type_a(arg3);
       double d0 = this.X[arg2].bAsDouble(arg2 == this.r ? 1.0 : 0.0, 160);
-      int i = flag ? Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.m, 0.5) : Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.m, 0.84);
-      int j = Obf_fb0f88b2.xAsInt(i, Obf_fb0f88b2.Obf_fb0f88b2(Obf_fb0f88b2.xAsInt(AutoCloseableResource.m, AutoCloseableResource.w, 0.2), 0.94), flag ? d0 * 0.4 : d0);
-      int k = Obf_fb0f88b2.xAsInt(Obf_fb0f88b2.Obf_fb0f88b2(-1381654, 0.09), flag ? Obf_fb0f88b2.Obf_fb0f88b2(-1381654, 0.3) : AutoCloseableResource.w, d0);
+      int i = flag ? bg.XAsInt(bd.m, 0.5) : bg.XAsInt(bd.m, 0.84);
+      int j = bg.xAsInt(i, bg.XAsInt(bg.xAsInt(bd.m, bd.w, 0.2), 0.94), flag ? d0 * 0.4 : d0);
+      int k = bg.xAsInt(bg.XAsInt(-1381654, 0.09), flag ? bg.XAsInt(-1381654, 0.3) : bd.w, d0);
       EmoteWheelRenderer.IAsVoid(arg1, arg2, d0 * 5.0, j, k);
-      double PDoubleOps = (arg2 - 1) * 3.141592653589793 / 2.0;
+      double d1 = (arg2 - 1) * 3.141592653589793 / 2.0;
       double d2 = 67.0 + d0 * 5.0;
-      int l = (int)Math.round(Math.cos(PDoubleOps) * d2);
-      int i1 = (int)Math.round(Math.sin(PDoubleOps) * d2);
+      int l = (int)Math.round(Math.cos(d1) * d2);
+      int i1 = (int)Math.round(Math.sin(d1) * d2);
       TextDrawing.Type_s textdrawing$type_s = TextDrawing.Type_s.BODY;
       if (!flag && emotecatalog$type_a != null) {
-         int l1 = Obf_fb0f88b2.xAsInt(AutoCloseableResource.e, -1381654, 0.55 + 0.45 * d0);
-         arg1.method_25293(class_10799.field_56883, emotecatalog$type_a.icon(), l - 19, i1 - 19 - 5, 0.0F, 0.0F, 38, 38, 96, 96, 96, 96, AutoCloseableQg.iAsInt(l1));
-         int k1 = Obf_fb0f88b2.xAsInt(AutoCloseableResource.u, -1381654, d0);
+         int l1 = bg.xAsInt(bd.e, -1381654, 0.55 + 0.45 * d0);
+         arg1.method_25293(class_10799.field_56883, emotecatalog$type_a.icon(), l - 19, i1 - 19 - 5, 0.0F, 0.0F, 38, 38, 96, 96, 96, 96, qg.iAsInt(l1));
+         int k1 = bg.xAsInt(bd.u, -1381654, d0);
          TextDrawing.NAsVoid(arg1, arg3, l - TextDrawing.jAsInt(arg3, textdrawing$type_s) / 2, i1 + 19 - 4, k1, textdrawing$type_s);
       } else {
-         int j1 = Obf_fb0f88b2.xAsInt(AutoCloseableResource.W, AutoCloseableResource.e, d0);
-         GuiTextureDrawing.EmptyActionMarker(arg1, l - 5, i1 - 9, 11, 1, j1);
-         GuiTextureDrawing.EmptyActionMarker(arg1, l, i1 - 14, 1, 11, j1);
+         int j1 = bg.xAsInt(bd.W, bd.e, d0);
+         GuiTextureDrawing.CAsVoid(arg1, l - 5, i1 - 9, 11, 1, j1);
+         GuiTextureDrawing.CAsVoid(arg1, l, i1 - 14, 1, 11, j1);
          TextDrawing.NAsVoid(arg1, "Empty", l - TextDrawing.jAsInt("Empty", textdrawing$type_s) / 2, i1 + 4, j1, textdrawing$type_s);
       }
    }
 
    private void QAsVoid(class_332 arg1, List<String> arg2) {
-      GuiTextureDrawing.RAsVoid(arg1, 0, 0, 32, Obf_fb0f88b2.Obf_fb0f88b2(AutoCloseableResource.m, 0.9));
-      GuiDrawing.wAsVoid(arg1, -32, -32, 65, 65, 32, Obf_fb0f88b2.Obf_fb0f88b2(-1381654, 0.12));
+      GuiTextureDrawing.RAsVoid(arg1, 0, 0, 32, bg.XAsInt(bd.m, 0.9));
+      GuiDrawing.wAsVoid(arg1, -32, -32, 65, 65, 32, bg.XAsInt(-1381654, 0.12));
       int i = -1381654;
       String s;
       String s1;
@@ -169,12 +169,12 @@ public final class EmoteWheelScreen extends class_437 {
          boolean flag = "Empty".equals(s);
          s1 = flag ? "No emote" : (this.C.qAsBoolean() && s.equals(this.C.TAsString()) ? "Playing" : "Release");
          if (flag) {
-            i = AutoCloseableResource.W;
+            i = bd.W;
          }
       } else {
          s = this.C.qAsBoolean() ? "Stop" : "Cancel";
          s1 = this.C.qAsBoolean() ? this.C.TAsString() : "Emotes";
-         i = AutoCloseableResource.e;
+         i = bd.e;
       }
 
       TextDrawing.Type_s textdrawing$type_s1 = TextDrawing.Type_s.MODULE;
@@ -182,11 +182,11 @@ public final class EmoteWheelScreen extends class_437 {
       TextDrawing.NAsVoid(arg1, s, -TextDrawing.jAsInt(s, textdrawing$type_s1) / 2, -8, i, textdrawing$type_s1);
       TextDrawing.Type_s textdrawing$type_s = TextDrawing.Type_s.EYEBROW;
       s1 = RAsString(s1, textdrawing$type_s, 50);
-      TextDrawing.NAsVoid(arg1, s1, -TextDrawing.jAsInt(s1, textdrawing$type_s) / 2, 5, AutoCloseableResource.W, textdrawing$type_s);
+      TextDrawing.NAsVoid(arg1, s1, -TextDrawing.jAsInt(s1, textdrawing$type_s) / 2, 5, bd.W, textdrawing$type_s);
       if (!Double.isNaN(this.g)) {
          int j = (int)Math.round(Math.cos(this.g) * 35.0);
          int k = (int)Math.round(Math.sin(this.g) * 35.0);
-         GuiTextureDrawing.RAsVoid(arg1, j, k, 2, AutoCloseableResource.w);
+         GuiTextureDrawing.RAsVoid(arg1, j, k, 2, bd.w);
       }
    }
 
@@ -194,7 +194,7 @@ public final class EmoteWheelScreen extends class_437 {
       String s = KeybindNames.eAsString(this.C.hAsInt());
       String s1 = "Release " + s + " to play  ·  Esc to cancel";
       TextDrawing.Type_s textdrawing$type_s = TextDrawing.Type_s.HELP;
-      TextDrawing.NAsVoid(arg1, s1, arg2 - TextDrawing.jAsInt(s1, textdrawing$type_s) / 2, arg3, AutoCloseableResource.e, textdrawing$type_s);
+      TextDrawing.NAsVoid(arg1, s1, arg2 - TextDrawing.jAsInt(s1, textdrawing$type_s) / 2, arg3, bd.e, textdrawing$type_s);
    }
 
    private static String RAsString(String arg0, TextDrawing.Type_s arg1, int arg2) {

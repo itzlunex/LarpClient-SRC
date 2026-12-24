@@ -80,7 +80,7 @@ public final class InventorySlotSnapshot {
 
          for (int i1 = 0; i1 < 36; i1++) {
             if (!arg2[i1] && !aboolean[i1]) {
-               int k1 = this.p[i1] < 0 ? i1 : this.IntegerHelper();
+               int k1 = this.p[i1] < 0 ? i1 : this.HAsInt();
                if (k1 < 0) {
                   break;
                }
@@ -94,7 +94,7 @@ public final class InventorySlotSnapshot {
       }
    }
 
-   private int IntegerHelper() {
+   private int HAsInt() {
       for (int i = 0; i < 36; i++) {
          if (this.p[i] < 0) {
             return i;
@@ -116,25 +116,25 @@ public final class InventorySlotSnapshot {
       return aint;
    }
 
-   public void RenderKStage(int arg1, int arg2) {
+   public void KAsVoid(int arg1, int arg2) {
       if (arg1 >= 0 && arg1 < 36 && arg2 >= 0 && arg2 < 36) {
          this.I = null;
          int i = this.p[arg1];
-         byte AuraEffectDispatcher = 0;
+         byte b0 = 0;
 
          for (int j = 0; j < 36; j++) {
             if (j != arg1 && this.p[j] == arg2) {
                this.p[j] = i;
                this.D[j] = false;
-               AuraEffectDispatcher = 1;
+               b0 = 1;
                break;
             }
          }
 
          this.p[arg1] = arg2;
          this.D[arg1] = true;
-         if (AuraEffectDispatcher == 0 && i >= 0 && i != arg2) {
-            int k = this.IntegerHelper();
+         if (b0 == 0 && i >= 0 && i != arg2) {
+            int k = this.HAsInt();
             if (k >= 0) {
                this.p[k] = i;
                this.D[k] = false;

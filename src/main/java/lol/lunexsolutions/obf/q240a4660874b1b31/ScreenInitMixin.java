@@ -1,10 +1,10 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.ContainerScale;
-import lol.lunexsolutions.Aq;
-import lol.lunexsolutions.PetTrailRenderer;
-import lol.lunexsolutions.AnimationStateTracker;
-import lol.lunexsolutions.TypeSxt;
+import lol.lunexsolutions.aj;
+import lol.lunexsolutions.aq;
+import lol.lunexsolutions.f;
+import lol.lunexsolutions.wz;
+import lol.lunexsolutions.xt;
 import lol.lunexsolutions.module.GUIAnimation;
 import lol.lunexsolutions.module.Module3DUI;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin({class_437.class})
-public abstract class ScreenInitMixin implements ContainerScale, f {
+public abstract class ScreenInitMixin implements aj, f {
    @Shadow
    public int field_22789;
    @Shadow
@@ -35,28 +35,28 @@ public abstract class ScreenInitMixin implements ContainerScale, f {
    @Unique
    private boolean t;
    @Unique
-   private AnimationStateTracker W;
+   private wz W;
    @Unique
    private boolean L;
 
    @Override
-   public void openMenuPopup() {
-      this.W = new AnimationStateTracker();
+   public void lunexOpenMenuPopup() {
+      this.W = new wz();
    }
 
    @Override
-   public AnimationStateTracker menuPopup() {
+   public wz lunexMenuPopup() {
       return this.W;
    }
 
    @Override
-   public boolean drawingMenuPopup() {
+   public boolean lunexDrawingMenuPopup() {
       return this.L;
    }
 
    @Inject(
       method = {"method_25423(II)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void s(int arg1, int arg2, CallbackInfo arg3) {
       this.d = System.nanoTime();
@@ -64,7 +64,7 @@ public abstract class ScreenInitMixin implements ContainerScale, f {
    }
 
    @Override
-   public float containerScale() {
+   public float lunexContainerScale() {
       return this.J;
    }
 
@@ -74,18 +74,18 @@ public abstract class ScreenInitMixin implements ContainerScale, f {
    private void U(class_332 arg1, int arg2, int arg3, float arg4, Operation<Void> arg5) {
       class_310 class_310 = net.minecraft.class_310.method_1551();
       if (this.W != null && class_310.field_1687 == null) {
-         Aq.Type_x Aq$type_x = this.W.XAsAq_Type_x(System.nanoTime(), class_310.method_18506() == null && class_310.method_1569(), f.CAsBoolean());
+         aq.Type_x aq$type_x = this.W.XAsAq_Type_x(System.nanoTime(), class_310.method_18506() == null && class_310.method_1569(), f.CAsBoolean());
          if (!this.W.LAsBoolean()) {
             arg1.method_51448().pushMatrix();
-            arg1.method_51448().mul(Aq$type_x.matrix(this.field_22789 / 2.0, this.field_22790 / 2.0));
+            arg1.method_51448().mul(aq$type_x.matrix(this.field_22789 / 2.0, this.field_22790 / 2.0));
             this.L = true;
 
             try {
                arg5.call(
                   new Object[]{
                      arg1,
-                     (int)Math.round(Aq$type_x.localX(arg2, this.field_22789 / 2.0)),
-                     (int)Math.round(Aq$type_x.localY(arg3, this.field_22790 / 2.0)),
+                     (int)Math.round(aq$type_x.localX(arg2, this.field_22789 / 2.0)),
+                     (int)Math.round(aq$type_x.localY(arg3, this.field_22790 / 2.0)),
                      arg4
                   }
                );
@@ -98,20 +98,20 @@ public abstract class ScreenInitMixin implements ContainerScale, f {
          }
       }
 
-      TypeSxt.Type_n TypeSxt$type_n = Module3DUI.jAsXt_Type_n((class_437)(Object)this);
-      if (TypeSxt$type_n == null) {
+      xt.Type_n xt$type_n = Module3DUI.jAsXt_Type_n((class_437)(Object)this);
+      if (xt$type_n == null) {
          this.A(arg1, arg2, arg3, arg4, arg5);
       } else {
          arg1.method_71048();
-         Module3DUI.QuaternionDoubleMath(arg1, this.field_22789, this.field_22790);
+         Module3DUI.BAsVoid(arg1, this.field_22789, this.field_22790);
          class_310.method_1551().field_1705.method_72738();
-         double[] adouble = TypeSxt$type_n.inverse(arg2, arg3);
+         double[] adouble = xt$type_n.inverse(arg2, arg3);
 
          try {
-            TypeSxt.oAsVoid(arg1, TypeSxt$type_n, true, () -> this.A(arg1, (int)Math.floor(adouble[0]), (int)Math.floor(adouble[1]), arg4, arg5));
+            xt.oAsVoid(arg1, xt$type_n, true, () -> this.A(arg1, (int)Math.floor(adouble[0]), (int)Math.floor(adouble[1]), arg4, arg5));
          } finally {
             arg1.method_71048();
-            TypeSxt.cAsVoid(this.J, this.field_22789 / 2.0, this.field_22790 / 2.0);
+            xt.cAsVoid(this.J, this.field_22789 / 2.0, this.field_22790 / 2.0);
          }
       }
    }
@@ -148,18 +148,18 @@ public abstract class ScreenInitMixin implements ContainerScale, f {
 
    @Inject(
       method = {"method_52752(Lnet/minecraft/class_332;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void h(class_332 arg1, CallbackInfo arg2) {
-      if (TypeSxt.JAsXt_Type_s(this) != null) {
+      if (xt.JAsXt_Type_s(this) != null) {
          arg2.cancel();
       }
    }
 
    @Inject(
       method = {"method_25420(Lnet/minecraft/class_332;IIF)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void i(class_332 arg1, int arg2, int arg3, float arg4, CallbackInfo arg5) {
       this.t = this.e;
@@ -171,7 +171,7 @@ public abstract class ScreenInitMixin implements ContainerScale, f {
 
    @Inject(
       method = {"method_25420(Lnet/minecraft/class_332;IIF)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void o(class_332 arg1, int arg2, int arg3, float arg4, CallbackInfo arg5) {
       if (this.t) {

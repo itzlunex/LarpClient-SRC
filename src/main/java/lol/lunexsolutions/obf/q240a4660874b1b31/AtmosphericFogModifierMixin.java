@@ -1,6 +1,6 @@
 package lol.lunexsolutions.obf.q240a4660874b1b31;
 
-import lol.lunexsolutions.SkyShaderEfectDy;
+import lol.lunexsolutions.dy;
 import lol.lunexsolutions.module.CustomSky;
 import lol.lunexsolutions.module.SkyShader;
 import net.minecraft.class_11398;
@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class AtmosphericFogModifierMixin {
    @Inject(
       method = {"method_42591(Lnet/minecraft/class_7285;Lnet/minecraft/class_4184;Lnet/minecraft/class_638;FLnet/minecraft/class_9779;)V"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void u(class_7285 arg1, class_4184 arg2, class_638 arg3, float arg4, class_9779 arg5, CallbackInfo arg6) {
       CustomSky customsky = CustomSky.NAsCustomSky();
@@ -35,11 +35,11 @@ public class AtmosphericFogModifierMixin {
 
    @Inject(
       method = {"method_71654(Lnet/minecraft/class_638;Lnet/minecraft/class_4184;IF)I"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private void E(class_638 arg1, class_4184 arg2, int arg3, float arg4, CallbackInfoReturnable<Integer> arg5) {
-      SkyShaderEfectDy.EAsVoid((Integer)arg5.getReturnValue());
+      dy.EAsVoid((Integer)arg5.getReturnValue());
       CustomSky customsky = CustomSky.NAsCustomSky();
       SkyShader skyshader = SkyShader.EAsSkyShader();
       if (CustomSky.yAsBoolean()) {
@@ -56,6 +56,6 @@ public class AtmosphericFogModifierMixin {
          arg5.setReturnValue(skyshader.FAsInt());
       }
 
-      SkyShaderEfectDy.EAsVoid((Integer)arg5.getReturnValue());
+      dy.EAsVoid((Integer)arg5.getReturnValue());
    }
 }

@@ -69,7 +69,7 @@ public final class BloomQuality {
 
    public static void AAsVoid() {
       b = false;
-      PetOrbitPath.clear();
+      g.clear();
       iAsVoid(2);
    }
 
@@ -95,17 +95,17 @@ public final class BloomQuality {
       }
    }
 
-   public static void XVoidOps(int arg0, int arg1, int arg2, int arg3) {
-      if (c > 0 && PetOrbitPath.size() < 32) {
-         PetOrbitPath.add(new int[]{arg0, arg1, arg2, arg3});
+   public static void XAsVoid(int arg0, int arg1, int arg2, int arg3) {
+      if (c > 0 && g.size() < 32) {
+         g.add(new int[]{arg0, arg1, arg2, arg3});
       }
    }
 
    public static void iAsVoid() {
       RoundedShapePipeline.EAsVoid();
-      HudSdfAtlas.ItemStackHelper();
+      HudSdfAtlas.FAsVoid();
       if (b) {
-         PlayerActionHandler();
+         OAsVoid();
       } else {
          for (int[] aint : g) {
             PAsVoid(aint[0], aint[1], aint[2], aint[3]);
@@ -113,13 +113,13 @@ public final class BloomQuality {
       }
    }
 
-   public static void ItemStackHelper() {
+   public static void FAsVoid() {
       s++;
       if (i != U) {
-         JumpFX.close();
-         JumpFX.close();
+         L.close();
+         l.close();
          t.close();
-         ClientLog.GenericVoidOps("Bloom", "Quality changed: {}", U);
+         ClientLog.GAsVoid("Bloom", "Quality changed: {}", U);
          i = U;
       }
 
@@ -128,7 +128,7 @@ public final class BloomQuality {
             z.close();
          }
 
-         ClientLog.XVoidOps("Blur", "Quality: {}", v);
+         ClientLog.XAsVoid("Blur", "Quality: {}", v);
          u = v;
       }
    }
@@ -140,19 +140,19 @@ public final class BloomQuality {
          }
 
          m = true;
-         ClientLog.GenericVoidOps("Shader", "Post pipelines initialized");
+         ClientLog.GAsVoid("Shader", "Post pipelines initialized");
       }
    }
 
    public static void aAsVoid(RenderPipeline arg0, class_276 arg1, class_276 arg2) {
-      QuaternionDoubleMath(arg0, arg1, arg2, 1.0F);
+      BAsVoid(arg0, arg1, arg2, 1.0F);
    }
 
-   private static void QuaternionDoubleMath(RenderPipeline arg0, class_276 arg1, class_276 arg2, float arg3) {
+   private static void BAsVoid(RenderPipeline arg0, class_276 arg1, class_276 arg2, float arg3) {
       int i = arg0 != WorldLabelLayout.u ? 1 : 0;
       if (i != 0) {
          if (S == null) {
-            S = RenderSystem.getDevice().createBuffer(() -> "lunex post parameters", 136, 16L);
+            S = RenderSystem.getDevice().createBuffer(() -> "Larp post parameters", 136, 16L);
          }
 
          MemoryStack memorystack = MemoryStack.stackPush();
@@ -181,7 +181,7 @@ public final class BloomQuality {
 
       RenderPass renderpass = RenderSystem.getDevice()
          .createCommandEncoder()
-         .createRenderPass(() -> "lunex post " + arg0.getLocation(), arg2.method_71639(), OptionalInt.empty());
+         .createRenderPass(() -> "Larp post " + arg0.getLocation(), arg2.method_71639(), OptionalInt.empty());
 
       try {
          renderpass.setPipeline(arg0);
@@ -191,7 +191,7 @@ public final class BloomQuality {
 
          renderpass.bindTexture("Source", arg1.method_71639(), RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR));
          renderpass.draw(0, 3);
-         Obf_258fd3b6.ItemStackHelper("Post fullscreen draws", 1L);
+         op.FAsVoid("Post fullscreen draws", 1L);
       } catch (Throwable throwable3) {
          if (renderpass != null) {
             try {
@@ -223,12 +223,12 @@ public final class BloomQuality {
    }
 
    private static void EAsVoid(class_276 arg0, BloomFramebuffers arg1, BloomQuality.Type_w arg2, float arg3, int arg4) {
-      QuaternionDoubleMath(WorldLabelLayout.c, arg0, arg1.f, arg3);
-      QuaternionDoubleMath(WorldLabelLayout.B, arg1.f, arg1.y, arg3);
+      BAsVoid(WorldLabelLayout.c, arg0, arg1.f, arg3);
+      BAsVoid(WorldLabelLayout.B, arg1.f, arg1.y, arg3);
 
       for (int i = 1; i < arg2.m + arg4; i++) {
-         QuaternionDoubleMath(WorldLabelLayout.c, arg1.y, arg1.f, arg3);
-         QuaternionDoubleMath(WorldLabelLayout.B, arg1.f, arg1.y, arg3);
+         BAsVoid(WorldLabelLayout.c, arg1.y, arg1.f, arg3);
+         BAsVoid(WorldLabelLayout.B, arg1.f, arg1.y, arg3);
       }
    }
 
@@ -237,7 +237,7 @@ public final class BloomQuality {
          try {
             sAsVoid();
             class_276 class_276 = class_310.method_1551().method_1522();
-            JumpFX.PAsVoid(class_276.field_1482, class_276.field_1481, U.F, true);
+            L.PAsVoid(class_276.field_1482, class_276.field_1481, U.F, true);
             L.u.method_29329(class_276);
             RenderSystem.getDevice().createCommandEncoder().clearColorTexture(L.u.method_30277(), 0);
             return L.u;
@@ -252,19 +252,19 @@ public final class BloomQuality {
 
    public static void QAsVoid() {
       if (!N && U != BloomQuality.Type_w.Off && L.u != null) {
-         long i = Obf_258fd3b6.RAsLong();
+         long i = op.RAsLong();
 
          try {
             dAsVoid(L.u, L, U, X);
             class_276 class_276 = class_310.method_1551().method_1522();
             aAsVoid(WorldLabelLayout.N, L.y, class_276);
-            if (PetUniformBinder.ordinal() >= BloomQuality.Type_w.Medium.ordinal()) {
-               JumpFX.PAsVoid(class_276.field_1482, class_276.field_1481, Math.max(4, U.F * 2), false);
+            if (U.ordinal() >= BloomQuality.Type_w.Medium.ordinal()) {
+               l.PAsVoid(class_276.field_1482, class_276.field_1481, Math.max(4, U.F * 2), false);
                dAsVoid(L.y, l, BloomQuality.Type_w.Medium, X);
                aAsVoid(WorldLabelLayout.N, l.y, class_276);
             }
 
-            if (PetUniformBinder.ordinal() >= BloomQuality.Type_w.High.ordinal()) {
+            if (U.ordinal() >= BloomQuality.Type_w.High.ordinal()) {
                t.PAsVoid(class_276.field_1482, class_276.field_1481, Math.max(8, U.F * 4), false);
                dAsVoid(l.y, t, U, X);
                aAsVoid(WorldLabelLayout.N, t.y, class_276);
@@ -272,7 +272,7 @@ public final class BloomQuality {
          } catch (RuntimeException runtimeexception) {
             IAsVoid("Bloom", runtimeexception);
          } finally {
-            Obf_258fd3b6.aAsVoid("Bloom", i);
+            op.aAsVoid("Bloom", i);
          }
       }
    }
@@ -283,7 +283,7 @@ public final class BloomQuality {
       } else if (M == s) {
          return true;
       } else {
-         long i = Obf_258fd3b6.RAsLong();
+         long i = op.RAsLong();
 
          boolean flag;
          try {
@@ -297,14 +297,14 @@ public final class BloomQuality {
             IAsVoid("Blur", runtimeexception);
             flag = false;
          } finally {
-            Obf_258fd3b6.aAsVoid("Blur", i);
+            op.aAsVoid("Blur", i);
          }
 
          return flag;
       }
    }
 
-   private static void PlayerActionHandler() {
+   private static void OAsVoid() {
       if (EAsBoolean()) {
          try {
             aAsVoid(WorldLabelLayout.u, z.y, class_310.method_1551().method_1522());
@@ -323,7 +323,7 @@ public final class BloomQuality {
          try {
             RenderPass renderpass = RenderSystem.getDevice()
                .createCommandEncoder()
-               .createRenderPass(() -> "lunex HUD blur region", class_276.method_71639(), OptionalInt.empty());
+               .createRenderPass(() -> "Larp HUD blur region", class_276.method_71639(), OptionalInt.empty());
 
             try {
                renderpass.setPipeline(WorldLabelLayout.u);
@@ -335,7 +335,7 @@ public final class BloomQuality {
                   Math.max(0, Math.min(arg3 * i, class_276.field_1481 - arg1 * i))
                );
                renderpass.draw(0, 3);
-               Obf_258fd3b6.ItemStackHelper("Post fullscreen draws", 1L);
+               op.FAsVoid("Post fullscreen draws", 1L);
             } catch (Throwable throwable1) {
                if (renderpass != null) {
                   try {
@@ -364,20 +364,20 @@ public final class BloomQuality {
    }
 
    public static void rAsVoid() {
-      JumpFX.close();
-      JumpFX.close();
+      L.close();
+      l.close();
       t.close();
       z.close();
-      WorldColorPostEffect.Obf_5819aee9();
+      WorldColorPostEffect.YAsVoid();
       MotionBlurEffect.QAsVoid();
       EntityHaloEffect.aAsVoid();
-      HandChamsGate.lAsVoid();
+      b8.lAsVoid();
       Chams chams = Chams.mAsChams();
       if (chams != null) {
          chams.jAsVoid();
       }
 
-      CosmeticSubmissionHandler.XVoidOps();
+      CosmeticSubmissionHandler.XAsVoid();
       if (S != null) {
          S.close();
          S = null;
@@ -390,7 +390,7 @@ public final class BloomQuality {
    public static void yAsVoid() {
       J++;
       RenderPerformanceStats.nAsVoid();
-      SharedRenderEffects.EAsVoid("Scene resource cleanup", SceneRenderResources::QuaternionDoubleMath);
+      SharedRenderEffects.EAsVoid("Scene resource cleanup", SceneRenderResources::BAsVoid);
       SharedRenderEffects.EAsVoid("Refraction cleanup", RefractionPostEffect::EAsVoid);
       RoundedShapePipeline.qAsVoid();
       HudSdfAtlas.hAsVoid();
@@ -403,7 +403,7 @@ public final class BloomQuality {
 
       rAsVoid();
       N = false;
-      ClientLog.GenericVoidOps("Shader", "Resources reloaded; post pipelines will be checked on next use");
+      ClientLog.GAsVoid("Shader", "Resources reloaded; post pipelines will be checked on next use");
    }
 
    public static enum Type_w {

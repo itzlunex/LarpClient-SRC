@@ -37,7 +37,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
    @Inject(
       method = {"method_2909(Lnet/minecraft/class_1799;I)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void x(class_1799 arg1, int arg2, CallbackInfo arg3) {
@@ -48,7 +48,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
    @Inject(
       method = {"method_2915(Lnet/minecraft/class_1799;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void P(class_1799 arg1, CallbackInfo arg2) {
@@ -59,7 +59,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
    @Inject(
       method = {"method_2919(Lnet/minecraft/class_1657;Lnet/minecraft/class_1268;)Lnet/minecraft/class_1269;"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void C(class_1657 arg1, class_1268 arg2, CallbackInfoReturnable<class_1269> arg3) {
@@ -77,7 +77,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
    private void G(int arg1, int arg2, int arg3, class_1713 arg4, class_1657 arg5, Operation<Void> arg6) {
       if (arg1 >= 0 && arg5 == class_310.method_1551().field_1724) {
          if (FakeSpawnerController.ZAsMa().AAsBoolean(arg1, arg2, arg3, arg4)) {
-            FakeSpawnerController.ZAsMa().ChunkRegionHelper(() -> arg6.call(new Object[]{arg1, arg2, arg3, arg4, arg5}));
+            FakeSpawnerController.ZAsMa().MAsVoid(() -> arg6.call(new Object[]{arg1, arg2, arg3, arg4, arg5}));
          }
       } else {
          arg6.call(new Object[]{arg1, arg2, arg3, arg4, arg5});
@@ -86,7 +86,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
    @Inject(
       method = {"method_2896(Lnet/minecraft/class_746;Lnet/minecraft/class_1268;Lnet/minecraft/class_3965;)Lnet/minecraft/class_1269;"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void R(class_746 arg1, class_1268 arg2, class_3965 arg3, CallbackInfoReturnable<class_1269> arg4) {
       this.m = arg1.method_5998(arg2).method_7947();
@@ -94,7 +94,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
    @Inject(
       method = {"method_2910(Lnet/minecraft/class_2338;Lnet/minecraft/class_2350;)Z"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void R(class_2338 arg1, class_2350 arg2, CallbackInfoReturnable<Boolean> arg3) {
@@ -110,7 +110,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
    @Inject(
       method = {"method_2902(Lnet/minecraft/class_2338;Lnet/minecraft/class_2350;)Z"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void E(class_2338 arg1, class_2350 arg2, CallbackInfoReturnable<Boolean> arg3) {
@@ -131,7 +131,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
    @Inject(
       method = {"method_2896(Lnet/minecraft/class_746;Lnet/minecraft/class_1268;Lnet/minecraft/class_3965;)Lnet/minecraft/class_1269;"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void o(class_746 arg1, class_1268 arg2, class_3965 arg3, CallbackInfoReturnable<class_1269> arg4) {
@@ -189,7 +189,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
    @Inject(
       method = {"method_2896(Lnet/minecraft/class_746;Lnet/minecraft/class_1268;Lnet/minecraft/class_3965;)Lnet/minecraft/class_1269;"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void B(class_746 arg1, class_1268 arg2, class_3965 arg3, CallbackInfoReturnable<class_1269> arg4) {
       FakeSpawnerController fakespawnercontroller = FakeSpawnerController.ZAsMa();
@@ -209,7 +209,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
    @Inject(
       method = {"method_2899(Lnet/minecraft/class_2338;)Z"},
-      AtEStateHelper = {@At("RETURN")}
+      at = {@At("RETURN")}
    )
    private void G(class_2338 arg1, CallbackInfoReturnable<Boolean> arg2) {
       FakeSpawnerController fakespawnercontroller = FakeSpawnerController.ZAsMa();
@@ -220,7 +220,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
    @WrapOperation(
       method = {"method_2910(Lnet/minecraft/class_2338;Lnet/minecraft/class_2350;)Z", "method_2902(Lnet/minecraft/class_2338;Lnet/minecraft/class_2350;)Z"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_638;method_8320(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2680;"
       )}
@@ -231,7 +231,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
    @WrapOperation(
       method = {"method_2899(Lnet/minecraft/class_2338;)Z"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1937;method_8320(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2680;"
       )}
@@ -242,7 +242,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
    @Inject(
       method = {"method_2906(IIILnet/minecraft/class_1713;Lnet/minecraft/class_1657;)V"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void j(int arg1, int arg2, int arg3, class_1713 arg4, class_1657 arg5, CallbackInfo arg6) {

@@ -19,7 +19,7 @@ public final class HoldHistory {
       }
    }
 
-   public void JDoubleOps(long arg1, long arg3) {
+   public void JAsVoid(long arg1, long arg3) {
       if (!this.I && !this.p && this.S.isEmpty() && arg3 >= 0L) {
          this.Q = arg1 + arg3;
          this.I = true;

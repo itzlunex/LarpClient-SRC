@@ -1,6 +1,8 @@
 package lol.lunexsolutions.module;
 
 import com.google.gson.JsonObject;
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.DonutAuctionApi;
 import lol.lunexsolutions.FakeSpawnerController;
@@ -9,8 +11,8 @@ import lol.lunexsolutions.RealStackExemptions;
 import lol.lunexsolutions.ShopPurchaseController;
 import lol.lunexsolutions.SpawnerEntityCatalog;
 import lol.lunexsolutions.VisualInventory;
-import lol.lunexsolutions.Al;
-import lol.lunexsolutions.ItemEntityPickup;
+import lol.lunexsolutions.al;
+import lol.lunexsolutions.r2;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -199,7 +201,7 @@ public final class FakeSpawner extends Module {
       return this.D;
    }
 
-   public void PlayerActionHandler(String arg1) {
+   public void OAsVoid(String arg1) {
       this.D = arg1 == null ? "" : arg1.trim();
    }
 
@@ -277,7 +279,7 @@ public final class FakeSpawner extends Module {
       }
    }
 
-   public void Obf_5819aee9() {
+   public void YAsVoid() {
       this.f = true;
 
       try {
@@ -318,15 +320,15 @@ public final class FakeSpawner extends Module {
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(417) != 1608326491) {
+         throw new AuthorizationChangedException();
       } else {
          this.pAsVoid();
-         FakeSpawnerController.ZAsMa().Obf_5819aee9();
-         ClientLog.GenericVoidOps(
+         FakeSpawnerController.ZAsMa().YAsVoid();
+         ClientLog.GAsVoid(
             "FakeSpawner", "Active: {} / {} / {}; withdrawal purchases validate raw server lore", this.zAsString(0), this.zAsString(1), this.zAsString(2)
          );
-         ClientLog.XVoidOps(
+         ClientLog.XAsVoid(
             "FakeSpawner",
             "Inventory clicks predict against real backing reservations; compact block choices show native icons and retain saved legacy selections"
          );
@@ -335,15 +337,15 @@ public final class FakeSpawner extends Module {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(418) == 170614239) {
          class_310 class_310 = getMc();
          RealStackExemptions.yAsVoid();
-         FakeSpawnerController.ZAsMa().Obf_5819aee9();
+         FakeSpawnerController.ZAsMa().YAsVoid();
          ShopPurchaseController.AAsVoid(class_310);
-         ItemEntityPickup.RAsVoid();
-         VisualInventory.GenericVoidOps();
-         lol.lunexsolutions.PetLightSampler.eAsVoid();
-         Al.tAsVoid();
+         r2.RAsVoid();
+         VisualInventory.GAsVoid();
+         lol.lunexsolutions.o.eAsVoid();
+         al.tAsVoid();
          DonutAuctionApi.ZAsA6().AAsVoid();
       }
    }
@@ -352,9 +354,9 @@ public final class FakeSpawner extends Module {
    public void onDisable() {
       ShopPurchaseController.WAsVoid();
       FakeSpawnerController.ZAsMa().rAsVoid();
-      VisualInventory.XVoidOps();
-      Al.eAsVoid();
-      lol.lunexsolutions.PetLightSampler.IAsVoid();
-      ClientLog.GenericVoidOps("FakeSpawner", "Runtime released; saved piles retained for matching world/player restoration");
+      VisualInventory.XAsVoid();
+      al.eAsVoid();
+      lol.lunexsolutions.o.IAsVoid();
+      ClientLog.GAsVoid("FakeSpawner", "Runtime released; saved piles retained for matching world/player restoration");
    }
 }

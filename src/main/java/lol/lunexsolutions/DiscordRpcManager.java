@@ -24,7 +24,7 @@ public final class DiscordRpcManager implements AutoCloseable {
    private final long C;
    private final long P = System.currentTimeMillis() / 1000L;
    private final ScheduledExecutorService A = Executors.newSingleThreadScheduledExecutor(
-      arg0 -> Thread.ofPlatform().daemon().name("lunex-Discord-Guard").unstarted(arg0)
+      arg0 -> Thread.ofPlatform().daemon().name("Larp-Discord-Guard").unstarted(arg0)
    );
    private volatile boolean r;
    private volatile boolean F;
@@ -36,7 +36,7 @@ public final class DiscordRpcManager implements AutoCloseable {
       this(
          DiscordPipeLocator.XAsList(System.getProperty("os.name", ""), System.getenv()),
          DiscordPipeLocator::iAsByteChannel,
-         arg0 -> ClientLog.GenericVoidOps("Discord", arg0),
+         arg0 -> ClientLog.GAsVoid("Discord", arg0),
          15000L
       );
       this.rAsVoid(arg1);
@@ -56,8 +56,8 @@ public final class DiscordRpcManager implements AutoCloseable {
             this.c++;
             DiscordPresenceStatus.publish(arg1 ? DiscordPresenceStatus.Type_d.WAITING : DiscordPresenceStatus.Type_d.OFF, null);
             if (this.s == null && arg1) {
-               this.A.scheduleWithFixedDelay(this::PlayerActionHandler, 0L, 100L, TimeUnit.MILLISECONDS);
-               this.s = Thread.ofPlatform().daemon().name("lunex-Discord-RPC").start(this::EmptyActionMarker);
+               this.A.scheduleWithFixedDelay(this::OAsVoid, 0L, 100L, TimeUnit.MILLISECONDS);
+               this.s = Thread.ofPlatform().daemon().name("Larp-Discord-RPC").start(this::CAsVoid);
             }
 
             this.w.notifyAll();
@@ -83,15 +83,15 @@ public final class DiscordRpcManager implements AutoCloseable {
       return !this.F && this.r && arg1.D == this.c;
    }
 
-   private void PlayerActionHandler() {
+   private void OAsVoid() {
       DiscordRpcManager.Type_y discordrpcmanager$type_y = this.e;
       if (discordrpcmanager$type_y != null && (!this.eAsBoolean(discordrpcmanager$type_y) || System.nanoTime() > discordrpcmanager$type_y.G)) {
          discordrpcmanager$type_y.close();
       }
    }
 
-   private void EmptyActionMarker() {
-      byte AuraEffectDispatcher = 0;
+   private void CAsVoid() {
+      byte b0 = 0;
 
       try {
          while (!this.F) {
@@ -151,7 +151,7 @@ public final class DiscordRpcManager implements AutoCloseable {
                         }
 
                         discordrpcmanager$type_y1.G = 9223372036854775807L;
-                        AuraEffectDispatcher = 0;
+                        b0 = 0;
                         DiscordPresenceStatus.publish(DiscordPresenceStatus.Type_d.ONLINE, discordavatarclient);
                         this.K
                            .accept(
@@ -175,9 +175,9 @@ public final class DiscordRpcManager implements AutoCloseable {
                   throw new IOException("Discord handshake rejected");
                }
             } catch (RuntimeException | IOException ioexception1) {
-               if (this.eAsBoolean(discordrpcmanager$type_y1) && AuraEffectDispatcher == 0) {
-                  this.K.accept("Rich Presence unavailable AtEStateHelper " + s + "; retrying every 15 seconds while enabled");
-                  AuraEffectDispatcher = 1;
+               if (this.eAsBoolean(discordrpcmanager$type_y1) && b0 == 0) {
+                  this.K.accept("Rich Presence unavailable at " + s + "; retrying every 15 seconds while enabled");
+                  b0 = 1;
                }
             } finally {
                discordrpcmanager$type_y1.close();

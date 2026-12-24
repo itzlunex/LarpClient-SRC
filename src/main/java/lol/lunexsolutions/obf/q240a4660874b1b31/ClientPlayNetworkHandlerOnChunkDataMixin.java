@@ -20,7 +20,7 @@ public abstract class ClientPlayNetworkHandlerOnChunkDataMixin {
 
    @Inject(
       method = {"method_11128(Lnet/minecraft/class_2672;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void h(class_2672 arg1, CallbackInfo arg2) {
       PrimeChunkFinder.mAsVoid(this.field_3699, arg1.method_11523(), arg1.method_11524(), arg1.method_38599(), true);
@@ -30,7 +30,7 @@ public abstract class ClientPlayNetworkHandlerOnChunkDataMixin {
 
    @Inject(
       method = {"method_11143(Lnet/minecraft/class_2676;)V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void Y(class_2676 arg1, CallbackInfo arg2) {
       PrimeChunkFinder.mAsVoid(this.field_3699, arg1.method_11558(), arg1.method_11554(), arg1.method_38600(), false);

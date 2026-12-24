@@ -62,7 +62,7 @@ public abstract class ChatScreenMixin extends class_437 {
 
    @Inject(
       method = {"method_25426()V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void S(CallbackInfo arg1) {
       this.K.eAsVoid(this.field_22787.method_1569(), this.j == null || this.j == this.field_22787.field_1687);
@@ -72,18 +72,18 @@ public abstract class ChatScreenMixin extends class_437 {
 
    @Inject(
       method = {"method_25426()V"},
-      AtEStateHelper = {@At("TAIL")}
+      at = {@At("TAIL")}
    )
    private void Q(CallbackInfo arg1) {
       this.j = this.field_22787.field_1687;
       if (this.D()) {
-         ClientLog.XVoidOps("HUD editor", "Chat mouse editing ready");
+         ClientLog.XAsVoid("HUD editor", "Chat mouse editing ready");
       }
    }
 
    @Inject(
       method = {"method_25402(Lnet/minecraft/class_11909;Z)Z"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void H(class_11909 arg1, boolean arg2, CallbackInfoReturnable<Boolean> arg3) {
@@ -100,7 +100,7 @@ public abstract class ChatScreenMixin extends class_437 {
 
    @Inject(
       method = {"method_25402(Lnet/minecraft/class_11909;Z)Z"},
-      AtEStateHelper = {@At("RETURN")},
+      at = {@At("RETURN")},
       cancellable = true
    )
    private void a(class_11909 arg1, boolean arg2, CallbackInfoReturnable<Boolean> arg3) {
@@ -145,7 +145,7 @@ public abstract class ChatScreenMixin extends class_437 {
 
    @Inject(
       method = {"method_25401(DDDD)Z"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void A(double arg1, double arg3, double arg5, double arg7, CallbackInfoReturnable<Boolean> arg9) {
@@ -160,7 +160,7 @@ public abstract class ChatScreenMixin extends class_437 {
 
    @Inject(
       method = {"method_25404(Lnet/minecraft/class_11908;)Z"},
-      AtEStateHelper = {@At("HEAD")},
+      at = {@At("HEAD")},
       cancellable = true
    )
    private void B(class_11908 arg1, CallbackInfoReturnable<Boolean> arg2) {
@@ -181,7 +181,7 @@ public abstract class ChatScreenMixin extends class_437 {
 
    @Inject(
       method = {"method_25394(Lnet/minecraft/class_332;IIF)V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void t(class_332 arg1, int arg2, int arg3, float arg4, CallbackInfo arg5) {
       this.K.eAsVoid(this.field_22787.method_1569(), this.j == this.field_22787.field_1687);
@@ -196,7 +196,7 @@ public abstract class ChatScreenMixin extends class_437 {
 
    @Inject(
       method = {"method_25432()V"},
-      AtEStateHelper = {@At("HEAD")}
+      at = {@At("HEAD")}
    )
    private void I(CallbackInfo arg1) {
       this.K.eAsVoid(true, true);

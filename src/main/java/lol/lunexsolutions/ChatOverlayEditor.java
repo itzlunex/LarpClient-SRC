@@ -11,7 +11,7 @@ public final class ChatOverlayEditor {
    private final BooleanSupplier A;
    private class_1268 O;
    private class_1268 K;
-   private ViewModelGate.Type_w E;
+   private li.Type_w E;
    private double Z;
    private double Q;
    private double o;
@@ -59,8 +59,8 @@ public final class ChatOverlayEditor {
    }
 
    private static boolean GAsBoolean(class_1268 arg0, double arg1, double arg3) {
-      ViewModelGate.Type_w ViewModelGate$type_w = ViewModelGate.YAsLi_Type_w(arg0);
-      return ViewModelGate$type_w != null && ViewModelGate$type_w.contains(arg1, arg3);
+      li.Type_w li$type_w = li.YAsLi_Type_w(arg0);
+      return li$type_w != null && li$type_w.contains(arg1, arg3);
    }
 
    public boolean uAsBoolean(double arg1, double arg3, int arg5) {
@@ -73,20 +73,20 @@ public final class ChatOverlayEditor {
             this.vAsVoid();
             return false;
          } else if (arg5 == 0) {
-            this.E = ViewModelGate.YAsLi_Type_w(class_1268);
+            this.E = li.YAsLi_Type_w(class_1268);
             this.O = this.K = class_1268;
             this.Z = arg1;
             this.Q = arg3;
             this.o = viewmodel.HAsDouble(class_1268);
             this.N = viewmodel.NAsDouble(class_1268);
-            ClientLog.XVoidOps("ViewModel", "Dragging {} in chat", BAsString(class_1268));
+            ClientLog.XAsVoid("ViewModel", "Dragging {} in chat", BAsString(class_1268));
             return true;
          } else if (arg5 == 1) {
             this.O = class_1268;
             viewmodel.UAsVoid(class_1268);
             this.EAsVoid();
             this.WAsVoid();
-            ClientLog.XVoidOps("ViewModel", "Reset {} size and position from chat", BAsString(class_1268));
+            ClientLog.XAsVoid("ViewModel", "Reset {} size and position from chat", BAsString(class_1268));
             return true;
          } else {
             return false;
@@ -98,14 +98,14 @@ public final class ChatOverlayEditor {
       if (this.SAsBoolean() && arg5 == 0) {
          ViewModel viewmodel = MAsViewModel();
          if (viewmodel == null) {
-            this.PlayerActionHandler();
+            this.OAsVoid();
             return true;
          } else if (this.E == null) {
             return true;
          } else {
             double d0 = (arg1 - this.Z) * this.E.unitsPerPixelX() * (this.E.left() ? -1 : 1);
-            double PDoubleOps = -(arg3 - this.Q) * this.E.unitsPerPixelY();
-            viewmodel.IAsVoid(this.K, this.o + d0, this.N + PDoubleOps);
+            double d1 = -(arg3 - this.Q) * this.E.unitsPerPixelY();
+            viewmodel.IAsVoid(this.K, this.o + d0, this.N + d1);
             this.EAsVoid();
             return true;
          }
@@ -116,7 +116,7 @@ public final class ChatOverlayEditor {
 
    public boolean sAsBoolean(int arg1) {
       if (this.SAsBoolean() && arg1 == 0) {
-         this.PlayerActionHandler();
+         this.OAsVoid();
          return true;
       } else {
          return false;
@@ -142,7 +142,7 @@ public final class ChatOverlayEditor {
 
    public void vAsVoid() {
       if (this.SAsBoolean()) {
-         this.PlayerActionHandler();
+         this.OAsVoid();
       }
 
       this.O = null;
@@ -151,7 +151,7 @@ public final class ChatOverlayEditor {
 
    public void rAsVoid(boolean arg1) {
       if (!arg1 && this.SAsBoolean()) {
-         this.PlayerActionHandler();
+         this.OAsVoid();
       }
    }
 
@@ -160,7 +160,7 @@ public final class ChatOverlayEditor {
       this.WAsVoid();
    }
 
-   private void PlayerActionHandler() {
+   private void OAsVoid() {
       this.K = null;
       this.E = null;
       this.WAsVoid();
@@ -175,7 +175,7 @@ public final class ChatOverlayEditor {
       if (this.k) {
          if (this.A.getAsBoolean()) {
             this.k = false;
-            ClientLog.XVoidOps("ViewModel", "Saved chat hand placement to the active profile");
+            ClientLog.XAsVoid("ViewModel", "Saved chat hand placement to the active profile");
          } else {
             ClientLog.oAsVoid("ViewModel", "Hand placement save failed; retrying on the next edit or when chat closes");
          }
@@ -194,20 +194,20 @@ public final class ChatOverlayEditor {
          }
 
          class_1268 class_1268 = !arg4 && !this.SAsBoolean() ? this.QAsHand(arg2, arg3) : null;
-         WindowFocusHelper.gAsVoid(this.O, class_1268);
+         ow.gAsVoid(this.O, class_1268);
 
          for (class_1268 class_1268x : class_1268.values()) {
-            ViewModelGate.Type_w ViewModelGate$type_w = ViewModelGate.YAsLi_Type_w(class_1268x);
-            if (ViewModelGate$type_w != null && (class_1268x == this.O || class_1268x == class_1268)) {
-               String s = BAsString(class_1268x) + " " + String.format(Locale.ROOT, "%.2fx", viewmodel.RDoubleOps(class_1268x));
-               int i = ViewModelGate$type_w.y() > 16 ? ViewModelGate$type_w.y() - 13 : ViewModelGate$type_w.y() + ViewModelGate$type_w.height() + 3;
-               HudRenderer.fAsVoid(arg1, s, Math.max(2, ViewModelGate$type_w.x()), i, 10.0, class_1268x == this.O ? -1 : -1325400065);
+            li.Type_w li$type_w = li.YAsLi_Type_w(class_1268x);
+            if (li$type_w != null && (class_1268x == this.O || class_1268x == class_1268)) {
+               String s = BAsString(class_1268x) + " " + String.format(Locale.ROOT, "%.2fx", viewmodel.RAsDouble(class_1268x));
+               int i = li$type_w.y() > 16 ? li$type_w.y() - 13 : li$type_w.y() + li$type_w.height() + 3;
+               ww.fAsVoid(arg1, s, Math.max(2, li$type_w.x()), i, 10.0, class_1268x == this.O ? -1 : -1325400065);
                if (class_1268x == this.O && !this.SAsBoolean()) {
-                  HudRenderer.fAsVoid(
+                  ww.fAsVoid(
                      arg1,
                      "Drag to move, scroll to resize, right-click to reset",
-                     Math.max(2, ViewModelGate$type_w.x()),
-                     ViewModelGate$type_w.y() > 16 ? i - 11 : i + 11,
+                     Math.max(2, li$type_w.x()),
+                     li$type_w.y() > 16 ? i - 11 : i + 11,
                      9.0,
                      -1694498817
                   );

@@ -32,7 +32,7 @@ public final class JumpRingRenderer {
    private static int i;
    private static float V;
 
-   public static void Obf_863015af(int arg0) {
+   public static void TAsVoid(int arg0) {
       i = arg0;
       V = (float)(System.nanoTime() / 1.0E9 % 3600.0);
    }
@@ -68,19 +68,19 @@ public final class JumpRingRenderer {
 
          RenderPipeline renderpipeline = builder.build();
          WorldLabelLayout.DAsVoid(renderpipeline);
-         E[arg0][i] = class_1921.method_75940("lunex_jump_" + arg0 + "_" + i, class_12247.method_75927(renderpipeline).method_75937().method_75938());
+         E[arg0][i] = class_1921.method_75940("larp_jump_" + arg0 + "_" + i, class_12247.method_75927(renderpipeline).method_75937().method_75938());
       }
 
       return E[arg0][i];
    }
 
-   public static boolean QAsBoolean(ImmediateMaterialState arg0, AutoCloseableBk.Type_c arg1) {
+   public static boolean QAsBoolean(ImmediateMaterialState arg0, bk.Type_c arg1) {
       if (!arg0.pipeline().getShaderDefines().comp_3104().contains("CLARITY_JUMP")) {
          return false;
       } else {
          CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
          if (x == null) {
-            x = RenderSystem.getDevice().createBuffer(() -> "lunex jump parameters", 136, 16L);
+            x = RenderSystem.getDevice().createBuffer(() -> "Larp jump parameters", 136, 16L);
          }
 
          MemoryStack memorystack = MemoryStack.stackPush();
@@ -109,7 +109,7 @@ public final class JumpRingRenderer {
          GpuTextureView gputextureview = RenderSystem.outputColorTextureOverride != null ? RenderSystem.outputColorTextureOverride : class_276.method_71639();
          GpuTextureView gputextureview1 = RenderSystem.outputDepthTextureOverride != null ? RenderSystem.outputDepthTextureOverride : class_276.method_71640();
          RenderPass renderpass = commandencoder.createRenderPass(
-            () -> "lunex jump circles", gputextureview, OptionalInt.empty(), gputextureview1, OptionalDouble.empty()
+            () -> "Larp jump circles", gputextureview, OptionalInt.empty(), gputextureview1, OptionalDouble.empty()
          );
 
          try {

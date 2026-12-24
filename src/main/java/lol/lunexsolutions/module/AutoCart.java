@@ -1,15 +1,17 @@
 package lol.lunexsolutions.module;
 
+import lol.lunexsolutions.obf.AuthorizationChangedException;
+import lol.lunexsolutions.obf.RecoveredRuntimeOperations;
 import lol.lunexsolutions.BlockPlacementController;
 import lol.lunexsolutions.ClientLog;
 import lol.lunexsolutions.LunexSolutions;
 import lol.lunexsolutions.PlacementPreview;
 import lol.lunexsolutions.b_;
-import lol.lunexsolutions.EntityPacketProjection;
-import lol.lunexsolutions.PlayerStateCheck;
-import lol.lunexsolutions.StatusEffectReader;
-import lol.lunexsolutions.AuraCombatState;
-import lol.lunexsolutions.BowChargeMath;
+import lol.lunexsolutions.db;
+import lol.lunexsolutions.dq;
+import lol.lunexsolutions.nf;
+import lol.lunexsolutions.p5;
+import lol.lunexsolutions.wu;
 import it.unimi.dsi.fastutil.objects.Object2IntMap.Entry;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -55,7 +57,7 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    private static AutoCart M;
    private final ModeSetting Q = this.addSetting(
       new ModeSetting(
-         "Rotation", "Visible picks a rail spot by an opponent and turns the real view; Crosshair uses the block you aim AtEStateHelper", "Visible", "Visible", "Crosshair"
+         "Rotation", "Visible picks a rail spot by an opponent and turns the real view; Crosshair uses the block you aim at", "Visible", "Visible", "Crosshair"
       )
    );
    private final NumberSetting u = this.PAsNumberSetting("Turn Speed", "Maximum visible turn in degrees per tick", 60.0, 5.0, 180.0, 5.0);
@@ -111,7 +113,7 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
       return List.of(this.Q, this.u);
    }
 
-   public List<Setting<?>> YListOps() {
+   public List<Setting<?>> YAsList() {
       return List.of(this.r, this.e);
    }
 
@@ -135,7 +137,7 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
 
    @Override
    public Set<k> getNetworkImpacts() {
-      return Set.of(lol.lunexsolutions.module.ModuleKeystrokesHud.VANILLA_INPUT, lol.lunexsolutions.module.ModuleKeystrokesHud.SERVER_STATE_MODIFYING);
+      return Set.of(lol.lunexsolutions.module.k.VANILLA_INPUT, lol.lunexsolutions.module.k.SERVER_STATE_MODIFYING);
    }
 
    @Override
@@ -143,8 +145,8 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
       return this.isEnabled() ? this.P : "";
    }
 
-   public static void RenderKStage(class_243 arg0, float arg1) {
-      if (M != null && PetShadowBaker.isEnabled() && true) {
+   public static void KAsVoid(class_243 arg0, float arg1) {
+      if (M != null && M.isEnabled() && RecoveredRuntimeOperations.m2(133) == 287228823) {
          AutoCart autocart = M;
          if (autocart != null && autocart.N == AutoCart.Type_l.CONFIRM && autocart.W != null && arg0.method_1025(autocart.W) < 1.0) {
             autocart.w = arg1;
@@ -154,31 +156,31 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
 
    @Override
    public void onTick() {
-      if (true) {
+      if (RecoveredRuntimeOperations.m2(134) == 2006262952) {
          this.C.mAsVoid(null);
          if (!this.isInGame()) {
             this.LAsVoid("Waiting for a world");
          } else {
-            if (this.G != Lunexheadles.field_1724 || this.T != Lunexheadles.field_1687) {
+            if (this.G != mc.field_1724 || this.T != mc.field_1687) {
                this.LAsVoid("Draw a Flame bow to arm");
-               this.G = Lunexheadles.field_1724;
-               this.T = Lunexheadles.field_1687;
+               this.G = mc.field_1724;
+               this.T = mc.field_1687;
             }
 
-            long i = Lunexheadles.field_1687.method_75260();
+            long i = mc.field_1687.method_75260();
             if (this.N != AutoCart.Type_l.CONFIRM || !this.wAsBoolean(i)) {
-               if (((b_.jAsBoolean()) == 0 ? 1 : 0) == 0 && Lunexheadles.method_1569() && AuraCombatState.AuraCombatState() == AuraCombatState.Type_u.NONE) {
-                  int j = this.IntTableOps();
+               if (RecoveredRuntimeOperations.m4(b_.jAsBoolean(), 0, 289554940) == 0 && mc.method_1569() && p5.NAsP5_Type_u() == p5.Type_u.NONE) {
+                  int j = this.TAsInt();
                   if (j < 0) {
                      this.EAsVoid("Draw a Flame bow to arm");
                   } else {
                      class_1792 class_1792 = bAsItem();
-                     if (class_1792 == null || ((BlockPlacementController.qAsInt(class_1802.field_8069, true)) != (-1) ? 1 : 0) == 0) {
+                     if (class_1792 == null || RecoveredRuntimeOperations.m4(BlockPlacementController.qAsInt(class_1802.field_8069, true), -1, 440709193) == 0) {
                         this.EAsVoid("Rails and TNT carts must be in your hotbar or hands");
                      } else if (Aura.WAsBoolean()) {
                         this.EAsVoid("Paused while Kill Aura lowers your shield");
                      } else {
-                        double[] adouble = BowChargeMath.tAsDoubleArray2(BowChargeMath.BowChargeMath(Math.max(j, this.r.getValue().intValue())));
+                        double[] adouble = wu.tAsDoubleArray2(wu.BAsDouble(Math.max(j, this.r.getValue().intValue())));
                         this.U = this.gAsBoolean() ? this.WAsAutoCart_Type_t(class_1792, adouble) : this.KAsAutoCart_Type_t(class_1792, adouble);
                         if (this.U == null) {
                            this.N = AutoCart.Type_l.IDLE;
@@ -187,16 +189,16 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
                         } else {
                            this.N = AutoCart.Type_l.AIM;
                            this.C.mAsVoid(this.U.rail());
-                           if (((this.gAsBoolean()) == 0 ? 1 : 0) == 0 && b_.nAsBoolean(this)) {
-                              float[] afloat = PlayerStateCheck.QAsFloatArray(Lunexheadles.field_1724.method_33571(), this.U.aim());
-                              float[] afloat1 = lol.lunexsolutions.PetTrailSpline.JAsFloatArray(
-                                 Lunexheadles.field_1724.method_36454(), Lunexheadles.field_1724.method_36455(), afloat[0], afloat[1], this.u.getValue()
+                           if (RecoveredRuntimeOperations.m4(this.gAsBoolean(), 0, 442021258) == 0 && b_.nAsBoolean(this)) {
+                              float[] afloat = dq.QAsFloatArray(mc.field_1724.method_33571(), this.U.aim());
+                              float[] afloat1 = lol.lunexsolutions.t.JAsFloatArray(
+                                 mc.field_1724.method_36454(), mc.field_1724.method_36455(), afloat[0], afloat[1], this.u.getValue()
                               );
-                              PlayerStateCheck.RAsVoid(this, PlayerStateCheck.Type_s.AUTOCART, afloat1[0], afloat1[1], 1.0);
+                              dq.RAsVoid(this, dq.Type_s.AUTOCART, afloat1[0], afloat1[1], 1.0);
                            }
 
                            double d0;
-                           if ((((d0 = j - this.r.getValue()) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1)) >= 0 ? 1 : 0) == 0) {
+                           if (RecoveredRuntimeOperations.m4((d0 = j - this.r.getValue()) == 0.0 ? 0 : (d0 < 0.0 ? -1 : 1), 0, 1246287489) == 0) {
                               this.P = String.format(Locale.ROOT, "Drawing %d/%d; expected %.1f HP", j, this.r.getValue().intValue(), this.U.damage());
                            } else {
                               this.P = String.format(Locale.ROOT, "Armed; expected %.1f HP, worst self %.1f HP", this.U.damage(), this.U.self());
@@ -255,12 +257,12 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    }
 
    private AutoCart.Type_t hAsAutoCart_Type_t(class_2338 arg1, class_243 arg2, class_1792 arg3, double[] arg4, List<class_1309> arg5) {
-      if (!Lunexheadles.field_1687.method_22340(arg1)) {
+      if (!mc.field_1687.method_22340(arg1)) {
          return null;
-      } else if (!Lunexheadles.field_1687.method_8320(arg1).method_26164(class_3481.field_15463) && !BlockPlacementController.jAsBoolean(arg1)) {
+      } else if (!mc.field_1687.method_8320(arg1).method_26164(class_3481.field_15463) && !BlockPlacementController.jAsBoolean(arg1)) {
          return null;
       } else {
-         class_243 class_243 = Lunexheadles.field_1724.method_33571();
+         class_243 class_243 = mc.field_1724.method_33571();
          double d0 = this.rAsDouble();
          if (class_243.method_1025(class_243.method_24953(arg1)) > (d0 + 1.0) * (d0 + 1.0)) {
             return null;
@@ -282,8 +284,8 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
       ArrayList arraylist = new ArrayList(9);
 
       for (double d0 : new double[]{0.0, -0.42, 0.42}) {
-         for (double PDoubleOps : new double[]{0.0, -0.42, 0.42}) {
-            arraylist.add(new class_243(arg0.method_10263() + 0.5 + d0, arg0.method_10264() + 0.0625, arg0.method_10260() + 0.5 + PDoubleOps));
+         for (double d1 : new double[]{0.0, -0.42, 0.42}) {
+            arraylist.add(new class_243(arg0.method_10263() + 0.5 + d0, arg0.method_10264() + 0.0625, arg0.method_10260() + 0.5 + d1));
          }
       }
 
@@ -291,43 +293,43 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    }
 
    private AutoCart.Type_t KAsAutoCart_Type_t(class_1792 arg1, double[] arg2) {
-      class_243 class_243 = Lunexheadles.field_1724.method_5720();
+      class_243 class_243 = mc.field_1724.method_5720();
       AutoCart.Type_k autocart$type_k = this.mAsAutoCart_Type_k(class_243, class_243, null, arg1);
       return autocart$type_k == null ? null : this.NAsAutoCart_Type_t(autocart$type_k, autocart$type_k.center(), arg2, this.MAsList(), false);
    }
 
    private AutoCart.Type_t NAsAutoCart_Type_t(AutoCart.Type_k arg1, class_243 arg2, double[] arg3, List<class_1309> arg4, boolean arg5) {
-      double d0 = StatusEffectReader.TAsFloat(Lunexheadles.field_1724, arg1.center(), arg3[2]);
-      if (this.y.getValue() && !StatusEffectReader.uAsBoolean(d0, this.c.getValue(), Lunexheadles.field_1724.method_6032() + Lunexheadles.field_1724.method_6067())) {
+      double d0 = nf.TAsFloat(mc.field_1724, arg1.center(), arg3[2]);
+      if (this.y.getValue() && !nf.uAsBoolean(d0, this.c.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067())) {
          return this.VAsObject(String.format(Locale.ROOT, "Worst-case self damage %.1f HP is over the limit", d0));
       } else {
          class_1309 class_1309 = null;
-         double PDoubleOps = 0.0;
+         double d1 = 0.0;
 
          for (class_1309 class_1309x : arg4) {
-            double d2 = BowChargeMath.jAsDouble(StatusEffectReader.wAsFloatArray(class_1309x, arg1.center(), arg3));
-            if (d2 > PDoubleOps) {
-               PDoubleOps = d2;
+            double d2 = wu.jAsDouble(nf.wAsFloatArray(class_1309x, arg1.center(), arg3));
+            if (d2 > d1) {
+               d1 = d2;
                class_1309 = class_1309x;
             }
          }
 
-         return !arg5 || class_1309 != null && !(PDoubleOps < this.k.getValue())
-            ? new AutoCart.Type_t(arg1.rail(), arg2, class_1309, PDoubleOps, d0)
-            : this.VAsObject(String.format(Locale.ROOT, "Expected %.1f HP is below Min Damage", PDoubleOps));
+         return !arg5 || class_1309 != null && !(d1 < this.k.getValue())
+            ? new AutoCart.Type_t(arg1.rail(), arg2, class_1309, d1, d0)
+            : this.VAsObject(String.format(Locale.ROOT, "Expected %.1f HP is below Min Damage", d1));
       }
    }
 
    private AutoCart.Type_k mAsAutoCart_Type_k(class_243 arg1, class_243 arg2, class_2338 arg3, class_1792 arg4) {
-      class_243 class_243 = Lunexheadles.field_1724.method_33571();
+      class_243 class_243 = mc.field_1724.method_33571();
       double d0 = this.rAsDouble();
       class_243 class_243x = class_243.method_1019(arg1.method_1029().method_1021(d0));
-      class_3965 class_3965 = Lunexheadles.field_1687.method_17742(new class_3959(class_243, class_243x, class_3960.field_17559, class_242.field_1348, Lunexheadles.field_1724));
+      class_3965 class_3965 = mc.field_1687.method_17742(new class_3959(class_243, class_243x, class_3960.field_17559, class_242.field_1348, mc.field_1724));
       if (class_3965.method_17783() != class_240.field_1332) {
-         return this.VAsObject("Aim AtEStateHelper the top of a block within reach");
+         return this.VAsObject("Aim at the top of a block within reach");
       } else {
          class_3965 class_3965x = null;
-         class_2680 class_2680 = Lunexheadles.field_1687.method_8320(class_3965.method_17777());
+         class_2680 class_2680 = mc.field_1687.method_8320(class_3965.method_17777());
          class_2338 class_2338;
          class_2680 class_2680x;
          if (class_2680.method_26164(class_3481.field_15463)) {
@@ -352,8 +354,8 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
 
          if (arg3 != null && !class_2338.equals(arg3)) {
             return this.VAsObject("Aim does not reach the planned rail");
-         } else if (class_3965x != null && class_2680x.method_26218(Lunexheadles.field_1687, class_2338).method_1092(class_243, class_243x, class_2338) == null) {
-            return this.VAsObject("Aim AtEStateHelper a top face so the cart lands on the new rail");
+         } else if (class_3965x != null && class_2680x.method_26218(mc.field_1687, class_2338).method_1092(class_243, class_243x, class_2338) == null) {
+            return this.VAsObject("Aim at a top face so the cart lands on the new rail");
          } else {
             int i = class_2680x.method_26204() instanceof class_2241 class_2241
                   && ((class_2768)class_2680x.method_11654(class_2241.method_9474())).method_11897()
@@ -363,25 +365,25 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
                class_2338.method_10263() + 0.5, class_2338.method_10264() + 0.0625 + (i != 0 ? 0.5 : 0.0), class_2338.method_10260() + 0.5
             );
             class_238 class_238 = class_1299.field_6053.method_18386().method_30757(class_243xx);
-            if (!Lunexheadles.field_1687.method_8333((class_1297)null, class_238, arg0 -> arg0 instanceof class_1688).isEmpty()) {
+            if (!mc.field_1687.method_8333((class_1297)null, class_238, arg0 -> arg0 instanceof class_1688).isEmpty()) {
                return this.VAsObject("A minecart already occupies that rail");
             } else {
                class_243 class_243xxx = class_243.method_1023(0.0, 0.1, 0.0);
                class_243 class_243xxxx = class_243xxx.method_1019(arg2.method_1029().method_1021(class_243xxx.method_1022(class_243xx) + 2.0));
-               class_3965 class_3965xx = Lunexheadles.field_1687
-                  .method_17742(new class_3959(class_243xxx, class_243xxxx, class_3960.field_17558, class_242.field_1348, Lunexheadles.field_1724));
+               class_3965 class_3965xx = mc.field_1687
+                  .method_17742(new class_3959(class_243xxx, class_243xxxx, class_3960.field_17558, class_242.field_1348, mc.field_1724));
                if (class_3965xx.method_17783() != class_240.field_1333) {
                   class_243xxxx = class_3965xx.method_17784();
                }
 
                ArrayList arraylist = new ArrayList();
 
-               for (class_1297 class_1297 : Lunexheadles.field_1687
-                  .method_8333(Lunexheadles.field_1724, new class_238(class_243xxx, class_243xxxx).method_1014(1.0), arg0 -> arg0.method_49108() && !arg0.method_7325())) {
+               for (class_1297 class_1297 : mc.field_1687
+                  .method_8333(mc.field_1724, new class_238(class_243xxx, class_243xxxx).method_1014(1.0), arg0 -> arg0.method_49108() && !arg0.method_7325())) {
                   arraylist.add(class_1297.method_5829());
                }
 
-               if (!BowChargeMath.IAsBoolean(class_243xxx, class_243xxxx, class_238, arraylist)) {
+               if (!wu.IAsBoolean(class_243xxx, class_243xxxx, class_238, arraylist)) {
                   return this.VAsObject("The arrow would hit something before the cart");
                } else {
                   return !this.PAsBoolean(class_243xxx) && !this.PAsBoolean(class_243xx)
@@ -395,12 +397,12 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
 
    private boolean PAsBoolean(class_243 arg1) {
       class_2338 class_2338 = net.minecraft.class_2338.method_49638(arg1);
-      return Lunexheadles.field_1687.method_8520(class_2338) || Lunexheadles.field_1687.method_8316(class_2338).method_15767(class_3486.field_15517);
+      return mc.field_1687.method_8520(class_2338) || mc.field_1687.method_8316(class_2338).method_15767(class_3486.field_15517);
    }
 
    private boolean ZAsBoolean() {
       this.R = null;
-      int i = this.IntTableOps();
+      int i = this.TAsInt();
       if (this.isRuntimeActive()
          && this.U != null
          && !(i < this.r.getValue())
@@ -408,14 +410,14 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
          && (this.U.target() == null || !this.gAsBoolean() || this.HAsBoolean(this.U.target()))) {
          class_1792 class_1792 = bAsItem();
          if (class_1792 != null && BlockPlacementController.qAsInt(class_1802.field_8069, true) != -1) {
-            class_243 class_243 = Lunexheadles.field_1724.method_5720();
-            class_243 class_243x = EntityPacketProjection.JAsVec3d(class_243);
+            class_243 class_243 = mc.field_1724.method_5720();
+            class_243 class_243x = db.JAsVec3d(class_243);
             AutoCart.Type_k autocart$type_k = this.mAsAutoCart_Type_k(class_243, class_243x, this.U.rail(), class_1792);
             if (autocart$type_k == null) {
                this.tAsVoid(class_243x.method_1026(class_243) < Math.cos(Math.toRadians(0.5)) ? "Waiting for the aim to reach the server" : this.S);
                return false;
             } else {
-               double[] adouble = BowChargeMath.tAsDoubleArray2(BowChargeMath.BowChargeMath(i));
+               double[] adouble = wu.tAsDoubleArray2(wu.BAsDouble(i));
                AutoCart.Type_t autocart$type_t = this.NAsAutoCart_Type_t(
                   autocart$type_k, this.U.aim(), adouble, this.U.target() == null ? List.of() : List.of(this.U.target()), this.gAsBoolean()
                );
@@ -441,22 +443,22 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
       AutoCart.Type_k autocart$type_k = this.R;
       this.R = null;
       if (autocart$type_k != null) {
-         class_1661 class_1661 = Lunexheadles.field_1724.method_31548();
+         class_1661 class_1661 = mc.field_1724.method_31548();
          int i = class_1661.method_67532();
          int j = autocart$type_k.railHit() == null ? i : BlockPlacementController.qAsInt(autocart$type_k.railItem(), true);
          int k = BlockPlacementController.qAsInt(class_1802.field_8069, true);
          if (j != -1 && k != -1) {
-            int l = this.IntTableOps();
+            int l = this.TAsInt();
 
             try {
-               Lunexheadles.field_1761.method_2897(Lunexheadles.field_1724);
+               mc.field_1761.method_2897(mc.field_1724);
                if (autocart$type_k.railHit() != null && !this.rAsBoolean(j, autocart$type_k.railHit())) {
                   this.hAsVoid("Rail placement rejected; the arrow flew without a cart");
                   return;
                }
 
-               class_3965 class_3965 = BlockPlacementController.BAsBlockHitResult(autocart$type_k.rail(), Lunexheadles.field_1724.method_5720(), this.rAsDouble());
-               if (class_3965 == null || !Lunexheadles.field_1687.method_8320(autocart$type_k.rail()).method_26164(class_3481.field_15463)) {
+               class_3965 class_3965 = BlockPlacementController.BAsBlockHitResult(autocart$type_k.rail(), mc.field_1724.method_5720(), this.rAsDouble());
+               if (class_3965 == null || !mc.field_1687.method_8320(autocart$type_k.rail()).method_26164(class_3481.field_15463)) {
                   this.hAsVoid("Placed rail is off the look; the arrow flew without a cart");
                   return;
                }
@@ -472,10 +474,10 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
             this.N = AutoCart.Type_l.CONFIRM;
             this.f = autocart$type_k.rail();
             this.W = autocart$type_k.center();
-            this.D = Lunexheadles.field_1687.method_75260();
+            this.D = mc.field_1687.method_75260();
             this.w = -1.0F;
             this.P = "Released; waiting for detonation";
-            ClientLog.GenericVoidOps(
+            ClientLog.GAsVoid(
                "AutoCart",
                "Released after {} draw ticks into a cart on {}{}; power {} to {}, expected {} HP{}, worst self {} HP",
                l,
@@ -494,13 +496,13 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
 
    private boolean rAsBoolean(int arg1, class_3965 arg2) {
       if (arg1 >= 0) {
-         Lunexheadles.field_1724.method_31548().method_61496(arg1);
+         mc.field_1724.method_31548().method_61496(arg1);
       }
 
       class_1268 class_1268 = arg1 == -2 ? net.minecraft.class_1268.field_5810 : net.minecraft.class_1268.field_5808;
-      boolean flag = Lunexheadles.field_1761.method_2896(Lunexheadles.field_1724, class_1268, arg2).method_23665();
+      boolean flag = mc.field_1761.method_2896(mc.field_1724, class_1268, arg2).method_23665();
       if (flag) {
-         Lunexheadles.field_1724.method_6104(class_1268);
+         mc.field_1724.method_6104(class_1268);
       }
 
       return flag;
@@ -508,17 +510,17 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
 
    private boolean wAsBoolean(long arg1) {
       if (this.w >= 0.0F) {
-         ClientLog.GenericVoidOps("AutoCart", "Cart on {} detonated {} ticks after release with server power {}", this.f, arg1 - this.D, tAsString(this.w));
+         ClientLog.GAsVoid("AutoCart", "Cart on {} detonated {} ticks after release with server power {}", this.f, arg1 - this.D, tAsString(this.w));
          this.wAsVoid(String.format(Locale.ROOT, "Detonated with power %.2f", this.w));
          return false;
       } else if (arg1 - this.D <= 20L) {
          return true;
       } else {
          class_2338 class_2338 = this.f;
-         int i = !Lunexheadles.field_1687.method_8333((class_1297)null, new class_238(class_2338), arg0 -> arg0 instanceof class_1701).isEmpty() ? 1 : 0;
+         int i = !mc.field_1687.method_8333((class_1297)null, new class_238(class_2338), arg0 -> arg0 instanceof class_1701).isEmpty() ? 1 : 0;
          this.hAsVoid(
             (i != 0 ? "No detonation; the cart remains, so the arrow missed or was put out" : "No detonation observed within one second")
-               + " AtEStateHelper "
+               + " at "
                + class_2338.method_23854()
          );
          return false;
@@ -526,13 +528,13 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    }
 
    private boolean HAsBoolean(class_1309 arg1) {
-      if (arg1 == Lunexheadles.field_1724
+      if (arg1 == mc.field_1724
          || !arg1.method_5805()
          || arg1.method_31481()
          || arg1.method_7325()
-         || arg1.method_73183() != Lunexheadles.field_1687
-         || Lunexheadles.field_1724.method_5739(arg1) > this.s.getValue()
-         || Lunexheadles.field_1724.method_5722(arg1)) {
+         || arg1.method_73183() != mc.field_1687
+         || mc.field_1724.method_5739(arg1) > this.s.getValue()
+         || mc.field_1724.method_5722(arg1)) {
          return false;
       } else if (arg1 instanceof class_1657 class_1657) {
          if (this.x.getValue() && !class_1657.method_31549().field_7480) {
@@ -549,18 +551,18 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    private List<class_1309> MAsList() {
       ArrayList arraylist = new ArrayList();
 
-      for (class_1297 class_1297 : Lunexheadles.field_1687.method_18112()) {
+      for (class_1297 class_1297 : mc.field_1687.method_18112()) {
          if (class_1297 instanceof class_1309 class_1309 && this.HAsBoolean(class_1309)) {
             arraylist.add(class_1309);
          }
       }
 
-      arraylist.sort(Comparator.comparingDouble(entity -> Lunexheadles.field_1724.method_5858((class_1297)entity)));
+      arraylist.sort(Comparator.comparingDouble(entity -> mc.field_1724.method_5858((class_1297)entity)));
       return arraylist.size() > 4 ? new ArrayList<>(arraylist.subList(0, 4)) : arraylist;
    }
 
-   private int IntTableOps() {
-      class_746 class_746 = Lunexheadles.field_1724;
+   private int TAsInt() {
+      class_746 class_746 = mc.field_1724;
       if (class_746 != null && class_746.method_6115()) {
          class_1799 class_1799 = class_746.method_6030();
          return class_1799.method_31574(class_1802.field_8102) && NAsBoolean(class_1799) ? class_746.method_6048() : -1;
@@ -599,7 +601,7 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    }
 
    private double rAsDouble() {
-      return Math.min(this.e.getValue(), Lunexheadles.field_1724.method_55754());
+      return Math.min(this.e.getValue(), mc.field_1724.method_55754());
    }
 
    private static String tAsString(double arg0) {
@@ -612,9 +614,9 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    }
 
    private void tAsVoid(String arg1) {
-      long i = Lunexheadles.field_1687 == null ? 0L : Lunexheadles.field_1687.method_75260();
+      long i = mc.field_1687 == null ? 0L : mc.field_1687.method_75260();
       if (!arg1.equals(this.P) && (this.H == -9223372036854775808L || i < this.H || i - this.H >= 40L)) {
-         ClientLog.XVoidOps("AutoCart", "{}", arg1);
+         ClientLog.XAsVoid("AutoCart", "{}", arg1);
          this.H = i;
       }
 
@@ -629,7 +631,7 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    }
 
    private void hAsVoid(String arg1) {
-      ClientLog.GenericVoidOps("AutoCart", "{}", arg1);
+      ClientLog.GAsVoid("AutoCart", "{}", arg1);
       this.wAsVoid(arg1);
    }
 
@@ -644,21 +646,21 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    }
 
    private void LAsVoid(String arg1) {
-      b_.RenderKStage(this);
+      b_.KAsVoid(this);
       this.C.rAsVoid();
       this.wAsVoid(arg1);
    }
 
    @Override
    public void onEnable() {
-      if (false) {
-         throw new IllegalStateException();
+      if (RecoveredRuntimeOperations.m2(135) != 1094864466) {
+         throw new AuthorizationChangedException();
       } else {
          this.G = this.T = null;
          this.H = -9223372036854775808L;
          this.LAsVoid("Draw a Flame bow to arm");
-         this.C.TextStyleHelper();
-         ClientLog.GenericVoidOps(
+         this.C.SAsVoid();
+         ClientLog.GAsVoid(
             "AutoCart", "Insta-cart armed; rotation={}, charge={} ticks, range={}", this.Q.getValue(), this.r.getValue().intValue(), this.e.getValue()
          );
       }
@@ -668,7 +670,7 @@ public final class AutoCart extends Module implements PlacementPreview.Type_e {
    public void onDisable() {
       this.LAsVoid("Draw a Flame bow to arm");
       this.G = this.T = null;
-      ClientLog.GenericVoidOps("AutoCart", "Insta-cart disarmed; aim, pending release and detonation wait cleared");
+      ClientLog.GAsVoid("AutoCart", "Insta-cart disarmed; aim, pending release and detonation wait cleared");
    }
 
    private record Type_k(class_2338 rail, class_3965 railHit, class_1792 railItem, class_243 center) {

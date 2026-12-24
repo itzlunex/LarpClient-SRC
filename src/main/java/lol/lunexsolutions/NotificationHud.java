@@ -63,11 +63,11 @@ public class NotificationHud implements HudElement {
       this.rAsVoid(new NotificationHud.Type_m(arg1, arg2, arg3, Math.max(0L, arg4)));
    }
 
-   public void ChunkRegionHelper(String arg1, String arg2, NotificationHud.Type_u arg3) {
+   public void MAsVoid(String arg1, String arg2, NotificationHud.Type_u arg3) {
       this.RAsVoid(arg1, arg2, arg3, 4000L);
    }
 
-   public void RenderKStage(String arg1, boolean arg2) {
+   public void KAsVoid(String arg1, boolean arg2) {
       this.oAsVoid(arg2 ? "Enabled" : "Disabled", arg1, NotificationHud.Type_u.INFO, 2000L);
    }
 
@@ -76,7 +76,7 @@ public class NotificationHud implements HudElement {
       int i = 0;
 
       for (int j = this.j.size() - 5; i < j; i++) {
-         this.j.get(i).PlayerActionHandler();
+         this.j.get(i).OAsVoid();
       }
 
       while (this.j.size() > 10) {
@@ -111,9 +111,9 @@ public class NotificationHud implements HudElement {
 
          while (iterator.hasNext()) {
             NotificationHud.Type_m notificationhud$type_m = (NotificationHud.Type_m)iterator.next();
-            notificationhud$type_m.F.YAsDouble(1.0, 330, W2.Type_e.BACK_OUT);
+            notificationhud$type_m.F.YAsDouble(1.0, 330, w2.Type_e.BACK_OUT);
             if (notificationhud$type_m.sAsLong() > notificationhud$type_m.a) {
-               notificationhud$type_m.z.YAsDouble(1.0, 280, W2.Type_e.SINE_OUT);
+               notificationhud$type_m.z.YAsDouble(1.0, 280, w2.Type_e.SINE_OUT);
             }
 
             if (notificationhud$type_m.z.yAsDouble() >= 0.95) {
@@ -130,7 +130,7 @@ public class NotificationHud implements HudElement {
                   }
 
                   int j1 = hudrenderer$type_m.ZAsInt(i)
-                     + (int)Math.round(notificationhud$type_m.A.YAsDouble(i1, 240, W2.Type_e.QUAD_OUT) - (1.0 - notificationhud$type_m.F.yAsDouble()) * 8.0);
+                     + (int)Math.round(notificationhud$type_m.A.YAsDouble(i1, 240, w2.Type_e.QUAD_OUT) - (1.0 - notificationhud$type_m.F.yAsDouble()) * 8.0);
                   pAsVoid(arg1, hudrenderer$type_m, k1, i, l, j1, k, notificationhud$type_m.Z, notificationhud$type_m.p, notificationhud$type_m.v, d0);
                   j++;
                }
@@ -179,7 +179,7 @@ public class NotificationHud implements HudElement {
 
       HudRenderer.xAsVoid(
          arg1,
-         new Obf_e9a65e8b.Type_p(
+         new d7.Type_p(
             arg1.PAsInt(arg2) + (int)Math.floor((arg4 - arg1.PAsInt(arg2)) * arg1.vAsDouble()),
             arg1.ZAsInt(arg3) + (int)Math.floor((arg5 - arg1.ZAsInt(arg3)) * arg1.vAsDouble()),
             (int)Math.ceil(arg6 * arg1.vAsDouble()),
@@ -198,10 +198,10 @@ public class NotificationHud implements HudElement {
 
    private static int eAsInt(String arg0, String arg1) {
       if (arg0.isBlank()) {
-         return HudRenderer.WAsInt(arg1, 12.0);
+         return ww.WAsInt(arg1, 12.0);
       } else {
-         int i = HudRenderer.WAsInt(arg0, 12.0);
-         return arg1.isBlank() ? i : i + 5 + HudRenderer.WAsInt(arg1, 12.0);
+         int i = ww.WAsInt(arg0, 12.0);
+         return arg1.isBlank() ? i : i + 5 + ww.WAsInt(arg1, 12.0);
       }
    }
 
@@ -228,10 +228,10 @@ public class NotificationHud implements HudElement {
    private static int NAsInt(String arg0, NotificationHud.Type_u arg1) {
       NotificationHud.Type_h notificationhud$type_h = VAsW8_Type_h(arg0);
       if (notificationhud$type_h != NotificationHud.Type_h.NONE) {
-         return notificationhud$type_h == NotificationHud.Type_h.ON ? AutoCloseableResource.w : -6908266;
+         return notificationhud$type_h == NotificationHud.Type_h.ON ? bd.w : -6908266;
       } else {
          return switch (arg1) {
-            case INFO, SUCCESS -> AutoCloseableResource.w;
+            case INFO, SUCCESS -> bd.w;
             case WARNING -> -996986;
             case DANGER -> -6908266;
          };
@@ -245,18 +245,18 @@ public class NotificationHud implements HudElement {
    }
 
    private static void AAsVoid(class_332 arg0, int arg1, int arg2, int arg3, String arg4, String arg5, NotificationHud.Type_u arg6, double arg7) {
-      GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, arg3, 30.0F, 10.0F, Obf_fb0f88b2.pAsInt(-603321844, arg7));
-      HudRenderer.aAsVoid(arg0, RAsString(arg4, arg6), arg1 + 12, arg2 + 7, 16, Obf_fb0f88b2.pAsInt(NAsInt(arg4, arg6), arg7));
-      HudRenderer.aAsVoid(arg0, "chevron-right", arg1 + 30, arg2 + 5, 20, Obf_fb0f88b2.pAsInt(-5592406, arg7 * 0.58));
+      GuiTextureDrawing.AAsVoid(arg0, arg1, arg2, arg3, 30.0F, 10.0F, bg.pAsInt(-603321844, arg7));
+      ww.aAsVoid(arg0, RAsString(arg4, arg6), arg1 + 12, arg2 + 7, 16, bg.pAsInt(NAsInt(arg4, arg6), arg7));
+      ww.aAsVoid(arg0, "chevron-right", arg1 + 30, arg2 + 5, 20, bg.pAsInt(-5592406, arg7 * 0.58));
       int i = arg3 - 52 - 14;
       if (arg4.isBlank()) {
-         HudRenderer.fAsVoid(arg0, HudRenderer.xAsString(arg5, i, 12.0), arg1 + 52, arg2 + 9.0, 12.0, Obf_fb0f88b2.pAsInt(-1, arg7));
+         ww.fAsVoid(arg0, ww.xAsString(arg5, i, 12.0), arg1 + 52, arg2 + 9.0, 12.0, bg.pAsInt(-1, arg7));
       } else {
-         String s = HudRenderer.xAsString(arg4, i, 12.0);
-         HudRenderer.fAsVoid(arg0, s, arg1 + 52, arg2 + 9.0, 12.0, Obf_fb0f88b2.pAsInt(-1, arg7));
+         String s = ww.xAsString(arg4, i, 12.0);
+         ww.fAsVoid(arg0, s, arg1 + 52, arg2 + 9.0, 12.0, bg.pAsInt(-1, arg7));
          if (!arg5.isBlank()) {
-            int j = HudRenderer.WAsInt(s, 12.0) + 5;
-            HudRenderer.fAsVoid(arg0, HudRenderer.xAsString(arg5, i - j, 12.0), arg1 + 52 + j, arg2 + 9.0, 12.0, Obf_fb0f88b2.pAsInt(AutoCloseableResource.w, arg7));
+            int j = ww.WAsInt(s, 12.0) + 5;
+            ww.fAsVoid(arg0, ww.xAsString(arg5, i - j, 12.0), arg1 + 52 + j, arg2 + 9.0, 12.0, bg.pAsInt(bd.w, arg7));
          }
       }
    }
@@ -274,9 +274,9 @@ public class NotificationHud implements HudElement {
       final long a;
       long X = System.nanoTime();
       boolean I;
-      final W2 F = new W2(0.0);
-      final W2 z = new W2(0.0);
-      final W2 A = new W2(0.0);
+      final w2 F = new w2(0.0);
+      final w2 z = new w2(0.0);
+      final w2 A = new w2(0.0);
 
       Type_m(String arg1, String arg2, NotificationHud.Type_u arg3, long arg4) {
          this.Z = arg1 == null ? "" : arg1;
@@ -289,7 +289,7 @@ public class NotificationHud implements HudElement {
          return (System.nanoTime() - this.X) / 1000000L;
       }
 
-      void PlayerActionHandler() {
+      void OAsVoid() {
          this.X = Math.min(this.X, System.nanoTime() - this.a * 1000000L);
       }
    }

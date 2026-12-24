@@ -5,10 +5,10 @@ import java.util.Random;
 public final class r_ {
    public static final int M = 96;
    private static final double W = 48.0;
-   private final EmptyActionMarker[] K = new EmptyActionMarker[96];
+   private final dv[] K = new dv[96];
    private final Random b;
-   private final Pp r;
-   private Next H;
+   private final pp r;
+   private n8 H;
    private boolean Y;
    private double d;
    private double p;
@@ -20,17 +20,17 @@ public final class r_ {
    public double V;
    public double O;
 
-   public r_(long arg1, Next arg3) {
+   public r_(long arg1, n8 arg3) {
       this.b = new Random(arg1);
-      this.r = new Pp(this.b);
+      this.r = new pp(this.b);
       this.H = arg3;
 
       for (int i = 0; i < 96; i++) {
-         this.K[i] = new EmptyActionMarker();
+         this.K[i] = new dv();
       }
    }
 
-   public EmptyActionMarker[] cAsDvArray() {
+   public dv[] cAsDvArray() {
       return this.K;
    }
 
@@ -38,7 +38,7 @@ public final class r_ {
       return this.y;
    }
 
-   public void nAsVoid(Next arg1) {
+   public void nAsVoid(n8 arg1) {
       this.H = arg1;
       this.iAsVoid();
    }
@@ -52,9 +52,9 @@ public final class r_ {
       this.y = 0.0;
       this.O = 0.0;
 
-      for (EmptyActionMarker dvItem : this.K) {
+      for (dv dvItem : this.K) {
          dvItem.T = false;
-         dvItem.i = EmptyActionMarker.Type_l.RECYCLE;
+         dvItem.i = dv.Type_l.RECYCLE;
          dvItem.m = dvItem.I = 0.0;
          dvItem.V = "";
       }
@@ -68,7 +68,7 @@ public final class r_ {
       return Math.atan2(Math.sin(arg0), Math.cos(arg0));
    }
 
-   public boolean VAsBoolean(PDoubleOps arg1, double arg2, double arg4, double arg6, double arg8, double arg10, double arg12, double arg14, double arg16) {
+   public boolean VAsBoolean(d1 arg1, double arg2, double arg4, double arg6, double arg8, double arg10, double arg12, double arg14, double arg16) {
       arg16 = Math.clamp(arg16, 0.0, 0.1);
       double d0 = arg2 - this.d;
       double d_1 = arg4 - this.p;
@@ -80,7 +80,7 @@ public final class r_ {
          this.g = arg4;
          this.V = arg6;
          this.Y = true;
-         this.O = arg1.z == PDoubleOps.Type_n.PLAYER ? arg8 : 0.0;
+         this.O = arg1.z == d1.Type_n.PLAYER ? arg8 : 0.0;
       }
 
       this.d = arg2;
@@ -90,31 +90,31 @@ public final class r_ {
       this.P = this.P + (arg2 - this.P) * d3;
       this.g = this.g + (arg4 - this.g) * d3;
       this.V = this.V + (arg6 - this.V) * d3;
-      double VoidPredicate3 = arg1.z == PDoubleOps.Type_n.WORLD ? 0.0 : arg8;
-      this.O = aAsDouble(this.O + aAsDouble(VoidPredicate3 - this.O) * NAsDouble(2.5, arg16));
+      double d4 = arg1.z == d1.Type_n.WORLD ? 0.0 : arg8;
+      this.O = aAsDouble(this.O + aAsDouble(d4 - this.O) * NAsDouble(2.5, arg16));
       this.y += arg16;
       int j = arg12 * arg12 + arg14 * arg14 > 1.0E-4 ? 1 : 0;
-      int k = arg1.c == PDoubleOps.Type_k.LOOK_DIRECTION || arg1.c == PDoubleOps.Type_k.MOVEMENT_DIRECTION && j != 0 ? 1 : 0;
-      double Obf_37bd83b7 = (arg1.c == PDoubleOps.Type_k.MOVEMENT_DIRECTION ? Math.atan2(arg12, arg14) : arg10) - this.O;
+      int k = arg1.c == d1.Type_k.LOOK_DIRECTION || arg1.c == d1.Type_k.MOVEMENT_DIRECTION && j != 0 ? 1 : 0;
+      double d5 = (arg1.c == d1.Type_k.MOVEMENT_DIRECTION ? Math.atan2(arg12, arg14) : arg10) - this.O;
       int l = Math.clamp((long)arg1.X, 0, 96);
 
       for (int i1 = 0; i1 < 96; i1++) {
-         EmptyActionMarker dvItem = this.K[i1];
+         dv dvItem = this.K[i1];
          if (i1 >= l || dvItem.o != this.k) {
-            dvItem.EmptyActionMarker();
+            dvItem.CAsVoid();
          }
 
-         if (dvItem.i != EmptyActionMarker.Type_l.RECYCLE) {
-            ODoubleOps.rAsVoid(dvItem, arg1, arg16);
+         if (dvItem.i != dv.Type_l.RECYCLE) {
+            a1.rAsVoid(dvItem, arg1, arg16);
          }
 
-         if (dvItem.i == EmptyActionMarker.Type_l.RECYCLE && i1 < l) {
+         if (dvItem.i == dv.Type_l.RECYCLE && i1 < l) {
             dvItem.I -= arg16;
             if (!(dvItem.I > 0.0)) {
                String s = this.H.next(this.y, this.b);
                if (s == null || s.isBlank()) {
                   dvItem.I = 0.1;
-               } else if (!this.r.QAsBoolean(dvItem, this.K, arg1, this.b, Obf_37bd83b7, k != 0)) {
+               } else if (!this.r.QAsBoolean(dvItem, this.K, arg1, this.b, d5, k != 0)) {
                   dvItem.I = 0.75 + this.b.nextDouble() * 0.5;
                } else {
                   dvItem.V = s;
@@ -128,8 +128,8 @@ public final class r_ {
                   dvItem.q = arg1.k * (0.65 + this.b.nextDouble() * 0.7);
                   dvItem.o = this.k;
                   dvItem.T = true;
-                  dvItem.i = EmptyActionMarker.Type_l.SPAWNING;
-                  ODoubleOps.rAsVoid(dvItem, arg1, 0.0);
+                  dvItem.i = dv.Type_l.SPAWNING;
+                  a1.rAsVoid(dvItem, arg1, 0.0);
                }
             }
          }

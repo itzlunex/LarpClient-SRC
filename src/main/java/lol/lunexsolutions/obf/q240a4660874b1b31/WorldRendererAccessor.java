@@ -8,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin({class_761.class})
 public interface WorldRendererAccessor {
    @Accessor("field_45615")
-   class_8679 occlusionGraph();
+   class_8679 lunexOcclusionGraph();
 }

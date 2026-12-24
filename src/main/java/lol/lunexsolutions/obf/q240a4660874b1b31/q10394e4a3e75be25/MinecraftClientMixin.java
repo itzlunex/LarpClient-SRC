@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class MinecraftClientMixin {
    @WrapOperation(
       method = {"method_1508()V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_304;method_1436()Z"
       )}
@@ -40,7 +40,7 @@ public abstract class MinecraftClientMixin {
 
    @WrapOperation(
       method = {"method_1508()V"},
-      AtEStateHelper = {@At(
+      at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/class_1661;method_61496(I)V"
       )}

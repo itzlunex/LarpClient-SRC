@@ -8,8 +8,8 @@ import net.minecraft.class_4185;
 
 public final class AnimatedButton extends class_4185 {
    private final AnimatedButton.Type_u f;
-   private final W2 Z = new W2(0.0);
-   private Nc.Type_q q = Nc.Type_q.REST;
+   private final w2 Z = new w2(0.0);
+   private nc.Type_q q = nc.Type_q.REST;
    private double r;
    public Consumer<class_332> C;
 
@@ -25,11 +25,11 @@ public final class AnimatedButton extends class_4185 {
          case QUIET -> -6513508;
          case SESSION -> -3618616;
       };
-      return Obf_fb0f88b2.xAsInt(i, -657931, arg1);
+      return bg.xAsInt(i, -657931, arg1);
    }
 
    public static int lAsInt(double arg0, boolean arg2) {
-      return arg2 ? -657931 : Obf_fb0f88b2.Obf_fb0f88b2(-3092272, arg0 * 0.65);
+      return arg2 ? -657931 : bg.XAsInt(-3092272, arg0 * 0.65);
    }
 
    public static void LAsVoid(class_332 arg0, float arg1, int arg2, float arg3, int arg4) {
@@ -46,7 +46,7 @@ public final class AnimatedButton extends class_4185 {
       }
    }
 
-   public void rAsVoid(Nc.Type_q arg1) {
+   public void rAsVoid(nc.Type_q arg1) {
       this.q = arg1;
    }
 
@@ -58,7 +58,7 @@ public final class AnimatedButton extends class_4185 {
       return this.r;
    }
 
-   protected void method_75752(class_332 arg1, int arg2, int arg3, float arg4) {
+   public void method_75752(class_332 arg1, int arg2, int arg3, float arg4) {
       if (!(this.q.alpha() <= 0.0)) {
          arg1.method_51448().pushMatrix();
 
@@ -81,12 +81,12 @@ public final class AnimatedButton extends class_4185 {
       boolean flag1 = class_310.method_1551().method_48186().method_48183();
       int i = this.field_22763 && this.method_25370() && flag1 ? 1 : 0;
       double d0 = this.field_22763 && this.method_49606() && !flag1 ? 1.0 : 0.0;
-      double PDoubleOps = flag ? this.Z.bAsDouble(d0, 140) : d0;
+      double d1 = flag ? this.Z.bAsDouble(d0, 140) : d0;
       if (i != 0) {
-         PDoubleOps = 1.0;
+         d1 = 1.0;
       }
 
-      this.r = PDoubleOps;
+      this.r = d1;
       if (this.C != null) {
          this.C.accept(arg1);
       } else {
@@ -97,9 +97,9 @@ public final class AnimatedButton extends class_4185 {
          String s = TextDrawing.sAsString(this.method_25369().getString(), l - 40, TextDrawing.Type_x.MEDIUM);
          int j1 = TextDrawing.qAsInt(s, TextDrawing.Type_x.MEDIUM);
          int k1 = k + (i1 - 9) / 2;
-         TextDrawing.oAsVoid(arg1, s, j + (l - j1) / 2, k1, Obf_fb0f88b2.pAsInt(zAsInt(this.f, PDoubleOps), this.q.alpha()), TextDrawing.Type_x.MEDIUM);
-         if (PDoubleOps > 0.0) {
-            LAsVoid(arg1, j + l / 2.0F, Math.min(k1 + 13, k + i1 - 1), (float)(j1 * PDoubleOps), Obf_fb0f88b2.pAsInt(lAsInt(PDoubleOps, i != 0), this.q.alpha()));
+         TextDrawing.oAsVoid(arg1, s, j + (l - j1) / 2, k1, bg.pAsInt(zAsInt(this.f, d1), this.q.alpha()), TextDrawing.Type_x.MEDIUM);
+         if (d1 > 0.0) {
+            LAsVoid(arg1, j + l / 2.0F, Math.min(k1 + 13, k + i1 - 1), (float)(j1 * d1), bg.pAsInt(lAsInt(d1, i != 0), this.q.alpha()));
          }
       }
    }

@@ -25,7 +25,7 @@ public final class ScoreboardHealthResolver {
    public static float UAsFloat(class_1309 arg0) {
       float f = arg0.method_6032();
       if (arg0 instanceof class_1657 class_1657 && class_1657 != class_310.method_1551().field_1724) {
-         int i = Obf_fb0f88b2(class_1657);
+         int i = XAsInt(class_1657);
          if (i <= 0) {
             return f;
          } else {
@@ -33,7 +33,7 @@ public final class ScoreboardHealthResolver {
             if (!(Math.abs(i - Math.ceil(f)) <= 1.0) && !(Math.abs(i - Math.ceil(f + f1)) <= 1.0)) {
                if (!W) {
                   W = true;
-                  ClientLog.GenericVoidOps("ESP", "Synced health {} disagrees with scoreboard health {}; using scoreboard", f, i);
+                  ClientLog.GAsVoid("ESP", "Synced health {} disagrees with scoreboard health {}; using scoreboard", f, i);
                }
 
                return Math.min((float)i, Math.max(1.0F, arg0.method_6063()));
@@ -50,7 +50,7 @@ public final class ScoreboardHealthResolver {
       return Math.clamp(UAsFloat(arg0) / Math.max(1.0F, arg0.method_6063()), 0.0F, 1.0F);
    }
 
-   private static int Obf_fb0f88b2(class_1657 arg0) {
+   private static int XAsInt(class_1657 arg0) {
       class_638 class_638 = class_310.method_1551().field_1687;
       if (class_638 == null) {
          return -1;
